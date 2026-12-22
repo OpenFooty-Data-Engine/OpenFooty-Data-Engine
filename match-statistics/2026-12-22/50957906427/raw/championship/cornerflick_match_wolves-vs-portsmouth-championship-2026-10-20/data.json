@@ -1,0 +1,936 @@
+{
+  "meta": {
+    "id": "cornerflick:match:wolves-vs-portsmouth-championship-2026-10-20",
+    "url": "https://cornerflick.com/football/championship/matches/wolves-vs-portsmouth-championship-2026-10-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:21+00:00",
+    "last_updated_at": "2026-10-23T23:01:38+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:wolves-vs-portsmouth-championship-2026-10-20",
+    "slug": "wolves-vs-portsmouth-championship-2026-10-20",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-20T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Molineux Stadium",
+      "city": "Wolverhampton"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Edward Duckworth"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    },
+    "away": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    }
+  },
+  "goals": [
+    {
+      "id": "62-0-goal-jordan-james",
+      "anchor": "e-62-0-goal-jordan-james",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jordan James",
+      "assist": "Fer López",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-terry-devlin",
+      "anchor": "e-86-0-goal-terry-devlin",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Terry Devlin",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-yellow_card-sean-neave",
+      "anchor": "e-22-0-yellow-card-sean-neave",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Sean Neave"
+    },
+    {
+      "id": "45-0-substitution-marshall-munetsi",
+      "anchor": "e-45-0-substitution-marshall-munetsi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Marshall Munetsi",
+      "detail": "On: Jordan James"
+    },
+    {
+      "id": "45-0-substitution-sean-neave",
+      "anchor": "e-45-0-substitution-sean-neave",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Sean Neave",
+      "detail": "On: Tawanda Chirewa"
+    },
+    {
+      "id": "53-0-substitution-rocco-robert-shein",
+      "anchor": "e-53-0-substitution-rocco-robert-shein",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Rocco Robert Shein",
+      "detail": "On: Ryan Kavuma-McQueen"
+    },
+    {
+      "id": "53-0-substitution-tyrese-shade",
+      "anchor": "e-53-0-substitution-tyrese-shade",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Tyrese Shade",
+      "detail": "On: Marko Milovanović"
+    },
+    {
+      "id": "55-0-yellow_card-iyad-mohamed",
+      "anchor": "e-55-0-yellow-card-iyad-mohamed",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Iyad Mohamed"
+    },
+    {
+      "id": "56-0-yellow_card-paulo-cesar-da-silva-peixoto",
+      "anchor": "e-56-0-yellow-card-paulo-cesar-da-silva-peixoto",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Paulo César da Silva Peixoto"
+    },
+    {
+      "id": "62-0-goal-jordan-james",
+      "anchor": "e-62-0-goal-jordan-james",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jordan James",
+      "assist": "Fer López",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-mateus-mane",
+      "anchor": "e-67-0-substitution-mateus-mane",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Mateus Mane",
+      "detail": "On: Thomas Doyle"
+    },
+    {
+      "id": "75-0-substitution-rafiki-said-ahamada",
+      "anchor": "e-75-0-substitution-rafiki-said-ahamada",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Rafiki Said Ahamada",
+      "detail": "On: Jean-Ricner Bellegarde"
+    },
+    {
+      "id": "75-0-substitution-iyad-mohamed",
+      "anchor": "e-75-0-substitution-iyad-mohamed",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Iyad Mohamed",
+      "detail": "On: Odin Bailey"
+    },
+    {
+      "id": "75-0-substitution-abu-kamara",
+      "anchor": "e-75-0-substitution-abu-kamara",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Abu Kamara",
+      "detail": "On: E. Kenny"
+    },
+    {
+      "id": "80-0-yellow_card-marko-milovanovic",
+      "anchor": "e-80-0-yellow-card-marko-milovanovic",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Marko Milovanović"
+    },
+    {
+      "id": "83-0-yellow_card-jean-ricner-bellegarde",
+      "anchor": "e-83-0-yellow-card-jean-ricner-bellegarde",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jean-Ricner Bellegarde"
+    },
+    {
+      "id": "84-0-yellow_card-thomas-doyle",
+      "anchor": "e-84-0-yellow-card-thomas-doyle",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Thomas Doyle"
+    },
+    {
+      "id": "86-0-goal-terry-devlin",
+      "anchor": "e-86-0-goal-terry-devlin",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Terry Devlin",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-substitution-andre",
+      "anchor": "e-89-0-substitution-andre",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "André",
+      "detail": "On: Yerson Mosquera"
+    },
+    {
+      "id": "90-5-yellow_card-ryan-kavuma-mcqueen",
+      "anchor": "e-90-5-yellow-card-ryan-kavuma-mcqueen",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Ryan Kavuma-McQueen"
+    },
+    {
+      "id": "90-6-substitution-adrian-segecic",
+      "anchor": "e-90-6-substitution-adrian-segecic",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Adrian Segecic",
+      "detail": "On: Marlon Pack"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "N. Djiga",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        },
+        {
+          "number": 19,
+          "name": "R. Saïd",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "MF",
+          "slug": "m-mane"
+        },
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "J. Ruddy",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Y. Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "G. Konan",
+          "position": "DF",
+          "slug": "g-konan"
+        },
+        {
+          "number": 8,
+          "name": "J. James",
+          "position": "MF",
+          "slug": "j-james"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Chirewa",
+          "position": "FW",
+          "slug": "t-chirewa"
+        },
+        {
+          "number": 27,
+          "name": "J. Bellegarde",
+          "position": "MF",
+          "slug": "jean-ricner-bellegarde"
+        },
+        {
+          "number": 24,
+          "name": "Toti Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Portsmouth",
+      "team_slug": "portsmouth",
+      "formation": "4-2-3-1",
+      "coach": "John Mousinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Schmid",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Devlin",
+          "position": "DF",
+          "slug": "t-devlin"
+        },
+        {
+          "number": 5,
+          "name": "R. Poole",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "M. Dia",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "J. Meghoma",
+          "position": "DF",
+          "slug": "j-meghoma"
+        },
+        {
+          "number": 19,
+          "name": "R. Shein",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "E. Adams",
+          "position": "MF",
+          "slug": "e-adams"
+        },
+        {
+          "number": 11,
+          "name": "A. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Segecic",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "I. Mohamed",
+          "position": "MF",
+          "slug": "i-mohamed"
+        },
+        {
+          "number": 17,
+          "name": "T. Shade",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "T. Waddingham",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "O. Bailey",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "D. Bielica",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "R. Kavuma McQueen",
+          "position": "FW",
+          "slug": "r-kavuma-mcqueen"
+        },
+        {
+          "number": 32,
+          "name": "E. Kenny",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "B. Killip",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "M. Milovanović",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "M. Pack",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Z. Swanson",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.08,
+      "away": 0.71,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 486,
+      "away": 350,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. James",
+      "slug": "j-james",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Fer López",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dia",
+      "number": 55,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Devlin",
+      "slug": "t-devlin",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "André",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "N. Djiga",
+      "number": 34,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Poole",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Meghoma",
+      "slug": "j-meghoma",
+      "number": 16,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Segecic",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Doyle",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "T. Chirewa",
+      "slug": "t-chirewa",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tchatchoua",
+      "number": 38,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Krejčí",
+      "slug": "l-krejci",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Hugo Bueno",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mane",
+      "slug": "m-mane",
+      "number": 36,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kavuma McQueen",
+      "slug": "r-kavuma-mcqueen",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 37
+    },
+    {
+      "team_side": "home",
+      "name": "M. Munetsi",
+      "slug": "m-munetsi",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "José Sá",
+      "slug": "jose-sa",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Shade",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 53
+    },
+    {
+      "team_side": "away",
+      "name": "I. Mohamed",
+      "slug": "i-mohamed",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "R. Saïd",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Mosquera",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "E. Adams",
+      "slug": "e-adams",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Bailey",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "E. Kenny",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "R. Shein",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 53
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bellegarde",
+      "slug": "jean-ricner-bellegarde",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kamara",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "N. Schmid",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Neave",
+      "slug": "s-neave",
+      "number": 14,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "M. Milovanović",
+      "number": 29,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 37
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ruddy",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Konan",
+      "slug": "g-konan",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Toti Gomes",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "João Virgínia",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Waddingham",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bielica",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Killip",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pack",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Swanson",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,930 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-ham-vs-west-brom-championship-2026-10-31",
+    "url": "https://cornerflick.com/football/championship/matches/west-ham-vs-west-brom-championship-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:15+00:00",
+    "last_updated_at": "2026-11-03T23:01:20+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-ham-vs-west-brom-championship-2026-10-31",
+    "slug": "west-ham-vs-west-brom-championship-2026-10-31",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-10-31T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "London Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robert Jones"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    },
+    "away": {
+      "name": "West Brom",
+      "slug": "west-brom",
+      "code": "WES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/west-brom"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-felix-horn-myhre",
+      "anchor": "e-20-0-goal-felix-horn-myhre",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Felix Horn Myhre",
+      "assist": "J. Morgan",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-jarrod-bowen",
+      "anchor": "e-29-0-goal-jarrod-bowen",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "assist": "Mohamadou Kante",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-j-morgan",
+      "anchor": "e-48-0-goal-j-morgan",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "assist": "Felix Horn Myhre",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-callum-styles",
+      "anchor": "e-72-0-goal-callum-styles",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Callum Styles",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "17-0-yellow_card-maximilian-kilman",
+      "anchor": "e-17-0-yellow-card-maximilian-kilman",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Maximilian Kilman"
+    },
+    {
+      "id": "20-0-goal-felix-horn-myhre",
+      "anchor": "e-20-0-goal-felix-horn-myhre",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Felix Horn Myhre",
+      "assist": "J. Morgan",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-jarrod-bowen",
+      "anchor": "e-29-0-goal-jarrod-bowen",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "assist": "Mohamadou Kante",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-j-morgan",
+      "anchor": "e-48-0-goal-j-morgan",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "assist": "Felix Horn Myhre",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-pablo-felipe-pereira-de-jesus",
+      "anchor": "e-60-0-substitution-pablo-felipe-pereira-de-jesus",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Pablo Felipe Pereira de Jesus",
+      "detail": "On: Joel Piroe"
+    },
+    {
+      "id": "60-0-substitution-divine-mukasa",
+      "anchor": "e-60-0-substitution-divine-mukasa",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Divine Mukasa",
+      "detail": "On: Manor Solomon"
+    },
+    {
+      "id": "66-0-yellow_card-kyle-walker-peters",
+      "anchor": "e-66-0-yellow-card-kyle-walker-peters",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters"
+    },
+    {
+      "id": "71-0-substitution-mohamadou-kante",
+      "anchor": "e-71-0-substitution-mohamadou-kante",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Mohamadou Kante",
+      "detail": "On: Tomáš Souček"
+    },
+    {
+      "id": "71-0-substitution-kyle-walker-peters",
+      "anchor": "e-71-0-substitution-kyle-walker-peters",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters",
+      "detail": "On: Joël Veltman"
+    },
+    {
+      "id": "71-0-substitution-airidas-golambeckis",
+      "anchor": "e-71-0-substitution-airidas-golambeckis",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Airidas Golambeckis",
+      "detail": "On: Taty Castellanos"
+    },
+    {
+      "id": "72-0-goal-callum-styles",
+      "anchor": "e-72-0-goal-callum-styles",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Callum Styles",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-substitution-rabby-nzingoula",
+      "anchor": "e-76-0-substitution-rabby-nzingoula",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Rabby Nzingoula",
+      "detail": "On: Kareem Tunde"
+    },
+    {
+      "id": "77-0-substitution-j-morgan",
+      "anchor": "e-77-0-substitution-j-morgan",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "detail": "On: Aune Heggebo"
+    },
+    {
+      "id": "84-0-substitution-felix-horn-myhre",
+      "anchor": "e-84-0-substitution-felix-horn-myhre",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Felix Horn Myhre",
+      "detail": "On: Tammer Bany Odeh"
+    },
+    {
+      "id": "85-0-yellow_card-arne-engels",
+      "anchor": "e-85-0-yellow-card-arne-engels",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Arne Engels"
+    },
+    {
+      "id": "89-0-yellow_card-jayson-molumby",
+      "anchor": "e-89-0-yellow-card-jayson-molumby",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Jayson Molumby"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-4-2",
+      "coach": "Nuno Espírito Santo",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker-Peters",
+          "position": "DF"
+        },
+        {
+          "number": 58,
+          "name": "A. Golambeckis",
+          "position": "DF",
+          "slug": "a-golambeckis"
+        },
+        {
+          "number": 3,
+          "name": "M. Kilman",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Bowen",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "MF",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 19,
+          "name": "Pablo",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "J. Veltman",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "T. Souček",
+          "position": "MF",
+          "slug": "t-soucek"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "FW",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        },
+        {
+          "number": 61,
+          "name": "L. Orford",
+          "position": "MF",
+          "slug": "l-orford"
+        },
+        {
+          "number": 63,
+          "name": "Ezra Mayers",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "S. Magassa",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "V. Castellanos",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "A. Areola",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "West Brom",
+      "team_slug": "west-brom",
+      "formation": "4-4-2",
+      "coach": "J. Morrison",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. O’Leary",
+          "position": "GK",
+          "slug": "m-oleary"
+        },
+        {
+          "number": 18,
+          "name": "B. Pereira",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Mepham",
+          "position": "DF",
+          "slug": "c-mepham"
+        },
+        {
+          "number": 6,
+          "name": "G. Campbell",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Styles",
+          "position": "DF",
+          "slug": "c-styles"
+        },
+        {
+          "number": 20,
+          "name": "R. Nzingoula",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Molumby",
+          "position": "MF",
+          "slug": "j-molumby"
+        },
+        {
+          "number": 17,
+          "name": "O. Diakité",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Price",
+          "position": "MF",
+          "slug": "i-price"
+        },
+        {
+          "number": 7,
+          "name": "F. Myhre",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "J. Morgan",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "A. Heggebø",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "T. Bany",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "N. Phillips",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "M. Ingram",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "B. Stewart",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "C. Townsend",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "K. Tunde",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Harry Whitwell",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "M. Crowther",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.06,
+      "away": 2.04,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 461,
+      "away": 374,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "J. Morgan",
+      "number": 11,
+      "position": "FW",
+      "rating": 9,
+      "minutes": 77,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Myhre",
+      "number": 7,
+      "position": "FW",
+      "rating": 8.7,
+      "minutes": 84,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Styles",
+      "slug": "c-styles",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. O’Leary",
+      "slug": "m-oleary",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bowen",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Campbell",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kanté",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 71,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "V. Castellanos",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "M. Solomon",
+      "slug": "m-solomon",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "A. Heggebø",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "B. Pereira",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Piroe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "K. Tunde",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bany",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "R. Nzingoula",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "J. Molumby",
+      "slug": "j-molumby",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Mepham",
+      "slug": "c-mepham",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kilman",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Golambeckis",
+      "slug": "a-golambeckis",
+      "number": 58,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "Morato",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Diakité",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Walker-Peters",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "I. Price",
+      "slug": "i-price",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Veltman",
+      "number": 34,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "E. Austbö",
+      "slug": "e-austbo",
+      "number": 35,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mukasa",
+      "slug": "d-mukasa",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "T. Souček",
+      "slug": "t-soucek",
+      "number": 28,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "A. Engels",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hermansen",
+      "slug": "m-hermansen",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Orford",
+      "slug": "l-orford",
+      "number": 61,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ezra Mayers",
+      "number": 63,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Magassa",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Areola",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Harry Whitwell",
+      "number": 29,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Townsend",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Stewart",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Phillips",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ingram",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Crowther",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

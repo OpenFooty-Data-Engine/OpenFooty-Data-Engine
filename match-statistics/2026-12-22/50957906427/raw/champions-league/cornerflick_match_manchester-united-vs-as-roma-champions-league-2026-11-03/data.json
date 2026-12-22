@@ -1,0 +1,1085 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-united-vs-as-roma-champions-league-2026-11-03",
+    "url": "https://cornerflick.com/football/champions-league/matches/manchester-united-vs-as-roma-champions-league-2026-11-03",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:53:06+00:00",
+    "last_updated_at": "2026-11-06T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-united-vs-as-roma-champions-league-2026-11-03",
+    "slug": "manchester-united-vs-as-roma-champions-league-2026-11-03",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-11-03T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Old Trafford",
+      "city": "Manchester"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jesus Gil Manzano"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    },
+    "away": {
+      "name": "AS Roma",
+      "slug": "as-roma",
+      "code": "ASR",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/as-roma"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-matias-soule",
+      "anchor": "e-11-0-goal-matias-soule",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Matias Soule",
+      "assist": "Rodrigo Mora",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-penalty-donyell-malen",
+      "anchor": "e-17-0-penalty-donyell-malen",
+      "minute": 17,
+      "clock": "17'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-penalty-bruno-fernandes",
+      "anchor": "e-58-0-penalty-bruno-fernandes",
+      "minute": 58,
+      "clock": "58'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-matheus-cunha",
+      "anchor": "e-83-0-goal-matheus-cunha",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-matheus-cunha",
+      "anchor": "e-86-0-goal-matheus-cunha",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Shea Lacey",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-matias-soule",
+      "anchor": "e-11-0-goal-matias-soule",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Matias Soule",
+      "assist": "Rodrigo Mora",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-penalty-donyell-malen",
+      "anchor": "e-17-0-penalty-donyell-malen",
+      "minute": 17,
+      "clock": "17'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-yellow_card-matias-soule",
+      "anchor": "e-20-0-yellow-card-matias-soule",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Matias Soule"
+    },
+    {
+      "id": "20-0-yellow_card-bruno-fernandes",
+      "anchor": "e-20-0-yellow-card-bruno-fernandes",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes"
+    },
+    {
+      "id": "21-0-substitution-devyne-rensch",
+      "anchor": "e-21-0-substitution-devyne-rensch",
+      "minute": 21,
+      "clock": "21'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Devyne Rensch",
+      "detail": "On: Emanuele Lulli"
+    },
+    {
+      "id": "35-0-yellow_card-emanuele-lulli",
+      "anchor": "e-35-0-yellow-card-emanuele-lulli",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Emanuele Lulli"
+    },
+    {
+      "id": "42-0-yellow_card-donyell-malen",
+      "anchor": "e-42-0-yellow-card-donyell-malen",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Donyell Malen"
+    },
+    {
+      "id": "45-0-substitution-rodrigo-mora",
+      "anchor": "e-45-0-substitution-rodrigo-mora",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "detail": "On: Niccolò Pisilli"
+    },
+    {
+      "id": "51-0-substitution-carlos-baleba",
+      "anchor": "e-51-0-substitution-carlos-baleba",
+      "minute": 51,
+      "clock": "51'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Carlos Baleba",
+      "detail": "On: Youri Tielemans"
+    },
+    {
+      "id": "58-0-var-bruno-fernandes",
+      "anchor": "e-58-0-var-bruno-fernandes",
+      "minute": 58,
+      "clock": "58'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes"
+    },
+    {
+      "id": "58-0-penalty-bruno-fernandes",
+      "anchor": "e-58-0-penalty-bruno-fernandes",
+      "minute": 58,
+      "clock": "58'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-yellow_card-ayden-heaven",
+      "anchor": "e-70-0-yellow-card-ayden-heaven",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Ayden Heaven"
+    },
+    {
+      "id": "75-0-substitution-ayden-heaven",
+      "anchor": "e-75-0-substitution-ayden-heaven",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Ayden Heaven",
+      "detail": "On: Lisandro Martínez"
+    },
+    {
+      "id": "75-0-substitution-amad-diallo",
+      "anchor": "e-75-0-substitution-amad-diallo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Amad Diallo",
+      "detail": "On: Shea Lacey"
+    },
+    {
+      "id": "75-0-substitution-gianluca-mancini",
+      "anchor": "e-75-0-substitution-gianluca-mancini",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Gianluca Mancini",
+      "detail": "On: Daniele Ghilardi"
+    },
+    {
+      "id": "76-0-substitution-mario-hermoso",
+      "anchor": "e-76-0-substitution-mario-hermoso",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Mario Hermoso",
+      "detail": "On: Evan Ndicka"
+    },
+    {
+      "id": "78-0-substitution-donyell-malen",
+      "anchor": "e-78-0-substitution-donyell-malen",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "detail": "On: Santiago Thomas Castro"
+    },
+    {
+      "id": "78-0-yellow_card-harry-maguire",
+      "anchor": "e-78-0-yellow-card-harry-maguire",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Harry Maguire"
+    },
+    {
+      "id": "83-0-goal-matheus-cunha",
+      "anchor": "e-83-0-goal-matheus-cunha",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-matheus-cunha",
+      "anchor": "e-86-0-goal-matheus-cunha",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Shea Lacey",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-yellow_card-matheus-cunha",
+      "anchor": "e-87-0-yellow-card-matheus-cunha",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha"
+    },
+    {
+      "id": "88-0-substitution-harry-maguire",
+      "anchor": "e-88-0-substitution-harry-maguire",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Harry Maguire",
+      "detail": "On: Matthijs De Ligt"
+    },
+    {
+      "id": "88-0-substitution-bruno-fernandes",
+      "anchor": "e-88-0-substitution-bruno-fernandes",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "detail": "On: Mason Mount"
+    },
+    {
+      "id": "90-1-red_card-matheus-cunha",
+      "anchor": "e-90-1-red-card-matheus-cunha",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Carrick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 15,
+          "name": "L. Yoro",
+          "position": "DF",
+          "slug": "l-yoro"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF",
+          "slug": "a-heaven"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 37,
+          "name": "K. Mainoo",
+          "position": "MF",
+          "slug": "kobbie-mainoo"
+        },
+        {
+          "number": 20,
+          "name": "C. Baleba",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 16,
+          "name": "A. Diallo",
+          "position": "MF",
+          "slug": "a-diallo"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "FW",
+          "slug": "estevao"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "T. Fletcher",
+          "position": "MF",
+          "slug": "t-fletcher"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 22,
+          "name": "T. Heaton",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Lisandro Martínez",
+          "position": "DF",
+          "slug": "lisandro-martinez"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF",
+          "slug": "youri-tielemans"
+        },
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "M. de Ligt",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "H. Amass",
+          "position": "DF",
+          "slug": "h-amass"
+        }
+      ]
+    },
+    "away": {
+      "team": "AS Roma",
+      "team_slug": "as-roma",
+      "formation": "3-4-2-1",
+      "coach": "G. Gasperini",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "D. Vásquez",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "G. Mancini",
+          "position": "DF",
+          "slug": "g-mancini"
+        },
+        {
+          "number": 26,
+          "name": "L. Balerdi",
+          "position": "DF",
+          "slug": "l-balerdi"
+        },
+        {
+          "number": 22,
+          "name": "Hermoso",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "D. Rensch",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "B. Cristante",
+          "position": "MF",
+          "slug": "b-cristante"
+        },
+        {
+          "number": 15,
+          "name": "M. de Roon",
+          "position": "MF",
+          "slug": "marten-de-roon"
+        },
+        {
+          "number": 43,
+          "name": "Wesley",
+          "position": "MF",
+          "slug": "wesley"
+        },
+        {
+          "number": 86,
+          "name": "Rodrigo Mora",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Soulé",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Malen",
+          "position": "FW",
+          "slug": "donyell-malen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "N. Molina",
+          "position": "DF",
+          "slug": "nahuel-molina"
+        },
+        {
+          "number": 77,
+          "name": "E. Lulli",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "K. Koulierakis",
+          "position": "DF",
+          "slug": "k-koulierakis"
+        },
+        {
+          "number": 87,
+          "name": "D. Ghilardi",
+          "position": "DF"
+        },
+        {
+          "number": 63,
+          "name": "Alessandro Di Nunzio",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "G. De Marzi",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "S. Castro",
+          "position": "FW"
+        },
+        {
+          "number": 61,
+          "name": "N. Pisilli",
+          "position": "MF",
+          "slug": "n-pisilli"
+        },
+        {
+          "number": 5,
+          "name": "E. Ndicka",
+          "position": "DF",
+          "slug": "e-ndicka"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.8,
+      "away": 1.59,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 503,
+      "away": 457,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Matheus Cunha",
+      "slug": "estevao",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.4,
+      "minutes": 91,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Mora",
+      "number": 86,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 46,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Bruno Fernandes",
+      "slug": "bruno-fernandes",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 88,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lacey",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 15,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Balerdi",
+      "slug": "l-balerdi",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Dalot",
+      "slug": "diogo-dalot",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Diallo",
+      "slug": "a-diallo",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "M. Soulé",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Tielemans",
+      "slug": "youri-tielemans",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 39
+    },
+    {
+      "team_side": "away",
+      "name": "D. Malen",
+      "slug": "donyell-malen",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 78,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Lisandro Martínez",
+      "slug": "lisandro-martinez",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "Hermoso",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "C. Baleba",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 51
+    },
+    {
+      "team_side": "home",
+      "name": "K. Mainoo",
+      "slug": "kobbie-mainoo",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Castro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "M. de Roon",
+      "slug": "marten-de-roon",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lammens",
+      "slug": "senne-lammens",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Heaven",
+      "slug": "a-heaven",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "B. Mbeumo",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Cristante",
+      "slug": "b-cristante",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Maguire",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "L. Yoro",
+      "slug": "l-yoro",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ghilardi",
+      "number": 87,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Ligt",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "E. Ndicka",
+      "slug": "e-ndicka",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mount",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "E. Lulli",
+      "number": 77,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "G. Mancini",
+      "slug": "g-mancini",
+      "number": 23,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "D. Rensch",
+      "number": 2,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "Wesley",
+      "slug": "wesley",
+      "number": 43,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Pisilli",
+      "slug": "n-pisilli",
+      "number": 61,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "D. Vásquez",
+      "number": 32,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Amass",
+      "slug": "h-amass",
+      "number": 41,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Zirkzee",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Andrey Santos",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mazraoui",
+      "slug": "noussair-mazraoui",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Heaton",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Fletcher",
+      "slug": "t-fletcher",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Darlow",
+      "slug": "k-darlow",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Molina",
+      "slug": "nahuel-molina",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Koulierakis",
+      "slug": "k-koulierakis",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Alessandro Di Nunzio",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. De Marzi",
+      "number": 70,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,898 @@
+{
+  "meta": {
+    "id": "cornerflick:match:paris-saint-germain-vs-lyon-ligue-1-2026-10-26",
+    "url": "https://cornerflick.com/football/ligue-1/matches/paris-saint-germain-vs-lyon-ligue-1-2026-10-26",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:48+00:00",
+    "last_updated_at": "2026-10-29T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:paris-saint-germain-vs-lyon-ligue-1-2026-10-26",
+    "slug": "paris-saint-germain-vs-lyon-ligue-1-2026-10-26",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-10-26T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Parc des Princes",
+      "city": "Paris"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jerome Brisard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Paris Saint Germain",
+      "slug": "paris-saint-germain",
+      "code": "PAR",
+      "country_code": "FA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/paris-saint-germain"
+    },
+    "away": {
+      "name": "Lyon",
+      "slug": "lyon",
+      "code": "LYO",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lyon"
+    }
+  },
+  "goals": [
+    {
+      "id": "72-0-goal-senny-mayulu",
+      "anchor": "e-72-0-goal-senny-mayulu",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Senny Mayulu",
+      "assist": "Mika Godts",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-goal-mika-godts",
+      "anchor": "e-84-0-goal-mika-godts",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Mika Godts",
+      "assist": "Quentin Ndjantou",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "31-0-yellow_card-vitinha",
+      "anchor": "e-31-0-yellow-card-vitinha",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Vitinha"
+    },
+    {
+      "id": "51-0-yellow_card-maghnes-akliouche",
+      "anchor": "e-51-0-yellow-card-maghnes-akliouche",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Maghnes Akliouche"
+    },
+    {
+      "id": "57-0-substitution-joao-neves",
+      "anchor": "e-57-0-substitution-joao-neves",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "João Neves",
+      "detail": "On: Mika Godts"
+    },
+    {
+      "id": "65-0-substitution-ferran-torres",
+      "anchor": "e-65-0-substitution-ferran-torres",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Ferrán Torres",
+      "detail": "On: Senny Mayulu"
+    },
+    {
+      "id": "65-0-substitution-warren-zaire-emery",
+      "anchor": "e-65-0-substitution-warren-zaire-emery",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Warren Zaire-Emery",
+      "detail": "On: Lucas Hernández"
+    },
+    {
+      "id": "72-0-goal-senny-mayulu",
+      "anchor": "e-72-0-goal-senny-mayulu",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Senny Mayulu",
+      "assist": "Mika Godts",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-yellow_card-ernest-nuamah",
+      "anchor": "e-74-0-yellow-card-ernest-nuamah",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lyon",
+      "player": "Ernest Nuamah"
+    },
+    {
+      "id": "76-0-substitution-corentin-tolisso",
+      "anchor": "e-76-0-substitution-corentin-tolisso",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lyon",
+      "player": "Corentin Tolisso",
+      "detail": "On: Ruben Kluivert"
+    },
+    {
+      "id": "76-0-substitution-khalis-merah",
+      "anchor": "e-76-0-substitution-khalis-merah",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lyon",
+      "player": "Khalis Merah",
+      "detail": "On: Noah Teye Nartey"
+    },
+    {
+      "id": "81-0-substitution-julien-duranville",
+      "anchor": "e-81-0-substitution-julien-duranville",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lyon",
+      "player": "Julien Duranville",
+      "detail": "On: Kail Boudache"
+    },
+    {
+      "id": "81-0-substitution-desire-doue",
+      "anchor": "e-81-0-substitution-desire-doue",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Désiré Doue",
+      "detail": "On: Lucas Beraldo"
+    },
+    {
+      "id": "81-0-substitution-maghnes-akliouche",
+      "anchor": "e-81-0-substitution-maghnes-akliouche",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Maghnes Akliouche",
+      "detail": "On: Quentin Ndjantou"
+    },
+    {
+      "id": "84-0-goal-mika-godts",
+      "anchor": "e-84-0-goal-mika-godts",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Mika Godts",
+      "assist": "Quentin Ndjantou",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-substitution-tyler-morton",
+      "anchor": "e-90-1-substitution-tyler-morton",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lyon",
+      "player": "Tyler Morton",
+      "detail": "On: Remi Himbert"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Paris Saint Germain",
+      "team_slug": "paris-saint-germain",
+      "formation": "4-3-3",
+      "coach": "Luis Enrique",
+      "starting_xi": [
+        {
+          "number": 39,
+          "name": "M. Safonov",
+          "position": "GK",
+          "slug": "m-safonov"
+        },
+        {
+          "number": 2,
+          "name": "A. Hakimi",
+          "position": "DF",
+          "slug": "achraf-hakimi"
+        },
+        {
+          "number": 6,
+          "name": "I. Zabarnyi",
+          "position": "DF",
+          "slug": "i-zabarnyi"
+        },
+        {
+          "number": 51,
+          "name": "W. Pacho",
+          "position": "DF",
+          "slug": "willian-pacho"
+        },
+        {
+          "number": 33,
+          "name": "W. Zaïre-Emery",
+          "position": "DF",
+          "slug": "warren-zaire-emery"
+        },
+        {
+          "number": 87,
+          "name": "João Neves",
+          "position": "MF",
+          "slug": "joao-neves"
+        },
+        {
+          "number": 17,
+          "name": "Vitinha",
+          "position": "MF",
+          "slug": "vitinha"
+        },
+        {
+          "number": 8,
+          "name": "Fabián Ruiz",
+          "position": "MF",
+          "slug": "fabian-ruiz"
+        },
+        {
+          "number": 14,
+          "name": "D. Doué",
+          "position": "FW",
+          "slug": "desire-doue"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Torres",
+          "position": "FW",
+          "slug": "ferran-torres"
+        },
+        {
+          "number": 11,
+          "name": "M. Akliouche",
+          "position": "FW",
+          "slug": "maghnes-akliouche"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "Beraldo",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "D. Boly",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "L. Chevalier",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Digne",
+          "position": "DF",
+          "slug": "lucas-digne"
+        },
+        {
+          "number": 27,
+          "name": "Pedro Fernández",
+          "position": "MF",
+          "slug": "pedro-fernandez"
+        },
+        {
+          "number": 22,
+          "name": "M. Godts",
+          "position": "FW",
+          "slug": "mika-godts"
+        },
+        {
+          "number": 21,
+          "name": "L. Hernández",
+          "position": "DF",
+          "slug": "lucas-hernandez"
+        },
+        {
+          "number": 24,
+          "name": "Senny Mayulu",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Quentin Ndjantou Mbitcha",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lyon",
+      "team_slug": "lyon",
+      "formation": "4-3-3",
+      "coach": "Paulo Fonseca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Greif",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Z. Athekame",
+          "position": "DF",
+          "slug": "zachary-athekame"
+        },
+        {
+          "number": 20,
+          "name": "F. Bacher",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "M. Niakhaté",
+          "position": "DF",
+          "slug": "moussa-niakhate"
+        },
+        {
+          "number": 16,
+          "name": "Abner",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "T. Tessmann",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Morton",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Tolisso",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "E. Nuamah",
+          "position": "FW",
+          "slug": "ernest-nuamah"
+        },
+        {
+          "number": 18,
+          "name": "K. Merah",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "J. Duranville",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 99,
+          "name": "N. Nartey",
+          "position": "MF",
+          "slug": "n-nartey"
+        },
+        {
+          "number": 21,
+          "name": "R. Kluivert",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "K. Boudache",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "M. Bidstrup",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "R. Descamps",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "A. Hamdani",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "R. Himbert",
+          "position": "FW"
+        },
+        {
+          "number": 85,
+          "name": "N. Kamara",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Clinton Mata",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 68,
+      "away": 32,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.03,
+      "away": 0.69,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 757,
+      "away": 347,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Senny Mayulu",
+      "number": 24,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 25,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Safonov",
+      "slug": "m-safonov",
+      "number": 39,
+      "position": "GK",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Godts",
+      "slug": "mika-godts",
+      "number": 22,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 33,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "W. Pacho",
+      "slug": "willian-pacho",
+      "number": 51,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hakimi",
+      "slug": "achraf-hakimi",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Zabarnyi",
+      "slug": "i-zabarnyi",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Zaïre-Emery",
+      "slug": "warren-zaire-emery",
+      "number": 33,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "D. Greif",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Fabián Ruiz",
+      "slug": "fabian-ruiz",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Hernández",
+      "slug": "lucas-hernandez",
+      "number": 21,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "João Neves",
+      "slug": "joao-neves",
+      "number": 87,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "Vitinha",
+      "slug": "vitinha",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Beraldo",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "M. Niakhaté",
+      "slug": "moussa-niakhate",
+      "number": 19,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Athekame",
+      "slug": "zachary-athekame",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tolisso",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "Quentin Ndjantou Mbitcha",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 9,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Bacher",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Akliouche",
+      "slug": "maghnes-akliouche",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "J. Duranville",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "D. Doué",
+      "slug": "desire-doue",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "Ferran Torres",
+      "slug": "ferran-torres",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kluivert",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "Abner",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Boudache",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "T. Morton",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 91
+    },
+    {
+      "team_side": "away",
+      "name": "N. Nartey",
+      "slug": "n-nartey",
+      "number": 99,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "E. Nuamah",
+      "slug": "ernest-nuamah",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Tessmann",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Merah",
+      "number": 18,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "D. Boly",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Chevalier",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Digne",
+      "slug": "lucas-digne",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Fernández",
+      "slug": "pedro-fernandez",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Clinton Mata",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kamara",
+      "number": 85,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Himbert",
+      "number": 45,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hamdani",
+      "number": 44,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Descamps",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bidstrup",
+      "number": 2,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "id": "cornerflick:match:pec-zwolle-vs-ado-den-haag-eredivisie-2026-11-01",
+    "url": "https://cornerflick.com/football/eredivisie/matches/pec-zwolle-vs-ado-den-haag-eredivisie-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:53:48+00:00",
+    "last_updated_at": "2026-11-04T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:pec-zwolle-vs-ado-den-haag-eredivisie-2026-11-01",
+    "slug": "pec-zwolle-vs-ado-den-haag-eredivisie-2026-11-01",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-01T11:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "MAC³PARK Stadion",
+      "city": "Zwolle"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeroen Manschot"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "PEC Zwolle",
+      "slug": "pec-zwolle",
+      "code": "PEC",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/pec-zwolle"
+    },
+    "away": {
+      "name": "ADO Den Haag",
+      "slug": "ado-den-haag",
+      "code": "ADO",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/ado-den-haag"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-0-goal-dylan-mbayo",
+      "anchor": "e-45-0-goal-dylan-mbayo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Dylan Mbayo",
+      "assist": "Younes Namli",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "40-0-var-evan-rottier",
+      "anchor": "e-40-0-var-evan-rottier",
+      "minute": 40,
+      "clock": "40'",
+      "type": "var",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Evan Rottier",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "45-0-goal-dylan-mbayo",
+      "anchor": "e-45-0-goal-dylan-mbayo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Dylan Mbayo",
+      "assist": "Younes Namli",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-jonas-jensen-abbew",
+      "anchor": "e-45-0-substitution-jonas-jensen-abbew",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Jonas Jensen-Abbew",
+      "detail": "On: Othniël Raterink"
+    },
+    {
+      "id": "45-0-substitution-jalen-hawkins",
+      "anchor": "e-45-0-substitution-jalen-hawkins",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Jalen Hawkins",
+      "detail": "On: Cameron Peupion"
+    },
+    {
+      "id": "48-0-yellow_card-yannick-fereira-eduardo",
+      "anchor": "e-48-0-yellow-card-yannick-fereira-eduardo",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Yannick Fereira Eduardo"
+    },
+    {
+      "id": "52-0-yellow_card-pascal-mulder",
+      "anchor": "e-52-0-yellow-card-pascal-mulder",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Pascal Mulder"
+    },
+    {
+      "id": "60-0-substitution-younes-namli",
+      "anchor": "e-60-0-substitution-younes-namli",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Younes Namli",
+      "detail": "On: Thijs Oosting"
+    },
+    {
+      "id": "61-0-substitution-nigel-thomas",
+      "anchor": "e-61-0-substitution-nigel-thomas",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Nigel Thomas",
+      "detail": "On: Daryl van Mieghem"
+    },
+    {
+      "id": "61-0-substitution-matej-sin",
+      "anchor": "e-61-0-substitution-matej-sin",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Matěj Šín",
+      "detail": "On: Jesse Bal"
+    },
+    {
+      "id": "65-0-yellow_card-olivier-aertssen",
+      "anchor": "e-65-0-yellow-card-olivier-aertssen",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Olivier Aertssen"
+    },
+    {
+      "id": "72-0-yellow_card-matteo-waem",
+      "anchor": "e-72-0-yellow-card-matteo-waem",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Matteo Waem"
+    },
+    {
+      "id": "73-0-substitution-dylan-mbayo",
+      "anchor": "e-73-0-substitution-dylan-mbayo",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Dylan Mbayo",
+      "detail": "On: Ibrahim Cissoko"
+    },
+    {
+      "id": "74-0-substitution-olivier-aertssen",
+      "anchor": "e-74-0-substitution-olivier-aertssen",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Olivier Aertssen",
+      "detail": "On: Jan Burger"
+    },
+    {
+      "id": "78-0-substitution-yannick-fereira-eduardo",
+      "anchor": "e-78-0-substitution-yannick-fereira-eduardo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Yannick Fereira Eduardo",
+      "detail": "On: Donat Barany"
+    },
+    {
+      "id": "79-0-yellow_card-gilles-van-der-wal",
+      "anchor": "e-79-0-yellow-card-gilles-van-der-wal",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Gilles Van Der Wal"
+    },
+    {
+      "id": "81-0-yellow_card-ibrahim-cissoko",
+      "anchor": "e-81-0-yellow-card-ibrahim-cissoko",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Ibrahim Cissoko"
+    },
+    {
+      "id": "88-0-substitution-tobias-sommer",
+      "anchor": "e-88-0-substitution-tobias-sommer",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PEC Zwolle",
+      "player": "Tobias Sommer",
+      "detail": "On: Tijs Velthuis"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "PEC Zwolle",
+      "team_slug": "pec-zwolle",
+      "formation": "4-3-3",
+      "coach": "Henry van der Vegt",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Schendelaar",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "O. Aertssen",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "S. Graves",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Viergever",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "D. van der Haar",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Thomas",
+          "position": "MF",
+          "slug": "ryan-thomas"
+        },
+        {
+          "number": 37,
+          "name": "Gilles van der Wal",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Sommer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Mbayo",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "S. van Hooijdonk",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Y. Namli",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "T. Velthuis",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "E. Sørensen",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "G. Reiziger",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "T. Oosting",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "K. Kostons",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "T. de Graaff",
+          "position": "GK",
+          "slug": "t-de-graaff"
+        },
+        {
+          "number": 22,
+          "name": "I. Cissoko",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Jan Bürger",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "N. Fichtinger",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Jadiel Pereira da Gama",
+          "position": "MF",
+          "slug": "jadiel-pereira-da-gama"
+        },
+        {
+          "number": 41,
+          "name": "D. Verduin",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "Dylan Ruward",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "ADO Den Haag",
+      "team_slug": "ado-den-haag",
+      "formation": "4-3-3",
+      "coach": "R. Peter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Nikiéma",
+          "position": "GK",
+          "slug": "k-nikiema"
+        },
+        {
+          "number": 5,
+          "name": "J. Jensen-Abbew",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Waem",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Mulder",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Hokke",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "M. Šín",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "E. Rottier",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "J. Kilo",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "N. Thomas",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "Y. Eduardo",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "J. Hawkins",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "M. Jiménez",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Illaijh de Ruijter",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Finn de Bruin",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "D. Bárány",
+          "position": "FW",
+          "slug": "d-barany"
+        },
+        {
+          "number": 9,
+          "name": "J. Bal",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "S. Sylla",
+          "position": "DF",
+          "slug": "s-sylla"
+        },
+        {
+          "number": 2,
+          "name": "O. Raterink",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "N. Thiede",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "D. van Mieghem",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "L. Wilhelm",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Žambůrek",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "C. Peupion",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 34,
+      "away": 66,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.48,
+      "away": 0.52,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 267,
+      "away": 533,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "K. Nikiéma",
+      "slug": "k-nikiema",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Namli",
+      "number": 7,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 60,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mbayo",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 73,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Viergever",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Aertssen",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "S. Graves",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Sommer",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "J. Kilo",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hokke",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jan Bürger",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "R. Thomas",
+      "slug": "ryan-thomas",
+      "number": 30,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Velthuis",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "T. Oosting",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "J. Hawkins",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schendelaar",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. van der Haar",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jadiel Pereira da Gama",
+      "slug": "jadiel-pereira-da-gama",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Mulder",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Šín",
+      "number": 33,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "S. van Hooijdonk",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Gilles van der Wal",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. van Mieghem",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "M. Waem",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bárány",
+      "slug": "d-barany",
+      "number": 77,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "I. Cissoko",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "O. Raterink",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bal",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "N. Thomas",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "C. Peupion",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Eduardo",
+      "number": 46,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "J. Jensen-Abbew",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "E. Rottier",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Sørensen",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Reiziger",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Kostons",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. de Graaff",
+      "slug": "t-de-graaff",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Fichtinger",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Verduin",
+      "number": 41,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Dylan Ruward",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Žambůrek",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Wilhelm",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Thiede",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Sylla",
+      "slug": "s-sylla",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Jiménez",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Illaijh de Ruijter",
+      "number": 10,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Finn de Bruin",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,1047 @@
+{
+  "meta": {
+    "id": "cornerflick:match:getafe-vs-sevilla-la-liga-2026-11-01",
+    "url": "https://cornerflick.com/football/la-liga/matches/getafe-vs-sevilla-la-liga-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:28+00:00",
+    "last_updated_at": "2026-11-04T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:getafe-vs-sevilla-la-liga-2026-11-01",
+    "slug": "getafe-vs-sevilla-la-liga-2026-11-01",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-01T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Coliseum Alfonso Pérez",
+      "city": "Getafe"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Victor Garcia Verdura"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Getafe",
+      "slug": "getafe",
+      "code": "GET",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/getafe"
+    },
+    "away": {
+      "name": "Sevilla",
+      "slug": "sevilla",
+      "code": "SEV",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sevilla"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-kike-salas",
+      "anchor": "e-19-0-goal-kike-salas",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Kike Salas",
+      "assist": "Felix Correia",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-goal-enes-unal",
+      "anchor": "e-68-0-goal-enes-unal",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Enes Ünal",
+      "assist": "Martin Satriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-goal-martin-satriano",
+      "anchor": "e-73-0-goal-martin-satriano",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "assist": "Enes Ünal",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-orel-mangala",
+      "anchor": "e-90-4-goal-orel-mangala",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Orel Mangala",
+      "assist": "Andrés García",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-kike-salas",
+      "anchor": "e-19-0-goal-kike-salas",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Kike Salas",
+      "assist": "Felix Correia",
+      "credited_side": "away"
+    },
+    {
+      "id": "27-0-yellow_card-gabriel-suazo",
+      "anchor": "e-27-0-yellow-card-gabriel-suazo",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Gabriel Suazo"
+    },
+    {
+      "id": "27-0-substitution-isaac-romero",
+      "anchor": "e-27-0-substitution-isaac-romero",
+      "minute": 27,
+      "clock": "27'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Isaac Romero",
+      "detail": "On: Manuel Bueno Sebastián"
+    },
+    {
+      "id": "45-0-substitution-francho-serrano-gracia",
+      "anchor": "e-45-0-substitution-francho-serrano-gracia",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Francho Serrano Gracia",
+      "detail": "On: Orel Mangala"
+    },
+    {
+      "id": "45-0-substitution-jean-ives-valou",
+      "anchor": "e-45-0-substitution-jean-ives-valou",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Jean Ives Valou",
+      "detail": "On: David Cordón Mancha"
+    },
+    {
+      "id": "59-0-yellow_card-david-cordon-mancha",
+      "anchor": "e-59-0-yellow-card-david-cordon-mancha",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "David Cordón Mancha"
+    },
+    {
+      "id": "68-0-goal-enes-unal",
+      "anchor": "e-68-0-goal-enes-unal",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Enes Ünal",
+      "assist": "Martin Satriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-substitution-youssouf-fofana",
+      "anchor": "e-72-0-substitution-youssouf-fofana",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Youssouf Fofana",
+      "detail": "On: Robbie Ure"
+    },
+    {
+      "id": "72-0-substitution-felix-correia",
+      "anchor": "e-72-0-substitution-felix-correia",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Felix Correia",
+      "detail": "On: Rubén Vargas"
+    },
+    {
+      "id": "73-0-goal-martin-satriano",
+      "anchor": "e-73-0-goal-martin-satriano",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "assist": "Enes Ünal",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-var-martin-satriano",
+      "anchor": "e-74-0-var-martin-satriano",
+      "minute": 74,
+      "clock": "74'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "77-0-yellow_card-lucien-agoume",
+      "anchor": "e-77-0-yellow-card-lucien-agoume",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Lucien Agoumé"
+    },
+    {
+      "id": "77-0-yellow_card-andres-castrin",
+      "anchor": "e-77-0-yellow-card-andres-castrin",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Andrés Castrín"
+    },
+    {
+      "id": "77-0-yellow_card-arouna-sangante",
+      "anchor": "e-77-0-yellow-card-arouna-sangante",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Arouna Sangante"
+    },
+    {
+      "id": "82-0-substitution-enes-unal",
+      "anchor": "e-82-0-substitution-enes-unal",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Enes Ünal",
+      "detail": "On: Iván Azón"
+    },
+    {
+      "id": "82-0-substitution-ramon-terrats",
+      "anchor": "e-82-0-substitution-ramon-terrats",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats",
+      "detail": "On: Kiko Femenia"
+    },
+    {
+      "id": "84-0-yellow_card-nemanja-gudelj",
+      "anchor": "e-84-0-yellow-card-nemanja-gudelj",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Nemanja Gudelj"
+    },
+    {
+      "id": "87-0-substitution-lucien-agoume",
+      "anchor": "e-87-0-substitution-lucien-agoume",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Lucien Agoumé",
+      "detail": "On: Giorgi Kochorashvili"
+    },
+    {
+      "id": "87-0-substitution-gabriel-suazo",
+      "anchor": "e-87-0-substitution-gabriel-suazo",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Gabriel Suazo",
+      "detail": "On: Julio Diaz"
+    },
+    {
+      "id": "90-1-red_card-manuel-bueno-sebastian",
+      "anchor": "e-90-1-red-card-manuel-bueno-sebastian",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Manuel Bueno Sebastián"
+    },
+    {
+      "id": "90-4-goal-orel-mangala",
+      "anchor": "e-90-4-goal-orel-mangala",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Orel Mangala",
+      "assist": "Andrés García",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Getafe",
+      "team_slug": "getafe",
+      "formation": "4-2-3-1",
+      "coach": "Pepe Bordalás",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "David Soria",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Daniel Carvajal",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Boselli",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "D. Dakonam",
+          "position": "DF",
+          "slug": "d-dakonam"
+        },
+        {
+          "number": 26,
+          "name": "J. Valou",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "N. Gudelj",
+          "position": "MF",
+          "slug": "n-gudelj"
+        },
+        {
+          "number": 16,
+          "name": "Francho Serrano",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Andrés García",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Ramón Terrats",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Satriano",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Ünal",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "A. Abqar",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Iván Azón",
+          "position": "FW"
+        },
+        {
+          "number": 36,
+          "name": "I. K. Danfakha",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Davinchi",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Diego Ferrer",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Kiko Femenía",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Letáček",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "O. Mangala",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Borja Mayoral",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Alberto Risco",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "S. Sazonov",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sevilla",
+      "team_slug": "sevilla",
+      "formation": "4-4-2",
+      "coach": "Luis García",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Vlachodimos",
+          "position": "GK",
+          "slug": "o-vlachodimos"
+        },
+        {
+          "number": 2,
+          "name": "Juan Iglesias",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Andrés Castrín",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Kike Salas",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "G. Suazo",
+          "position": "DF",
+          "slug": "g-suazo"
+        },
+        {
+          "number": 21,
+          "name": "C. Ejuke",
+          "position": "MF",
+          "slug": "c-ejuke"
+        },
+        {
+          "number": 6,
+          "name": "L. Agoumé",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Y. Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Félix Correia",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Isaac",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "L. Stassin",
+          "position": "FW",
+          "slug": "l-stassin"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "R. Vargas",
+          "position": "MF",
+          "slug": "ruben-vargas"
+        },
+        {
+          "number": 9,
+          "name": "R. Ure",
+          "position": "FW",
+          "slug": "robbie-ure"
+        },
+        {
+          "number": 12,
+          "name": "A. Sangante",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Peque Fernández",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "G. Kochorashvili",
+          "position": "MF",
+          "slug": "g-kochorashvili"
+        },
+        {
+          "number": 18,
+          "name": "Jon Guridi",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Alfon González",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Fran González",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Julio Díaz del Romo",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "José Ángel Carmona",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Manu Bueno",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Fábio Cardoso",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.62,
+      "away": 0.63,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 293,
+      "away": 337,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 18,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Satriano",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.7,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. Ünal",
+      "number": 19,
+      "position": "FW",
+      "rating": 8.4,
+      "minutes": 82,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Andrés García",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Mangala",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Kike Salas",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Boselli",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Félix Correia",
+      "number": 20,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 72,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Dakonam",
+      "slug": "d-dakonam",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Kiko Femenía",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "G. Suazo",
+      "slug": "g-suazo",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "N. Gudelj",
+      "slug": "n-gudelj",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Iván Azón",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Carvajal",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Francho Serrano",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Isaac",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "R. Ure",
+      "slug": "robbie-ure",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "David Soria",
+      "number": 13,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ejuke",
+      "slug": "c-ejuke",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ramón Terrats",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "L. Stassin",
+      "slug": "l-stassin",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Julio Díaz del Romo",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "Davinchi",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "J. Valou",
+      "number": 26,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "G. Kochorashvili",
+      "slug": "g-kochorashvili",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "R. Vargas",
+      "slug": "ruben-vargas",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Fofana",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "Juan Iglesias",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Andrés Castrín",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Vlachodimos",
+      "slug": "o-vlachodimos",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Agoumé",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.4,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "Manu Bueno",
+      "number": 14,
+      "position": "MF",
+      "rating": 5,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "A. Abqar",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. K. Danfakha",
+      "number": 36,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Ferrer",
+      "number": 35,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Letáček",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Borja Mayoral",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alberto Risco",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Sazonov",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Fábio Cardoso",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "José Ángel Carmona",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Fran González",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Alfon González",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jon Guridi",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Peque Fernández",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Sangante",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

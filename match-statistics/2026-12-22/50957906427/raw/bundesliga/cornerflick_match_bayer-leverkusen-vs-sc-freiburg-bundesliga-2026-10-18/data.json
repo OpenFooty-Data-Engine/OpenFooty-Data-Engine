@@ -1,0 +1,885 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bayer-leverkusen-vs-sc-freiburg-bundesliga-2026-10-18",
+    "url": "https://cornerflick.com/football/bundesliga/matches/bayer-leverkusen-vs-sc-freiburg-bundesliga-2026-10-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:28+00:00",
+    "last_updated_at": "2026-10-21T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bayer-leverkusen-vs-sc-freiburg-bundesliga-2026-10-18",
+    "slug": "bayer-leverkusen-vs-sc-freiburg-bundesliga-2026-10-18",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-18T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "BayArena",
+      "city": "Bayer Leverkusen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Florian Badstubner"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bayer Leverkusen",
+      "slug": "bayer-leverkusen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bayer-leverkusen"
+    },
+    "away": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    }
+  },
+  "goals": [
+    {
+      "id": "14-0-goal-derry-lionel-scherhant",
+      "anchor": "e-14-0-goal-derry-lionel-scherhant",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "assist": "Philipp Treu",
+      "credited_side": "away"
+    },
+    {
+      "id": "19-0-goal-ibrahim-maza",
+      "anchor": "e-19-0-goal-ibrahim-maza",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza",
+      "assist": "Patrik Schick",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-patrik-schick",
+      "anchor": "e-76-0-goal-patrik-schick",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "assist": "Ibrahim Maza",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-goal-derry-lionel-scherhant",
+      "anchor": "e-14-0-goal-derry-lionel-scherhant",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "assist": "Philipp Treu",
+      "credited_side": "away"
+    },
+    {
+      "id": "19-0-goal-ibrahim-maza",
+      "anchor": "e-19-0-goal-ibrahim-maza",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza",
+      "assist": "Patrik Schick",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-yellow_card-philipp-treu",
+      "anchor": "e-39-0-yellow-card-philipp-treu",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Philipp Treu"
+    },
+    {
+      "id": "59-0-substitution-afonso-moreira",
+      "anchor": "e-59-0-substitution-afonso-moreira",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira",
+      "detail": "On: Nathan Tella"
+    },
+    {
+      "id": "64-0-substitution-philipp-treu",
+      "anchor": "e-64-0-substitution-philipp-treu",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Philipp Treu",
+      "detail": "On: Lukas Kübler"
+    },
+    {
+      "id": "65-0-substitution-keisuke-goto",
+      "anchor": "e-65-0-substitution-keisuke-goto",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Keisuke Goto",
+      "detail": "On: Lucas Höler"
+    },
+    {
+      "id": "73-0-substitution-moussa-diaby",
+      "anchor": "e-73-0-substitution-moussa-diaby",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Moussa Diaby",
+      "detail": "On: Malik Tillman"
+    },
+    {
+      "id": "76-0-goal-patrik-schick",
+      "anchor": "e-76-0-goal-patrik-schick",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "assist": "Ibrahim Maza",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-substitution-yannick-engelhardt",
+      "anchor": "e-77-0-substitution-yannick-engelhardt",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Yannick Engelhardt",
+      "detail": "On: Patrick Osterhage"
+    },
+    {
+      "id": "77-0-substitution-jan-niklas-beste",
+      "anchor": "e-77-0-substitution-jan-niklas-beste",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Cyriaque Irié"
+    },
+    {
+      "id": "84-0-substitution-ibrahim-maza",
+      "anchor": "e-84-0-substitution-ibrahim-maza",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza",
+      "detail": "On: Jonas Hofmann"
+    },
+    {
+      "id": "89-0-substitution-derry-lionel-scherhant",
+      "anchor": "e-89-0-substitution-derry-lionel-scherhant",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "detail": "On: Vincenzo Grifo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bayer Leverkusen",
+      "team_slug": "bayer-leverkusen",
+      "formation": "4-2-3-1",
+      "coach": "Carles Martínez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Flekken",
+          "position": "GK",
+          "slug": "mark-flekken"
+        },
+        {
+          "number": 4,
+          "name": "J. Quansah",
+          "position": "DF",
+          "slug": "jarell-quansah"
+        },
+        {
+          "number": 12,
+          "name": "E. Tapsoba",
+          "position": "DF",
+          "slug": "e-tapsoba"
+        },
+        {
+          "number": 2,
+          "name": "F. Medina",
+          "position": "DF",
+          "slug": "facundo-medina"
+        },
+        {
+          "number": 3,
+          "name": "Miguel Gutiérrez",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Aleix García",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "E. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "M. Diaby",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "I. Maza",
+          "position": "MF",
+          "slug": "ibrahim-maza"
+        },
+        {
+          "number": 9,
+          "name": "Afonso Moreira",
+          "position": "MF",
+          "slug": "afonso-moreira"
+        },
+        {
+          "number": 14,
+          "name": "P. Schick",
+          "position": "FW",
+          "slug": "p-schick"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "R. Andrich",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Blaswich",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "V. Boniface",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "J. Hofmann",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "L. Badé",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Lucas Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Oermann",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "N. Tella",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Tillman",
+          "position": "MF",
+          "slug": "malik-tillman"
+        }
+      ]
+    },
+    "away": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF",
+          "slug": "p-treu"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 33,
+          "name": "J. Makengo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Y. Engelhardt",
+          "position": "MF",
+          "slug": "y-engelhardt"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "MF",
+          "slug": "keisuke-goto"
+        },
+        {
+          "number": 7,
+          "name": "D. Scherhant",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "F. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "P. Osterhage",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF",
+          "slug": "m-rosenfelder"
+        },
+        {
+          "number": 20,
+          "name": "R. Yamamoto",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.63,
+      "away": 0.86,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 488,
+      "away": 507,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "P. Schick",
+      "slug": "p-schick",
+      "number": 14,
+      "position": "FW",
+      "rating": 8.7,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "I. Maza",
+      "slug": "ibrahim-maza",
+      "number": 30,
+      "position": "MF",
+      "rating": 8.5,
+      "minutes": 84,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Scherhant",
+      "number": 7,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 89,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Flekken",
+      "slug": "mark-flekken",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Lienhart",
+      "slug": "philipp-lienhart",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Tapsoba",
+      "slug": "e-tapsoba",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Makengo",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Backhaus",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Fernández",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Aleix García",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Treu",
+      "slug": "p-treu",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 64,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ginter",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Miguel Gutiérrez",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Tella",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "Cyriaque Kalou Irié",
+      "slug": "cyriaque-kalou-irie",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "J. Quansah",
+      "slug": "jarell-quansah",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Medina",
+      "slug": "facundo-medina",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Eggestein",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Diaby",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "Afonso Moreira",
+      "slug": "afonso-moreira",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "L. Höler",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "J. Beste",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "M. Tillman",
+      "slug": "malik-tillman",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hofmann",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "L. Kübler",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "P. Osterhage",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "I. Matanović",
+      "slug": "igor-matanovic",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "V. Grifo",
+      "number": 32,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Engelhardt",
+      "slug": "y-engelhardt",
+      "number": 16,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "K. Goto",
+      "slug": "keisuke-goto",
+      "number": 42,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "T. Oermann",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Vázquez",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Boniface",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Blaswich",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Badé",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Andrich",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Günter",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Müller",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Rosenfelder",
+      "slug": "m-rosenfelder",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Yamamoto",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

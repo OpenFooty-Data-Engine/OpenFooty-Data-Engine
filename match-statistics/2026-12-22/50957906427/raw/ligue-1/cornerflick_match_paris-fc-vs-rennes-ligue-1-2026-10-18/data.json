@@ -1,0 +1,1065 @@
+{
+  "meta": {
+    "id": "cornerflick:match:paris-fc-vs-rennes-ligue-1-2026-10-18",
+    "url": "https://cornerflick.com/football/ligue-1/matches/paris-fc-vs-rennes-ligue-1-2026-10-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:37+00:00",
+    "last_updated_at": "2026-10-21T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:paris-fc-vs-rennes-ligue-1-2026-10-18",
+    "slug": "paris-fc-vs-rennes-ligue-1-2026-10-18",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-18T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 3
+    },
+    "venue": {
+      "name": "Stade Jean Bouin",
+      "city": "Isilemulino"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bastein Dechepy"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Paris FC",
+      "slug": "paris-fc",
+      "code": "PAR",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/paris-fc"
+    },
+    "away": {
+      "name": "Rennes",
+      "slug": "rennes",
+      "code": "REN",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/rennes"
+    }
+  },
+  "goals": [
+    {
+      "id": "14-0-goal-maxime-lopez",
+      "anchor": "e-14-0-goal-maxime-lopez",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Maxime López",
+      "assist": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-penalty-esteban-lepaul",
+      "anchor": "e-29-0-penalty-esteban-lepaul",
+      "minute": 29,
+      "clock": "29'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-4-goal-maxime-lopez",
+      "anchor": "e-45-4-goal-maxime-lopez",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Maxime López",
+      "assist": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-penalty-esteban-lepaul",
+      "anchor": "e-74-0-penalty-esteban-lepaul",
+      "minute": 74,
+      "clock": "74'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-goal-lassine-sinayoko",
+      "anchor": "e-76-0-goal-lassine-sinayoko",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-penalty-esteban-lepaul",
+      "anchor": "e-88-0-penalty-esteban-lepaul",
+      "minute": 88,
+      "clock": "88'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-7-penalty-lassine-sinayoko",
+      "anchor": "e-90-7-penalty-lassine-sinayoko",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-goal-maxime-lopez",
+      "anchor": "e-14-0-goal-maxime-lopez",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Maxime López",
+      "assist": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-yellow_card-przemyslaw-frankowski",
+      "anchor": "e-23-0-yellow-card-przemyslaw-frankowski",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Przemysław Frankowski"
+    },
+    {
+      "id": "29-0-penalty-esteban-lepaul",
+      "anchor": "e-29-0-penalty-esteban-lepaul",
+      "minute": 29,
+      "clock": "29'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "credited_side": "away"
+    },
+    {
+      "id": "32-0-yellow_card-djaoui-cisse",
+      "anchor": "e-32-0-yellow-card-djaoui-cisse",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Djaoui Cissé"
+    },
+    {
+      "id": "36-0-yellow_card-adrien-thomasson",
+      "anchor": "e-36-0-yellow-card-adrien-thomasson",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Adrien Thomasson"
+    },
+    {
+      "id": "36-0-yellow_card-anthony-rouault",
+      "anchor": "e-36-0-yellow-card-anthony-rouault",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Anthony Rouault"
+    },
+    {
+      "id": "42-0-yellow_card-samir-chergui",
+      "anchor": "e-42-0-yellow-card-samir-chergui",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Samir Chergui"
+    },
+    {
+      "id": "45-4-goal-maxime-lopez",
+      "anchor": "e-45-4-goal-maxime-lopez",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Maxime López",
+      "assist": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-adrien-thomasson",
+      "anchor": "e-45-0-substitution-adrien-thomasson",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Adrien Thomasson",
+      "detail": "On: Valentin Rongier"
+    },
+    {
+      "id": "45-0-substitution-ludovic-blas",
+      "anchor": "e-45-0-substitution-ludovic-blas",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Ludovic Blas",
+      "detail": "On: Mousa Al-Tamari"
+    },
+    {
+      "id": "45-0-substitution-przemyslaw-frankowski",
+      "anchor": "e-45-0-substitution-przemyslaw-frankowski",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Przemysław Frankowski",
+      "detail": "On: Mahamadou Nagida"
+    },
+    {
+      "id": "51-0-var-sebastian-szymanski",
+      "anchor": "e-51-0-var-sebastian-szymanski",
+      "minute": 51,
+      "clock": "51'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Sebastian Szymański",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "62-0-substitution-djaoui-cisse",
+      "anchor": "e-62-0-substitution-djaoui-cisse",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Djaoui Cissé",
+      "detail": "On: Mahdi Camara"
+    },
+    {
+      "id": "67-0-yellow_card-ilan-kebbal",
+      "anchor": "e-67-0-yellow-card-ilan-kebbal",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Ilan Kebbal"
+    },
+    {
+      "id": "70-0-substitution-pablo-pagis",
+      "anchor": "e-70-0-substitution-pablo-pagis",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Pablo Pagis",
+      "detail": "On: Rudy Matondo"
+    },
+    {
+      "id": "74-0-penalty-esteban-lepaul",
+      "anchor": "e-74-0-penalty-esteban-lepaul",
+      "minute": 74,
+      "clock": "74'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-goal-lassine-sinayoko",
+      "anchor": "e-76-0-goal-lassine-sinayoko",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-substitution-hamari-traore",
+      "anchor": "e-79-0-substitution-hamari-traore",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Hamari Traore",
+      "detail": "On: Otavio"
+    },
+    {
+      "id": "79-0-substitution-issa-soumare",
+      "anchor": "e-79-0-substitution-issa-soumare",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Issa Soumaré",
+      "detail": "On: Boulaye Dia"
+    },
+    {
+      "id": "79-0-substitution-ilan-kebbal",
+      "anchor": "e-79-0-substitution-ilan-kebbal",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Ilan Kebbal",
+      "detail": "On: Moses Simon"
+    },
+    {
+      "id": "86-0-substitution-luca-koleosho",
+      "anchor": "e-86-0-substitution-luca-koleosho",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Luca Koleosho",
+      "detail": "On: Moustapha Mbow"
+    },
+    {
+      "id": "86-0-substitution-samir-chergui",
+      "anchor": "e-86-0-substitution-samir-chergui",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Samir Chergui",
+      "detail": "On: Emmanuel Mbemba"
+    },
+    {
+      "id": "88-0-penalty-esteban-lepaul",
+      "anchor": "e-88-0-penalty-esteban-lepaul",
+      "minute": 88,
+      "clock": "88'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-var-lassine-sinayoko",
+      "anchor": "e-90-3-var-lassine-sinayoko",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "90-5-yellow_card-hamari-traore",
+      "anchor": "e-90-5-yellow-card-hamari-traore",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Hamari Traore"
+    },
+    {
+      "id": "90-7-penalty-lassine-sinayoko",
+      "anchor": "e-90-7-penalty-lassine-sinayoko",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Paris FC",
+      "team_slug": "paris-fc",
+      "formation": "4-2-3-1",
+      "coach": "L. Rosenior",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Trapp",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "A. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "S. Chergui",
+          "position": "DF",
+          "slug": "samir-chergui"
+        },
+        {
+          "number": 42,
+          "name": "D. Coppola",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "H. Traoré",
+          "position": "DF",
+          "slug": "h-traore"
+        },
+        {
+          "number": 20,
+          "name": "M. Lopez",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "P. Lees-Melou",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "I. Kebbal",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Pagis",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Koleosho",
+          "position": "MF",
+          "slug": "l-koleosho"
+        },
+        {
+          "number": 9,
+          "name": "L. Sinayoko",
+          "position": "FW",
+          "slug": "l-sinayoko"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "J. Krasso",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "R. Matondo",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "E. Mbemba",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Mbow",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "O. Nkambadio",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "Otávio",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Simon",
+          "position": "FW",
+          "slug": "m-simon"
+        },
+        {
+          "number": 18,
+          "name": "O. Sissoko",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "E. Zabi",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Rennes",
+      "team_slug": "rennes",
+      "formation": "4-3-3",
+      "coach": "F. Haise",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "B. Samba",
+          "position": "GK",
+          "slug": "brice-samba"
+        },
+        {
+          "number": 95,
+          "name": "P. Frankowski",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Cresswell",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "A. Rouault",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "B. Reynolds",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Szymański",
+          "position": "MF",
+          "slug": "s-szymanski"
+        },
+        {
+          "number": 6,
+          "name": "D. Cissé",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Thomasson",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "L. Blas",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Lepaul",
+          "position": "FW",
+          "slug": "esteban-lepaul"
+        },
+        {
+          "number": 90,
+          "name": "I. Soumaré",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "Eliezer Mayenda",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "M. Nagida",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "A. Nordin",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "V. Rongier",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Mousa Tamari",
+          "position": "FW",
+          "slug": "mousa-tamari"
+        },
+        {
+          "number": 22,
+          "name": "B. Dia",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "M. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 60,
+          "name": "Kilian Belazzoug",
+          "position": "GK"
+        },
+        {
+          "number": 48,
+          "name": "A. Ait Boudlal",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.71,
+      "away": 3.14,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 522,
+      "away": 457,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Sinayoko",
+      "slug": "l-sinayoko",
+      "number": 9,
+      "position": "FW",
+      "rating": 9.5,
+      "minutes": 90,
+      "goals": 2,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "M. Lopez",
+      "number": 20,
+      "position": "MF",
+      "rating": 8.7,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "E. Lepaul",
+      "slug": "esteban-lepaul",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.3,
+      "minutes": 90,
+      "goals": 3
+    },
+    {
+      "team_side": "away",
+      "name": "V. Rongier",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "K. Trapp",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Blas",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "A. Camara",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Lees-Melou",
+      "number": 33,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Simon",
+      "slug": "m-simon",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "M. Camara",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "I. Kebbal",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "B. Samba",
+      "slug": "brice-samba",
+      "number": 30,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mousa Tamari",
+      "slug": "mousa-tamari",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "D. Coppola",
+      "number": 42,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Dia",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "S. Chergui",
+      "slug": "samir-chergui",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "P. Pagis",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "I. Soumaré",
+      "number": 90,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "H. Traoré",
+      "slug": "h-traore",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "L. Koleosho",
+      "slug": "l-koleosho",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mbow",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "B. Reynolds",
+      "number": 14,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Szymański",
+      "slug": "s-szymanski",
+      "number": 17,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Mbemba",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "Otávio",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "P. Frankowski",
+      "number": 95,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "R. Matondo",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "C. Cresswell",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Rouault",
+      "number": 24,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Thomasson",
+      "number": 28,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "D. Cissé",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "M. Nagida",
+      "number": 18,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "J. Krasso",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Nkambadio",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Sissoko",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Zabi",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ait Boudlal",
+      "number": 48,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kilian Belazzoug",
+      "number": 60,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Eliezer Mayenda",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Nordin",
+      "number": 70,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

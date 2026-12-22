@@ -1,0 +1,1126 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sassuolo-vs-fiorentina-serie-a-2026-11-02",
+    "url": "https://cornerflick.com/football/serie-a/matches/sassuolo-vs-fiorentina-serie-a-2026-11-02",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:59:25+00:00",
+    "last_updated_at": "2026-11-05T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sassuolo-vs-fiorentina-serie-a-2026-11-02",
+    "slug": "sassuolo-vs-fiorentina-serie-a-2026-11-02",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-11-02T17:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 4
+    },
+    "venue": {
+      "name": "Mapei Stadium – Città del Tricolore",
+      "city": "Reggio Emilia"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matteo Marcenaro"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sassuolo",
+      "slug": "sassuolo",
+      "code": "SAS",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sassuolo"
+    },
+    "away": {
+      "name": "Fiorentina",
+      "slug": "fiorentina",
+      "code": "FIO",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/fiorentina"
+    }
+  },
+  "goals": [
+    {
+      "id": "25-0-goal-armand-lauriente",
+      "anchor": "e-25-0-goal-armand-lauriente",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Armand Lauriente",
+      "assist": "Sebastiano Esposito",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-goal-mateo-pellegrino",
+      "anchor": "e-45-2-goal-mateo-pellegrino",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Mateo Pellegrino",
+      "assist": "Alieu Njie",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-goal-alieu-njie",
+      "anchor": "e-50-0-goal-alieu-njie",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Alieu Njie",
+      "assist": "Marco Brescianini",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-goal-armand-lauriente",
+      "anchor": "e-65-0-goal-armand-lauriente",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Armand Lauriente",
+      "assist": "Nemanja Matić",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-franco-mastantuono",
+      "anchor": "e-79-0-goal-franco-mastantuono",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Franco Mastantuono",
+      "assist": "Pedro Goncalves",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-victor-valdepenas-talavera",
+      "anchor": "e-90-3-goal-victor-valdepenas-talavera",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Víctor Valdepeñas Talavera",
+      "assist": "Cher Ndour",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "25-0-goal-armand-lauriente",
+      "anchor": "e-25-0-goal-armand-lauriente",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Armand Lauriente",
+      "assist": "Sebastiano Esposito",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-ibrahim-sulemana",
+      "anchor": "e-40-0-yellow-card-ibrahim-sulemana",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Ibrahim Sulemana"
+    },
+    {
+      "id": "42-0-yellow_card-radu-dragusin",
+      "anchor": "e-42-0-yellow-card-radu-dragusin",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Radu Drăguşin"
+    },
+    {
+      "id": "44-0-yellow_card-alieu-njie",
+      "anchor": "e-44-0-yellow-card-alieu-njie",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Alieu Njie"
+    },
+    {
+      "id": "45-2-goal-mateo-pellegrino",
+      "anchor": "e-45-2-goal-mateo-pellegrino",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Mateo Pellegrino",
+      "assist": "Alieu Njie",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-ibrahim-sulemana",
+      "anchor": "e-45-0-substitution-ibrahim-sulemana",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Ibrahim Sulemana",
+      "detail": "On: Darryl Bakola"
+    },
+    {
+      "id": "50-0-goal-alieu-njie",
+      "anchor": "e-50-0-goal-alieu-njie",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Alieu Njie",
+      "assist": "Marco Brescianini",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-substitution-vasilije-adzic",
+      "anchor": "e-59-0-substitution-vasilije-adzic",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Vasilije Adzic",
+      "detail": "On: Kieron Bowie"
+    },
+    {
+      "id": "63-0-substitution-nicolo-fagioli",
+      "anchor": "e-63-0-substitution-nicolo-fagioli",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Nicolo Fagioli",
+      "detail": "On: Christ Inao Oulaï"
+    },
+    {
+      "id": "63-0-substitution-alieu-njie",
+      "anchor": "e-63-0-substitution-alieu-njie",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Alieu Njie",
+      "detail": "On: Wilfried Gnonto"
+    },
+    {
+      "id": "65-0-goal-armand-lauriente",
+      "anchor": "e-65-0-goal-armand-lauriente",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Armand Lauriente",
+      "assist": "Nemanja Matić",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-substitution-mateo-pellegrino",
+      "anchor": "e-77-0-substitution-mateo-pellegrino",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Mateo Pellegrino",
+      "detail": "On: Beto"
+    },
+    {
+      "id": "77-0-substitution-marco-brescianini",
+      "anchor": "e-77-0-substitution-marco-brescianini",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Marco Brescianini",
+      "detail": "On: Pedro Goncalves"
+    },
+    {
+      "id": "77-0-substitution-sebastian-walukiewicz",
+      "anchor": "e-77-0-substitution-sebastian-walukiewicz",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Sebastian Walukiewicz",
+      "detail": "On: Simone Cinquegrano"
+    },
+    {
+      "id": "77-0-substitution-josh-doig",
+      "anchor": "e-77-0-substitution-josh-doig",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Josh Doig",
+      "detail": "On: Rafael Obrador"
+    },
+    {
+      "id": "79-0-goal-franco-mastantuono",
+      "anchor": "e-79-0-goal-franco-mastantuono",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Franco Mastantuono",
+      "assist": "Pedro Goncalves",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-substitution-sebastiano-esposito",
+      "anchor": "e-89-0-substitution-sebastiano-esposito",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Sebastiano Esposito",
+      "detail": "On: Gabriel Kulla"
+    },
+    {
+      "id": "89-0-substitution-franco-mastantuono",
+      "anchor": "e-89-0-substitution-franco-mastantuono",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Franco Mastantuono",
+      "detail": "On: Víctor Valdepeñas Talavera"
+    },
+    {
+      "id": "90-2-yellow_card-wilfried-gnonto",
+      "anchor": "e-90-2-yellow-card-wilfried-gnonto",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Wilfried Gnonto"
+    },
+    {
+      "id": "90-3-goal-victor-valdepenas-talavera",
+      "anchor": "e-90-3-goal-victor-valdepenas-talavera",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fiorentina",
+      "player": "Víctor Valdepeñas Talavera",
+      "assist": "Cher Ndour",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-yellow_card-gabriel-kulla",
+      "anchor": "e-90-6-yellow-card-gabriel-kulla",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "Gabriel Kulla"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sassuolo",
+      "team_slug": "sassuolo",
+      "formation": "4-3-3",
+      "coach": "A. Aquilani",
+      "starting_xi": [
+        {
+          "number": 80,
+          "name": "S. Turati",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "S. Walukiewicz",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Fali Candé",
+          "position": "DF",
+          "slug": "fali-cande"
+        },
+        {
+          "number": 21,
+          "name": "J. Idzes",
+          "position": "DF",
+          "slug": "j-idzes"
+        },
+        {
+          "number": 3,
+          "name": "J. Doig",
+          "position": "DF",
+          "slug": "josh-doig"
+        },
+        {
+          "number": 55,
+          "name": "I. Sulemana",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "N. Matić",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Vasilije Adžić",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Berardi",
+          "position": "FW"
+        },
+        {
+          "number": 94,
+          "name": "S. Esposito",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "A. Laurienté",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "I. Van der Brempt",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "K. Bowie",
+          "position": "FW",
+          "slug": "kieron-bowie"
+        },
+        {
+          "number": 12,
+          "name": "G. Satalino",
+          "position": "GK"
+        },
+        {
+          "number": 50,
+          "name": "D. Bakola",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "D. Ćaleta-Car",
+          "position": "DF",
+          "slug": "duje-caleta-car"
+        },
+        {
+          "number": 46,
+          "name": "S. Cinquegrano",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "B. Domínguez",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "A. Ghion",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "G. Kulla",
+          "position": "FW",
+          "slug": "g-kulla"
+        },
+        {
+          "number": 35,
+          "name": "L. Lipani",
+          "position": "MF",
+          "slug": "l-lipani"
+        },
+        {
+          "number": 49,
+          "name": "A. Murić",
+          "position": "GK",
+          "slug": "a-muric"
+        },
+        {
+          "number": 33,
+          "name": "Rafael Obrador",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "C. Odenthal",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "E. Pieragnolo",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "N. Pierini",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Fiorentina",
+      "team_slug": "fiorentina",
+      "formation": "4-3-3",
+      "coach": "P. Vanoli",
+      "starting_xi": [
+        {
+          "number": 43,
+          "name": "David de Gea",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Álex Jiménez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Drăgușin",
+          "position": "DF",
+          "slug": "r-dragusin"
+        },
+        {
+          "number": 33,
+          "name": "Viery",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "João Mário",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "C. Ndour",
+          "position": "MF",
+          "slug": "c-ndour"
+        },
+        {
+          "number": 44,
+          "name": "N. Fagioli",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "M. Brescianini",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Franco Mastantuono",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "Mateo Pellegrino",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "A. Njie",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "Valde",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Pote",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Lezzerini",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "C. Inao OulaÃ¯",
+          "position": "MF",
+          "slug": "c-inao-oulaa"
+        },
+        {
+          "number": 29,
+          "name": "W. Gnonto",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "Dodô",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "F. Croci",
+          "position": "FW",
+          "slug": "f-croci"
+        },
+        {
+          "number": 53,
+          "name": "O. Christensen",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Beto",
+          "position": "FW",
+          "slug": "beto"
+        },
+        {
+          "number": 75,
+          "name": "D. Beldenti",
+          "position": "DF"
+        },
+        {
+          "number": 76,
+          "name": "Salvatore Cianciulli",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.8,
+      "away": 1.6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 559,
+      "away": 403,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Laurienté",
+      "number": 45,
+      "position": "FW",
+      "rating": 9.2,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "A. Njie",
+      "number": 25,
+      "position": "FW",
+      "rating": 8.5,
+      "minutes": 63,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Franco Mastantuono",
+      "number": 30,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 89,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Mateo Pellegrino",
+      "number": 32,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Matić",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Esposito",
+      "number": 94,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 89,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Valde",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 1,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Viery",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Álex Jiménez",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "João Mário",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bakola",
+      "number": 50,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. Brescianini",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 77,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Beto",
+      "slug": "beto",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "K. Bowie",
+      "slug": "kieron-bowie",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "D. Berardi",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Kulla",
+      "slug": "g-kulla",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ndour",
+      "slug": "c-ndour",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "W. Gnonto",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "Vasilije Adžić",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "N. Fagioli",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "David de Gea",
+      "number": 43,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Drăgușin",
+      "slug": "r-dragusin",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Fali Candé",
+      "slug": "fali-cande",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Walukiewicz",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "Pote",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 13,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Inao OulaÃ¯",
+      "slug": "c-inao-oulaa",
+      "number": 42,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "J. Idzes",
+      "slug": "j-idzes",
+      "number": 21,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Turati",
+      "number": 80,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Doig",
+      "slug": "josh-doig",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "S. Cinquegrano",
+      "number": 46,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "Rafael Obrador",
+      "number": 33,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "I. Sulemana",
+      "number": 55,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "G. Satalino",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Van der Brempt",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ćaleta-Car",
+      "slug": "duje-caleta-car",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Domínguez",
+      "number": 25,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ghion",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lipani",
+      "slug": "l-lipani",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Murić",
+      "slug": "a-muric",
+      "number": 49,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Odenthal",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Pieragnolo",
+      "number": 70,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pierini",
+      "number": 77,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Beldenti",
+      "number": 75,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Christensen",
+      "number": 53,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Croci",
+      "slug": "f-croci",
+      "number": 70,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Dodô",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lezzerini",
+      "number": 19,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Salvatore Cianciulli",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

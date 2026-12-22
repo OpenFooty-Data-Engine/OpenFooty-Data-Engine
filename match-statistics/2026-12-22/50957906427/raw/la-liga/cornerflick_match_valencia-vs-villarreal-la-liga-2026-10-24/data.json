@@ -1,0 +1,1074 @@
+{
+  "meta": {
+    "id": "cornerflick:match:valencia-vs-villarreal-la-liga-2026-10-24",
+    "url": "https://cornerflick.com/football/la-liga/matches/valencia-vs-villarreal-la-liga-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:28+00:00",
+    "last_updated_at": "2026-10-27T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:valencia-vs-villarreal-la-liga-2026-10-24",
+    "slug": "valencia-vs-villarreal-la-liga-2026-10-24",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-24T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estadio de Mestalla",
+      "city": "Valdivia"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alejandro Quintero Gonzalez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Valencia",
+      "slug": "valencia",
+      "code": "VAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/valencia"
+    },
+    "away": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-penalty-jose-luis-garcia-vaya",
+      "anchor": "e-38-0-penalty-jose-luis-garcia-vaya",
+      "minute": 38,
+      "clock": "38'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "José Luis García Vayá",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-alex-freeman",
+      "anchor": "e-69-0-goal-alex-freeman",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Alex Freeman",
+      "assist": "Sergi Cardona Bermúdez",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-goal-georges-mikautadze",
+      "anchor": "e-90-6-goal-georges-mikautadze",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Georges Mikautadze",
+      "assist": "Alberto Moleiro",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-substitution-david-otorbi-ejededawe",
+      "anchor": "e-14-0-substitution-david-otorbi-ejededawe",
+      "minute": 14,
+      "clock": "14'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "David Otorbi Ejededawe",
+      "detail": "On: Daniel Raba Antolín"
+    },
+    {
+      "id": "34-0-yellow_card-daniel-raba-antolin",
+      "anchor": "e-34-0-yellow-card-daniel-raba-antolin",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Daniel Raba Antolín"
+    },
+    {
+      "id": "36-0-var-daniel-raba-antolin",
+      "anchor": "e-36-0-var-daniel-raba-antolin",
+      "minute": 36,
+      "clock": "36'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Daniel Raba Antolín",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "37-0-yellow_card-renato-veiga",
+      "anchor": "e-37-0-yellow-card-renato-veiga",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Renato Veiga"
+    },
+    {
+      "id": "38-0-penalty-jose-luis-garcia-vaya",
+      "anchor": "e-38-0-penalty-jose-luis-garcia-vaya",
+      "minute": 38,
+      "clock": "38'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "José Luis García Vayá",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-yellow_card-ayoze-perez",
+      "anchor": "e-43-0-yellow-card-ayoze-perez",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez"
+    },
+    {
+      "id": "59-0-yellow_card-tajon-buchanan",
+      "anchor": "e-59-0-yellow-card-tajon-buchanan",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan"
+    },
+    {
+      "id": "60-0-yellow_card-pablo-maffeo",
+      "anchor": "e-60-0-yellow-card-pablo-maffeo",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Pablo Maffeo"
+    },
+    {
+      "id": "62-0-yellow_card-guido-rodriguez",
+      "anchor": "e-62-0-yellow-card-guido-rodriguez",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Guido Rodríguez"
+    },
+    {
+      "id": "65-0-substitution-juan-foyth",
+      "anchor": "e-65-0-substitution-juan-foyth",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Juan Foyth",
+      "detail": "On: Sergi Cardona Bermúdez"
+    },
+    {
+      "id": "65-0-substitution-ilias-akhomach-chakkour",
+      "anchor": "e-65-0-substitution-ilias-akhomach-chakkour",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ilias Akhomach Chakkour",
+      "detail": "On: Alberto Moleiro"
+    },
+    {
+      "id": "66-0-substitution-ayoze-perez",
+      "anchor": "e-66-0-substitution-ayoze-perez",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez",
+      "detail": "On: Georges Mikautadze"
+    },
+    {
+      "id": "69-0-goal-alex-freeman",
+      "anchor": "e-69-0-goal-alex-freeman",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Alex Freeman",
+      "assist": "Sergi Cardona Bermúdez",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-substitution-daniel-raba-antolin",
+      "anchor": "e-70-0-substitution-daniel-raba-antolin",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Daniel Raba Antolín",
+      "detail": "On: Arnau Martínez López"
+    },
+    {
+      "id": "70-0-substitution-javi-guerra",
+      "anchor": "e-70-0-substitution-javi-guerra",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Javi Guerra",
+      "detail": "On: Harvey Elliott"
+    },
+    {
+      "id": "77-0-substitution-pablo-maffeo",
+      "anchor": "e-77-0-substitution-pablo-maffeo",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Pablo Maffeo",
+      "detail": "On: Filip Ugrinic"
+    },
+    {
+      "id": "77-0-substitution-justin-de-haas",
+      "anchor": "e-77-0-substitution-justin-de-haas",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Justin De Haas",
+      "detail": "On: Hugo Duro"
+    },
+    {
+      "id": "78-0-var-pape-gueye",
+      "anchor": "e-78-0-var-pape-gueye",
+      "minute": 78,
+      "clock": "78'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "79-0-red_card-pape-gueye",
+      "anchor": "e-79-0-red-card-pape-gueye",
+      "minute": 79,
+      "clock": "79'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pape Gueye"
+    },
+    {
+      "id": "82-0-substitution-gerard-moreno",
+      "anchor": "e-82-0-substitution-gerard-moreno",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Gerard Moreno",
+      "detail": "On: Santi Comesaña"
+    },
+    {
+      "id": "87-0-substitution-tajon-buchanan",
+      "anchor": "e-87-0-substitution-tajon-buchanan",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "detail": "On: Pau Navarro"
+    },
+    {
+      "id": "89-0-yellow_card-harvey-elliott",
+      "anchor": "e-89-0-yellow-card-harvey-elliott",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Harvey Elliott"
+    },
+    {
+      "id": "89-0-red_card-harvey-elliott",
+      "anchor": "e-89-0-red-card-harvey-elliott",
+      "minute": 89,
+      "clock": "89'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Harvey Elliott"
+    },
+    {
+      "id": "90-6-goal-georges-mikautadze",
+      "anchor": "e-90-6-goal-georges-mikautadze",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Georges Mikautadze",
+      "assist": "Alberto Moleiro",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Valencia",
+      "team_slug": "valencia",
+      "formation": "4-4-2",
+      "coach": "J. Aguirre",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Dimitrievski",
+          "position": "GK",
+          "slug": "s-dimitrievski"
+        },
+        {
+          "number": 24,
+          "name": "Pablo Maffeo",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "César Tárrega",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. de Haas",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "José Gayà",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "David Otorbi",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "G. Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Pepelu",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Luis Rioja",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Javi Guerra",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "A. Danjuma",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "Jesús Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "K. van Oevelen",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "F. Ugrinic",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "R. Sato",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Dani Raba",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Aaron Mayol",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Arnau Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "H. Elliott",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Hugo Duro",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "A. Dieng",
+          "position": "MF",
+          "slug": "a-dieng"
+        },
+        {
+          "number": 4,
+          "name": "M. Diakhaby",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Aimar Blázquez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Foyth",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 11,
+          "name": "Ilias Akhomach",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        },
+        {
+          "number": 18,
+          "name": "P. Gueye",
+          "position": "MF",
+          "slug": "pape-gueye"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 7,
+          "name": "Gerard Moreno",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 14,
+          "name": "Santi Comesaña",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "A. Diatta",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "N. El Jmili",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        },
+        {
+          "number": 28,
+          "name": "Joselillo Gaitán",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.17,
+      "away": 1.21,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 329,
+      "away": 535,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 18,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "G. Mikautadze",
+      "slug": "g-mikautadze",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 24,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Freeman",
+      "slug": "alex-freeman",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Gulácsi",
+      "number": 25,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Ilias Akhomach",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "Hugo Duro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "Sergi Cardona",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 25,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Foyth",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "José Gayà",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Alberto Moleiro",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 25,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Pepelu",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mouriño",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Buchanan",
+      "slug": "tajon-buchanan",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "César Tárrega",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Renato Veiga",
+      "slug": "renato-veiga",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Gerard Moreno",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Luis Rioja",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Javi Guerra",
+      "number": 8,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Pau Navarro",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "A. Danjuma",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Ugrinic",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "Santi Comesaña",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Ayoze Pérez",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "J. de Haas",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "C. Macia",
+      "slug": "c-macia",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "David Otorbi",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Maffeo",
+      "number": 24,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "Dani Raba",
+      "number": 19,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "G. Rodríguez",
+      "number": 2,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Gueye",
+      "slug": "pape-gueye",
+      "number": 18,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Arnau Martínez",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "S. Dimitrievski",
+      "slug": "s-dimitrievski",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Elliott",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "Jesús Vázquez",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. van Oevelen",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Sato",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Aaron Mayol",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Dieng",
+      "slug": "a-dieng",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Diakhaby",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Aimar Blázquez",
+      "number": 37,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Oluwaseyi",
+      "slug": "tani-oluwaseyi",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Luíz Júnior",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Rubén Gómez",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. El Jmili",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Diatta",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Logan Costa",
+      "slug": "logan-costa",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Joselillo Gaitán",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

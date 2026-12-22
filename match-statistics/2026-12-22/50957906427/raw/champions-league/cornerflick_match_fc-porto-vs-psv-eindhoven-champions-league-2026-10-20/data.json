@@ -1,0 +1,922 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fc-porto-vs-psv-eindhoven-champions-league-2026-10-20",
+    "url": "https://cornerflick.com/football/champions-league/matches/fc-porto-vs-psv-eindhoven-champions-league-2026-10-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:16+00:00",
+    "last_updated_at": "2026-10-23T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fc-porto-vs-psv-eindhoven-champions-league-2026-10-20",
+    "slug": "fc-porto-vs-psv-eindhoven-champions-league-2026-10-20",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-10-20T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estádio do Dragão",
+      "city": "Porto"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniel Siebert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FC Porto",
+      "slug": "fc-porto",
+      "code": "FCP",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/fc-porto"
+    },
+    "away": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    }
+  },
+  "goals": [
+    {
+      "id": "57-0-goal-guus-til",
+      "anchor": "e-57-0-goal-guus-til",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Guus Til",
+      "assist": "Sven Mijnans",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "39-0-yellow_card-lutsharel-geertruida",
+      "anchor": "e-39-0-yellow-card-lutsharel-geertruida",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida"
+    },
+    {
+      "id": "57-0-goal-guus-til",
+      "anchor": "e-57-0-goal-guus-til",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Guus Til",
+      "assist": "Sven Mijnans",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-substitution-samuel-aghehowa",
+      "anchor": "e-58-0-substitution-samuel-aghehowa",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Samuel Aghehowa",
+      "detail": "On: André Silva"
+    },
+    {
+      "id": "58-0-substitution-oskar-pietuszewski",
+      "anchor": "e-58-0-substitution-oskar-pietuszewski",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Oskar Pietuszewski",
+      "detail": "On: Borja Sainz"
+    },
+    {
+      "id": "58-0-substitution-gabri-veiga",
+      "anchor": "e-58-0-substitution-gabri-veiga",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "detail": "On: Hwang In-Beom"
+    },
+    {
+      "id": "69-0-substitution-zaidu-sanusi",
+      "anchor": "e-69-0-substitution-zaidu-sanusi",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Zaidu Sanusi",
+      "detail": "On: João Victor de Souza Menezes"
+    },
+    {
+      "id": "74-0-substitution-yarek-gasiorowski",
+      "anchor": "e-74-0-substitution-yarek-gasiorowski",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Yarek Gasiorowski",
+      "detail": "On: Armando Obispo"
+    },
+    {
+      "id": "75-0-yellow_card-mauro-junior",
+      "anchor": "e-75-0-yellow-card-mauro-junior",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Mauro Júnior"
+    },
+    {
+      "id": "76-0-substitution-victor-froholdt",
+      "anchor": "e-76-0-substitution-victor-froholdt",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Victor Froholdt",
+      "detail": "On: Seko Fofana"
+    },
+    {
+      "id": "81-0-substitution-esmir-bajraktarevic",
+      "anchor": "e-81-0-substitution-esmir-bajraktarevic",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Esmir Bajraktarević",
+      "detail": "On: Dennis Man"
+    },
+    {
+      "id": "81-0-substitution-mauro-junior",
+      "anchor": "e-81-0-substitution-mauro-junior",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Mauro Júnior",
+      "detail": "On: Noah Fernandez"
+    },
+    {
+      "id": "88-0-substitution-filip-kostic",
+      "anchor": "e-88-0-substitution-filip-kostic",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Filip Kostić",
+      "detail": "On: Ryan Flamingo"
+    },
+    {
+      "id": "88-0-substitution-ivan-perisic",
+      "anchor": "e-88-0-substitution-ivan-perisic",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ivan Perišić",
+      "detail": "On: Amir Bouhamdi"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FC Porto",
+      "team_slug": "fc-porto",
+      "formation": "4-3-3",
+      "coach": "F. Farioli",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "Diogo Costa",
+          "position": "GK",
+          "slug": "diogo-costa"
+        },
+        {
+          "number": 20,
+          "name": "Alberto Baio",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Bednarek",
+          "position": "DF",
+          "slug": "j-bednarek"
+        },
+        {
+          "number": 4,
+          "name": "J. Kiwior",
+          "position": "DF",
+          "slug": "j-kiwior"
+        },
+        {
+          "number": 12,
+          "name": "Z. Sanusi",
+          "position": "DF",
+          "slug": "z-sanusi"
+        },
+        {
+          "number": 8,
+          "name": "Victor Mow Froholdt",
+          "position": "MF",
+          "slug": "victor-mow-froholdt"
+        },
+        {
+          "number": 13,
+          "name": "P. Rosario",
+          "position": "MF",
+          "slug": "p-rosario"
+        },
+        {
+          "number": 10,
+          "name": "Gabri Veiga",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Pepê Aquino",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Samu",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "O. Pietuszewski",
+          "position": "FW",
+          "slug": "o-pietuszewski"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Hwang In-Beom",
+          "position": "MF",
+          "slug": "hwang-in-beom"
+        },
+        {
+          "number": 29,
+          "name": "S. Giménez",
+          "position": "FW",
+          "slug": "santiago-gimenez"
+        },
+        {
+          "number": 52,
+          "name": "Martim Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Cláudio Ramos",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "N. Pérez",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Borja Sainz",
+          "position": "FW"
+        },
+        {
+          "number": 74,
+          "name": "Francisco Moura",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Andorinha",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "André Silva",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "A. Varela",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Souza",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "S. Fofana",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-2-3-1",
+      "coach": "P. Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "M. Kovář",
+          "position": "GK",
+          "slug": "m-kovar"
+        },
+        {
+          "number": 8,
+          "name": "S. Dest",
+          "position": "DF",
+          "slug": "sergino-dest"
+        },
+        {
+          "number": 2,
+          "name": "L. Geertruida",
+          "position": "DF",
+          "slug": "l-geertruida"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "F. Kostić",
+          "position": "DF",
+          "slug": "f-kostic"
+        },
+        {
+          "number": 24,
+          "name": "K. Sano",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Mauro Júnior",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Bajraktarevic",
+          "position": "MF",
+          "slug": "esmir-bajraktarevic"
+        },
+        {
+          "number": 20,
+          "name": "G. Til",
+          "position": "MF",
+          "slug": "guus-til"
+        },
+        {
+          "number": 5,
+          "name": "I. Perišić",
+          "position": "MF",
+          "slug": "ivan-perisic"
+        },
+        {
+          "number": 21,
+          "name": "S. Mijnans",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 51,
+          "name": "T. Smolenaars",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "A. Santos",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "N. Olij",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "A. Obispo",
+          "position": "DF",
+          "slug": "armando-obispo"
+        },
+        {
+          "number": 27,
+          "name": "D. Man",
+          "position": "FW",
+          "slug": "d-man"
+        },
+        {
+          "number": 6,
+          "name": "R. Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "N. Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "S. Cornecion",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "M. Hansen",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "A. Bouhamdi",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.4,
+      "away": 1.69,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 421,
+      "away": 616,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "G. Til",
+      "slug": "guus-til",
+      "number": 20,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Dest",
+      "slug": "sergino-dest",
+      "number": 8,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mijnans",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Yarek Gasiorowski",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "L. Geertruida",
+      "slug": "l-geertruida",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Bajraktarevic",
+      "slug": "esmir-bajraktarevic",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "A. Obispo",
+      "slug": "armando-obispo",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bednarek",
+      "slug": "j-bednarek",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kiwior",
+      "slug": "j-kiwior",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Flamingo",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Alberto Baio",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Fernandez",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "I. Perišić",
+      "slug": "ivan-perisic",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "Gabri Veiga",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kostić",
+      "slug": "f-kostic",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "André Silva",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "P. Rosario",
+      "slug": "p-rosario",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Samu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "D. Man",
+      "slug": "d-man",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bouhamdi",
+      "number": 37,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Souza",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Costa",
+      "slug": "diogo-costa",
+      "number": 99,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kovář",
+      "slug": "m-kovar",
+      "number": 32,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Sanusi",
+      "slug": "z-sanusi",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Mauro Júnior",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "S. Fofana",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "Victor Mow Froholdt",
+      "slug": "victor-mow-froholdt",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sano",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Borja Sainz",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "Hwang In-Beom",
+      "slug": "hwang-in-beom",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "Pepê Aquino",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Pietuszewski",
+      "slug": "o-pietuszewski",
+      "number": 77,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "A. Varela",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Andorinha",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Francisco Moura",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pérez",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Cláudio Ramos",
+      "number": 14,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Martim Fernandes",
+      "number": 52,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Giménez",
+      "slug": "santiago-gimenez",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Smolenaars",
+      "number": 51,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Santos",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Olij",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Cornecion",
+      "number": 42,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hansen",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

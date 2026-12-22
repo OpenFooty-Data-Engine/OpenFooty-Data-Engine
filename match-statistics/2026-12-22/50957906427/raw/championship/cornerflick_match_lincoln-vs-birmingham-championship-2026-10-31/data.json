@@ -1,0 +1,949 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lincoln-vs-birmingham-championship-2026-10-31",
+    "url": "https://cornerflick.com/football/championship/matches/lincoln-vs-birmingham-championship-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:27+00:00",
+    "last_updated_at": "2026-11-03T23:01:20+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lincoln-vs-birmingham-championship-2026-10-31",
+    "slug": "lincoln-vs-birmingham-championship-2026-10-31",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-10-31T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Sincil Bank",
+      "city": "Lincoln"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Lewis Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    },
+    "away": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    }
+  },
+  "goals": [
+    {
+      "id": "16-0-goal-august-priske",
+      "anchor": "e-16-0-goal-august-priske",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-august-priske",
+      "anchor": "e-60-0-goal-august-priske",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "assist": "Christoph·Klarer",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-tom-bayliss",
+      "anchor": "e-63-0-goal-tom-bayliss",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Tom Bayliss",
+      "assist": "Mikkel Ladefoged",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-goal-alex-cochrane",
+      "anchor": "e-73-0-goal-alex-cochrane",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Alex Cochrane",
+      "assist": "Ryan Allsop",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-goal-august-priske",
+      "anchor": "e-16-0-goal-august-priske",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-yellow_card-mikkel-ladefoged",
+      "anchor": "e-25-0-yellow-card-mikkel-ladefoged",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged"
+    },
+    {
+      "id": "27-0-yellow_card-liam-millar",
+      "anchor": "e-27-0-yellow-card-liam-millar",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Liam Millar"
+    },
+    {
+      "id": "32-0-yellow_card-ethan-laird",
+      "anchor": "e-32-0-yellow-card-ethan-laird",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Ethan Laird"
+    },
+    {
+      "id": "42-0-yellow_card-dom-jefferies",
+      "anchor": "e-42-0-yellow-card-dom-jefferies",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Dom Jefferies"
+    },
+    {
+      "id": "45-0-substitution-james-beadle",
+      "anchor": "e-45-0-substitution-james-beadle",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "James Beadle",
+      "detail": "On: Ryan Allsop"
+    },
+    {
+      "id": "59-0-substitution-dom-jefferies",
+      "anchor": "e-59-0-substitution-dom-jefferies",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Dom Jefferies",
+      "detail": "On: F. Draper"
+    },
+    {
+      "id": "59-0-substitution-ivan-varfolomeev",
+      "anchor": "e-59-0-substitution-ivan-varfolomeev",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ivan Varfolomeev",
+      "detail": "On: Tom Bayliss"
+    },
+    {
+      "id": "60-0-goal-august-priske",
+      "anchor": "e-60-0-goal-august-priske",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "assist": "Christoph·Klarer",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-tom-bayliss",
+      "anchor": "e-63-0-goal-tom-bayliss",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Tom Bayliss",
+      "assist": "Mikkel Ladefoged",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-august-priske",
+      "anchor": "e-66-0-substitution-august-priske",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "detail": "On: Max Bird"
+    },
+    {
+      "id": "73-0-goal-alex-cochrane",
+      "anchor": "e-73-0-goal-alex-cochrane",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Alex Cochrane",
+      "assist": "Ryan Allsop",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-substitution-reeco-hackett-fairchild",
+      "anchor": "e-74-0-substitution-reeco-hackett-fairchild",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "detail": "On: Robert Nicholas Street"
+    },
+    {
+      "id": "74-0-substitution-ben-house",
+      "anchor": "e-74-0-substitution-ben-house",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ben House",
+      "detail": "On: Chiedozie Ogbene"
+    },
+    {
+      "id": "75-0-substitution-patrick-roberts",
+      "anchor": "e-75-0-substitution-patrick-roberts",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Patrick Roberts",
+      "detail": "On: Demarai Gray"
+    },
+    {
+      "id": "75-0-substitution-ethan-laird",
+      "anchor": "e-75-0-substitution-ethan-laird",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Ethan Laird",
+      "detail": "On: Bright Osayi-Samuel"
+    },
+    {
+      "id": "84-0-substitution-mikkel-ladefoged",
+      "anchor": "e-84-0-substitution-mikkel-ladefoged",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "detail": "On: Isaac Olaofe"
+    },
+    {
+      "id": "88-0-substitution-jay-stansfield",
+      "anchor": "e-88-0-substitution-jay-stansfield",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "detail": "On: Marvin Ducksch"
+    },
+    {
+      "id": "89-0-yellow_card-yunus-konak",
+      "anchor": "e-89-0-yellow-card-yunus-konak",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Yunus Konak"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "4-2-3-1",
+      "coach": "Chris Cohen",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "DF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 25,
+          "name": "D. Elerewe",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. House",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "R. Towler",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "F. Draper",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 19,
+          "name": "I. Olaofe",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "C. Elder",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Beadle",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "E. Laird",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "P. Roberts",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 9,
+          "name": "A. Priske",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "M. Bird",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "L. Buchanan",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "M. Ducksch",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "T. Gardner-Hickman",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Gray",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.63,
+      "away": 2.09,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 403,
+      "away": 335,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "A. Priske",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.9,
+      "minutes": 66,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "J. Beadle",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cochrane",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Millar",
+      "slug": "liam-millar",
+      "number": 17,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bird",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "P. Neumann",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ladefoged",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 84,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bayliss",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 31,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Klarer",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Roberts",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stansfield",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "B. Osayi-Samuel",
+      "slug": "b-osayi-samuel",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "R. Street",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "I. Olaofe",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ogbene",
+      "slug": "c-ogbene",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "R. Allsop",
+      "number": 21,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 44,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ducksch",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "T. Iwata",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Draper",
+      "number": 34,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "D. Gray",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "J. Solis",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Bradley",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hackett",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "D. Jefferies",
+      "number": 16,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "E. Laird",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "G. Wickens",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Elerewe",
+      "number": 25,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Konak",
+      "slug": "y-konak",
+      "number": 26,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Varfolomeev",
+      "slug": "i-varfolomeev",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "A. Reach",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. House",
+      "number": 18,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "A. Coubiș",
+      "slug": "a-coubis",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Towler",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Elder",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Oyegoke",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gauci",
+      "number": 46,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Vázquez",
+      "number": 32,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Buchanan",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gardner-Hickman",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Carlos Vicente",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

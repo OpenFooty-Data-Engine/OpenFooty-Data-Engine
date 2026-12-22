@@ -1,0 +1,995 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-betis-vs-malaga-la-liga-2026-10-31",
+    "url": "https://cornerflick.com/football/la-liga/matches/real-betis-vs-malaga-la-liga-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:28+00:00",
+    "last_updated_at": "2026-11-03T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-betis-vs-malaga-la-liga-2026-10-31",
+    "slug": "real-betis-vs-malaga-la-liga-2026-10-31",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-31T17:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de la Cartuja",
+      "city": "Seville"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Mateo Busquets Ferrer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    },
+    "away": {
+      "name": "Malaga",
+      "slug": "malaga",
+      "code": "MAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/malaga"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-goal-marc-bartra",
+      "anchor": "e-38-0-goal-marc-bartra",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Marc Bartra",
+      "assist": "Isco",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-goal-pablo-fornals",
+      "anchor": "e-45-2-goal-pablo-fornals",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-adrian-nino",
+      "anchor": "e-68-0-goal-adrian-nino",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Adrian Nino",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-yellow_card-david-larrubia",
+      "anchor": "e-20-0-yellow-card-david-larrubia",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "David Larrubia"
+    },
+    {
+      "id": "38-0-yellow_card-rafael-garrido-hierro",
+      "anchor": "e-38-0-yellow-card-rafael-garrido-hierro",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Rafael Garrido Hierro"
+    },
+    {
+      "id": "38-0-goal-marc-bartra",
+      "anchor": "e-38-0-goal-marc-bartra",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Marc Bartra",
+      "assist": "Isco",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-goal-pablo-fornals",
+      "anchor": "e-45-2-goal-pablo-fornals",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-david-larrubia",
+      "anchor": "e-60-0-substitution-david-larrubia",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "David Larrubia",
+      "detail": "On: Carlos Ruiz Rubio"
+    },
+    {
+      "id": "61-0-substitution-ramon-enriquez",
+      "anchor": "e-61-0-substitution-ramon-enriquez",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Ramón Enríquez",
+      "detail": "On: Rafael Rodríguez Ruiz"
+    },
+    {
+      "id": "61-0-substitution-rodrigo-riquelme",
+      "anchor": "e-61-0-substitution-rodrigo-riquelme",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Rodrigo Riquelme",
+      "detail": "On: Antony Matheus dos Santos"
+    },
+    {
+      "id": "62-0-substitution-isco",
+      "anchor": "e-62-0-substitution-isco",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "detail": "On: Dani Ceballos"
+    },
+    {
+      "id": "68-0-goal-adrian-nino",
+      "anchor": "e-68-0-goal-adrian-nino",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Adrian Nino",
+      "credited_side": "away"
+    },
+    {
+      "id": "75-0-substitution-troy-parrott",
+      "anchor": "e-75-0-substitution-troy-parrott",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Troy Parrott",
+      "detail": "On: Aitor Ruibal"
+    },
+    {
+      "id": "79-0-substitution-fernando-calero",
+      "anchor": "e-79-0-substitution-fernando-calero",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Fernando Calero",
+      "detail": "On: Juan Francisco Fernández Martin"
+    },
+    {
+      "id": "80-0-substitution-carlos-dotor",
+      "anchor": "e-80-0-substitution-carlos-dotor",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Carlos Dotor",
+      "detail": "On: Jens Cajuste"
+    },
+    {
+      "id": "83-0-substitution-hector-bellerin",
+      "anchor": "e-83-0-substitution-hector-bellerin",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Héctor Bellerín",
+      "detail": "On: Ángel Ortiz"
+    },
+    {
+      "id": "84-0-substitution-pablo-fornals",
+      "anchor": "e-84-0-substitution-pablo-fornals",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "detail": "On: Nelson Deossa"
+    },
+    {
+      "id": "86-0-substitution-adrian-nino",
+      "anchor": "e-86-0-substitution-adrian-nino",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Adrian Nino",
+      "detail": "On: Eneko Jauregi"
+    },
+    {
+      "id": "90-1-yellow_card-nelson-deossa",
+      "anchor": "e-90-1-yellow-card-nelson-deossa",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Nelson Deossa"
+    },
+    {
+      "id": "90-2-yellow_card-aitor-ruibal",
+      "anchor": "e-90-2-yellow-card-aitor-ruibal",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Aitor Ruibal"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Ezzalzouli",
+          "position": "MF",
+          "slug": "abde-ezzalzouli"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "J. A. Morante",
+          "position": "FW",
+          "slug": "j-a-morante"
+        },
+        {
+          "number": 20,
+          "name": "G. Lo Celso",
+          "position": "MF",
+          "slug": "giovani-lo-celso"
+        },
+        {
+          "number": 24,
+          "name": "Aitor Ruibal",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Dani Ceballos",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Diego Conde",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 31,
+          "name": "Manu González",
+          "position": "GK",
+          "slug": "manu-gonzalez"
+        },
+        {
+          "number": 16,
+          "name": "V. Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Diego Llorente",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Malaga",
+      "team_slug": "malaga",
+      "formation": "4-4-2",
+      "coach": "Funes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alfonso Herrero",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Puga",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Fernando Calero",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Einar Galilea",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Rafita",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "David Larrubia",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Ramón Enríquez",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Dani Lorenzo",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Adam Aznou Ben Cheikh",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Carlos Dotor",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Adrián Niño Heredia",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "H. Abaida",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Juan Berrocal",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "J. Cajuste",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Andrés Céspedes",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "J. Fernandez",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Eneko Jauregi",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Carlos López",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Izan Merino",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Álex Pastor",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Rafa Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Chupe",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "José Salinas",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.4,
+      "away": 1.1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 615,
+      "away": 434,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Marc Bartra",
+      "number": 5,
+      "position": "DF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Fornals",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 84,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Adrián Niño Heredia",
+      "number": 21,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Isco",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 62,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Fran García",
+      "number": 11,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Roca",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Vallés",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Dani Ceballos",
+      "number": 25,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Natan",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Aitor Ruibal",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Héctor Bellerín",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Antony",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "Carlos Dotor",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ezzalzouli",
+      "slug": "abde-ezzalzouli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Fernando Calero",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Riquelme",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Einar Galilea",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rafa Rodríguez",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "T. Parrott",
+      "slug": "t-parrott",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "Dani Lorenzo",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Eneko Jauregi",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "Rafita",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Ramón Enríquez",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Adam Aznou Ben Cheikh",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Deossa",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "J. Fernandez",
+      "number": 32,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "Ángel Ortiz",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "Chupe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "Puga",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "David Larrubia",
+      "number": 10,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cajuste",
+      "number": 2,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Alfonso Herrero",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Llorente",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Gómez",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Manu González",
+      "slug": "manu-gonzalez",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Fidalgo",
+      "slug": "alvaro-fidalgo",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Conde",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. A. Morante",
+      "slug": "j-a-morante",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Lo Celso",
+      "slug": "giovani-lo-celso",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Abaida",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Juan Berrocal",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Andrés Céspedes",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Carlos López",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Izan Merino",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Álex Pastor",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "José Salinas",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

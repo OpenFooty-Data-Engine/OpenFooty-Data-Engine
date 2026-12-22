@@ -1,0 +1,867 @@
+{
+  "meta": {
+    "id": "cornerflick:match:feyenoord-vs-fortuna-sittard-eredivisie-2026-10-31",
+    "url": "https://cornerflick.com/football/eredivisie/matches/feyenoord-vs-fortuna-sittard-eredivisie-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:04+00:00",
+    "last_updated_at": "2026-11-03T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:feyenoord-vs-fortuna-sittard-eredivisie-2026-10-31",
+    "slug": "feyenoord-vs-fortuna-sittard-eredivisie-2026-10-31",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-31T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadion Feijenoord",
+      "city": "Rotterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Joey Kooij"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Feyenoord",
+      "slug": "feyenoord",
+      "code": "FEY",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/feyenoord"
+    },
+    "away": {
+      "name": "Fortuna Sittard",
+      "slug": "fortuna-sittard",
+      "code": "FOR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fortuna-sittard"
+    }
+  },
+  "goals": [
+    {
+      "id": "59-0-goal-luciano-valente",
+      "anchor": "e-59-0-goal-luciano-valente",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "assist": "Anis Hadj Moussa",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-shiloh-t-zand",
+      "anchor": "e-86-0-goal-shiloh-t-zand",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Shiloh 't Zand",
+      "assist": "Sven Simons",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-substitution-rodrigo-guth",
+      "anchor": "e-30-0-substitution-rodrigo-guth",
+      "minute": 30,
+      "clock": "30'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Rodrigo Guth",
+      "detail": "On: Iván Márquez"
+    },
+    {
+      "id": "54-0-substitution-lequincio-zeefuik",
+      "anchor": "e-54-0-substitution-lequincio-zeefuik",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Lequincio Zeefuik",
+      "detail": "On: Kristoffer Peterson"
+    },
+    {
+      "id": "59-0-goal-luciano-valente",
+      "anchor": "e-59-0-goal-luciano-valente",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "assist": "Anis Hadj Moussa",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-yellow_card-syb-van-ottele",
+      "anchor": "e-75-0-yellow-card-syb-van-ottele",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Syb Van Ottele"
+    },
+    {
+      "id": "76-0-substitution-ivo-pinto",
+      "anchor": "e-76-0-substitution-ivo-pinto",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Ivo Pinto",
+      "detail": "On: Siebe Wylin"
+    },
+    {
+      "id": "76-0-substitution-ivan-marquez",
+      "anchor": "e-76-0-substitution-ivan-marquez",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Iván Márquez",
+      "detail": "On: Daley Sinkgraven"
+    },
+    {
+      "id": "76-0-substitution-nacho-ferri",
+      "anchor": "e-76-0-substitution-nacho-ferri",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri",
+      "detail": "On: Gaoussou Kyassou Diarra"
+    },
+    {
+      "id": "76-0-substitution-anthony-descotte",
+      "anchor": "e-76-0-substitution-anthony-descotte",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Anthony Descotte",
+      "detail": "On: Sven Simons"
+    },
+    {
+      "id": "82-0-var-gjivai-zechiel",
+      "anchor": "e-82-0-var-gjivai-zechiel",
+      "minute": 82,
+      "clock": "82'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "86-0-goal-shiloh-t-zand",
+      "anchor": "e-86-0-goal-shiloh-t-zand",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fortuna Sittard",
+      "player": "Shiloh 't Zand",
+      "assist": "Sven Simons",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Feyenoord",
+      "team_slug": "feyenoord",
+      "formation": "4-3-3",
+      "coach": "G. van Bronckhorst",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Ernst",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "G. Read",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "T. Watanabe",
+          "position": "DF",
+          "slug": "tsuyoshi-watanabe"
+        },
+        {
+          "number": 35,
+          "name": "Mika Màrmol",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Javi López",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "G. Zechiël",
+          "position": "MF",
+          "slug": "g-zechiel"
+        },
+        {
+          "number": 34,
+          "name": "C. Vanhoutte",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "O. Targhalline",
+          "position": "MF",
+          "slug": "o-targhalline"
+        },
+        {
+          "number": 23,
+          "name": "A. Hadj-Moussa",
+          "position": "FW",
+          "slug": "anis-hadj-moussa"
+        },
+        {
+          "number": 19,
+          "name": "Nacho Ferri",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "L. Valente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "L. Bossin",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "M. Deijl",
+          "position": "DF"
+        },
+        {
+          "number": 50,
+          "name": "Theodoros Delianidis",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "G. Diarra",
+          "position": "FW",
+          "slug": "g-diarra"
+        },
+        {
+          "number": 33,
+          "name": "F. Kastenmeier",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Kraaijeveld",
+          "position": "MF"
+        },
+        {
+          "number": 57,
+          "name": "J. Schaken",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "S. Steijn",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "T. Wessels",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "T. van den Elshout",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Gonçalo Borges",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Fortuna Sittard",
+      "team_slug": "fortuna-sittard",
+      "formation": "3-4-2-1",
+      "coach": "D. Buijs",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "M. Branderhorst",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Rodrigo Guth",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. van Ottele",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Justin Quincy Hubner",
+          "position": "DF",
+          "slug": "justin-quincy-hubner"
+        },
+        {
+          "number": 12,
+          "name": "Ivo Pinto",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "P. Brittijn",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Shiloh Kiesar ’t Zand",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Dahlhaus",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "M. Ihattaren",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Descotte",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "L. Zeefuik",
+          "position": "FW",
+          "slug": "l-zeefuik"
+        }
+      ],
+      "bench": [
+        {
+          "number": 35,
+          "name": "K. van Burgsteden",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "N. de Groot",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "S. Wylin",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "D. Sinkgraven",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "S. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "K. Reitmaier",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "K. Peterson",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Iván Márquez",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "L. Koopmans",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "Moussa Gbemou",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.64,
+      "away": 0.84,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 729,
+      "away": 323,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Valente",
+      "number": 10,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Shiloh Kiesar ’t Zand",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Watanabe",
+      "slug": "tsuyoshi-watanabe",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hadj-Moussa",
+      "slug": "anis-hadj-moussa",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dahlhaus",
+      "number": 8,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Targhalline",
+      "slug": "o-targhalline",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Zechiël",
+      "slug": "g-zechiel",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Mika Màrmol",
+      "number": 35,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Vanhoutte",
+      "number": 34,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Read",
+      "number": 26,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Guth",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "K. Peterson",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 36
+    },
+    {
+      "team_side": "away",
+      "name": "Ivo Pinto",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "M. Branderhorst",
+      "number": 31,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Justin Quincy Hubner",
+      "slug": "justin-quincy-hubner",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Javi López",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Iván Márquez",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "T. Ernst",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Wylin",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "D. Sinkgraven",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "S. Simons",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 14,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "G. Diarra",
+      "slug": "g-diarra",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "S. van Ottele",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Nacho Ferri",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "P. Brittijn",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ihattaren",
+      "number": 52,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Descotte",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "L. Zeefuik",
+      "slug": "l-zeefuik",
+      "number": 25,
+      "position": "FW",
+      "rating": 5.8,
+      "minutes": 54
+    },
+    {
+      "team_side": "home",
+      "name": "Gonçalo Borges",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. van den Elshout",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Wessels",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Steijn",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schaken",
+      "number": 57,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Kraaijeveld",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Kastenmeier",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Theodoros Delianidis",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Deijl",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bossin",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. van Burgsteden",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. de Groot",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Reitmaier",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Koopmans",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Moussa Gbemou",
+      "number": 38,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

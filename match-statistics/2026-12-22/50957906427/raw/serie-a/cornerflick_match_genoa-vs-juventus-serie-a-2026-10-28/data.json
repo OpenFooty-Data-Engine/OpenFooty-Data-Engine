@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "id": "cornerflick:match:genoa-vs-juventus-serie-a-2026-10-28",
+    "url": "https://cornerflick.com/football/serie-a/matches/genoa-vs-juventus-serie-a-2026-10-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:28+00:00",
+    "last_updated_at": "2026-10-31T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:genoa-vs-juventus-serie-a-2026-10-28",
+    "slug": "genoa-vs-juventus-serie-a-2026-10-28",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-28T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Luigi Ferraris",
+      "city": "Genoa"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniele Doveri"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Genoa",
+      "slug": "genoa",
+      "code": "GEN",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/genoa"
+    },
+    "away": {
+      "name": "Juventus",
+      "slug": "juventus",
+      "code": "JUV",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/juventus"
+    }
+  },
+  "goals": [
+    {
+      "id": "12-0-goal-kingsley-ehizibue",
+      "anchor": "e-12-0-goal-kingsley-ehizibue",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Kingsley Ehizibue",
+      "assist": "Tommaso Baldanzi",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-tommaso-baldanzi",
+      "anchor": "e-28-0-goal-tommaso-baldanzi",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Tommaso Baldanzi",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-goal-kingsley-ehizibue",
+      "anchor": "e-12-0-goal-kingsley-ehizibue",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Kingsley Ehizibue",
+      "assist": "Tommaso Baldanzi",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-tommaso-baldanzi",
+      "anchor": "e-28-0-goal-tommaso-baldanzi",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Tommaso Baldanzi",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-substitution-mikael-ellertsson",
+      "anchor": "e-41-0-substitution-mikael-ellertsson",
+      "minute": 41,
+      "clock": "41'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Mikael Ellertsson",
+      "detail": "On: Mario Mitaj"
+    },
+    {
+      "id": "45-0-substitution-federico-gatti",
+      "anchor": "e-45-0-substitution-federico-gatti",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Federico Gatti",
+      "detail": "On: Nick Woltemade"
+    },
+    {
+      "id": "45-0-substitution-kerim-alajbegovic",
+      "anchor": "e-45-0-substitution-kerim-alajbegovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Kerim Alajbegovic",
+      "detail": "On: Edon Zhegrova"
+    },
+    {
+      "id": "59-0-substitution-andrea-cambiaso",
+      "anchor": "e-59-0-substitution-andrea-cambiaso",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Andrea Cambiaso",
+      "detail": "On: Juan Cabal"
+    },
+    {
+      "id": "59-0-substitution-pape-matar-sarr",
+      "anchor": "e-59-0-substitution-pape-matar-sarr",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Pape Matar Sarr",
+      "detail": "On: Jérémie Boga"
+    },
+    {
+      "id": "69-0-substitution-tommaso-baldanzi",
+      "anchor": "e-69-0-substitution-tommaso-baldanzi",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Tommaso Baldanzi",
+      "detail": "On: Junior Messias"
+    },
+    {
+      "id": "69-0-substitution-kingsley-ehizibue",
+      "anchor": "e-69-0-substitution-kingsley-ehizibue",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Kingsley Ehizibue",
+      "detail": "On: Franz-Ethan Meichtry"
+    },
+    {
+      "id": "70-0-yellow_card-edon-zhegrova",
+      "anchor": "e-70-0-yellow-card-edon-zhegrova",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Edon Zhegrova"
+    },
+    {
+      "id": "77-0-substitution-douglas-luiz-soares",
+      "anchor": "e-77-0-substitution-douglas-luiz-soares",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Douglas Luiz Soares",
+      "detail": "On: Teun Koopmeiners"
+    },
+    {
+      "id": "82-0-substitution-milutin-osmajic",
+      "anchor": "e-82-0-substitution-milutin-osmajic",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Milutin Osmajić",
+      "detail": "On: Lorenzo Colombo"
+    },
+    {
+      "id": "82-0-substitution-alexsandro-amorim-de-freitas-filho",
+      "anchor": "e-82-0-substitution-alexsandro-amorim-de-freitas-filho",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Alexsandro Amorim de Freitas Filho",
+      "detail": "On: Samuel Wiafe"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Genoa",
+      "team_slug": "genoa",
+      "formation": "3-4-2-1",
+      "coach": "D. De Rossi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Bijlow",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "A. Marcandalli",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Østigård",
+          "position": "DF",
+          "slug": "leo-ostigard"
+        },
+        {
+          "number": 22,
+          "name": "J. Vásquez",
+          "position": "DF",
+          "slug": "johan-vasquez"
+        },
+        {
+          "number": 3,
+          "name": "K. Ehizibue",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "M. Frendrup",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Amorim",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "M. Ellertsson",
+          "position": "MF",
+          "slug": "m-ellertsson"
+        },
+        {
+          "number": 8,
+          "name": "T. Baldanzi",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Vítinha",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Osmajić",
+          "position": "FW",
+          "slug": "m-osmajic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "H. Traorè",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "S. Wiafe",
+          "position": "MF"
+        },
+        {
+          "number": 92,
+          "name": "S. El Shaarawy",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "L. Colombo",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Junior Messias",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "E. Meichtry",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "M. Mitaj",
+          "position": "DF",
+          "slug": "m-mitaj"
+        },
+        {
+          "number": 34,
+          "name": "S. Otoa",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "D. Puczka",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Nikita Solodchenko",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "S. Sabelli",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "D. Sommariva",
+          "position": "GK"
+        },
+        {
+          "number": 97,
+          "name": "D. Sow",
+          "position": "MF",
+          "slug": "djibril-sow"
+        },
+        {
+          "number": 99,
+          "name": "F. Stolz",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Lukas Klišys",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Juventus",
+      "team_slug": "juventus",
+      "formation": "3-4-2-1",
+      "coach": "L. Spalletti",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "G. Vicario",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "J. Lucumí",
+          "position": "DF",
+          "slug": "jhon-lucumi"
+        },
+        {
+          "number": 4,
+          "name": "F. Gatti",
+          "position": "DF",
+          "slug": "f-gatti"
+        },
+        {
+          "number": 3,
+          "name": "Bremer",
+          "position": "DF",
+          "slug": "bremer"
+        },
+        {
+          "number": 15,
+          "name": "P. Kalulu",
+          "position": "MF",
+          "slug": "pierre-kalulu"
+        },
+        {
+          "number": 12,
+          "name": "Douglas Luiz",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "P. Sarr",
+          "position": "MF",
+          "slug": "pape-matar-sarr"
+        },
+        {
+          "number": 20,
+          "name": "A. Cambiaso",
+          "position": "MF",
+          "slug": "a-cambiaso"
+        },
+        {
+          "number": 22,
+          "name": "W. McKennie",
+          "position": "MF",
+          "slug": "weston-mckennie"
+        },
+        {
+          "number": 17,
+          "name": "Kerim-Sam Alajbegović",
+          "position": "MF",
+          "slug": "kerim-sam-alajbegovic"
+        },
+        {
+          "number": 9,
+          "name": "R. Kolo Muani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "N. Woltemade",
+          "position": "FW",
+          "slug": "nick-woltemade"
+        },
+        {
+          "number": 24,
+          "name": "D. Rugani",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Pinsoglio",
+          "position": "GK"
+        },
+        {
+          "number": 43,
+          "name": "F. Pagnucco",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "A. Owusu",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Neto",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "T. Koopmeiners",
+          "position": "MF",
+          "slug": "teun-koopmeiners"
+        },
+        {
+          "number": 6,
+          "name": "L. Kelly",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "A. Durmiši",
+          "position": "FW",
+          "slug": "a-durmisi"
+        },
+        {
+          "number": 32,
+          "name": "J. Cabal",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "J. Boga",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "E. Zhegrova",
+          "position": "FW",
+          "slug": "e-zhegrova"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.01,
+      "away": 0.88,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 341,
+      "away": 592,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "T. Baldanzi",
+      "number": 8,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 69,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vásquez",
+      "slug": "johan-vasquez",
+      "number": 22,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Ehizibue",
+      "number": 3,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 69,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Østigård",
+      "slug": "leo-ostigard",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Marcandalli",
+      "number": 27,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mitaj",
+      "slug": "m-mitaj",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 49
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ellertsson",
+      "slug": "m-ellertsson",
+      "number": 77,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 41
+    },
+    {
+      "team_side": "home",
+      "name": "Alexsandro Amorim",
+      "number": 4,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "E. Meichtry",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "Bremer",
+      "slug": "bremer",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Wiafe",
+      "number": 71,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "M. Frendrup",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Woltemade",
+      "slug": "nick-woltemade",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bijlow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Zhegrova",
+      "slug": "e-zhegrova",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Vítinha",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Colombo",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Douglas Luiz",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "Junior Messias",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "T. Koopmeiners",
+      "slug": "teun-koopmeiners",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "M. Osmajić",
+      "slug": "m-osmajic",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "J. Lucumí",
+      "slug": "jhon-lucumi",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Boga",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "P. Kalulu",
+      "slug": "pierre-kalulu",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cabal",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "Kerim-Sam Alajbegović",
+      "slug": "kerim-sam-alajbegovic",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cambiaso",
+      "slug": "a-cambiaso",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "F. Gatti",
+      "slug": "f-gatti",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kolo Muani",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Sarr",
+      "slug": "pape-matar-sarr",
+      "number": 29,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "G. Vicario",
+      "number": 25,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. McKennie",
+      "slug": "weston-mckennie",
+      "number": 22,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Traorè",
+      "number": 25,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. El Shaarawy",
+      "number": 92,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Otoa",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Puczka",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Nikita Solodchenko",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Sabelli",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sommariva",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sow",
+      "slug": "djibril-sow",
+      "number": 97,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Stolz",
+      "number": 99,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Lukas Klišys",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Durmiši",
+      "slug": "a-durmisi",
+      "number": 47,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Kelly",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Neto",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Owusu",
+      "number": 41,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Pagnucco",
+      "number": 43,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Pinsoglio",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Rugani",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

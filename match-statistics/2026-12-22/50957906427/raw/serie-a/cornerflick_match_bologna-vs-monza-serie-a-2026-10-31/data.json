@@ -1,0 +1,1112 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bologna-vs-monza-serie-a-2026-10-31",
+    "url": "https://cornerflick.com/football/serie-a/matches/bologna-vs-monza-serie-a-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:51:28+00:00",
+    "last_updated_at": "2026-11-03T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bologna-vs-monza-serie-a-2026-10-31",
+    "slug": "bologna-vs-monza-serie-a-2026-10-31",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-31T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadio Renato Dall'Ara",
+      "city": "Bologna"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andrea Zanotti"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bologna",
+      "slug": "bologna",
+      "code": "BOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bologna"
+    },
+    "away": {
+      "name": "Monza",
+      "slug": "monza",
+      "code": "MON",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/monza"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-penalty-gustavo-varela",
+      "anchor": "e-6-0-penalty-gustavo-varela",
+      "minute": 6,
+      "clock": "6'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Gustavo Varela",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-tommaso-pobega",
+      "anchor": "e-33-0-goal-tommaso-pobega",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Tommaso Pobega",
+      "assist": "Juan Miranda",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-penalty-federico-bernardeschi",
+      "anchor": "e-59-0-penalty-federico-bernardeschi",
+      "minute": 59,
+      "clock": "59'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Federico Bernardeschi",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-penalty-gustavo-varela",
+      "anchor": "e-6-0-penalty-gustavo-varela",
+      "minute": 6,
+      "clock": "6'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Gustavo Varela",
+      "credited_side": "away"
+    },
+    {
+      "id": "12-0-yellow_card-ricardo-mangas",
+      "anchor": "e-12-0-yellow-card-ricardo-mangas",
+      "minute": 12,
+      "clock": "12'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Ricardo Mangas"
+    },
+    {
+      "id": "17-0-yellow_card-jens-odgaard",
+      "anchor": "e-17-0-yellow-card-jens-odgaard",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Jens Odgaard"
+    },
+    {
+      "id": "23-0-yellow_card-tommaso-pobega",
+      "anchor": "e-23-0-yellow-card-tommaso-pobega",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Tommaso Pobega"
+    },
+    {
+      "id": "33-0-goal-tommaso-pobega",
+      "anchor": "e-33-0-goal-tommaso-pobega",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Tommaso Pobega",
+      "assist": "Juan Miranda",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-exequiel-zeballos",
+      "anchor": "e-45-0-substitution-exequiel-zeballos",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Exequiel Zeballos",
+      "detail": "On: Jay Robinson"
+    },
+    {
+      "id": "56-0-var-arthur-theate",
+      "anchor": "e-56-0-var-arthur-theate",
+      "minute": 56,
+      "clock": "56'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Arthur Theate",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "58-0-yellow_card-lorenzo-lucchesi",
+      "anchor": "e-58-0-yellow-card-lorenzo-lucchesi",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Lorenzo Lucchesi"
+    },
+    {
+      "id": "59-0-penalty-federico-bernardeschi",
+      "anchor": "e-59-0-penalty-federico-bernardeschi",
+      "minute": 59,
+      "clock": "59'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Federico Bernardeschi",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-jens-odgaard",
+      "anchor": "e-64-0-substitution-jens-odgaard",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Jens Odgaard",
+      "detail": "On: Samuel Mbangula Tshifunda"
+    },
+    {
+      "id": "66-0-substitution-leonardo-colombo",
+      "anchor": "e-66-0-substitution-leonardo-colombo",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Leonardo Colombo",
+      "detail": "On: Mathis Mout"
+    },
+    {
+      "id": "66-0-substitution-eddy-kouadio",
+      "anchor": "e-66-0-substitution-eddy-kouadio",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Eddy Kouadio",
+      "detail": "On: Idrissa Toure"
+    },
+    {
+      "id": "71-0-substitution-dany-mota",
+      "anchor": "e-71-0-substitution-dany-mota",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Dany Mota",
+      "detail": "On: Cyril Ngonge"
+    },
+    {
+      "id": "71-0-substitution-gustavo-varela",
+      "anchor": "e-71-0-substitution-gustavo-varela",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Gustavo Varela",
+      "detail": "On: Patrick Cutrone"
+    },
+    {
+      "id": "74-0-yellow_card-nadir-zortea",
+      "anchor": "e-74-0-yellow-card-nadir-zortea",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Nadir Zortea"
+    },
+    {
+      "id": "74-0-substitution-tommaso-pobega",
+      "anchor": "e-74-0-substitution-tommaso-pobega",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Tommaso Pobega",
+      "detail": "On: Oussama El Azzouzi"
+    },
+    {
+      "id": "75-0-substitution-martin-vitik",
+      "anchor": "e-75-0-substitution-martin-vitik",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Martin Vitik",
+      "detail": "On: Matteo Darmian"
+    },
+    {
+      "id": "76-0-yellow_card-idrissa-toure",
+      "anchor": "e-76-0-yellow-card-idrissa-toure",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Idrissa Toure"
+    },
+    {
+      "id": "77-0-var-jay-robinson",
+      "anchor": "e-77-0-var-jay-robinson",
+      "minute": 77,
+      "clock": "77'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Jay Robinson",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "81-0-missed_penalty-patrick-cutrone",
+      "anchor": "e-81-0-missed-penalty-patrick-cutrone",
+      "minute": 81,
+      "clock": "81'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "Patrick Cutrone"
+    },
+    {
+      "id": "83-0-substitution-nadir-zortea",
+      "anchor": "e-83-0-substitution-nadir-zortea",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Nadir Zortea",
+      "detail": "On: Mikel Jesús Amondarain"
+    },
+    {
+      "id": "83-0-substitution-federico-bernardeschi",
+      "anchor": "e-83-0-substitution-federico-bernardeschi",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Federico Bernardeschi",
+      "detail": "On: Artem Dovbyk"
+    },
+    {
+      "id": "90-0-yellow_card-mikel-jesus-amondarain",
+      "anchor": "e-90-0-yellow-card-mikel-jesus-amondarain",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bologna",
+      "player": "Mikel Jesús Amondarain"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bologna",
+      "team_slug": "bologna",
+      "formation": "3-4-2-1",
+      "coach": "Raffaele Palladino",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Ł. Skorupski",
+          "position": "GK"
+        },
+        {
+          "number": 41,
+          "name": "M. Vitík",
+          "position": "DF",
+          "slug": "martin-vitik"
+        },
+        {
+          "number": 16,
+          "name": "N. Casale",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Theate",
+          "position": "DF",
+          "slug": "arthur-theate"
+        },
+        {
+          "number": 20,
+          "name": "N. Zortea",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ferguson",
+          "position": "MF",
+          "slug": "lewis-ferguson"
+        },
+        {
+          "number": 4,
+          "name": "T. Pobega",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Juan Miranda",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Bernardeschi",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "N. Cambiaghi",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "J. Odgaard",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "M. Pessina",
+          "position": "GK",
+          "slug": "m-pessina"
+        },
+        {
+          "number": 7,
+          "name": "R. Orsolini",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "N. Moro",
+          "position": "MF",
+          "slug": "nikola-moro"
+        },
+        {
+          "number": 11,
+          "name": "S. Mbangula",
+          "position": "FW",
+          "slug": "s-mbangula"
+        },
+        {
+          "number": 18,
+          "name": "M. Libra",
+          "position": "MF",
+          "slug": "m-libra"
+        },
+        {
+          "number": 14,
+          "name": "T. Heggem",
+          "position": "DF",
+          "slug": "torbjorn-heggem"
+        },
+        {
+          "number": 72,
+          "name": "U. Happonen",
+          "position": "GK",
+          "slug": "u-happonen"
+        },
+        {
+          "number": 5,
+          "name": "E. Helland",
+          "position": "DF",
+          "slug": "e-helland"
+        },
+        {
+          "number": 17,
+          "name": "O. El Azzouzi",
+          "position": "MF",
+          "slug": "o-el-azzouzi"
+        },
+        {
+          "number": 9,
+          "name": "A. Dovbyk",
+          "position": "FW",
+          "slug": "a-dovbyk"
+        },
+        {
+          "number": 36,
+          "name": "M. Darmian",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Amondarain",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "R. Alhassane",
+          "position": "DF",
+          "slug": "r-alhassane"
+        }
+      ]
+    },
+    "away": {
+      "team": "Monza",
+      "team_slug": "monza",
+      "formation": "3-4-2-1",
+      "coach": "I. Juric",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Törnqvist",
+          "position": "GK",
+          "slug": "n-tornqvist"
+        },
+        {
+          "number": 60,
+          "name": "E. Kouadio",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Lucchesi",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "S. Goglichidze",
+          "position": "DF",
+          "slug": "s-goglichidze"
+        },
+        {
+          "number": 19,
+          "name": "S. Birindelli",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Ondoa",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "L. Colombo",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ricardo Mangas",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Dany Mota",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "E. Zeballos",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Gustavo Varela",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "A. Bakoune",
+          "position": "DF",
+          "slug": "a-bakoune"
+        },
+        {
+          "number": 27,
+          "name": "I. Touré",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "A. Carboni",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "P. Ciurria",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "A. Colpani",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "P. Cutrone",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "O. Forson",
+          "position": "FW"
+        },
+        {
+          "number": 80,
+          "name": "M. Mout",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "C. Ngonge",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "Jay Robinson",
+          "position": "FW",
+          "slug": "jay-robinson"
+        },
+        {
+          "number": 43,
+          "name": "A. Strajnar",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "D. Thiam",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "V. Antov",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "E. Akinsanmiro",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.1,
+      "away": 1.8,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 462,
+      "away": 323,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Juan Miranda",
+      "number": 33,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Pobega",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 74,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Casale",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Vitík",
+      "slug": "martin-vitik",
+      "number": 41,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "S. Goglichidze",
+      "slug": "s-goglichidze",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ł. Skorupski",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ferguson",
+      "slug": "lewis-ferguson",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. El Azzouzi",
+      "slug": "o-el-azzouzi",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Gustavo Varela",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bernardeschi",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Theate",
+      "slug": "arthur-theate",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Cutrone",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "A. Dovbyk",
+      "slug": "a-dovbyk",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "S. Birindelli",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ngonge",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "N. Zortea",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mbangula",
+      "slug": "s-mbangula",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mout",
+      "number": 80,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "N. Cambiaghi",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Amondarain",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "Jay Robinson",
+      "slug": "jay-robinson",
+      "number": 46,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 45
+    },
+    {
+      "team_side": "home",
+      "name": "J. Odgaard",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "E. Zeballos",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 45
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lucchesi",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Colombo",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "M. Darmian",
+      "number": 36,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "Dany Mota",
+      "number": 47,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "N. Törnqvist",
+      "slug": "n-tornqvist",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Touré",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "Ricardo Mangas",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Kouadio",
+      "number": 60,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ondoa",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pessina",
+      "slug": "m-pessina",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Orsolini",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Moro",
+      "slug": "nikola-moro",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Libra",
+      "slug": "m-libra",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Heggem",
+      "slug": "torbjorn-heggem",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "U. Happonen",
+      "slug": "u-happonen",
+      "number": 72,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Helland",
+      "slug": "e-helland",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Alhassane",
+      "slug": "r-alhassane",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bakoune",
+      "slug": "a-bakoune",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Carboni",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Ciurria",
+      "number": 26,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Colpani",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Forson",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Strajnar",
+      "number": 43,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Thiam",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Antov",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Akinsanmiro",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

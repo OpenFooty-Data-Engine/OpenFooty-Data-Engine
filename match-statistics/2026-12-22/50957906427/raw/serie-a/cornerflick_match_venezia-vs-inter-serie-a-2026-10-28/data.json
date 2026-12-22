@@ -1,0 +1,1000 @@
+{
+  "meta": {
+    "id": "cornerflick:match:venezia-vs-inter-serie-a-2026-10-28",
+    "url": "https://cornerflick.com/football/serie-a/matches/venezia-vs-inter-serie-a-2026-10-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:29+00:00",
+    "last_updated_at": "2026-10-31T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:venezia-vs-inter-serie-a-2026-10-28",
+    "slug": "venezia-vs-inter-serie-a-2026-10-28",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-28T17:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadio Pier Luigi Penzo",
+      "city": "Venice"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luca J. Pairetto"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Venezia",
+      "slug": "venezia",
+      "code": "VEN",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/venezia"
+    },
+    "away": {
+      "name": "Inter",
+      "slug": "inter",
+      "code": "INT",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/inter"
+    }
+  },
+  "goals": [
+    {
+      "id": "79-0-own_goal-matias-moreno",
+      "anchor": "e-79-0-own-goal-matias-moreno",
+      "minute": 79,
+      "clock": "79'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Matias Moreno",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-own_goal-redouane-halhal",
+      "anchor": "e-82-0-own-goal-redouane-halhal",
+      "minute": 82,
+      "clock": "82'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Redouane Halhal",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-yellow_card-alessandro-bastoni",
+      "anchor": "e-28-0-yellow-card-alessandro-bastoni",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Alessandro Bastoni"
+    },
+    {
+      "id": "29-0-var-lion-lauberbach",
+      "anchor": "e-29-0-var-lion-lauberbach",
+      "minute": 29,
+      "clock": "29'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "Lion Lauberbach",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "45-0-substitution-petar-sucic",
+      "anchor": "e-45-0-substitution-petar-sucic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Petar Sučić",
+      "detail": "On: Nicolò Barella"
+    },
+    {
+      "id": "45-0-substitution-aleksandar-stankovic",
+      "anchor": "e-45-0-substitution-aleksandar-stankovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Aleksandar Stankovic",
+      "detail": "On: Hakan Çalhanoğlu"
+    },
+    {
+      "id": "45-0-substitution-yann-bisseck",
+      "anchor": "e-45-0-substitution-yann-bisseck",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Yann Bisseck",
+      "detail": "On: Manuel Akanji"
+    },
+    {
+      "id": "56-0-yellow_card-nicolo-barella",
+      "anchor": "e-56-0-yellow-card-nicolo-barella",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Nicolò Barella"
+    },
+    {
+      "id": "61-0-substitution-enrique-perez-munoz",
+      "anchor": "e-61-0-substitution-enrique-perez-munoz",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "Enrique Pérez Muñoz",
+      "detail": "On: Gianluca Busio"
+    },
+    {
+      "id": "65-0-substitution-ange-yoan-bonny",
+      "anchor": "e-65-0-substitution-ange-yoan-bonny",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Ange-Yoan Bonny",
+      "detail": "On: Pio Esposito"
+    },
+    {
+      "id": "68-0-substitution-thorir-johann-helgason",
+      "anchor": "e-68-0-substitution-thorir-johann-helgason",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "Thorir Johann Helgason",
+      "detail": "On: Toma Bašić"
+    },
+    {
+      "id": "68-0-substitution-lion-lauberbach",
+      "anchor": "e-68-0-substitution-lion-lauberbach",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "Lion Lauberbach",
+      "detail": "On: John Yeboah"
+    },
+    {
+      "id": "76-0-substitution-pasquale-mazzocchi",
+      "anchor": "e-76-0-substitution-pasquale-mazzocchi",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "Pasquale Mazzocchi",
+      "detail": "On: Ridgeciano Haps"
+    },
+    {
+      "id": "79-0-own_goal-matias-moreno",
+      "anchor": "e-79-0-own-goal-matias-moreno",
+      "minute": 79,
+      "clock": "79'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Matias Moreno",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-own_goal-redouane-halhal",
+      "anchor": "e-82-0-own-goal-redouane-halhal",
+      "minute": 82,
+      "clock": "82'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Redouane Halhal",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-substitution-marcus-thuram",
+      "anchor": "e-86-0-substitution-marcus-thuram",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "detail": "On: Djed Spence"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Venezia",
+      "team_slug": "venezia",
+      "formation": "3-5-2",
+      "coach": "D. Nicola",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Stanković",
+          "position": "GK",
+          "slug": "f-stankovic"
+        },
+        {
+          "number": 25,
+          "name": "R. Halhal",
+          "position": "DF",
+          "slug": "redouane-halhal"
+        },
+        {
+          "number": 2,
+          "name": "M. Moreno",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Juan Jesus",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Hainaut",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Kike Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Þ. Helgason",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "S. Sohm",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "P. Mazzocchi",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "L. Lauberbach",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "A. Adams",
+          "position": "FW",
+          "slug": "a-adams"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "J. Yeboah",
+          "position": "FW",
+          "slug": "john-yeboah"
+        },
+        {
+          "number": 17,
+          "name": "A. Bella-Kotchap",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "T. Bašić",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "G. Busio",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Dagasso",
+          "position": "MF",
+          "slug": "m-dagasso"
+        },
+        {
+          "number": 32,
+          "name": "A. Duncan",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Lamine Dabo",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Toni Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "R. Haps",
+          "position": "DF"
+        },
+        {
+          "number": 56,
+          "name": "K. Lisman",
+          "position": "FW"
+        },
+        {
+          "number": 96,
+          "name": "L. Montipò",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "A. Rrahmani",
+          "position": "FW",
+          "slug": "a-rrahmani"
+        },
+        {
+          "number": 20,
+          "name": "R. Sagrado",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Schingtienne",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Inter",
+      "team_slug": "inter",
+      "formation": "3-5-2",
+      "coach": "C. Chivu",
+      "starting_xi": [
+        {
+          "number": 49,
+          "name": "I. Provedel",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Y. Bisseck",
+          "position": "DF",
+          "slug": "y-bisseck"
+        },
+        {
+          "number": 95,
+          "name": "A. Bastoni",
+          "position": "DF",
+          "slug": "a-bastoni"
+        },
+        {
+          "number": 30,
+          "name": "Carlos Augusto",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Diouf",
+          "position": "MF",
+          "slug": "andy-diouf"
+        },
+        {
+          "number": 8,
+          "name": "P. Sučić",
+          "position": "MF",
+          "slug": "petar-sucic"
+        },
+        {
+          "number": 5,
+          "name": "A. Stanković",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Zieliński",
+          "position": "MF",
+          "slug": "p-zielinski"
+        },
+        {
+          "number": 32,
+          "name": "F. Dimarco",
+          "position": "MF",
+          "slug": "f-dimarco"
+        },
+        {
+          "number": 9,
+          "name": "M. Thuram",
+          "position": "FW",
+          "slug": "marcus-thuram"
+        },
+        {
+          "number": 14,
+          "name": "A. Bonny",
+          "position": "FW",
+          "slug": "a-bonny"
+        }
+      ],
+      "bench": [
+        {
+          "number": 99,
+          "name": "D. Spence",
+          "position": "DF",
+          "slug": "djed-spence"
+        },
+        {
+          "number": 48,
+          "name": "M. Mosconi",
+          "position": "FW",
+          "slug": "m-mosconi"
+        },
+        {
+          "number": 22,
+          "name": "H. Mkhitaryan",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Josep Martínez",
+          "position": "GK",
+          "slug": "josep-martinez"
+        },
+        {
+          "number": 53,
+          "name": "M. Lavelli",
+          "position": "FW",
+          "slug": "m-lavelli"
+        },
+        {
+          "number": 51,
+          "name": "L. Jakirović",
+          "position": "DF"
+        },
+        {
+          "number": 94,
+          "name": "F. Esposito",
+          "position": "FW",
+          "slug": "f-esposito"
+        },
+        {
+          "number": 12,
+          "name": "R. Di Gennaro",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "H. Çalhanoğlu",
+          "position": "MF",
+          "slug": "hakan-calhanoglu"
+        },
+        {
+          "number": 46,
+          "name": "L. Bovio",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "N. Barella",
+          "position": "MF",
+          "slug": "n-barella"
+        },
+        {
+          "number": 25,
+          "name": "M. Akanji",
+          "position": "DF",
+          "slug": "manuel-akanji"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 33,
+      "away": 67,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.53,
+      "away": 2.08,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 348,
+      "away": 683,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Carlos Augusto",
+      "number": 30,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Provedel",
+      "number": 49,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Bisseck",
+      "slug": "y-bisseck",
+      "number": 31,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "M. Akanji",
+      "slug": "manuel-akanji",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "P. Sučić",
+      "slug": "petar-sucic",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "N. Barella",
+      "slug": "n-barella",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "P. Zieliński",
+      "slug": "p-zielinski",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bastoni",
+      "slug": "a-bastoni",
+      "number": 95,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Stanković",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "D. Spence",
+      "slug": "djed-spence",
+      "number": 99,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "F. Dimarco",
+      "slug": "f-dimarco",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Thuram",
+      "slug": "marcus-thuram",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Juan Jesus",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Çalhanoğlu",
+      "slug": "hakan-calhanoglu",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hainaut",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Diouf",
+      "slug": "andy-diouf",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Þ. Helgason",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "Kike Pérez",
+      "number": 71,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "A. Adams",
+      "slug": "a-adams",
+      "number": 45,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bonny",
+      "slug": "a-bonny",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "R. Haps",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "F. Esposito",
+      "slug": "f-esposito",
+      "number": 94,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "J. Yeboah",
+      "slug": "john-yeboah",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "P. Mazzocchi",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lauberbach",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "S. Sohm",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Moreno",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Busio",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bašić",
+      "number": 26,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "R. Halhal",
+      "slug": "redouane-halhal",
+      "number": 25,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Stanković",
+      "slug": "f-stankovic",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bella-Kotchap",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Dagasso",
+      "slug": "m-dagasso",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Duncan",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Lamine Dabo",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Toni Fernández",
+      "number": 77,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Lisman",
+      "number": 56,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Montipò",
+      "number": 96,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Rrahmani",
+      "slug": "a-rrahmani",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Sagrado",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schingtienne",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Bovio",
+      "number": 46,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Di Gennaro",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jakirović",
+      "number": 51,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Lavelli",
+      "slug": "m-lavelli",
+      "number": 53,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Josep Martínez",
+      "slug": "josep-martinez",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Mkhitaryan",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mosconi",
+      "slug": "m-mosconi",
+      "number": 48,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

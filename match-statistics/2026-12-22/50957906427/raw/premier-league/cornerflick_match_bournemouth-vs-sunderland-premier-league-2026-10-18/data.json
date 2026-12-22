@@ -1,0 +1,915 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bournemouth-vs-sunderland-premier-league-2026-10-18",
+    "url": "https://cornerflick.com/football/premier-league/matches/bournemouth-vs-sunderland-premier-league-2026-10-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:51:27+00:00",
+    "last_updated_at": "2026-10-21T23:00:01+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bournemouth-vs-sunderland-premier-league-2026-10-18",
+    "slug": "bournemouth-vs-sunderland-premier-league-2026-10-18",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-18T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Vitality Stadium",
+      "city": "Bournemouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Craig Pawson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bournemouth",
+      "slug": "bournemouth",
+      "code": "BOU",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bournemouth"
+    },
+    "away": {
+      "name": "Sunderland",
+      "slug": "sunderland",
+      "code": "SUN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sunderland"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-marcus-tavernier",
+      "anchor": "e-6-0-goal-marcus-tavernier",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "assist": "Francisco Evanilson",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-francisco-evanilson",
+      "anchor": "e-48-0-goal-francisco-evanilson",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Francisco Evanilson",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-marcus-tavernier",
+      "anchor": "e-6-0-goal-marcus-tavernier",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "assist": "Francisco Evanilson",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-red_card-kevin-danso",
+      "anchor": "e-17-0-red-card-kevin-danso",
+      "minute": 17,
+      "clock": "17'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Kevin Danso"
+    },
+    {
+      "id": "26-0-yellow_card-antonio-silva",
+      "anchor": "e-26-0-yellow-card-antonio-silva",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Antonio Silva"
+    },
+    {
+      "id": "40-0-yellow_card-omar-alderete",
+      "anchor": "e-40-0-yellow-card-omar-alderete",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Omar Alderete"
+    },
+    {
+      "id": "45-6-yellow_card-lewis-cook",
+      "anchor": "e-45-6-yellow-card-lewis-cook",
+      "minute": 45,
+      "extra": 6,
+      "clock": "45+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Lewis Cook"
+    },
+    {
+      "id": "48-0-goal-francisco-evanilson",
+      "anchor": "e-48-0-goal-francisco-evanilson",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Francisco Evanilson",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-timur-tutierov",
+      "anchor": "e-59-0-substitution-timur-tutierov",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Timur Tutierov",
+      "detail": "On: Habib Diarra"
+    },
+    {
+      "id": "59-0-substitution-omar-alderete",
+      "anchor": "e-59-0-substitution-omar-alderete",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Omar Alderete",
+      "detail": "On: Luke O'Nien"
+    },
+    {
+      "id": "62-0-substitution-lewis-cook",
+      "anchor": "e-62-0-substitution-lewis-cook",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Lewis Cook",
+      "detail": "On: Justin Kluivert"
+    },
+    {
+      "id": "65-0-yellow_card-chris-rigg",
+      "anchor": "e-65-0-yellow-card-chris-rigg",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Chris Rigg"
+    },
+    {
+      "id": "65-0-substitution-chris-rigg",
+      "anchor": "e-65-0-substitution-chris-rigg",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Chris Rigg",
+      "detail": "On: Jules Ahoka"
+    },
+    {
+      "id": "79-0-yellow_card-ryan-christie",
+      "anchor": "e-79-0-yellow-card-ryan-christie",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Ryan Christie"
+    },
+    {
+      "id": "79-0-substitution-francisco-evanilson",
+      "anchor": "e-79-0-substitution-francisco-evanilson",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Francisco Evanilson",
+      "detail": "On: Álvaro Rodríguez"
+    },
+    {
+      "id": "79-0-substitution-marcus-tavernier",
+      "anchor": "e-79-0-substitution-marcus-tavernier",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "detail": "On: Amine Adli"
+    },
+    {
+      "id": "89-0-substitution-tyler-adams",
+      "anchor": "e-89-0-substitution-tyler-adams",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Tyler Adams",
+      "detail": "On: Bafode Diakite"
+    },
+    {
+      "id": "89-0-substitution-rayan-vitor-simplicio-rocha",
+      "anchor": "e-89-0-substitution-rayan-vitor-simplicio-rocha",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Rayan Vitor Simplício Rocha",
+      "detail": "On: Ben Gannon-Doak"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bournemouth",
+      "team_slug": "bournemouth",
+      "formation": "4-2-3-1",
+      "coach": "M. Rose",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Đ. Petrović",
+          "position": "GK",
+          "slug": "d-petrovic"
+        },
+        {
+          "number": 15,
+          "name": "A. Smith",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Hill",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "António Silva",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Truffert",
+          "position": "DF",
+          "slug": "adrien-truffert"
+        },
+        {
+          "number": 12,
+          "name": "T. Adams",
+          "position": "MF",
+          "slug": "tyler-adams"
+        },
+        {
+          "number": 10,
+          "name": "R. Christie",
+          "position": "MF",
+          "slug": "ryan-christie"
+        },
+        {
+          "number": 37,
+          "name": "Rayan",
+          "position": "MF",
+          "slug": "vinicius-jr"
+        },
+        {
+          "number": 4,
+          "name": "L. Cook",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "M. Tavernier",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Evanilson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "D. Brooks",
+          "position": "MF",
+          "slug": "d-brooks"
+        },
+        {
+          "number": 11,
+          "name": "B. Doak",
+          "position": "FW",
+          "slug": "ben-gannon-doak"
+        },
+        {
+          "number": 21,
+          "name": "A. Adli",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Juanlu Sánchez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Kluivert",
+          "position": "FW",
+          "slug": "justin-kluivert"
+        },
+        {
+          "number": 18,
+          "name": "B. Diakité",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Soler",
+          "position": "DF",
+          "slug": "j-soler"
+        },
+        {
+          "number": 20,
+          "name": "M. Di Gregorio",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Á. Rodríguez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sunderland",
+      "team_slug": "sunderland",
+      "formation": "4-2-3-1",
+      "coach": "R. Le Bris",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "R. Roefs",
+          "position": "GK",
+          "slug": "robin-roefs"
+        },
+        {
+          "number": 20,
+          "name": "N. Mukiele",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Danso",
+          "position": "DF",
+          "slug": "kevin-danso"
+        },
+        {
+          "number": 15,
+          "name": "O. Alderete",
+          "position": "DF",
+          "slug": "o-alderete"
+        },
+        {
+          "number": 17,
+          "name": "Reinildo",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "G. Xhaka",
+          "position": "MF",
+          "slug": "granit-xhaka"
+        },
+        {
+          "number": 27,
+          "name": "N. Sadiki",
+          "position": "MF",
+          "slug": "noah-sadiki"
+        },
+        {
+          "number": 32,
+          "name": "T. Hume",
+          "position": "MF",
+          "slug": "t-hume"
+        },
+        {
+          "number": 28,
+          "name": "E. Le Fée",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "C. Rigg",
+          "position": "MF"
+        },
+        {
+          "number": 57,
+          "name": "Timur Tuterov",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "H. Diarra",
+          "position": "MF",
+          "slug": "habib-diarra"
+        },
+        {
+          "number": 29,
+          "name": "Jules Ahoka",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "M. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "N. Angulo",
+          "position": "FW",
+          "slug": "nilson-angulo"
+        },
+        {
+          "number": 7,
+          "name": "C. Talbi",
+          "position": "FW",
+          "slug": "chemsdine-talbi"
+        },
+        {
+          "number": 6,
+          "name": "D. Methalie",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "L. O&apos;Nien",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "M. Ellborg",
+          "position": "GK",
+          "slug": "m-ellborg"
+        },
+        {
+          "number": 50,
+          "name": "J. Angulo",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 29,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 4.46,
+      "away": 0.13,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 559,
+      "away": 301,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Evanilson",
+      "number": 9,
+      "position": "FW",
+      "rating": 9,
+      "minutes": 79,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Tavernier",
+      "number": 16,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hill",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Truffert",
+      "slug": "adrien-truffert",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Smith",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "António Silva",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Cook",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "B. Diakité",
+      "number": 18,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Rayan",
+      "slug": "vinicius-jr",
+      "number": 37,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "T. Adams",
+      "slug": "tyler-adams",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "R. Christie",
+      "slug": "ryan-christie",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Doak",
+      "slug": "ben-gannon-doak",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Adli",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kluivert",
+      "slug": "justin-kluivert",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Á. Rodríguez",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "Đ. Petrović",
+      "slug": "d-petrovic",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Sadiki",
+      "slug": "noah-sadiki",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Xhaka",
+      "slug": "granit-xhaka",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Timur Tuterov",
+      "number": 57,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "E. Le Fée",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Reinildo",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. O&apos;Nien",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "C. Rigg",
+      "number": 11,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "H. Diarra",
+      "slug": "habib-diarra",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "R. Roefs",
+      "slug": "robin-roefs",
+      "number": 22,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jules Ahoka",
+      "number": 29,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "T. Hume",
+      "slug": "t-hume",
+      "number": 32,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mukiele",
+      "number": 20,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Alderete",
+      "slug": "o-alderete",
+      "number": 15,
+      "position": "DF",
+      "rating": 5.1,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "K. Danso",
+      "slug": "kevin-danso",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.1,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "D. Brooks",
+      "slug": "d-brooks",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Juanlu Sánchez",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Soler",
+      "slug": "j-soler",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Di Gregorio",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Angulo",
+      "number": 50,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ellborg",
+      "slug": "m-ellborg",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Methalie",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Talbi",
+      "slug": "chemsdine-talbi",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Angulo",
+      "slug": "nilson-angulo",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Fofana",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,834 @@
+{
+  "meta": {
+    "id": "cornerflick:match:wrexham-vs-middlesbrough-championship-2026-11-04",
+    "url": "https://cornerflick.com/football/championship/matches/wrexham-vs-middlesbrough-championship-2026-11-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:52:53+00:00",
+    "last_updated_at": "2026-11-07T23:01:23+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:wrexham-vs-middlesbrough-championship-2026-11-04",
+    "slug": "wrexham-vs-middlesbrough-championship-2026-11-04",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-11-04T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Racecourse Ground",
+      "city": "Wrexham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Oliver Langford"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Wrexham",
+      "slug": "wrexham",
+      "code": "WRE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/wrexham"
+    },
+    "away": {
+      "name": "Middlesbrough",
+      "slug": "middlesbrough",
+      "code": "MID",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/middlesbrough"
+    }
+  },
+  "goals": [
+    {
+      "id": "70-0-goal-george-thomason",
+      "anchor": "e-70-0-goal-george-thomason",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "George Thomason",
+      "assist": "Kieffer Moore",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-goal-oliver-rathbone",
+      "anchor": "e-84-0-goal-oliver-rathbone",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Oliver Rathbone",
+      "assist": "Lewis O'Brien",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "60-0-substitution-sebastian-berhalter",
+      "anchor": "e-60-0-substitution-sebastian-berhalter",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Sebastian Berhalter",
+      "detail": "On: Myles Peart-Harris"
+    },
+    {
+      "id": "60-0-substitution-luke-ayling",
+      "anchor": "e-60-0-substitution-luke-ayling",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Luke Ayling",
+      "detail": "On: Max Arfsten"
+    },
+    {
+      "id": "60-0-substitution-kyle-joseph",
+      "anchor": "e-60-0-substitution-kyle-joseph",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Kyle Joseph",
+      "detail": "On: Riley McGree"
+    },
+    {
+      "id": "62-0-yellow_card-george-dobson",
+      "anchor": "e-62-0-yellow-card-george-dobson",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "George Dobson"
+    },
+    {
+      "id": "70-0-goal-george-thomason",
+      "anchor": "e-70-0-goal-george-thomason",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "George Thomason",
+      "assist": "Kieffer Moore",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-substitution-neto-borges",
+      "anchor": "e-72-0-substitution-neto-borges",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Neto Borges",
+      "detail": "On: David Strelec"
+    },
+    {
+      "id": "77-0-substitution-george-thomason",
+      "anchor": "e-77-0-substitution-george-thomason",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "George Thomason",
+      "detail": "On: Oliver Rathbone"
+    },
+    {
+      "id": "77-0-substitution-tommy-conway",
+      "anchor": "e-77-0-substitution-tommy-conway",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Tommy Conway",
+      "detail": "On: Jeremy Sarmiento"
+    },
+    {
+      "id": "83-0-substitution-george-dobson",
+      "anchor": "e-83-0-substitution-george-dobson",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "George Dobson",
+      "detail": "On: Ben Sheaf"
+    },
+    {
+      "id": "84-0-goal-oliver-rathbone",
+      "anchor": "e-84-0-goal-oliver-rathbone",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Oliver Rathbone",
+      "assist": "Lewis O'Brien",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Wrexham",
+      "team_slug": "wrexham",
+      "formation": "3-5-1-1",
+      "coach": "P. Parkinson",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "A. Patterson",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "M. Cleworth",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Worrall",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Doyle",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "I. Kaboré",
+          "position": "MF",
+          "slug": "i-kabore"
+        },
+        {
+          "number": 15,
+          "name": "G. Dobson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Whiteman",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "G. Thomason",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "J. Ekomié",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. O&apos;Brien",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Moore",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "Daniel Edward Peter Imray",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "B. Cadamarteri",
+          "position": "FW",
+          "slug": "b-cadamarteri"
+        },
+        {
+          "number": 5,
+          "name": "D. Hyam",
+          "position": "DF",
+          "slug": "dominic-hyam"
+        },
+        {
+          "number": 47,
+          "name": "R. Longman",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "O. Rathbone",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. Sheaf",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "M. James",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Z. Vyner",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "D. Ward",
+          "position": "GK",
+          "slug": "d-ward"
+        }
+      ]
+    },
+    "away": {
+      "team": "Middlesbrough",
+      "team_slug": "middlesbrough",
+      "formation": "3-4-2-1",
+      "coach": "K. Hellberg",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Vítek",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Ayling",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Phillips",
+          "position": "DF",
+          "slug": "a-phillips"
+        },
+        {
+          "number": 29,
+          "name": "A. Malanda",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brittain",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Morris",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "S. Berhalter",
+          "position": "MF",
+          "slug": "sebastian-berhalter"
+        },
+        {
+          "number": 30,
+          "name": "Neto Borges",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Cozier-Duberry",
+          "position": "MF",
+          "slug": "a-cozier-duberry"
+        },
+        {
+          "number": 9,
+          "name": "T. Conway",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "K. Joseph",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "M. Arfsten",
+          "position": "DF",
+          "slug": "max-arfsten"
+        },
+        {
+          "number": 18,
+          "name": "C. Barron",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "S. Brynn",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "S. Byram",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Leo Castledine",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "R. McGree",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "M. Peart-Harris",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "J. Sarmiento",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "D. Strelec",
+          "position": "FW",
+          "slug": "d-strelec"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.49,
+      "away": 0.85,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 384,
+      "away": 650,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "G. Thomason",
+      "number": 14,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Moore",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Rathbone",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 13,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. O&apos;Brien",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Whiteman",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Worrall",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cleworth",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Doyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ayling",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "M. Arfsten",
+      "slug": "max-arfsten",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "B. Sheaf",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "A. Malanda",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Dobson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "I. Kaboré",
+      "slug": "i-kabore",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Berhalter",
+      "slug": "sebastian-berhalter",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "A. Morris",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Brittain",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cozier-Duberry",
+      "slug": "a-cozier-duberry",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Strelec",
+      "slug": "d-strelec",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "A. Phillips",
+      "slug": "a-phillips",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Patterson",
+      "number": 22,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ekomié",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Joseph",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "Neto Borges",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "T. Conway",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "R. Vítek",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Peart-Harris",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "R. McGree",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "J. Sarmiento",
+      "number": 16,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ward",
+      "slug": "d-ward",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Vyner",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Longman",
+      "number": 47,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. James",
+      "number": 37,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Edward Peter Imray",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Cadamarteri",
+      "slug": "b-cadamarteri",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Hyam",
+      "slug": "dominic-hyam",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Barron",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Brynn",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Byram",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Leo Castledine",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

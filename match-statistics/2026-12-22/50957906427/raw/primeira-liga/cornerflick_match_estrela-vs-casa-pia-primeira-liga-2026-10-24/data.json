@@ -1,0 +1,954 @@
+{
+  "meta": {
+    "id": "cornerflick:match:estrela-vs-casa-pia-primeira-liga-2026-10-24",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/estrela-vs-casa-pia-primeira-liga-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:55:31+00:00",
+    "last_updated_at": "2026-10-27T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:estrela-vs-casa-pia-primeira-liga-2026-10-24",
+    "slug": "estrela-vs-casa-pia-primeira-liga-2026-10-24",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-24T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estádio José Gomes",
+      "city": "Amadora"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bruno Jose Ribeiro Pires Costa"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Estrela",
+      "slug": "estrela",
+      "code": "EST",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/estrela"
+    },
+    "away": {
+      "name": "Casa Pia",
+      "slug": "casa-pia",
+      "code": "CAS",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/casa-pia"
+    }
+  },
+  "goals": [
+    {
+      "id": "31-0-goal-joao-rego",
+      "anchor": "e-31-0-goal-joao-rego",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "João Rego",
+      "assist": "Mohamed Salah El Boukammiri",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-lawrence-ofori",
+      "anchor": "e-90-2-goal-lawrence-ofori",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Lawrence Ofori",
+      "assist": "Henrique Araújo",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "31-0-goal-joao-rego",
+      "anchor": "e-31-0-goal-joao-rego",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "João Rego",
+      "assist": "Mohamed Salah El Boukammiri",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-mohamed-salah-el-boukammiri",
+      "anchor": "e-60-0-substitution-mohamed-salah-el-boukammiri",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Mohamed Salah El Boukammiri",
+      "detail": "On: Jérémy Livolant"
+    },
+    {
+      "id": "60-0-substitution-cassiano",
+      "anchor": "e-60-0-substitution-cassiano",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Cassiano",
+      "detail": "On: Henrique Araújo"
+    },
+    {
+      "id": "61-0-substitution-rafa-soares",
+      "anchor": "e-61-0-substitution-rafa-soares",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Rafa Soares",
+      "detail": "On: Lucas Mincarelli Davin"
+    },
+    {
+      "id": "61-0-substitution-ianis-stoica",
+      "anchor": "e-61-0-substitution-ianis-stoica",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Ianis Stoica",
+      "detail": "On: Beni Souza"
+    },
+    {
+      "id": "68-0-yellow_card-patrick-sequeira",
+      "anchor": "e-68-0-yellow-card-patrick-sequeira",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Patrick Sequeira"
+    },
+    {
+      "id": "72-0-substitution-lovro-zvonarek",
+      "anchor": "e-72-0-substitution-lovro-zvonarek",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Lovro Zvonarek",
+      "detail": "On: Tom Moustier"
+    },
+    {
+      "id": "72-0-substitution-max-scholze",
+      "anchor": "e-72-0-substitution-max-scholze",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Max Scholze",
+      "detail": "On: Jefferson Encada"
+    },
+    {
+      "id": "78-0-substitution-joao-rego",
+      "anchor": "e-78-0-substitution-joao-rego",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "João Rego",
+      "detail": "On:  Márcio Gabriel Ferreira Pereira"
+    },
+    {
+      "id": "78-0-substitution-sebastian-perez",
+      "anchor": "e-78-0-substitution-sebastian-perez",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Sebastián Pérez",
+      "detail": "On: Selvi Clua"
+    },
+    {
+      "id": "83-0-substitution-benjamin-pauwels",
+      "anchor": "e-83-0-substitution-benjamin-pauwels",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Benjamin Pauwels",
+      "detail": "On: Kevin Prieto"
+    },
+    {
+      "id": "83-0-substitution-eddy-doue",
+      "anchor": "e-83-0-substitution-eddy-doue",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Eddy Doué",
+      "detail": "On: Alisson Souza"
+    },
+    {
+      "id": "90-4-yellow_card-jefferson-encada",
+      "anchor": "e-90-4-yellow-card-jefferson-encada",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Jefferson Encada"
+    },
+    {
+      "id": "90-2-goal-lawrence-ofori",
+      "anchor": "e-90-2-goal-lawrence-ofori",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Lawrence Ofori",
+      "assist": "Henrique Araújo",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-4-yellow_card-pedro-rosas",
+      "anchor": "e-90-4-yellow-card-pedro-rosas",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Casa Pia",
+      "player": "Pedro Rosas"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Estrela",
+      "team_slug": "estrela",
+      "formation": "4-2-3-1",
+      "coach": "Pepa",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Léo Linck",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "M. Scholze",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Patrick Luan",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "S. Leković",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "Rafa Soares",
+          "position": "DF"
+        },
+        {
+          "number": 78,
+          "name": "Santiago Serra",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Eddy Doue",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "A. Marcus",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Zvonarek",
+          "position": "MF",
+          "slug": "l-zvonarek"
+        },
+        {
+          "number": 10,
+          "name": "I. Stoica",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Antonetti",
+          "position": "FW",
+          "slug": "l-antonetti"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "Alisson",
+          "position": "FW"
+        },
+        {
+          "number": 79,
+          "name": "A. Chernev",
+          "position": "DF",
+          "slug": "a-chernev"
+        },
+        {
+          "number": 17,
+          "name": "Jefferson Encada",
+          "position": "DF",
+          "slug": "jefferson-encada"
+        },
+        {
+          "number": 22,
+          "name": "David Grilo",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "K. Höög Jansson",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Joan Jordán",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "L. Mincarelli Davin",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "T. Moustier",
+          "position": "MF"
+        },
+        {
+          "number": 51,
+          "name": "Diogo Pinto",
+          "position": "GK"
+        },
+        {
+          "number": 93,
+          "name": "B. Souza",
+          "position": "MF"
+        },
+        {
+          "number": 72,
+          "name": "H. Poniewas",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Casa Pia",
+      "team_slug": "casa-pia",
+      "formation": "4-2-3-1",
+      "coach": "Filipe Coelho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Sequeira",
+          "position": "GK",
+          "slug": "p-sequeira"
+        },
+        {
+          "number": 18,
+          "name": "Geraldes",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Kaly",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "David Sousa",
+          "position": "DF"
+        },
+        {
+          "number": 75,
+          "name": "Pedro Rosas",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "L. Ofori",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "S. Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. El Boukammiri",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "João Pedro Seno Luís Rêgo",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "B. Pauwels",
+          "position": "MF"
+        },
+        {
+          "number": 90,
+          "name": "Cassiano",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "K. Prieto",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "E. Maurin",
+          "position": "FW"
+        },
+        {
+          "number": 95,
+          "name": "Ivan Mandić",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "J. Livolant",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Kaique Rocha",
+          "position": "DF"
+        },
+        {
+          "number": 98,
+          "name": "JP",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "A. Jatta",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "João Goulart",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Gabi Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Felipe Silva",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Henrique Araújo",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Silvi",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.72,
+      "away": 0.81,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 501,
+      "away": 298,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "L. Ofori",
+      "number": 80,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "João Pedro Seno Luís Rêgo",
+      "number": 70,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 78,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Sequeira",
+      "slug": "p-sequeira",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. El Boukammiri",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 60,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Geraldes",
+      "number": 18,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Pedro Rosas",
+      "number": 75,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "David Sousa",
+      "number": 43,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Patrick Luan",
+      "number": 30,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Kaly",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Leković",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Livolant",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "Silvi",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "B. Pauwels",
+      "number": 77,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Rafa Soares",
+      "number": 55,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "A. Marcus",
+      "number": 99,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Pérez",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "Gabi Pereira",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "K. Prieto",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "M. Scholze",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "Léo Linck",
+      "number": 24,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Cassiano",
+      "number": 90,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "Santiago Serra",
+      "number": 78,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Moustier",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "Henrique Araújo",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "Alisson",
+      "number": 80,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Jefferson Encada",
+      "slug": "jefferson-encada",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "Eddy Doue",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "I. Stoica",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mincarelli Davin",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "B. Souza",
+      "number": 93,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "L. Antonetti",
+      "slug": "l-antonetti",
+      "number": 37,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Zvonarek",
+      "slug": "l-zvonarek",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "Bernardo Schappo",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Chernev",
+      "slug": "a-chernev",
+      "number": 79,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "David Grilo",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Höög Jansson",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Joan Jordán",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Pinto",
+      "number": 51,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Poniewas",
+      "number": 72,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Felipe Silva",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "João Goulart",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Jatta",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "JP",
+      "number": 98,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kaique Rocha",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ivan Mandić",
+      "number": 95,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Maurin",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

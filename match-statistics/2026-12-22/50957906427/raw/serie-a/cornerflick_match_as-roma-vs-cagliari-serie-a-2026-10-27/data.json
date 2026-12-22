@@ -1,0 +1,1081 @@
+{
+  "meta": {
+    "id": "cornerflick:match:as-roma-vs-cagliari-serie-a-2026-10-27",
+    "url": "https://cornerflick.com/football/serie-a/matches/as-roma-vs-cagliari-serie-a-2026-10-27",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:29+00:00",
+    "last_updated_at": "2026-10-30T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:as-roma-vs-cagliari-serie-a-2026-10-27",
+    "slug": "as-roma-vs-cagliari-serie-a-2026-10-27",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-27T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadio Olimpico",
+      "city": "Rome"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Ermanno Feliciani"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AS Roma",
+      "slug": "as-roma",
+      "code": "ASR",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/as-roma"
+    },
+    "away": {
+      "name": "Cagliari",
+      "slug": "cagliari",
+      "code": "CAG",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/cagliari"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-penalty-mbala-nzola",
+      "anchor": "e-10-0-penalty-mbala-nzola",
+      "minute": 10,
+      "clock": "10'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "M'Bala Nzola",
+      "credited_side": "away"
+    },
+    {
+      "id": "15-0-goal-emanuele-lulli",
+      "anchor": "e-15-0-goal-emanuele-lulli",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Emanuele Lulli",
+      "assist": "Nahuel Molina",
+      "credited_side": "home"
+    },
+    {
+      "id": "21-0-goal-niccolo-pisilli",
+      "anchor": "e-21-0-goal-niccolo-pisilli",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Niccolò Pisilli",
+      "assist": "Emanuele Lulli",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-daniel-maldini",
+      "anchor": "e-81-0-goal-daniel-maldini",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Daniel Maldini",
+      "assist": "Adam Obert",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-goal-rodrigo-mora",
+      "anchor": "e-85-0-goal-rodrigo-mora",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "assist": "Daniele Ghilardi",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-goal-donyell-malen",
+      "anchor": "e-87-0-goal-donyell-malen",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-var-michel-adopo",
+      "anchor": "e-7-0-var-michel-adopo",
+      "minute": 7,
+      "clock": "7'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Michel Adopo",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "10-0-penalty-mbala-nzola",
+      "anchor": "e-10-0-penalty-mbala-nzola",
+      "minute": 10,
+      "clock": "10'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "M'Bala Nzola",
+      "credited_side": "away"
+    },
+    {
+      "id": "15-0-goal-emanuele-lulli",
+      "anchor": "e-15-0-goal-emanuele-lulli",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Emanuele Lulli",
+      "assist": "Nahuel Molina",
+      "credited_side": "home"
+    },
+    {
+      "id": "21-0-goal-niccolo-pisilli",
+      "anchor": "e-21-0-goal-niccolo-pisilli",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Niccolò Pisilli",
+      "assist": "Emanuele Lulli",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-nahuel-molina",
+      "anchor": "e-45-0-substitution-nahuel-molina",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Nahuel Molina",
+      "detail": "On: Wesley Vinícius França Lima"
+    },
+    {
+      "id": "56-0-substitution-marten-de-roon",
+      "anchor": "e-56-0-substitution-marten-de-roon",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Marten de Roon",
+      "detail": "On: Rodrigo Mora"
+    },
+    {
+      "id": "56-0-substitution-santiago-thomas-castro",
+      "anchor": "e-56-0-substitution-santiago-thomas-castro",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Santiago Thomas Castro",
+      "detail": "On: Donyell Malen"
+    },
+    {
+      "id": "63-0-substitution-mbala-nzola",
+      "anchor": "e-63-0-substitution-mbala-nzola",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "M'Bala Nzola",
+      "detail": "On: Paul Mendy"
+    },
+    {
+      "id": "76-0-substitution-alieu-fadera",
+      "anchor": "e-76-0-substitution-alieu-fadera",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Alieu Fadera",
+      "detail": "On: Daniel Maldini"
+    },
+    {
+      "id": "76-0-substitution-alessandro-deiola",
+      "anchor": "e-76-0-substitution-alessandro-deiola",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Alessandro Deiola",
+      "detail": "On: Joseph Liteta"
+    },
+    {
+      "id": "76-0-substitution-emanuele-lulli",
+      "anchor": "e-76-0-substitution-emanuele-lulli",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Emanuele Lulli",
+      "detail": "On: Devyne Rensch"
+    },
+    {
+      "id": "81-0-goal-daniel-maldini",
+      "anchor": "e-81-0-goal-daniel-maldini",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Daniel Maldini",
+      "assist": "Adam Obert",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-gianluca-mancini",
+      "anchor": "e-82-0-substitution-gianluca-mancini",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Gianluca Mancini",
+      "detail": "On: Daniele Ghilardi"
+    },
+    {
+      "id": "85-0-goal-rodrigo-mora",
+      "anchor": "e-85-0-goal-rodrigo-mora",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "assist": "Daniele Ghilardi",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-goal-donyell-malen",
+      "anchor": "e-87-0-goal-donyell-malen",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-substitution-michel-adopo",
+      "anchor": "e-90-1-substitution-michel-adopo",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Michel Adopo",
+      "detail": "On: Yanis Massolin"
+    },
+    {
+      "id": "90-1-substitution-yukinari-sugawara",
+      "anchor": "e-90-1-substitution-yukinari-sugawara",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Yukinari Sugawara",
+      "detail": "On: Yael Trepy"
+    },
+    {
+      "id": "90-4-yellow_card-juan-rodriguez",
+      "anchor": "e-90-4-yellow-card-juan-rodriguez",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "Juan Rodriguez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AS Roma",
+      "team_slug": "as-roma",
+      "formation": "3-5-2",
+      "coach": "G. Gasperini",
+      "starting_xi": [
+        {
+          "number": 95,
+          "name": "P. Gollini",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "G. Mancini",
+          "position": "DF",
+          "slug": "g-mancini"
+        },
+        {
+          "number": 5,
+          "name": "E. Ndicka",
+          "position": "DF",
+          "slug": "e-ndicka"
+        },
+        {
+          "number": 3,
+          "name": "K. Koulierakis",
+          "position": "DF",
+          "slug": "k-koulierakis"
+        },
+        {
+          "number": 77,
+          "name": "E. Lulli",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "B. Cristante",
+          "position": "MF",
+          "slug": "b-cristante"
+        },
+        {
+          "number": 15,
+          "name": "M. de Roon",
+          "position": "MF",
+          "slug": "marten-de-roon"
+        },
+        {
+          "number": 61,
+          "name": "N. Pisilli",
+          "position": "MF",
+          "slug": "n-pisilli"
+        },
+        {
+          "number": 20,
+          "name": "N. Molina",
+          "position": "MF",
+          "slug": "nahuel-molina"
+        },
+        {
+          "number": 18,
+          "name": "M. Soulé",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "S. Castro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 43,
+          "name": "Wesley",
+          "position": "DF",
+          "slug": "wesley"
+        },
+        {
+          "number": 32,
+          "name": "D. Vásquez",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "D. Rensch",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. Malen",
+          "position": "FW",
+          "slug": "donyell-malen"
+        },
+        {
+          "number": 22,
+          "name": "Hermoso",
+          "position": "DF"
+        },
+        {
+          "number": 87,
+          "name": "D. Ghilardi",
+          "position": "DF"
+        },
+        {
+          "number": 63,
+          "name": "Alessandro Di Nunzio",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "G. De Marzi",
+          "position": "GK"
+        },
+        {
+          "number": 78,
+          "name": "Mandjou Camara",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "L. Balerdi",
+          "position": "DF",
+          "slug": "l-balerdi"
+        },
+        {
+          "number": 86,
+          "name": "Rodrigo Mora",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Cagliari",
+      "team_slug": "cagliari",
+      "formation": "3-5-1-1",
+      "coach": "F. Pisacane",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Caprile",
+          "position": "GK",
+          "slug": "e-caprile"
+        },
+        {
+          "number": 2,
+          "name": "Zé Pedro",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Mina",
+          "position": "DF",
+          "slug": "yerry-mina"
+        },
+        {
+          "number": 15,
+          "name": "J. Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Y. Sugawara",
+          "position": "MF",
+          "slug": "yukinari-sugawara"
+        },
+        {
+          "number": 4,
+          "name": "A. Romano",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "A. Deiola",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Adopo",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "A. Obert",
+          "position": "MF",
+          "slug": "a-obert"
+        },
+        {
+          "number": 39,
+          "name": "A. Fadera",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M&apos;Bala Nzola",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "J. Fazzini",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Y. Trepy",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "R. Gagliardini",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Kevin Carlos",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "R. Kofler",
+          "position": "DF",
+          "slug": "r-kofler"
+        },
+        {
+          "number": 27,
+          "name": "J. Liteta",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "D. Maldini",
+          "position": "FW"
+        },
+        {
+          "number": 79,
+          "name": "Y. Massolin",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "P. Mendy",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "B. Radunović",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "A. Sherri",
+          "position": "GK",
+          "slug": "a-sherri"
+        },
+        {
+          "number": 32,
+          "name": "Ivan Stoyanov Sulev",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Ciervo",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "G. Aurelio",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.92,
+      "away": 2.34,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 584,
+      "away": 373,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Rodrigo Mora",
+      "number": 86,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 34,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Maldini",
+      "number": 70,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 14,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "P. Gollini",
+      "number": 95,
+      "position": "GK",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Lulli",
+      "number": 77,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 76,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pisilli",
+      "slug": "n-pisilli",
+      "number": 61,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Malen",
+      "slug": "donyell-malen",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 34,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Molina",
+      "slug": "nahuel-molina",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 46,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Obert",
+      "slug": "a-obert",
+      "number": 33,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Soulé",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Roon",
+      "slug": "marten-de-roon",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "M&apos;Bala Nzola",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 63,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Rodríguez",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Cristante",
+      "slug": "b-cristante",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Koulierakis",
+      "slug": "k-koulierakis",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Castro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "E. Ndicka",
+      "slug": "e-ndicka",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Romano",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Mendy",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "Wesley",
+      "slug": "wesley",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. Adopo",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 91
+    },
+    {
+      "team_side": "home",
+      "name": "G. Mancini",
+      "slug": "g-mancini",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ghilardi",
+      "number": 87,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 8,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Fadera",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "A. Deiola",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "D. Rensch",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Mina",
+      "slug": "yerry-mina",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Sugawara",
+      "slug": "yukinari-sugawara",
+      "number": 28,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 91
+    },
+    {
+      "team_side": "away",
+      "name": "E. Caprile",
+      "slug": "e-caprile",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Zé Pedro",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Liteta",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "D. Vásquez",
+      "number": 32,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Hermoso",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alessandro Di Nunzio",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. De Marzi",
+      "number": 70,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mandjou Camara",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Balerdi",
+      "slug": "l-balerdi",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Fazzini",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Trepy",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Gagliardini",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kevin Carlos",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kofler",
+      "slug": "r-kofler",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Massolin",
+      "number": 79,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Radunović",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Sherri",
+      "slug": "a-sherri",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ivan Stoyanov Sulev",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Ciervo",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Aurelio",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

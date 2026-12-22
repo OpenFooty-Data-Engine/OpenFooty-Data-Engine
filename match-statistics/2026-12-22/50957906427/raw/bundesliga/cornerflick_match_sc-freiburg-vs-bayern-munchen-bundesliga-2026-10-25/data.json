@@ -1,0 +1,953 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-freiburg-vs-bayern-munchen-bundesliga-2026-10-25",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-bayern-munchen-bundesliga-2026-10-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:36:30+00:00",
+    "last_updated_at": "2026-10-28T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-freiburg-vs-bayern-munchen-bundesliga-2026-10-25",
+    "slug": "sc-freiburg-vs-bayern-munchen-bundesliga-2026-10-25",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-25T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Europa-Park-Stadion",
+      "city": "Freiburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Felix Zwayer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    },
+    "away": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    }
+  },
+  "goals": [
+    {
+      "id": "16-0-goal-dayot-upamecano",
+      "anchor": "e-16-0-goal-dayot-upamecano",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Dayot Upamecano",
+      "assist": "Michael Olise",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-goal-serge-gnabry",
+      "anchor": "e-42-0-goal-serge-gnabry",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Serge Gnabry",
+      "assist": "Nathaniel Brown",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-own_goal-tom-bischof",
+      "anchor": "e-82-0-own-goal-tom-bischof",
+      "minute": 82,
+      "clock": "82'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Tom Bischof",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-goal-michael-olise",
+      "anchor": "e-90-5-goal-michael-olise",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-goal-dayot-upamecano",
+      "anchor": "e-16-0-goal-dayot-upamecano",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Dayot Upamecano",
+      "assist": "Michael Olise",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-yellow_card-lucas-holer",
+      "anchor": "e-25-0-yellow-card-lucas-holer",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Lucas Höler"
+    },
+    {
+      "id": "42-0-goal-serge-gnabry",
+      "anchor": "e-42-0-goal-serge-gnabry",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Serge Gnabry",
+      "assist": "Nathaniel Brown",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-yellow_card-jan-niklas-beste",
+      "anchor": "e-55-0-yellow-card-jan-niklas-beste",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste"
+    },
+    {
+      "id": "57-0-substitution-lucas-holer",
+      "anchor": "e-57-0-substitution-lucas-holer",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Lucas Höler",
+      "detail": "On: Igor Matanović"
+    },
+    {
+      "id": "58-0-substitution-patrick-osterhage",
+      "anchor": "e-58-0-substitution-patrick-osterhage",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Patrick Osterhage",
+      "detail": "On: Rihito Yamamoto"
+    },
+    {
+      "id": "61-0-substitution-josip-stanisic",
+      "anchor": "e-61-0-substitution-josip-stanisic",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Josip Stanišić",
+      "detail": "On: Sacha Boey"
+    },
+    {
+      "id": "61-0-substitution-serge-gnabry",
+      "anchor": "e-61-0-substitution-serge-gnabry",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Serge Gnabry",
+      "detail": "On: Ismael Saibari"
+    },
+    {
+      "id": "64-0-substitution-jan-niklas-beste",
+      "anchor": "e-64-0-substitution-jan-niklas-beste",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Cyriaque Irié"
+    },
+    {
+      "id": "65-0-yellow_card-jonathan-tah",
+      "anchor": "e-65-0-yellow-card-jonathan-tah",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Jonathan Tah"
+    },
+    {
+      "id": "73-0-substitution-nathaniel-brown",
+      "anchor": "e-73-0-substitution-nathaniel-brown",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "detail": "On: Alphonso Davies"
+    },
+    {
+      "id": "77-0-substitution-derry-lionel-scherhant",
+      "anchor": "e-77-0-substitution-derry-lionel-scherhant",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "detail": "On: Vincenzo Grifo"
+    },
+    {
+      "id": "77-0-substitution-philipp-lienhart",
+      "anchor": "e-77-0-substitution-philipp-lienhart",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Philipp Lienhart",
+      "detail": "On: Maximilian Rosenfelder"
+    },
+    {
+      "id": "82-0-own_goal-tom-bischof",
+      "anchor": "e-82-0-own-goal-tom-bischof",
+      "minute": 82,
+      "clock": "82'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Tom Bischof",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-yellow_card-maximilian-eggestein",
+      "anchor": "e-85-0-yellow-card-maximilian-eggestein",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein"
+    },
+    {
+      "id": "86-0-substitution-lennart-karl",
+      "anchor": "e-86-0-substitution-lennart-karl",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "detail": "On: Hiroki Ito"
+    },
+    {
+      "id": "90-5-goal-michael-olise",
+      "anchor": "e-90-5-goal-michael-olise",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF",
+          "slug": "p-treu"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 33,
+          "name": "J. Makengo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "P. Osterhage",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Suzuki",
+          "position": "MF",
+          "slug": "yuito-suzuki"
+        },
+        {
+          "number": 7,
+          "name": "D. Scherhant",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "R. Yamamoto",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF",
+          "slug": "m-rosenfelder"
+        },
+        {
+          "number": 21,
+          "name": "F. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "FW",
+          "slug": "keisuke-goto"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "J. Urbig",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 2,
+          "name": "D. Upamecano",
+          "position": "DF",
+          "slug": "dayot-upamecano"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "DF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 27,
+          "name": "K. Laimer",
+          "position": "MF",
+          "slug": "konrad-laimer"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "MF",
+          "slug": "l-karl"
+        },
+        {
+          "number": 17,
+          "name": "M. Olise",
+          "position": "MF",
+          "slug": "michael-olise"
+        },
+        {
+          "number": 7,
+          "name": "S. Gnabry",
+          "position": "MF",
+          "slug": "s-gnabry"
+        },
+        {
+          "number": 9,
+          "name": "H. Kane",
+          "position": "FW",
+          "slug": "harry-kane"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "I. Saibari",
+          "position": "MF",
+          "slug": "ismael-saibari"
+        },
+        {
+          "number": 47,
+          "name": "David Daiber",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Cassiano Kiala",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 19,
+          "name": "A. Davies",
+          "position": "DF",
+          "slug": "alphonso-davies"
+        },
+        {
+          "number": 35,
+          "name": "Jannis Bärtl",
+          "position": "GK"
+        },
+        {
+          "number": 46,
+          "name": "T. Binder",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Ulreich",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "S. Boey",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 44,
+      "away": 56,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.07,
+      "away": 2.44,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 405,
+      "away": 524,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. Olise",
+      "slug": "michael-olise",
+      "number": 17,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Gnabry",
+      "slug": "s-gnabry",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 61,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Upamecano",
+      "slug": "dayot-upamecano",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Urbig",
+      "number": 40,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Brown",
+      "slug": "nathaniel-brown",
+      "number": 11,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 73,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Laimer",
+      "slug": "konrad-laimer",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Matanović",
+      "slug": "igor-matanovic",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "M. Backhaus",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Boey",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "I. Saibari",
+      "slug": "ismael-saibari",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stanišić",
+      "slug": "josip-stanisic",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tah",
+      "slug": "jonathan-tah",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Davies",
+      "slug": "alphonso-davies",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ginter",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Suzuki",
+      "slug": "yuito-suzuki",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ito",
+      "slug": "hiroki-ito",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "P. Lienhart",
+      "slug": "philipp-lienhart",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "Cyriaque Kalou Irié",
+      "slug": "cyriaque-kalou-irie",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "H. Kane",
+      "slug": "harry-kane",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Grifo",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "L. Karl",
+      "slug": "l-karl",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "M. Eggestein",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Höler",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bischof",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Osterhage",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "J. Makengo",
+      "number": 33,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Scherhant",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rosenfelder",
+      "slug": "m-rosenfelder",
+      "number": 37,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "J. Beste",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "R. Yamamoto",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "P. Treu",
+      "slug": "p-treu",
+      "number": 29,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Müller",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Kübler",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Günter",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Goto",
+      "slug": "keisuke-goto",
+      "number": 42,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ulreich",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Cassiano Kiala",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "David Daiber",
+      "number": 47,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Binder",
+      "number": 46,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jannis Bärtl",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

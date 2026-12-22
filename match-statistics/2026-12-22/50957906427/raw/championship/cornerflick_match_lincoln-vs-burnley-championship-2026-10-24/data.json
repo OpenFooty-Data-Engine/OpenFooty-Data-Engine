@@ -1,0 +1,962 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lincoln-vs-burnley-championship-2026-10-24",
+    "url": "https://cornerflick.com/football/championship/matches/lincoln-vs-burnley-championship-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:55:36+00:00",
+    "last_updated_at": "2026-10-27T23:01:34+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lincoln-vs-burnley-championship-2026-10-24",
+    "slug": "lincoln-vs-burnley-championship-2026-10-24",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-10-24T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Sincil Bank",
+      "city": "Lincoln"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Parsons"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    },
+    "away": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    }
+  },
+  "goals": [
+    {
+      "id": "39-0-goal-andreas-hountondji",
+      "anchor": "e-39-0-goal-andreas-hountondji",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Andréas Hountondji",
+      "assist": "Lucas Pires Silva",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-goal-ben-house",
+      "anchor": "e-45-3-goal-ben-house",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ben House",
+      "assist": "Andrei Coubiș",
+      "credited_side": "home"
+    },
+    {
+      "id": "49-0-goal-mikkel-ladefoged",
+      "anchor": "e-49-0-goal-mikkel-ladefoged",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-dom-jefferies",
+      "anchor": "e-57-0-goal-dom-jefferies",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Dom Jefferies",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-goal-mikkel-ladefoged",
+      "anchor": "e-67-0-goal-mikkel-ladefoged",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "assist": "Ben House",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-substitution-armando-broja",
+      "anchor": "e-13-0-substitution-armando-broja",
+      "minute": 13,
+      "clock": "13'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Armando Broja",
+      "detail": "On: Andréas Hountondji"
+    },
+    {
+      "id": "39-0-goal-andreas-hountondji",
+      "anchor": "e-39-0-goal-andreas-hountondji",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Andréas Hountondji",
+      "assist": "Lucas Pires Silva",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-goal-ben-house",
+      "anchor": "e-45-3-goal-ben-house",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ben House",
+      "assist": "Andrei Coubiș",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-kyle-walker",
+      "anchor": "e-45-0-substitution-kyle-walker",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Kyle Walker",
+      "detail": "On: Connor Roberts"
+    },
+    {
+      "id": "49-0-goal-mikkel-ladefoged",
+      "anchor": "e-49-0-goal-mikkel-ladefoged",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-dom-jefferies",
+      "anchor": "e-57-0-goal-dom-jefferies",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Dom Jefferies",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-dastan-satpaev",
+      "anchor": "e-59-0-substitution-dastan-satpaev",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Dastan Satpaev",
+      "detail": "On: Oliver Sonne"
+    },
+    {
+      "id": "67-0-goal-mikkel-ladefoged",
+      "anchor": "e-67-0-goal-mikkel-ladefoged",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "assist": "Ben House",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-yellow_card-gregoire-coudert",
+      "anchor": "e-67-0-yellow-card-gregoire-coudert",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Grégoire Coudert"
+    },
+    {
+      "id": "73-0-yellow_card-ben-house",
+      "anchor": "e-73-0-yellow-card-ben-house",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ben House"
+    },
+    {
+      "id": "74-0-substitution-max-alleyne",
+      "anchor": "e-74-0-substitution-max-alleyne",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Max Alleyne",
+      "detail": "On: Marcus Edwards"
+    },
+    {
+      "id": "74-0-substitution-reo-hatate",
+      "anchor": "e-74-0-substitution-reo-hatate",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "detail": "On: Ugo Raghouber"
+    },
+    {
+      "id": "81-0-substitution-sonny-bradley",
+      "anchor": "e-81-0-substitution-sonny-bradley",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Sonny Bradley",
+      "detail": "On: Ryley Towler"
+    },
+    {
+      "id": "81-0-substitution-mikkel-ladefoged",
+      "anchor": "e-81-0-substitution-mikkel-ladefoged",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "detail": "On: Robert Nicholas Street"
+    },
+    {
+      "id": "81-0-substitution-reeco-hackett-fairchild",
+      "anchor": "e-81-0-substitution-reeco-hackett-fairchild",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "detail": "On: Chiedozie Ogbene"
+    },
+    {
+      "id": "84-0-missed_penalty-marcus-edwards",
+      "anchor": "e-84-0-missed-penalty-marcus-edwards",
+      "minute": 84,
+      "clock": "84'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Marcus Edwards"
+    },
+    {
+      "id": "89-0-substitution-conor-mcgrandles",
+      "anchor": "e-89-0-substitution-conor-mcgrandles",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Conor McGrandles",
+      "detail": "On: Ivan Varfolomeev"
+    },
+    {
+      "id": "89-0-substitution-dom-jefferies",
+      "anchor": "e-89-0-substitution-dom-jefferies",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Dom Jefferies",
+      "detail": "On: Daniel Oyegoke"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "4-2-3-1",
+      "coach": "Chris Cohen",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "DF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 25,
+          "name": "D. Elerewe",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 14,
+          "name": "C. McGrandles",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. House",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "C. Elder",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 19,
+          "name": "I. Olaofe",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "R. Towler",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        }
+      ]
+    },
+    "away": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "N. Hayen",
+      "starting_xi": [
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Pires",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "DF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "D. Satpaev",
+          "position": "FW",
+          "slug": "d-satpaev"
+        },
+        {
+          "number": 27,
+          "name": "A. Broja",
+          "position": "FW",
+          "slug": "a-broja"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "U. Raghouber",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "C. Roberts",
+          "position": "DF",
+          "slug": "c-roberts"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "DF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "M. Edwards",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "L. Castell",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "G. Brierley",
+          "position": "MF"
+        },
+        {
+          "number": 48,
+          "name": "E. Agyei",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.05,
+      "away": 2.36,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 411,
+      "away": 414,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Ladefoged",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.6,
+      "minutes": 81,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "B. House",
+      "number": 18,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Jefferies",
+      "number": 16,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 89,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hountondji",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Coubiș",
+      "slug": "a-coubis",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Konak",
+      "slug": "y-konak",
+      "number": 26,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Street",
+      "number": 17,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "S. Bradley",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "D. Elerewe",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Wickens",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Reach",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. McGrandles",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hackett",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ogbene",
+      "slug": "c-ogbene",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "I. Varfolomeev",
+      "slug": "i-varfolomeev",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Max Alleyne",
+      "slug": "max-alleyne",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "M. Edwards",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "D. Oyegoke",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Towler",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "A. Broja",
+      "slug": "a-broja",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "C. Roberts",
+      "slug": "c-roberts",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Igor",
+      "number": 44,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Walker",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "U. Raghouber",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ekdal",
+      "slug": "hjalmar-ekdal",
+      "number": 18,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Lucas Pires",
+      "number": 23,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hatate",
+      "number": 5,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "O. Sonne",
+      "slug": "o-sonne",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "D. Satpaev",
+      "slug": "d-satpaev",
+      "number": 12,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "G. Coudert",
+      "number": 37,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ramazani",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Laurent",
+      "number": 29,
+      "position": "MF",
+      "rating": 5.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bayliss",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Elder",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gauci",
+      "number": 46,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Olaofe",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Brierley",
+      "number": 41,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Castell",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Weiß",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Agyei",
+      "number": 48,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

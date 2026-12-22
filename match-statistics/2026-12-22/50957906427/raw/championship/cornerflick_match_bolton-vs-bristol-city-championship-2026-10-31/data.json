@@ -1,0 +1,945 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bolton-vs-bristol-city-championship-2026-10-31",
+    "url": "https://cornerflick.com/football/championship/matches/bolton-vs-bristol-city-championship-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:13+00:00",
+    "last_updated_at": "2026-11-03T23:01:20+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bolton-vs-bristol-city-championship-2026-10-31",
+    "slug": "bolton-vs-bristol-city-championship-2026-10-31",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-10-31T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Toughsheet Community Stadium",
+      "city": "Horwich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bobby Madley"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    },
+    "away": {
+      "name": "Bristol City",
+      "slug": "bristol-city",
+      "code": "BRI",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/bristol-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "13-0-goal-dominic-ballard",
+      "anchor": "e-13-0-goal-dominic-ballard",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Dominic Ballard",
+      "assist": "Jason Knight",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-goal-josh-sheehan",
+      "anchor": "e-16-0-goal-josh-sheehan",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Josh Sheehan",
+      "assist": "Thierry Gale",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-sam-dalby",
+      "anchor": "e-57-0-goal-sam-dalby",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "assist": "Atsuki Ito",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-goal-sam-bellis",
+      "anchor": "e-84-0-goal-sam-bellis",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Sam Bellis",
+      "assist": "Cameron Pring",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-scott-twine",
+      "anchor": "e-90-3-goal-scott-twine",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Scott Twine",
+      "assist": "Jed Wallace",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-yellow_card-joe-williams",
+      "anchor": "e-11-0-yellow-card-joe-williams",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Joe Williams"
+    },
+    {
+      "id": "13-0-goal-dominic-ballard",
+      "anchor": "e-13-0-goal-dominic-ballard",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Dominic Ballard",
+      "assist": "Jason Knight",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-goal-josh-sheehan",
+      "anchor": "e-16-0-goal-josh-sheehan",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Josh Sheehan",
+      "assist": "Thierry Gale",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-yellow_card-josh-sheehan",
+      "anchor": "e-30-0-yellow-card-josh-sheehan",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Josh Sheehan"
+    },
+    {
+      "id": "55-0-substitution-brian-de-keersmaecker",
+      "anchor": "e-55-0-substitution-brian-de-keersmaecker",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Brian de Keersmaecker",
+      "detail": "On: Yu Hirakawa"
+    },
+    {
+      "id": "55-0-substitution-rio-cardines",
+      "anchor": "e-55-0-substitution-rio-cardines",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Rio Cardines",
+      "detail": "On: Jed Wallace"
+    },
+    {
+      "id": "57-0-goal-sam-dalby",
+      "anchor": "e-57-0-goal-sam-dalby",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "assist": "Atsuki Ito",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-substitution-thierry-gale",
+      "anchor": "e-65-0-substitution-thierry-gale",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Thierry Gale",
+      "detail": "On: Kyliane Dong"
+    },
+    {
+      "id": "65-0-substitution-atsuki-ito",
+      "anchor": "e-65-0-substitution-atsuki-ito",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Atsuki Ito",
+      "detail": "On: Ruben Rodrigues"
+    },
+    {
+      "id": "67-0-substitution-dominic-ballard",
+      "anchor": "e-67-0-substitution-dominic-ballard",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Dominic Ballard",
+      "detail": "On: Scott Twine"
+    },
+    {
+      "id": "78-0-substitution-christian-forino-joseph",
+      "anchor": "e-78-0-substitution-christian-forino-joseph",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Christian Forino Joseph",
+      "detail": "On: Lewis Brunt"
+    },
+    {
+      "id": "78-0-substitution-lorent-tolaj",
+      "anchor": "e-78-0-substitution-lorent-tolaj",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "lorent tolaj",
+      "detail": "On: Sam Bellis"
+    },
+    {
+      "id": "78-0-substitution-joe-williams",
+      "anchor": "e-78-0-substitution-joe-williams",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Joe Williams",
+      "detail": "On: Adam Randell"
+    },
+    {
+      "id": "84-0-goal-sam-bellis",
+      "anchor": "e-84-0-goal-sam-bellis",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Sam Bellis",
+      "assist": "Cameron Pring",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-substitution-samuel-iling",
+      "anchor": "e-88-0-substitution-samuel-iling",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Samuel Iling",
+      "detail": "On: Max Lott"
+    },
+    {
+      "id": "88-0-substitution-ben-davies",
+      "anchor": "e-88-0-substitution-ben-davies",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ben Davies",
+      "detail": "On: Akin Famewo"
+    },
+    {
+      "id": "90-3-goal-scott-twine",
+      "anchor": "e-90-3-goal-scott-twine",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Scott Twine",
+      "assist": "Jed Wallace",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF",
+          "slug": "j-sheehan"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "S. Dalby",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "K. Dong",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Luca Stephenson",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Max Lott",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "D. Watson",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Harrington",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "A. Famewo",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bristol City",
+      "team_slug": "bristol-city",
+      "formation": "4-2-3-1",
+      "coach": "M. Skubala",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "B. Collins",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "G. Tanner",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. McNally",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "L. Eissat",
+          "position": "DF",
+          "slug": "l-eissat"
+        },
+        {
+          "number": 3,
+          "name": "C. Pring",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. Knight",
+          "position": "MF",
+          "slug": "j-knight"
+        },
+        {
+          "number": 6,
+          "name": "B. De Keersmaecker",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Rio Cardines",
+          "position": "DF",
+          "slug": "rio-cardines"
+        },
+        {
+          "number": 23,
+          "name": "D. Ballard",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "J. Williams",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Tolaj",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "S. Bell",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "S. Greenwood",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "T. Horvat",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "A. Randell",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "S. Tickle",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "S. Twine",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Wallace",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "R. Atkinson",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Y. Hirakawa",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.28,
+      "away": 2.68,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 587,
+      "away": 316,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Sheehan",
+      "slug": "j-sheehan",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bell",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 12,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Dalby",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ballard",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 67,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Knight",
+      "slug": "j-knight",
+      "number": 12,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ito",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 65,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Twine",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 23,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Pring",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Ruben Rodrigues",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gale",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 65,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "B. Collins",
+      "number": 40,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rio Cardines",
+      "slug": "rio-cardines",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 55
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bonham",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Dong",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "L. McNally",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Iling-Junior",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "B. Davies",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "X. Simons",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Williams",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "J. Wallace",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 35,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Max Lott",
+      "rating": 6.3,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Hirakawa",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 35
+    },
+    {
+      "team_side": "home",
+      "name": "C. Forino-Joseph",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "G. Tanner",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Eissat",
+      "slug": "l-eissat",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Gaizka Larrazabal",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Tolaj",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "L. Brunt",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "A. Randell",
+      "number": 4,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "B. De Keersmaecker",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 55
+    },
+    {
+      "team_side": "home",
+      "name": "A. Famewo",
+      "number": 14,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "M. Conway",
+      "number": 25,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Watson",
+      "number": 12,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Luca Stephenson",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Harrington",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bair",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Atkinson",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Greenwood",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Horvat",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tickle",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

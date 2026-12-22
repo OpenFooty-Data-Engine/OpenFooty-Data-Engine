@@ -1,0 +1,979 @@
+{
+  "meta": {
+    "id": "cornerflick:match:aston-villa-vs-manchester-city-premier-league-2026-10-24",
+    "url": "https://cornerflick.com/football/premier-league/matches/aston-villa-vs-manchester-city-premier-league-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:36:28+00:00",
+    "last_updated_at": "2026-10-27T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:aston-villa-vs-manchester-city-premier-league-2026-10-24",
+    "slug": "aston-villa-vs-manchester-city-premier-league-2026-10-24",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-10-24T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Villa Park",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Peter Bankes"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Aston Villa",
+      "slug": "aston-villa",
+      "code": "AST",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/aston-villa"
+    },
+    "away": {
+      "name": "Manchester City",
+      "slug": "manchester-city",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/manchester-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-nicolas-jackson",
+      "anchor": "e-6-0-goal-nicolas-jackson",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "assist": "John McGinn",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-goal-erling-haaland",
+      "anchor": "e-52-0-goal-erling-haaland",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "assist": "Iliman Ndiaye",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-nicolas-jackson",
+      "anchor": "e-60-0-goal-nicolas-jackson",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "assist": "Ibrahim Mbaye",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-nicolas-jackson",
+      "anchor": "e-6-0-goal-nicolas-jackson",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "assist": "John McGinn",
+      "credited_side": "home"
+    },
+    {
+      "id": "32-0-yellow_card-marc-guehi",
+      "anchor": "e-32-0-yellow-card-marc-guehi",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Marc Guehi"
+    },
+    {
+      "id": "38-0-yellow_card-rayan-cherki",
+      "anchor": "e-38-0-yellow-card-rayan-cherki",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Rayan Cherki"
+    },
+    {
+      "id": "45-0-substitution-marc-guehi",
+      "anchor": "e-45-0-substitution-marc-guehi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Marc Guehi",
+      "detail": "On: Rico Lewis"
+    },
+    {
+      "id": "45-0-substitution-rayan-cherki",
+      "anchor": "e-45-0-substitution-rayan-cherki",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Rayan Cherki",
+      "detail": "On: Phil Foden"
+    },
+    {
+      "id": "52-0-goal-erling-haaland",
+      "anchor": "e-52-0-goal-erling-haaland",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "assist": "Iliman Ndiaye",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-yellow_card-johan-manzambi",
+      "anchor": "e-54-0-yellow-card-johan-manzambi",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Johan Manzambi"
+    },
+    {
+      "id": "55-0-yellow_card-matty-cash",
+      "anchor": "e-55-0-yellow-card-matty-cash",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Matty Cash"
+    },
+    {
+      "id": "59-0-substitution-alysson-edward-franco-da-rocha",
+      "anchor": "e-59-0-substitution-alysson-edward-franco-da-rocha",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": " Alysson Edward Franco da Rocha",
+      "detail": "On: Ibrahim Mbaye"
+    },
+    {
+      "id": "60-0-goal-nicolas-jackson",
+      "anchor": "e-60-0-goal-nicolas-jackson",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "assist": "Ibrahim Mbaye",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-johan-manzambi",
+      "anchor": "e-66-0-substitution-johan-manzambi",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Johan Manzambi",
+      "detail": "On: Emiliano Buendía"
+    },
+    {
+      "id": "66-0-substitution-john-mcginn",
+      "anchor": "e-66-0-substitution-john-mcginn",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "John McGinn",
+      "detail": "On: Ross Barkley"
+    },
+    {
+      "id": "69-0-substitution-iliman-ndiaye",
+      "anchor": "e-69-0-substitution-iliman-ndiaye",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Iliman Ndiaye",
+      "detail": "On: Ryan McAidoo"
+    },
+    {
+      "id": "74-0-yellow_card-elliot-anderson",
+      "anchor": "e-74-0-yellow-card-elliot-anderson",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Elliot Anderson"
+    },
+    {
+      "id": "76-0-yellow_card-ryan-mcaidoo",
+      "anchor": "e-76-0-yellow-card-ryan-mcaidoo",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Ryan McAidoo"
+    },
+    {
+      "id": "82-0-substitution-nicolas-jackson",
+      "anchor": "e-82-0-substitution-nicolas-jackson",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "detail": "On: Brian Madjo"
+    },
+    {
+      "id": "82-0-substitution-joao-gomes",
+      "anchor": "e-82-0-substitution-joao-gomes",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "João Gomes",
+      "detail": "On: Leon Goretzka"
+    },
+    {
+      "id": "83-0-yellow_card-brian-madjo",
+      "anchor": "e-83-0-yellow-card-brian-madjo",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Brian Madjo"
+    },
+    {
+      "id": "90-5-yellow_card-emiliano-buendia",
+      "anchor": "e-90-5-yellow-card-emiliano-buendia",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Emiliano Buendía"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Aston Villa",
+      "team_slug": "aston-villa",
+      "formation": "4-2-3-1",
+      "coach": "Unai Emery",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Z. Suzuki",
+          "position": "GK",
+          "slug": "zion-suzuki"
+        },
+        {
+          "number": 2,
+          "name": "M. Cash",
+          "position": "DF",
+          "slug": "m-cash"
+        },
+        {
+          "number": 3,
+          "name": "V. Lindelöf",
+          "position": "DF",
+          "slug": "victor-lindelof"
+        },
+        {
+          "number": 14,
+          "name": "Pau Torres",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "I. Maatsen",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "B. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "João Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Alysson Edward",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "J. Manzambi",
+          "position": "MF",
+          "slug": "johan-manzambi"
+        },
+        {
+          "number": 7,
+          "name": "J.  McGinn",
+          "position": "MF",
+          "slug": "john-mcginn"
+        },
+        {
+          "number": 11,
+          "name": "N. Jackson",
+          "position": "FW",
+          "slug": "nicolas-jackson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Brian Madjo",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "I. Mbaye",
+          "position": "FW",
+          "slug": "i-mbaye"
+        },
+        {
+          "number": 53,
+          "name": "George Hemmings",
+          "position": "MF",
+          "slug": "george-hemmings"
+        },
+        {
+          "number": 27,
+          "name": "L. Goretzka",
+          "position": "MF",
+          "slug": "leon-goretzka"
+        },
+        {
+          "number": 26,
+          "name": "L. Bogarde",
+          "position": "MF",
+          "slug": "l-bogarde"
+        },
+        {
+          "number": 10,
+          "name": "E. Buendía",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "R. Barkley",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "T. Mings",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Bizot",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Manchester City",
+      "team_slug": "manchester-city",
+      "formation": "4-2-3-1",
+      "coach": "E. Maresca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Donnarumma",
+          "position": "GK",
+          "slug": "g-donnarumma"
+        },
+        {
+          "number": 45,
+          "name": "A. Khusanov",
+          "position": "DF",
+          "slug": "abdukodir-khusanov"
+        },
+        {
+          "number": 3,
+          "name": "Rúben Dias",
+          "position": "DF",
+          "slug": "ruben-dias"
+        },
+        {
+          "number": 6,
+          "name": "M. Guéhi",
+          "position": "DF",
+          "slug": "marc-guehi"
+        },
+        {
+          "number": 24,
+          "name": "J. Gvardiol",
+          "position": "DF",
+          "slug": "josko-gvardiol"
+        },
+        {
+          "number": 5,
+          "name": "E. Anderson",
+          "position": "MF",
+          "slug": "elliot-anderson"
+        },
+        {
+          "number": 17,
+          "name": "E. Fernández",
+          "position": "MF",
+          "slug": "enzo-fernandez"
+        },
+        {
+          "number": 7,
+          "name": "I. Ndiaye",
+          "position": "MF",
+          "slug": "iliman-ndiaye"
+        },
+        {
+          "number": 10,
+          "name": "R. Cherki",
+          "position": "MF",
+          "slug": "rayan-cherki"
+        },
+        {
+          "number": 11,
+          "name": "J. Doku",
+          "position": "MF",
+          "slug": "jeremy-doku"
+        },
+        {
+          "number": 9,
+          "name": "E. Haaland",
+          "position": "FW",
+          "slug": "erling-haaland"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "P. Foden",
+          "position": "MF"
+        },
+        {
+          "number": 56,
+          "name": "R. McAidoo",
+          "position": "FW",
+          "slug": "r-mcaidoo"
+        },
+        {
+          "number": 28,
+          "name": "G. Rulli",
+          "position": "GK",
+          "slug": "geronimo-rulli"
+        },
+        {
+          "number": 21,
+          "name": "R. Aït-Nouri",
+          "position": "DF",
+          "slug": "rayan-ait-nouri"
+        },
+        {
+          "number": 22,
+          "name": "Vitor Nunes",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "N. O&apos;Reilly",
+          "position": "DF",
+          "slug": "nico-oreilly"
+        },
+        {
+          "number": 82,
+          "name": "R. Lewis",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Kovačić",
+          "position": "MF",
+          "slug": "mateo-kovacic"
+        },
+        {
+          "number": 32,
+          "name": "A. Bouaddi",
+          "position": "MF",
+          "slug": "ayyoub-bouaddi"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.6,
+      "away": 1.53,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 314,
+      "away": 527,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 21,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "N. Jackson",
+      "slug": "nicolas-jackson",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.9,
+      "minutes": 82,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "E. Haaland",
+      "slug": "erling-haaland",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J.  McGinn",
+      "slug": "john-mcginn",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 66,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Suzuki",
+      "slug": "zion-suzuki",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Khusanov",
+      "slug": "abdukodir-khusanov",
+      "number": 45,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Lindelöf",
+      "slug": "victor-lindelof",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Doku",
+      "slug": "jeremy-doku",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cash",
+      "slug": "m-cash",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Fernández",
+      "slug": "enzo-fernandez",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Maatsen",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Buendía",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "P. Foden",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kamara",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Alysson Edward",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "I. Ndiaye",
+      "slug": "iliman-ndiaye",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 69,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "E. Anderson",
+      "slug": "elliot-anderson",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "João Gomes",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "R. McAidoo",
+      "slug": "r-mcaidoo",
+      "number": 56,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "Pau Torres",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Manzambi",
+      "slug": "johan-manzambi",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gvardiol",
+      "slug": "josko-gvardiol",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Brian Madjo",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "L. Goretzka",
+      "slug": "leon-goretzka",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Rúben Dias",
+      "slug": "ruben-dias",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Mbaye",
+      "slug": "i-mbaye",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 31,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Guéhi",
+      "slug": "marc-guehi",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "R. Barkley",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "R. Lewis",
+      "number": 82,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "R. Cherki",
+      "slug": "rayan-cherki",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "G. Donnarumma",
+      "slug": "g-donnarumma",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "George Hemmings",
+      "slug": "george-hemmings",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bogarde",
+      "slug": "l-bogarde",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Mings",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bizot",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bouaddi",
+      "slug": "ayyoub-bouaddi",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kovačić",
+      "slug": "mateo-kovacic",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. O&apos;Reilly",
+      "slug": "nico-oreilly",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Vitor Nunes",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Aït-Nouri",
+      "slug": "rayan-ait-nouri",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Rulli",
+      "slug": "geronimo-rulli",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

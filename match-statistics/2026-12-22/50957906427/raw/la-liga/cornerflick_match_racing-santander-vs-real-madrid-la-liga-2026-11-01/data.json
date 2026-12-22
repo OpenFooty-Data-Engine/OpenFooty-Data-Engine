@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "id": "cornerflick:match:racing-santander-vs-real-madrid-la-liga-2026-11-01",
+    "url": "https://cornerflick.com/football/la-liga/matches/racing-santander-vs-real-madrid-la-liga-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T01:36:26+00:00",
+    "last_updated_at": "2026-11-04T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:racing-santander-vs-real-madrid-la-liga-2026-11-01",
+    "slug": "racing-santander-vs-real-madrid-la-liga-2026-11-01",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-01T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 3
+    },
+    "venue": {
+      "name": "El Sardinero",
+      "city": "Santander"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "José Luis Munuera Montero"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Racing Santander",
+      "slug": "racing-santander",
+      "code": "RAC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/racing-santander"
+    },
+    "away": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-penalty-kylian-mbappe",
+      "anchor": "e-11-0-penalty-kylian-mbappe",
+      "minute": 11,
+      "clock": "11'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "credited_side": "away"
+    },
+    {
+      "id": "21-0-goal-jude-bellingham",
+      "anchor": "e-21-0-goal-jude-bellingham",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Jude Bellingham",
+      "assist": "Arda Güler",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-goal-yan-diomande",
+      "anchor": "e-36-0-goal-yan-diomande",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Yan Diomande",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-penalty-kylian-mbappe",
+      "anchor": "e-11-0-penalty-kylian-mbappe",
+      "minute": 11,
+      "clock": "11'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "credited_side": "away"
+    },
+    {
+      "id": "21-0-goal-jude-bellingham",
+      "anchor": "e-21-0-goal-jude-bellingham",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Jude Bellingham",
+      "assist": "Arda Güler",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-substitution-alvaro-mantilla",
+      "anchor": "e-29-0-substitution-alvaro-mantilla",
+      "minute": 29,
+      "clock": "29'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Alvaro Mantilla",
+      "detail": "On: Pedro Felipe"
+    },
+    {
+      "id": "34-0-yellow_card-jeanuel-belocian",
+      "anchor": "e-34-0-yellow-card-jeanuel-belocian",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Jeanuël Belocian"
+    },
+    {
+      "id": "36-0-goal-yan-diomande",
+      "anchor": "e-36-0-goal-yan-diomande",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Yan Diomande",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-1-yellow_card-iker-luque",
+      "anchor": "e-45-1-yellow-card-iker-luque",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Iker Luque"
+    },
+    {
+      "id": "60-0-substitution-pablo-ramon-parra",
+      "anchor": "e-60-0-substitution-pablo-ramon-parra",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Pablo Ramon Parra",
+      "detail": "On: Íñigo Sáinz-Maza"
+    },
+    {
+      "id": "61-0-substitution-yassir-zabiri",
+      "anchor": "e-61-0-substitution-yassir-zabiri",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "detail": "On: Pablo García"
+    },
+    {
+      "id": "67-0-substitution-arda-guler",
+      "anchor": "e-67-0-substitution-arda-guler",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Arda Güler",
+      "detail": "On: Brahim Díaz"
+    },
+    {
+      "id": "72-0-var-ivan-martin",
+      "anchor": "e-72-0-var-ivan-martin",
+      "minute": 72,
+      "clock": "72'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Iván Martín",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "77-0-substitution-bernardo-silva",
+      "anchor": "e-77-0-substitution-bernardo-silva",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Bernardo Silva",
+      "detail": "On: Eduardo Camavinga"
+    },
+    {
+      "id": "82-0-substitution-inigo-vicente",
+      "anchor": "e-82-0-substitution-inigo-vicente",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Iñigo Vicente",
+      "detail": "On: Giorgi Guliashvili"
+    },
+    {
+      "id": "82-0-substitution-ivan-martin",
+      "anchor": "e-82-0-substitution-ivan-martin",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Iván Martín",
+      "detail": "On: André Almeida"
+    },
+    {
+      "id": "85-0-substitution-yan-diomande",
+      "anchor": "e-85-0-substitution-yan-diomande",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Yan Diomande",
+      "detail": "On: Endrick Felipe Moreira de Sousa"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Racing Santander",
+      "team_slug": "racing-santander",
+      "formation": "4-2-3-1",
+      "coach": "José Alberto López",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Julen Agirrezabala",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Álvaro Mantilla",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Pablo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Belocian",
+          "position": "DF",
+          "slug": "j-belocian"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Iván Martín",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Prati",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Iker Luque",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Sergio Canales",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Iñigo Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "M. Zabiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "André Almeida",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Juan Carlos Arana",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Pablo García",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Facundo González",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "M. Gueye",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "G. Guliashvili",
+          "position": "FW",
+          "slug": "g-guliashvili"
+        },
+        {
+          "number": 4,
+          "name": "Manu Hernando",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Felipe",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Íñigo Sainz-Maza",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Asier Villalibre",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "S. Eriksson",
+          "position": "GK",
+          "slug": "s-eriksson"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-2-3-1",
+      "coach": "José Mourinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Courtois",
+          "position": "GK",
+          "slug": "thibaut-courtois"
+        },
+        {
+          "number": 12,
+          "name": "T. Alexander-Arnold",
+          "position": "DF",
+          "slug": "trent-alexander-arnold"
+        },
+        {
+          "number": 4,
+          "name": "D. Huijsen",
+          "position": "DF",
+          "slug": "dean-huijsen"
+        },
+        {
+          "number": 16,
+          "name": "I. Konaté",
+          "position": "DF",
+          "slug": "ibrahima-konate"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF",
+          "slug": "marc-cucurella"
+        },
+        {
+          "number": 14,
+          "name": "A. Tchouaméni",
+          "position": "MF",
+          "slug": "aurelien-tchouameni"
+        },
+        {
+          "number": 20,
+          "name": "Bernardo Silva",
+          "position": "MF",
+          "slug": "bernardo-silva"
+        },
+        {
+          "number": 15,
+          "name": "A. Güler",
+          "position": "MF",
+          "slug": "a-guler"
+        },
+        {
+          "number": 5,
+          "name": "J. Bellingham",
+          "position": "MF",
+          "slug": "jude-bellingham"
+        },
+        {
+          "number": 25,
+          "name": "Y. Diomande",
+          "position": "MF",
+          "slug": "y-diomande"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW",
+          "slug": "kylian-mbappe"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "Álvaro Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "MF",
+          "slug": "brahim-diaz"
+        },
+        {
+          "number": 24,
+          "name": "D. Dumfries",
+          "position": "DF",
+          "slug": "denzel-dumfries"
+        },
+        {
+          "number": 3,
+          "name": "Éder Militão",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Endrick",
+          "position": "FW",
+          "slug": "endrick"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "A. Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Sergio Mestre",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Thiago Pitarch",
+          "position": "MF",
+          "slug": "thiago-pitarch"
+        },
+        {
+          "number": 22,
+          "name": "A. Rüdiger",
+          "position": "DF",
+          "slug": "antonio-rudiger"
+        },
+        {
+          "number": 6,
+          "name": "E. Camavinga",
+          "position": "MF",
+          "slug": "eduardo-camavinga"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.96,
+      "away": 3.46,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 457,
+      "away": 528,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Y. Diomande",
+      "slug": "y-diomande",
+      "number": 25,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bellingham",
+      "slug": "jude-bellingham",
+      "number": 5,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Huijsen",
+      "slug": "dean-huijsen",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Kylian Mbappé",
+      "slug": "kylian-mbappe",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Güler",
+      "slug": "a-guler",
+      "number": 15,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 67,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Marc Cucurella",
+      "slug": "marc-cucurella",
+      "number": 17,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Konaté",
+      "slug": "ibrahima-konate",
+      "number": 16,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Alexander-Arnold",
+      "slug": "trent-alexander-arnold",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Tchouaméni",
+      "slug": "aurelien-tchouameni",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Camavinga",
+      "slug": "eduardo-camavinga",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "T. Courtois",
+      "slug": "thibaut-courtois",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Julen Agirrezabala",
+      "number": 13,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Brahim Díaz",
+      "slug": "brahim-diaz",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 23
+    },
+    {
+      "team_side": "away",
+      "name": "Bernardo Silva",
+      "slug": "bernardo-silva",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "Sergio Canales",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Endrick",
+      "slug": "endrick",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo García",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "Iván Martín",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Aarón Martín",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Guliashvili",
+      "slug": "g-guliashvili",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "Iñigo Vicente",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Íñigo Sainz-Maza",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "M. Zabiri",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "M. Prati",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Felipe",
+      "number": 22,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Ramón",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "J. Belocian",
+      "slug": "j-belocian",
+      "number": 24,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Mantilla",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "André Almeida",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "Iker Luque",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Asier Villalibre",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Manu Hernando",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gueye",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Facundo González",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Juan Carlos Arana",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Eriksson",
+      "slug": "s-eriksson",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro Fernández",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Dumfries",
+      "slug": "denzel-dumfries",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Éder Militão",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Carlos Espí",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Lunin",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Sergio Mestre",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Thiago Pitarch",
+      "slug": "thiago-pitarch",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Rüdiger",
+      "slug": "antonio-rudiger",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

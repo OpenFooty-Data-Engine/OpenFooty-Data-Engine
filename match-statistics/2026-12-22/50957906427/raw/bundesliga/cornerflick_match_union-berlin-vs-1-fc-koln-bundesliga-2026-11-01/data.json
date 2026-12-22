@@ -1,0 +1,908 @@
+{
+  "meta": {
+    "id": "cornerflick:match:union-berlin-vs-1-fc-koln-bundesliga-2026-11-01",
+    "url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-1-fc-koln-bundesliga-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:22:23+00:00",
+    "last_updated_at": "2026-11-04T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:union-berlin-vs-1-fc-koln-bundesliga-2026-11-01",
+    "slug": "union-berlin-vs-1-fc-koln-bundesliga-2026-11-01",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-11-01T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "An der Alten Försterei",
+      "city": "Berlin"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Richard Hempel"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    },
+    "away": {
+      "name": "1. FC Köln",
+      "slug": "1-fc-koln",
+      "code": "1FC",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/1-fc-koln"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-janik-haberer",
+      "anchor": "e-10-0-goal-janik-haberer",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "assist": "Tim Skarke",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-malek-el-mala",
+      "anchor": "e-79-0-goal-malek-el-mala",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Malek El Mala",
+      "assist": "Alessio Castro-Montes",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-goal-janik-haberer",
+      "anchor": "e-10-0-goal-janik-haberer",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "assist": "Tim Skarke",
+      "credited_side": "home"
+    },
+    {
+      "id": "37-0-yellow_card-zeno-van-den-bosch",
+      "anchor": "e-37-0-yellow-card-zeno-van-den-bosch",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Zeno Van Den Bosch"
+    },
+    {
+      "id": "45-1-yellow_card-jahmai-simpson-pusey",
+      "anchor": "e-45-1-yellow-card-jahmai-simpson-pusey",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Jahmai Simpson-Pusey"
+    },
+    {
+      "id": "53-0-yellow_card-paul-okon-engstler",
+      "anchor": "e-53-0-yellow-card-paul-okon-engstler",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Paul Okon-Engstler"
+    },
+    {
+      "id": "54-0-yellow_card-kastriot-imeri",
+      "anchor": "e-54-0-yellow-card-kastriot-imeri",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Kastriot Imeri"
+    },
+    {
+      "id": "61-0-substitution-kastriot-imeri",
+      "anchor": "e-61-0-substitution-kastriot-imeri",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Kastriot Imeri",
+      "detail": "On: Aljoscha Kemlein"
+    },
+    {
+      "id": "61-0-substitution-tim-skarke",
+      "anchor": "e-61-0-substitution-tim-skarke",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke",
+      "detail": "On: Oliver Burke"
+    },
+    {
+      "id": "61-0-substitution-sebastian-soraas-sebulonsen",
+      "anchor": "e-61-0-substitution-sebastian-soraas-sebulonsen",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Sebastian Soraas Sebulonsen",
+      "detail": "On: Alessio Castro-Montes"
+    },
+    {
+      "id": "61-0-substitution-isak-bergmann-johannesson",
+      "anchor": "e-61-0-substitution-isak-bergmann-johannesson",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Ísak Bergmann Jóhannesson",
+      "detail": "On: Mikey Moore"
+    },
+    {
+      "id": "69-0-yellow_card-linton-maina",
+      "anchor": "e-69-0-yellow-card-linton-maina",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Linton Maina"
+    },
+    {
+      "id": "72-0-substitution-linton-maina",
+      "anchor": "e-72-0-substitution-linton-maina",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Linton Maina",
+      "detail": "On: Malek El Mala"
+    },
+    {
+      "id": "74-0-substitution-livan-burcu",
+      "anchor": "e-74-0-substitution-livan-burcu",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Livan Burcu",
+      "detail": "On: Woo-Yeong Jeong"
+    },
+    {
+      "id": "74-0-substitution-janik-haberer",
+      "anchor": "e-74-0-substitution-janik-haberer",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "detail": "On: Christopher Trimmel"
+    },
+    {
+      "id": "76-0-yellow_card-aljoscha-kemlein",
+      "anchor": "e-76-0-yellow-card-aljoscha-kemlein",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Aljoscha Kemlein"
+    },
+    {
+      "id": "77-0-yellow_card-derrick-kohn",
+      "anchor": "e-77-0-yellow-card-derrick-kohn",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Derrick Köhn"
+    },
+    {
+      "id": "79-0-goal-malek-el-mala",
+      "anchor": "e-79-0-goal-malek-el-mala",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Malek El Mala",
+      "assist": "Alessio Castro-Montes",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-substitution-michel-aebischer",
+      "anchor": "e-84-0-substitution-michel-aebischer",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer",
+      "detail": "On: Emmanuel Latte Lath"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "4-2-3-1",
+      "coach": "M. Lustrinelli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK",
+          "slug": "f-ronnow"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Friedrich",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF",
+          "slug": "a-schafer"
+        },
+        {
+          "number": 8,
+          "name": "R. Khedira",
+          "position": "MF",
+          "slug": "rani-khedira"
+        },
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "MF",
+          "slug": "livan-burcu"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF",
+          "slug": "michel-aebischer"
+        },
+        {
+          "number": 30,
+          "name": "K. Imeri",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "O. Burke",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "M. Gray",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "1. FC Köln",
+      "team_slug": "1-fc-koln",
+      "formation": "4-4-2",
+      "coach": "René Wagner",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Schwäbe",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "S. Sebulonsen",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "J. Schmied",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Jahmai Simpson-Pusey",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "B. Sosa",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Maina",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Paul Michael Junior Okon-Engstler",
+          "position": "MF",
+          "slug": "paul-okon-engstler"
+        },
+        {
+          "number": 5,
+          "name": "T. Krauß",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Í. Bergmann Jóhannesson",
+          "position": "MF",
+          "slug": "i-bergmann-johannesson"
+        },
+        {
+          "number": 30,
+          "name": "M. Bülter",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "S. El Mala",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "R. Zieler",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "A. Castro-Montes",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Reigan Heskey",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "L. Lochoshvili",
+          "position": "DF",
+          "slug": "l-lochoshvili"
+        },
+        {
+          "number": 14,
+          "name": "G. Mensah",
+          "position": "DF",
+          "slug": "gideon-mensah"
+        },
+        {
+          "number": 47,
+          "name": "M. Moore",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "J. Thielmann",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "L. Waldschmidt",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "M. El Mala",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 5,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.91,
+      "away": 1.05,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 382,
+      "away": 637,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. El Mala",
+      "number": 19,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 18,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Haberer",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 74,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Castro-Montes",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 29,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Khedira",
+      "slug": "rani-khedira",
+      "number": 8,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Sosa",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Krauß",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Schmied",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Friedrich",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kemlein",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bülter",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Skarke",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 61,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Moore",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "C. Trimmel",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Jahmai Simpson-Pusey",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Schwäbe",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Livan Burcu",
+      "slug": "livan-burcu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "E. Latte Lath",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "L. Maina",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "O. Burke",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "M. Aebischer",
+      "slug": "michel-aebischer",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "S. Sebulonsen",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Paul Michael Junior Okon-Engstler",
+      "slug": "paul-okon-engstler",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rønnow",
+      "slug": "f-ronnow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Köhn",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Schäfer",
+      "slug": "a-schafer",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. El Mala",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Van Den Bosch",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jeong Woo-Yeong",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Í. Bergmann Jóhannesson",
+      "slug": "i-bergmann-johannesson",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "K. Imeri",
+      "number": 30,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "T. Rothe",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Raab",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Querfeld",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gray",
+      "number": 32,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Zieler",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Reigan Heskey",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lochoshvili",
+      "slug": "l-lochoshvili",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Mensah",
+      "slug": "gideon-mensah",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Thielmann",
+      "number": 29,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Waldschmidt",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

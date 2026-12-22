@@ -1,0 +1,941 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rb-leipzig-vs-sv-elversberg-bundesliga-2026-10-24",
+    "url": "https://cornerflick.com/football/bundesliga/matches/rb-leipzig-vs-sv-elversberg-bundesliga-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:51:28+00:00",
+    "last_updated_at": "2026-10-27T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rb-leipzig-vs-sv-elversberg-bundesliga-2026-10-24",
+    "slug": "rb-leipzig-vs-sv-elversberg-bundesliga-2026-10-24",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-24T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Leipzig Red Bull Arena",
+      "city": "Leipzig"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bastian Dankert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    },
+    "away": {
+      "name": "SV Elversberg",
+      "slug": "sv-elversberg",
+      "code": "SVE",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sv-elversberg"
+    }
+  },
+  "goals": [
+    {
+      "id": "48-0-goal-tidiam-gomis",
+      "anchor": "e-48-0-goal-tidiam-gomis",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-66-0-goal-romulo-jose-cardoso-da-cruz",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-goal-christoph-baumgartner",
+      "anchor": "e-84-0-goal-christoph-baumgartner",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Christoph Baumgartner",
+      "assist": "Brajan Gruda",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-90-4-goal-romulo-jose-cardoso-da-cruz",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "assist": "Abdoul Kone",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-0-substitution-andrija-maksimovic",
+      "anchor": "e-45-0-substitution-andrija-maksimovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Andrija Maksimović",
+      "detail": "On: Rômulo José Cardoso da Cruz"
+    },
+    {
+      "id": "48-0-goal-tidiam-gomis",
+      "anchor": "e-48-0-goal-tidiam-gomis",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-maurice-krattenmacher",
+      "anchor": "e-59-0-substitution-maurice-krattenmacher",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Maurice Krattenmacher",
+      "detail": "On: Raif Adam"
+    },
+    {
+      "id": "59-0-substitution-jan-gyamerah",
+      "anchor": "e-59-0-substitution-jan-gyamerah",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Jan Gyamerah",
+      "detail": "On: Luca Sirch"
+    },
+    {
+      "id": "59-0-yellow_card-rocco-reitz",
+      "anchor": "e-59-0-yellow-card-rocco-reitz",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rocco Reitz"
+    },
+    {
+      "id": "62-0-substitution-rocco-reitz",
+      "anchor": "e-62-0-substitution-rocco-reitz",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rocco Reitz",
+      "detail": "On: Brajan Gruda"
+    },
+    {
+      "id": "66-0-goal-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-66-0-goal-romulo-jose-cardoso-da-cruz",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-david-mokwa",
+      "anchor": "e-71-0-substitution-david-mokwa",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "David Mokwa",
+      "detail": "On: Noel Futkeu"
+    },
+    {
+      "id": "71-0-substitution-frederik-schmahl",
+      "anchor": "e-71-0-substitution-frederik-schmahl",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Frederik Schmahl",
+      "detail": "On: Francis Onyeka"
+    },
+    {
+      "id": "72-0-substitution-antonio-nusa",
+      "anchor": "e-72-0-substitution-antonio-nusa",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Antonio Nusa",
+      "detail": "On: Nicolas Seiwald"
+    },
+    {
+      "id": "72-0-substitution-ezechiel-banzuzi",
+      "anchor": "e-72-0-substitution-ezechiel-banzuzi",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Ezechiel Banzuzi",
+      "detail": "On: Christoph Baumgartner"
+    },
+    {
+      "id": "74-0-yellow_card-lasse-gunther",
+      "anchor": "e-74-0-yellow-card-lasse-gunther",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Lasse Günther"
+    },
+    {
+      "id": "82-0-substitution-lasse-gunther",
+      "anchor": "e-82-0-substitution-lasse-gunther",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Lasse Günther",
+      "detail": "On: Cole Campbell"
+    },
+    {
+      "id": "84-0-goal-christoph-baumgartner",
+      "anchor": "e-84-0-goal-christoph-baumgartner",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Christoph Baumgartner",
+      "assist": "Brajan Gruda",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-substitution-tidiam-gomis",
+      "anchor": "e-87-0-substitution-tidiam-gomis",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "detail": "On: Abdoul Kone"
+    },
+    {
+      "id": "90-4-goal-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-90-4-goal-romulo-jose-cardoso-da-cruz",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "assist": "Abdoul Kone",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-5-1",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK",
+          "slug": "orjan-nyland"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF",
+          "slug": "w-orban"
+        },
+        {
+          "number": 3,
+          "name": "M. Estève",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF",
+          "slug": "a-maksimovia"
+        },
+        {
+          "number": 20,
+          "name": "R. Reitz",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF",
+          "slug": "neil-el-aynaoui"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF",
+          "slug": "e-banzuzi"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "MF",
+          "slug": "antonio-nusa"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "C. Baumgartner",
+          "position": "MF",
+          "slug": "c-baumgartner"
+        },
+        {
+          "number": 10,
+          "name": "B. Gruda",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Koné",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Lukeba",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF",
+          "slug": "david-raum"
+        },
+        {
+          "number": 40,
+          "name": "Rômulo",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "N. Seiwald",
+          "position": "MF",
+          "slug": "nicolas-seiwald"
+        },
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK",
+          "slug": "maarten-vandevoordt"
+        }
+      ]
+    },
+    "away": {
+      "team": "SV Elversberg",
+      "team_slug": "sv-elversberg",
+      "formation": "4-2-3-1",
+      "coach": "V. Wagner",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "N. Kristof",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "J. Gyamerah",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "L. Pinckert",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Rohr",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "L. Günther",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "F. Keidel",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Ł. Poręba",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "L. Petkov",
+          "position": "MF",
+          "slug": "l-petkov"
+        },
+        {
+          "number": 17,
+          "name": "F. Schmahl",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Krattenmacher",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "D. Mokwa",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "R. Adam",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "T. Boss",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "William Cole Campbell",
+          "position": "FW",
+          "slug": "william-cole-campbell"
+        },
+        {
+          "number": 6,
+          "name": "A. Condé",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "N. Futkeu",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "F. Le Joncour",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "N. Mickelson",
+          "position": "DF",
+          "slug": "n-mickelson"
+        },
+        {
+          "number": 40,
+          "name": "Francis-Ikechukwu Onyeka",
+          "position": "MF",
+          "slug": "francis-ikechukwu-onyeka"
+        },
+        {
+          "number": 26,
+          "name": "L. Sirch",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.28,
+      "away": 0.68,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 485,
+      "away": 392,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Nusa",
+      "slug": "antonio-nusa",
+      "number": 7,
+      "position": "MF",
+      "rating": 8.4,
+      "minutes": 72,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Rômulo",
+      "number": 40,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 44,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gomis",
+      "number": 27,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 87,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Gruda",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 28,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "W. Orbán",
+      "slug": "w-orban",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Estève",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Baumgartner",
+      "slug": "c-baumgartner",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 18,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Henrichs",
+      "number": 39,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Max Finkgräfe",
+      "number": 35,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Koné",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 3,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. MaksimoviÄ",
+      "slug": "a-maksimovia",
+      "number": 30,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "N. El Aynaoui",
+      "slug": "neil-el-aynaoui",
+      "number": 21,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Seiwald",
+      "slug": "nicolas-seiwald",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "Ø. Nyland",
+      "slug": "orjan-nyland",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Keidel",
+      "number": 43,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Banzuzi",
+      "slug": "e-banzuzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "R. Reitz",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "R. Adam",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "Ł. Poręba",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "William Cole Campbell",
+      "slug": "william-cole-campbell",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "N. Futkeu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "L. Petkov",
+      "slug": "l-petkov",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Rohr",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Sirch",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mokwa",
+      "number": 42,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Francis-Ikechukwu Onyeka",
+      "slug": "francis-ikechukwu-onyeka",
+      "number": 40,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "L. Pinckert",
+      "number": 19,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Schmahl",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gyamerah",
+      "number": 30,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "M. Krattenmacher",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kristof",
+      "number": 20,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Günther",
+      "number": 21,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "M. Vandevoordt",
+      "slug": "maarten-vandevoordt",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Raum",
+      "slug": "david-raum",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Lukeba",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Baku",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Boss",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Condé",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Le Joncour",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mickelson",
+      "slug": "n-mickelson",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

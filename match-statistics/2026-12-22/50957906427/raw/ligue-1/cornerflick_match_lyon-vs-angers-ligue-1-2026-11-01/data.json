@@ -1,0 +1,869 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lyon-vs-angers-ligue-1-2026-11-01",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-angers-ligue-1-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:53:36+00:00",
+    "last_updated_at": "2026-11-04T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lyon-vs-angers-ligue-1-2026-11-01",
+    "slug": "lyon-vs-angers-ligue-1-2026-11-01",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-11-01T16:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Groupama Stadium",
+      "city": "Lyon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Marc Bollengier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lyon",
+      "slug": "lyon",
+      "code": "LYO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lyon"
+    },
+    "away": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/angers"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-goal-ernest-nuamah",
+      "anchor": "e-38-0-goal-ernest-nuamah",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "assist": "Corentin Tolisso",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-corentin-tolisso",
+      "anchor": "e-86-0-goal-corentin-tolisso",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Corentin Tolisso",
+      "assist": "Keito Nakamura",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-var-zachary-athekame",
+      "anchor": "e-15-0-var-zachary-athekame",
+      "minute": 15,
+      "clock": "15'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Zachary Athekame",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "38-0-goal-ernest-nuamah",
+      "anchor": "e-38-0-goal-ernest-nuamah",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "assist": "Corentin Tolisso",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-julien-duranville",
+      "anchor": "e-63-0-substitution-julien-duranville",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Julien Duranville",
+      "detail": "On: Kail Boudache"
+    },
+    {
+      "id": "69-0-substitution-haris-belkebla",
+      "anchor": "e-69-0-substitution-haris-belkebla",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "Haris Belkebla",
+      "detail": "On: Harouna Djibirin"
+    },
+    {
+      "id": "69-0-substitution-prosper-peter",
+      "anchor": "e-69-0-substitution-prosper-peter",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "Prosper Peter",
+      "detail": "On: Usman Simbakoli"
+    },
+    {
+      "id": "75-0-substitution-ernest-nuamah",
+      "anchor": "e-75-0-substitution-ernest-nuamah",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "detail": "On: Khalis Merah"
+    },
+    {
+      "id": "75-0-substitution-mads-bidstrup",
+      "anchor": "e-75-0-substitution-mads-bidstrup",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Mads Bidstrup",
+      "detail": "On: Noah Teye Nartey"
+    },
+    {
+      "id": "84-0-substitution-lillian-rao-lisoa",
+      "anchor": "e-84-0-substitution-lillian-rao-lisoa",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "Lillian Rao-Lisoa",
+      "detail": "On: Jim Allevinah"
+    },
+    {
+      "id": "84-0-substitution-amine-sbai",
+      "anchor": "e-84-0-substitution-amine-sbai",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "Amine Sbaï",
+      "detail": "On: Anthony Bermont"
+    },
+    {
+      "id": "84-0-substitution-branco-van-den-boomen",
+      "anchor": "e-84-0-substitution-branco-van-den-boomen",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "Branco Van den Boomen",
+      "detail": "On: Louis Mouton"
+    },
+    {
+      "id": "86-0-goal-corentin-tolisso",
+      "anchor": "e-86-0-goal-corentin-tolisso",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Corentin Tolisso",
+      "assist": "Keito Nakamura",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-substitution-corentin-tolisso",
+      "anchor": "e-88-0-substitution-corentin-tolisso",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Corentin Tolisso",
+      "detail": "On: Nicolás Tagliafico"
+    },
+    {
+      "id": "88-0-yellow_card-jordan-lefort",
+      "anchor": "e-88-0-yellow-card-jordan-lefort",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "Jordan Lefort"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lyon",
+      "team_slug": "lyon",
+      "formation": "4-3-3",
+      "coach": "Paulo Fonseca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Greif",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Z. Athekame",
+          "position": "DF",
+          "slug": "zachary-athekame"
+        },
+        {
+          "number": 20,
+          "name": "F. Bacher",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "M. Niakhaté",
+          "position": "DF",
+          "slug": "moussa-niakhate"
+        },
+        {
+          "number": 16,
+          "name": "Abner",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "T. Tessmann",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "M. Bidstrup",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Tolisso",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "E. Nuamah",
+          "position": "FW",
+          "slug": "ernest-nuamah"
+        },
+        {
+          "number": 11,
+          "name": "Keito Nakamura",
+          "position": "FW",
+          "slug": "keito-nakamura"
+        },
+        {
+          "number": 24,
+          "name": "J. Duranville",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "K. Boudache",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "R. Descamps",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "Alejandro Gomes Rodriguez",
+          "position": "FW",
+          "slug": "alejandro-gomes-rodriguez"
+        },
+        {
+          "number": 21,
+          "name": "R. Kluivert",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Clinton Mata",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "K. Merah",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "N. Nartey",
+          "position": "MF",
+          "slug": "n-nartey"
+        },
+        {
+          "number": 3,
+          "name": "N. Tagliafico",
+          "position": "DF",
+          "slug": "nicolas-tagliafico"
+        },
+        {
+          "number": 33,
+          "name": "Cluver Sambi Mbungu",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "5-3-2",
+      "coach": "S. Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Rao-Lisoa",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "DF",
+          "slug": "carlens-arcus"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF",
+          "slug": "j-lefort"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "MF",
+          "slug": "a-sbai"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        },
+        {
+          "number": 93,
+          "name": "H. Belkebla",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "M. Gernigon",
+          "position": "DF",
+          "slug": "m-gernigon"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Mouton",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "U. Simbakoli",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "M. Zinga",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "A. Bermont",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Allevinah",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.98,
+      "away": 0.42,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 660,
+      "away": 354,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "C. Tolisso",
+      "number": 8,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 88,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. Nuamah",
+      "slug": "ernest-nuamah",
+      "number": 7,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 75,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Keito Nakamura",
+      "slug": "keito-nakamura",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Athekame",
+      "slug": "zachary-athekame",
+      "number": 13,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bacher",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Tagliafico",
+      "slug": "nicolas-tagliafico",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "M. Niakhaté",
+      "slug": "moussa-niakhate",
+      "number": 19,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Tessmann",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Greif",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Nartey",
+      "slug": "n-nartey",
+      "number": 99,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "K. Merah",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bidstrup",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "H. Belkebla",
+      "number": 93,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "Abner",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Anthony Lopes",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Lefort",
+      "slug": "j-lefort",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Duranville",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "K. Boudache",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "C. Arcus",
+      "slug": "carlens-arcus",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Peter",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Djibirin Harouna",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "L. Rao-Lisoa",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "J. Allevinah",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "O. Camara",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Kalulu",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Belkhdim",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bermont",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "B. van den Boomen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "L. Mouton",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "U. Simbakoli",
+      "number": 7,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "A. Sbaï",
+      "slug": "a-sbai",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "R. Descamps",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alejandro Gomes Rodriguez",
+      "slug": "alejandro-gomes-rodriguez",
+      "number": 32,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kluivert",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Clinton Mata",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Cluver Sambi Mbungu",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Biumla",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gernigon",
+      "slug": "m-gernigon",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Marius Louër",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Zinga",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

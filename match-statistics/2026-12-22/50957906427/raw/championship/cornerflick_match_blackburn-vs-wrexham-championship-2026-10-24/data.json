@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "id": "cornerflick:match:blackburn-vs-wrexham-championship-2026-10-24",
+    "url": "https://cornerflick.com/football/championship/matches/blackburn-vs-wrexham-championship-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:55:39+00:00",
+    "last_updated_at": "2026-10-27T23:01:34+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:blackburn-vs-wrexham-championship-2026-10-24",
+    "slug": "blackburn-vs-wrexham-championship-2026-10-24",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-10-24T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Ewood Park",
+      "city": "Blackburn"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matthew Corlett"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    },
+    "away": {
+      "name": "Wrexham",
+      "slug": "wrexham",
+      "code": "WRE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/wrexham"
+    }
+  },
+  "goals": [
+    {
+      "id": "44-0-goal-andri-gudjohnsen",
+      "anchor": "e-44-0-goal-andri-gudjohnsen",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-andri-gudjohnsen",
+      "anchor": "e-79-0-goal-andri-gudjohnsen",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "assist": "Todd Cantwell",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-yellow_card-harry-pickering",
+      "anchor": "e-16-0-yellow-card-harry-pickering",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Harry Pickering"
+    },
+    {
+      "id": "27-0-yellow_card-dominic-hyam",
+      "anchor": "e-27-0-yellow-card-dominic-hyam",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Dominic Hyam"
+    },
+    {
+      "id": "44-0-goal-andri-gudjohnsen",
+      "anchor": "e-44-0-goal-andri-gudjohnsen",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-yellow_card-matty-james",
+      "anchor": "e-45-0-yellow-card-matty-james",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Matty James"
+    },
+    {
+      "id": "64-0-substitution-matty-james",
+      "anchor": "e-64-0-substitution-matty-james",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Matty James",
+      "detail": "On: George Dobson"
+    },
+    {
+      "id": "64-0-substitution-benjamin-whiteman",
+      "anchor": "e-64-0-substitution-benjamin-whiteman",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Benjamin Whiteman",
+      "detail": "On: Ben Sheaf"
+    },
+    {
+      "id": "65-0-yellow_card-sam-morsy",
+      "anchor": "e-65-0-yellow-card-sam-morsy",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Sam Morsy"
+    },
+    {
+      "id": "72-0-substitution-j-fevrier",
+      "anchor": "e-72-0-substitution-j-fevrier",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "J. Fevrier",
+      "detail": "On: Augustus Kargbo"
+    },
+    {
+      "id": "78-0-substitution-dominic-hyam",
+      "anchor": "e-78-0-substitution-dominic-hyam",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Dominic Hyam",
+      "detail": "On: Oliver Rathbone"
+    },
+    {
+      "id": "78-0-substitution-issa-kabore",
+      "anchor": "e-78-0-substitution-issa-kabore",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Issa Kabore",
+      "detail": "On: Danny Imray"
+    },
+    {
+      "id": "78-0-substitution-jacques-ekomie",
+      "anchor": "e-78-0-substitution-jacques-ekomie",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Jacques Ekomié",
+      "detail": "On: Ryan·Longman"
+    },
+    {
+      "id": "79-0-goal-andri-gudjohnsen",
+      "anchor": "e-79-0-goal-andri-gudjohnsen",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "assist": "Todd Cantwell",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-substitution-andri-gudjohnsen",
+      "anchor": "e-89-0-substitution-andri-gudjohnsen",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "detail": "On: Dion De Neve"
+    },
+    {
+      "id": "89-0-substitution-moussabaradji",
+      "anchor": "e-89-0-substitution-moussabaradji",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Moussa·Baradji",
+      "detail": "On: Jake Garrett"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "4-2-3-1",
+      "coach": "Tony Mowbray",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Tóth",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "R. Alebiosu",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "H. Carter",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Sam Morsy",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF",
+          "slug": "tom-atcheson"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. De Neve",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Kargbo",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "S. Wharton",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "H. Pates",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "I. Dunn",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Wrexham",
+      "team_slug": "wrexham",
+      "formation": "3-4-2-1",
+      "coach": "P. Parkinson",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "A. Patterson",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "J. Worrall",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "D. Hyam",
+          "position": "DF",
+          "slug": "dominic-hyam"
+        },
+        {
+          "number": 2,
+          "name": "C. Doyle",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "I. Kaboré",
+          "position": "MF",
+          "slug": "i-kabore"
+        },
+        {
+          "number": 37,
+          "name": "M. James",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Whiteman",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "J. Ekomié",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "S. Smith",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "C. O&apos;Hare",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Moore",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "R. Longman",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. O&apos;Brien",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "O. Rathbone",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. Sheaf",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Z. Vyner",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "D. Ward",
+          "position": "GK",
+          "slug": "d-ward"
+        },
+        {
+          "number": 30,
+          "name": "Daniel Edward Peter Imray",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "G. Dobson",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "B. Cadamarteri",
+          "position": "FW",
+          "slug": "b-cadamarteri"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 23,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.44,
+      "away": 1.72,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 394,
+      "away": 370,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Guðjohnsen",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.9,
+      "minutes": 89,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "T. Cantwell",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. McLoughlin",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Pickering",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Sam Morsy",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Baradji",
+      "number": 24,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "H. Carter",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Garrett",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. De Neve",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Moore",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Doyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Afolayan",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Smith",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Tóth",
+      "number": 22,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fevrier",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "B. Sheaf",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "B. Whiteman",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ekomié",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kargbo",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "R. Alebiosu",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. James",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "J. Worrall",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Edward Peter Imray",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "R. Longman",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "I. Kaboré",
+      "slug": "i-kabore",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "G. Dobson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "O. Rathbone",
+      "number": 20,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "C. O&apos;Hare",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Hyam",
+      "slug": "dominic-hyam",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "A. Patterson",
+      "number": 22,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Wharton",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Pears",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Gady Beyuku",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Tom Atcheson",
+      "slug": "tom-atcheson",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Pates",
+      "number": 39,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Dunn",
+      "number": 48,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Cadamarteri",
+      "slug": "b-cadamarteri",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. O&apos;Brien",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Vyner",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ward",
+      "slug": "d-ward",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

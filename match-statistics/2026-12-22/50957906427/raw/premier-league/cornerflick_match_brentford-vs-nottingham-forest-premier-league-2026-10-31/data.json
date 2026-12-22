@@ -1,0 +1,901 @@
+{
+  "meta": {
+    "id": "cornerflick:match:brentford-vs-nottingham-forest-premier-league-2026-10-31",
+    "url": "https://cornerflick.com/football/premier-league/matches/brentford-vs-nottingham-forest-premier-league-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T01:36:27+00:00",
+    "last_updated_at": "2026-11-03T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:brentford-vs-nottingham-forest-premier-league-2026-10-31",
+    "slug": "brentford-vs-nottingham-forest-premier-league-2026-10-31",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-31T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Gtech Community Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Darren England"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Brentford",
+      "slug": "brentford",
+      "code": "BRE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/brentford"
+    },
+    "away": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    }
+  },
+  "goals": [
+    {
+      "id": "30-0-own_goal-nikola-milenkovic",
+      "anchor": "e-30-0-own-goal-nikola-milenkovic",
+      "minute": 30,
+      "clock": "30'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Nikola Milenković",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-igor-thiago",
+      "anchor": "e-76-0-goal-igor-thiago",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Igor Thiago",
+      "assist": "Jaidon Anthony",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-own_goal-nikola-milenkovic",
+      "anchor": "e-30-0-own-goal-nikola-milenkovic",
+      "minute": 30,
+      "clock": "30'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Nikola Milenković",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-yellow_card-nikola-milenkovic",
+      "anchor": "e-36-0-yellow-card-nikola-milenkovic",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Nikola Milenković"
+    },
+    {
+      "id": "45-0-substitution-ola-aina",
+      "anchor": "e-45-0-substitution-ola-aina",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ola Aina",
+      "detail": "On: Daniel Muñoz"
+    },
+    {
+      "id": "45-0-substitution-xaver-schlager",
+      "anchor": "e-45-0-substitution-xaver-schlager",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Xaver Schlager",
+      "detail": "On: Ryan Yates"
+    },
+    {
+      "id": "62-0-substitution-mathias-jensen",
+      "anchor": "e-62-0-substitution-mathias-jensen",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Mathias Jensen",
+      "detail": "On: Mikkel Damsgaard"
+    },
+    {
+      "id": "62-0-substitution-mamadou-sangare",
+      "anchor": "e-62-0-substitution-mamadou-sangare",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Mamadou Sangare",
+      "detail": "On: Aaron Hickey"
+    },
+    {
+      "id": "64-0-yellow_card-daniel-munoz",
+      "anchor": "e-64-0-yellow-card-daniel-munoz",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Daniel Muñoz"
+    },
+    {
+      "id": "65-0-substitution-liam-delap",
+      "anchor": "e-65-0-substitution-liam-delap",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "detail": "On: Chris Wood"
+    },
+    {
+      "id": "65-0-substitution-dan-ndoye",
+      "anchor": "e-65-0-substitution-dan-ndoye",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Arnaud Kalimuendo"
+    },
+    {
+      "id": "68-0-yellow_card-michael-kayode",
+      "anchor": "e-68-0-yellow-card-michael-kayode",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Michael Kayode"
+    },
+    {
+      "id": "72-0-substitution-dango-ouattara",
+      "anchor": "e-72-0-substitution-dango-ouattara",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Dango Ouattara",
+      "detail": "On: Jaidon Anthony"
+    },
+    {
+      "id": "76-0-goal-igor-thiago",
+      "anchor": "e-76-0-goal-igor-thiago",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Igor Thiago",
+      "assist": "Jaidon Anthony",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-yellow_card-james-mcatee",
+      "anchor": "e-83-0-yellow-card-james-mcatee",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "James Mcatee"
+    },
+    {
+      "id": "84-0-substitution-kevin-schade",
+      "anchor": "e-84-0-substitution-kevin-schade",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Kevin Schade",
+      "detail": "On: Callum Wilson"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Brentford",
+      "team_slug": "brentford",
+      "formation": "4-2-3-1",
+      "coach": "Keith Andrews",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "C. Kelleher",
+          "position": "GK",
+          "slug": "c-kelleher"
+        },
+        {
+          "number": 33,
+          "name": "M. Kayode",
+          "position": "DF",
+          "slug": "m-kayode"
+        },
+        {
+          "number": 4,
+          "name": "S. van den Berg",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "K. Ajer",
+          "position": "DF",
+          "slug": "kristoffer-ajer"
+        },
+        {
+          "number": 23,
+          "name": "K. Lewis-Potter",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Sangaré",
+          "position": "MF",
+          "slug": "m-sangare"
+        },
+        {
+          "number": 27,
+          "name": "V. Janelt",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Ouattara",
+          "position": "MF",
+          "slug": "d-ouattara"
+        },
+        {
+          "number": 8,
+          "name": "M. Jensen",
+          "position": "MF",
+          "slug": "m-jensen"
+        },
+        {
+          "number": 7,
+          "name": "K. Schade",
+          "position": "MF",
+          "slug": "k-schade"
+        },
+        {
+          "number": 9,
+          "name": "Thiago",
+          "position": "FW",
+          "slug": "igor-thiago"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "H. Valdimarsson",
+          "position": "GK",
+          "slug": "h-valdimarsson"
+        },
+        {
+          "number": 2,
+          "name": "A. Hickey",
+          "position": "DF",
+          "slug": "aaron-hickey"
+        },
+        {
+          "number": 22,
+          "name": "N. Collins",
+          "position": "DF",
+          "slug": "n-collins"
+        },
+        {
+          "number": 25,
+          "name": "E. Diouf",
+          "position": "DF",
+          "slug": "el-hadji-malick-diouf"
+        },
+        {
+          "number": 44,
+          "name": "Jannik Schuster",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "M. Damsgaard",
+          "position": "MF",
+          "slug": "m-damsgaard"
+        },
+        {
+          "number": 19,
+          "name": "J. Anthony",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "C. Wilson",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "Gustavo Gomes",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF",
+          "slug": "jair"
+        },
+        {
+          "number": 31,
+          "name": "N. Milenković",
+          "position": "DF",
+          "slug": "n-milenkovic"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF",
+          "slug": "morgan-gibbs-white"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "A. Kalimuendo",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW",
+          "slug": "chris-wood"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "DF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.48,
+      "away": 0.87,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 337,
+      "away": 471,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Thiago",
+      "slug": "igor-thiago",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. van den Berg",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hickey",
+      "slug": "aaron-hickey",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "K. Ajer",
+      "slug": "kristoffer-ajer",
+      "number": 20,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Anthony",
+      "number": 19,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 18,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Jensen",
+      "slug": "m-jensen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "M. Damsgaard",
+      "slug": "m-damsgaard",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "Jair",
+      "slug": "jair",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Janelt",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Murillo",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Lewis-Potter",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sangaré",
+      "slug": "m-sangare",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "C. Kelleher",
+      "slug": "c-kelleher",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Wilson",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "D. Muñoz",
+      "slug": "daniel-munoz",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ouattara",
+      "slug": "d-ouattara",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gibbs-White",
+      "slug": "morgan-gibbs-white",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Wood",
+      "slug": "chris-wood",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kayode",
+      "slug": "m-kayode",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Delap",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "J. McAtee",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Schade",
+      "slug": "k-schade",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "O. Aina",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ndoye",
+      "slug": "dan-ndoye",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "N. Williams",
+      "slug": "n-williams",
+      "number": 3,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kalimuendo",
+      "number": 15,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "R. Yates",
+      "number": 22,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sels",
+      "number": 26,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Milenković",
+      "slug": "n-milenkovic",
+      "number": 31,
+      "position": "DF",
+      "rating": 5.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "X. Schlager",
+      "slug": "xaver-schlager",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "H. Valdimarsson",
+      "slug": "h-valdimarsson",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Collins",
+      "slug": "n-collins",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Diouf",
+      "slug": "el-hadji-malick-diouf",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jannik Schuster",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Gustavo Gomes",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "John",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Diomande",
+      "slug": "o-diomande",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Netz",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Sangaré",
+      "slug": "i-sangare",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Hudson-Odoi",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

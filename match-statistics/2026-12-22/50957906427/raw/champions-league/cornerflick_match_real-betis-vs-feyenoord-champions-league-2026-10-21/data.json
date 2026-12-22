@@ -1,0 +1,916 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-betis-vs-feyenoord-champions-league-2026-10-21",
+    "url": "https://cornerflick.com/football/champions-league/matches/real-betis-vs-feyenoord-champions-league-2026-10-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:05+00:00",
+    "last_updated_at": "2026-10-24T23:00:16+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-betis-vs-feyenoord-champions-league-2026-10-21",
+    "slug": "real-betis-vs-feyenoord-champions-league-2026-10-21",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-10-21T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Estadio de la Cartuja",
+      "city": "Seville"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Simone Sozza"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    },
+    "away": {
+      "name": "Feyenoord",
+      "slug": "feyenoord",
+      "code": "FEY",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/feyenoord"
+    }
+  },
+  "goals": [
+    {
+      "id": "59-0-penalty-isco",
+      "anchor": "e-59-0-penalty-isco",
+      "minute": 59,
+      "clock": "59'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-yellow_card-mika-marmol",
+      "anchor": "e-14-0-yellow-card-mika-marmol",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Mika Mármol"
+    },
+    {
+      "id": "52-0-yellow_card-charles-vanhoutte",
+      "anchor": "e-52-0-yellow-card-charles-vanhoutte",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Charles Vanhoutte"
+    },
+    {
+      "id": "59-0-penalty-isco",
+      "anchor": "e-59-0-penalty-isco",
+      "minute": 59,
+      "clock": "59'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-pablo-fornals",
+      "anchor": "e-64-0-substitution-pablo-fornals",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "detail": "On: Dani Ceballos"
+    },
+    {
+      "id": "64-0-substitution-antony-matheus-dos-santos",
+      "anchor": "e-64-0-substitution-antony-matheus-dos-santos",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Antony Matheus dos Santos",
+      "detail": "On: Rodrigo Riquelme"
+    },
+    {
+      "id": "79-0-substitution-jeremiah-st-juste",
+      "anchor": "e-79-0-substitution-jeremiah-st-juste",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Jeremiah St. Juste",
+      "detail": "On: Tsuyoshi Watanabe"
+    },
+    {
+      "id": "79-0-substitution-charles-vanhoutte",
+      "anchor": "e-79-0-substitution-charles-vanhoutte",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Charles Vanhoutte",
+      "detail": "On: Gaoussou Kyassou Diarra"
+    },
+    {
+      "id": "80-0-substitution-isco",
+      "anchor": "e-80-0-substitution-isco",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "detail": "On: Giovani Lo Celso"
+    },
+    {
+      "id": "80-0-substitution-troy-parrott",
+      "anchor": "e-80-0-substitution-troy-parrott",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Troy Parrott",
+      "detail": "On: Nelson Deossa"
+    },
+    {
+      "id": "82-0-substitution-hector-bellerin",
+      "anchor": "e-82-0-substitution-hector-bellerin",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Héctor Bellerín",
+      "detail": "On: Ángel Ortiz"
+    },
+    {
+      "id": "82-0-substitution-luciano-valente",
+      "anchor": "e-82-0-substitution-luciano-valente",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "detail": "On: Sem Steijn"
+    },
+    {
+      "id": "86-0-yellow_card-rodrigo-riquelme",
+      "anchor": "e-86-0-yellow-card-rodrigo-riquelme",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Rodrigo Riquelme"
+    },
+    {
+      "id": "90-2-substitution-oussama-targhalline",
+      "anchor": "e-90-2-substitution-oussama-targhalline",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Oussama Targhalline",
+      "detail": "On: Tobias van den Elshout"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Ezzalzouli",
+          "position": "MF",
+          "slug": "abde-ezzalzouli"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Dani Ceballos",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Diego Conde",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 16,
+          "name": "V. Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "F. Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Diego Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "G. Lo Celso",
+          "position": "MF",
+          "slug": "giovani-lo-celso"
+        },
+        {
+          "number": 27,
+          "name": "J. A. Morante",
+          "position": "FW",
+          "slug": "j-a-morante"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Aitor Ruibal",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Feyenoord",
+      "team_slug": "feyenoord",
+      "formation": "4-3-3",
+      "coach": "G. van Bronckhorst",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Ernst",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "G. Read",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. St. Juste",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Mika Màrmol",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Javi López",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "G. Zechiël",
+          "position": "MF",
+          "slug": "g-zechiel"
+        },
+        {
+          "number": 34,
+          "name": "C. Vanhoutte",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "O. Targhalline",
+          "position": "MF",
+          "slug": "o-targhalline"
+        },
+        {
+          "number": 23,
+          "name": "A. Hadj-Moussa",
+          "position": "FW",
+          "slug": "anis-hadj-moussa"
+        },
+        {
+          "number": 19,
+          "name": "Nacho Ferri",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "L. Valente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "T. Wessels",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "T. Watanabe",
+          "position": "DF",
+          "slug": "tsuyoshi-watanabe"
+        },
+        {
+          "number": 22,
+          "name": "T. van den Elshout",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Steijn",
+          "position": "MF"
+        },
+        {
+          "number": 57,
+          "name": "J. Schaken",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "T. Kraaijeveld",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "F. Kastenmeier",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "G. Diarra",
+          "position": "FW",
+          "slug": "g-diarra"
+        },
+        {
+          "number": 20,
+          "name": "M. Deijl",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "L. Bossin",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "Gonçalo Borges",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.97,
+      "away": 0.81,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 508,
+      "away": 572,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "T. Ernst",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Bartra",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Natan",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Isco",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 80,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Fran García",
+      "number": 11,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Dani Ceballos",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "Antony",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "Ángel Ortiz",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "G. Read",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Javi López",
+      "number": 16,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Fornals",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Roca",
+      "number": 21,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Héctor Bellerín",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "J. St. Juste",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "G. Lo Celso",
+      "slug": "giovani-lo-celso",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Vallés",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Vanhoutte",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "O. Targhalline",
+      "slug": "o-targhalline",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 92
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Riquelme",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "N. Deossa",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Mika Màrmol",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ezzalzouli",
+      "slug": "abde-ezzalzouli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Watanabe",
+      "slug": "tsuyoshi-watanabe",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "T. Parrott",
+      "slug": "t-parrott",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "S. Steijn",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "G. Diarra",
+      "slug": "g-diarra",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "G. Zechiël",
+      "slug": "g-zechiel",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Valente",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hadj-Moussa",
+      "slug": "anis-hadj-moussa",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Nacho Ferri",
+      "number": 19,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Aitor Ruibal",
+      "number": 24,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. A. Morante",
+      "slug": "j-a-morante",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Llorente",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Gómez",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Fidalgo",
+      "slug": "alvaro-fidalgo",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Conde",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bernal",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Wessels",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. van den Elshout",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Schaken",
+      "number": 57,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Kraaijeveld",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kastenmeier",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Deijl",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Bossin",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Gonçalo Borges",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

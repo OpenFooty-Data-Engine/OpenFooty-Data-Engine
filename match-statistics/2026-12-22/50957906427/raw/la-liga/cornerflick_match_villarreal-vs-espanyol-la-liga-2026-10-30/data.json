@@ -1,0 +1,949 @@
+{
+  "meta": {
+    "id": "cornerflick:match:villarreal-vs-espanyol-la-liga-2026-10-30",
+    "url": "https://cornerflick.com/football/la-liga/matches/villarreal-vs-espanyol-la-liga-2026-10-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:32+00:00",
+    "last_updated_at": "2026-11-02T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:villarreal-vs-espanyol-la-liga-2026-10-30",
+    "slug": "villarreal-vs-espanyol-la-liga-2026-10-30",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-30T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de la Cerámica",
+      "city": "Villarreal"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jose Maria Sanchez Martinez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    },
+    "away": {
+      "name": "Espanyol",
+      "slug": "espanyol",
+      "code": "ESP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/espanyol"
+    }
+  },
+  "goals": [
+    {
+      "id": "60-0-goal-leandro-cabrera",
+      "anchor": "e-60-0-goal-leandro-cabrera",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Leandro Cabrera",
+      "assist": "Bryan Zaragoza",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-substitution-gerard-moreno",
+      "anchor": "e-18-0-substitution-gerard-moreno",
+      "minute": 18,
+      "clock": "18'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Gerard Moreno",
+      "detail": "On: Nicolas Pépé"
+    },
+    {
+      "id": "21-0-yellow_card-rafel-bauza",
+      "anchor": "e-21-0-yellow-card-rafel-bauza",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Rafel Bauzà"
+    },
+    {
+      "id": "41-0-yellow_card-roger-hinojo",
+      "anchor": "e-41-0-yellow-card-roger-hinojo",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Roger Hinojo"
+    },
+    {
+      "id": "50-0-var-roberto-fernandez-jaen",
+      "anchor": "e-50-0-var-roberto-fernandez-jaen",
+      "minute": 50,
+      "clock": "50'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Roberto Fernández Jaén",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "53-0-yellow_card-sergi-cardona-bermudez",
+      "anchor": "e-53-0-yellow-card-sergi-cardona-bermudez",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Sergi Cardona Bermúdez"
+    },
+    {
+      "id": "56-0-yellow_card-santi-comesana",
+      "anchor": "e-56-0-yellow-card-santi-comesana",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Santi Comesaña"
+    },
+    {
+      "id": "59-0-substitution-alberto-moleiro",
+      "anchor": "e-59-0-substitution-alberto-moleiro",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "detail": "On: Ayoze Pérez"
+    },
+    {
+      "id": "59-0-substitution-sergi-cardona-bermudez",
+      "anchor": "e-59-0-substitution-sergi-cardona-bermudez",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Sergi Cardona Bermúdez",
+      "detail": "On: Carlos Romero"
+    },
+    {
+      "id": "60-0-goal-leandro-cabrera",
+      "anchor": "e-60-0-goal-leandro-cabrera",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Leandro Cabrera",
+      "assist": "Bryan Zaragoza",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-roger-hinojo",
+      "anchor": "e-61-0-substitution-roger-hinojo",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Roger Hinojo",
+      "detail": "On: José Ángel López Gálvez"
+    },
+    {
+      "id": "61-0-substitution-rafel-bauza",
+      "anchor": "e-61-0-substitution-rafel-bauza",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Rafel Bauzà",
+      "detail": "On: Pol Lozano"
+    },
+    {
+      "id": "75-0-yellow_card-bryan-zaragoza",
+      "anchor": "e-75-0-yellow-card-bryan-zaragoza",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Bryan Zaragoza"
+    },
+    {
+      "id": "77-0-substitution-alejandro-santiago-vargas",
+      "anchor": "e-77-0-substitution-alejandro-santiago-vargas",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Alejandro Santiago Vargas",
+      "detail": "On: Jan Peries Duran"
+    },
+    {
+      "id": "77-0-substitution-bryan-zaragoza",
+      "anchor": "e-77-0-substitution-bryan-zaragoza",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Bryan Zaragoza",
+      "detail": "On: Javi Puado"
+    },
+    {
+      "id": "80-0-substitution-tajon-buchanan",
+      "anchor": "e-80-0-substitution-tajon-buchanan",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "detail": "On: Tani Oluwaseyi"
+    },
+    {
+      "id": "80-0-substitution-pau-navarro",
+      "anchor": "e-80-0-substitution-pau-navarro",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Pau Navarro",
+      "detail": "On: Alex Freeman"
+    },
+    {
+      "id": "88-0-substitution-francisco-javier-hernandez-coarasa",
+      "anchor": "e-88-0-substitution-francisco-javier-hernandez-coarasa",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Francisco Javier Hernandez Coarasa",
+      "detail": "On: Gabriel Moscardo"
+    },
+    {
+      "id": "90-1-yellow_card-carlos-macia",
+      "anchor": "e-90-1-yellow-card-carlos-macia",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Carlos Macià"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        },
+        {
+          "number": 14,
+          "name": "Santi Comesaña",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Gerard Moreno",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "Carlos Romero",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 27,
+          "name": "N. El Jmili",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        },
+        {
+          "number": 19,
+          "name": "N. Pépé",
+          "position": "FW",
+          "slug": "n-pepe"
+        },
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "C. Tidiane Thiam",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Espanyol",
+      "team_slug": "espanyol",
+      "formation": "4-2-3-1",
+      "coach": "Eder Sarabia",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Ángel Fortuño",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "O. El Hilali",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "V. Drkušić",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Cabrera",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Roger Hinojo",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Rafel Bauzà",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Edu Expósito",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Alejandro Santiago Vargas",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Javier Hernandez",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Bryan Zaragoza",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Roberto Fernández",
+          "position": "FW",
+          "slug": "roberto-fernandez-jaen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "T. Dolan",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Marcos Fernández",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Gabriel Moscardo",
+          "position": "MF",
+          "slug": "gabriel-moscardo"
+        },
+        {
+          "number": 3,
+          "name": "Q. Hartman",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "J. A. Lopez",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Pol Lozano",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Pere Milla",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Unai Núñez",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Javi Puado",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Adama Timera",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "M. Dmitrović",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Jan Peries Duran",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.92,
+      "away": 0.26,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 564,
+      "away": 326,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Ángel Fortuño",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Cabrera",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Bryan Zaragoza",
+      "number": 15,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 77,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "O. El Hilali",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Renato Veiga",
+      "slug": "renato-veiga",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "V. Drkušić",
+      "number": 16,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mouriño",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Alberto Moleiro",
+      "number": 10,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "Gabriel Moscardo",
+      "slug": "gabriel-moscardo",
+      "number": 20,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "J. A. Lopez",
+      "number": 32,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "Pau Navarro",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "A. Freeman",
+      "slug": "alex-freeman",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Edu Expósito",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Pol Lozano",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "P. Gulácsi",
+      "number": 25,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rafel Bauzà",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Javi Puado",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "T. Oluwaseyi",
+      "slug": "tani-oluwaseyi",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Roger Hinojo",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Javier Hernandez",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "G. Mikautadze",
+      "slug": "g-mikautadze",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Santi Comesaña",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Carlos Romero",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "Jan Peries Duran",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "Alejandro Santiago Vargas",
+      "rating": 6.5,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "C. Macia",
+      "slug": "c-macia",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Sergi Cardona",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "Ayoze Pérez",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pépé",
+      "slug": "n-pepe",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "Roberto Fernández",
+      "slug": "roberto-fernandez-jaen",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Gerard Moreno",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "T. Buchanan",
+      "slug": "tajon-buchanan",
+      "number": 17,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "C. Tidiane Thiam",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Luíz Júnior",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Logan Costa",
+      "slug": "logan-costa",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. El Jmili",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rubén Gómez",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Dolan",
+      "number": 24,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Marcos Fernández",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Q. Hartman",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Pere Milla",
+      "number": 11,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Unai Núñez",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Adama Timera",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dmitrović",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

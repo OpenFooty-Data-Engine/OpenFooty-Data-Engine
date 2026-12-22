@@ -1,0 +1,889 @@
+{
+  "meta": {
+    "id": "cornerflick:match:le-havre-vs-auxerre-ligue-1-2026-10-18",
+    "url": "https://cornerflick.com/football/ligue-1/matches/le-havre-vs-auxerre-ligue-1-2026-10-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:38+00:00",
+    "last_updated_at": "2026-10-21T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:le-havre-vs-auxerre-ligue-1-2026-10-18",
+    "slug": "le-havre-vs-auxerre-ligue-1-2026-10-18",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-18T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Stade Océane",
+      "city": "Le Havre"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Eric Wattellier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Le Havre",
+      "slug": "le-havre",
+      "code": "LEH",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/le-havre"
+    },
+    "away": {
+      "name": "Auxerre",
+      "slug": "auxerre",
+      "code": "AUX",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/auxerre"
+    }
+  },
+  "goals": [
+    {
+      "id": "40-0-goal-danny-namaso",
+      "anchor": "e-40-0-goal-danny-namaso",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Danny Namaso",
+      "assist": "Kevin Danois",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-goal-danny-namaso",
+      "anchor": "e-61-0-goal-danny-namaso",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Danny Namaso",
+      "assist": "Romain Faivre",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-rayan-fofana",
+      "anchor": "e-66-0-goal-rayan-fofana",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Rayan Fofana",
+      "assist": "Hakim Dongopandji",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-goal-romain-faivre",
+      "anchor": "e-80-0-goal-romain-faivre",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Romain Faivre",
+      "assist": "Danny Namaso",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "40-0-goal-danny-namaso",
+      "anchor": "e-40-0-goal-danny-namaso",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Danny Namaso",
+      "assist": "Kevin Danois",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-yellow_card-clement-akpa",
+      "anchor": "e-43-0-yellow-card-clement-akpa",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Clément Akpa"
+    },
+    {
+      "id": "50-0-yellow_card-naouirou-ahamada",
+      "anchor": "e-50-0-yellow-card-naouirou-ahamada",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Naouirou Ahamada"
+    },
+    {
+      "id": "54-0-yellow_card-m-ndiaye",
+      "anchor": "e-54-0-yellow-card-m-ndiaye",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "M. Ndiaye"
+    },
+    {
+      "id": "61-0-goal-danny-namaso",
+      "anchor": "e-61-0-goal-danny-namaso",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Danny Namaso",
+      "assist": "Romain Faivre",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-substitution-sota-nakamura",
+      "anchor": "e-62-0-substitution-sota-nakamura",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Sota Nakamura",
+      "detail": "On: Rayan Fofana"
+    },
+    {
+      "id": "62-0-substitution-josh-maja",
+      "anchor": "e-62-0-substitution-josh-maja",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Josh Maja",
+      "detail": "On: Hakim Dongopandji"
+    },
+    {
+      "id": "62-0-substitution-m-ndiaye",
+      "anchor": "e-62-0-substitution-m-ndiaye",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "M. Ndiaye",
+      "detail": "On: Enzo Koffi"
+    },
+    {
+      "id": "66-0-goal-rayan-fofana",
+      "anchor": "e-66-0-goal-rayan-fofana",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Rayan Fofana",
+      "assist": "Hakim Dongopandji",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-goal-romain-faivre",
+      "anchor": "e-80-0-goal-romain-faivre",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Romain Faivre",
+      "assist": "Danny Namaso",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-naouirou-ahamada",
+      "anchor": "e-82-0-substitution-naouirou-ahamada",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Naouirou Ahamada",
+      "detail": "On: Arthur Piedfort"
+    },
+    {
+      "id": "84-0-substitution-djibril-ouziad",
+      "anchor": "e-84-0-substitution-djibril-ouziad",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Djibril Ouziad",
+      "detail": "On: Kaito Mizuta"
+    },
+    {
+      "id": "85-0-substitution-rassoul-ndiaye",
+      "anchor": "e-85-0-substitution-rassoul-ndiaye",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Rassoul Ndiaye",
+      "detail": "On: Guy-Noël Zohouri"
+    },
+    {
+      "id": "89-0-substitution-lamine-sy",
+      "anchor": "e-89-0-substitution-lamine-sy",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Auxerre",
+      "player": "Lamine Sy",
+      "detail": "On: Elikya Legros"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Le Havre",
+      "team_slug": "le-havre",
+      "formation": "4-3-3",
+      "coach": "D. Digard",
+      "starting_xi": [
+        {
+          "number": 93,
+          "name": "G. Gallon",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "D. Ouziad",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Mwanga",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Touba",
+          "position": "DF"
+        },
+        {
+          "number": 97,
+          "name": "M. Ndiaye",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "R. Ndiaye",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Ebonog",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Richardson",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Nakamura",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Maja",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "M. Samatta",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "G. Zohouri",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "E. Koffi Vinette",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "V. Sasso",
+          "position": "DF"
+        },
+        {
+          "number": 78,
+          "name": "D. Mosengo",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "K. Mizuta",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "R. Fofana",
+          "position": "FW",
+          "slug": "r-fofana"
+        },
+        {
+          "number": 44,
+          "name": "I. Bouneb",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "A. Bodart",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Hakim Dongopandji",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Auxerre",
+      "team_slug": "auxerre",
+      "formation": "3-5-2",
+      "coach": "W. Still",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Nardi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "C. Makosso",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Tuanzebe",
+          "position": "DF",
+          "slug": "axel-tuanzebe"
+        },
+        {
+          "number": 92,
+          "name": "C. Akpa",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "L. Sy",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Faivre",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "K. Danois",
+          "position": "MF",
+          "slug": "k-danois"
+        },
+        {
+          "number": 8,
+          "name": "N. Ahamada",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "F. Oppegård",
+          "position": "MF",
+          "slug": "f-oppegard"
+        },
+        {
+          "number": 10,
+          "name": "D. Namaso",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "C. Archer",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 77,
+          "name": "Aristide Zossou",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "A. Piedfort",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "E. Legros",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "P. Ekwah",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "L. Dioubate",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "M. Diop",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "S. Diomandé",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Mamoudou Cissokho",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Youssef Khoudda",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.4,
+      "away": 2.79,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 418,
+      "away": 409,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "D. Namaso",
+      "number": 10,
+      "position": "MF",
+      "rating": 9.3,
+      "minutes": 90,
+      "goals": 2,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Faivre",
+      "number": 21,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Nardi",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Danois",
+      "slug": "k-danois",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Tuanzebe",
+      "slug": "axel-tuanzebe",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Fofana",
+      "slug": "r-fofana",
+      "number": 38,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 28,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Hakim Dongopandji",
+      "rating": 6.8,
+      "minutes": 28,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Mwanga",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Akpa",
+      "number": 92,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Koffi Vinette",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "C. Makosso",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Nakamura",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "F. Oppegård",
+      "slug": "f-oppegard",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Legros",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Touba",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Samatta",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Sy",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "C. Archer",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ouziad",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "S. Ebonog",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Piedfort",
+      "number": 46,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "A. Richardson",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Maja",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ahamada",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ndiaye",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "G. Zohouri",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "K. Mizuta",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "G. Gallon",
+      "number": 93,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ndiaye",
+      "rating": 5.3,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "V. Sasso",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mosengo",
+      "number": 78,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Bouneb",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bodart",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Aristide Zossou",
+      "number": 77,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Youssef Khoudda",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Ekwah",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dioubate",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Diop",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Diomandé",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Mamoudou Cissokho",
+      "number": 44,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "meta": {
+    "id": "cornerflick:match:southampton-vs-qpr-championship-2026-10-31",
+    "url": "https://cornerflick.com/football/championship/matches/southampton-vs-qpr-championship-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:17+00:00",
+    "last_updated_at": "2026-11-03T23:01:20+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:southampton-vs-qpr-championship-2026-10-31",
+    "slug": "southampton-vs-qpr-championship-2026-10-31",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-10-31T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "St. Mary's Stadium",
+      "city": "Southampton"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tim Robinson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    },
+    "away": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-kuryu-matsuki",
+      "anchor": "e-11-0-goal-kuryu-matsuki",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-cameron-bragg",
+      "anchor": "e-55-0-goal-cameron-bragg",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cameron Bragg",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-keven-schlotterbeck",
+      "anchor": "e-66-0-goal-keven-schlotterbeck",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Keven Schlotterbeck",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-richard-kone",
+      "anchor": "e-68-0-goal-richard-kone",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Richard Kone",
+      "assist": "Karamoko Dembélé",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-5-goal-welington",
+      "anchor": "e-90-5-goal-welington",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Welington",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-kuryu-matsuki",
+      "anchor": "e-11-0-goal-kuryu-matsuki",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-cameron-bragg",
+      "anchor": "e-55-0-goal-cameron-bragg",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cameron Bragg",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-kwame-poku",
+      "anchor": "e-59-0-substitution-kwame-poku",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Kwame Poku",
+      "detail": "On: Karamoko Dembélé"
+    },
+    {
+      "id": "59-0-substitution-harvey-vale",
+      "anchor": "e-59-0-substitution-harvey-vale",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Harvey Vale",
+      "detail": "On: Koki Saito"
+    },
+    {
+      "id": "66-0-goal-keven-schlotterbeck",
+      "anchor": "e-66-0-goal-keven-schlotterbeck",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Keven Schlotterbeck",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-richard-kone",
+      "anchor": "e-68-0-goal-richard-kone",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Richard Kone",
+      "assist": "Karamoko Dembélé",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-yellow_card-jonathan-varane",
+      "anchor": "e-72-0-yellow-card-jonathan-varane",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jonathan Varane"
+    },
+    {
+      "id": "75-0-substitution-james-ward-prowse",
+      "anchor": "e-75-0-substitution-james-ward-prowse",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "James Ward-Prowse",
+      "detail": "On: Flynn Downes"
+    },
+    {
+      "id": "76-0-substitution-paul-smyth",
+      "anchor": "e-76-0-substitution-paul-smyth",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Alfie Lloyd"
+    },
+    {
+      "id": "76-0-substitution-boy-kemper",
+      "anchor": "e-76-0-substitution-boy-kemper",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Boy Kemper",
+      "detail": "On: Dennis Cirkin"
+    },
+    {
+      "id": "83-0-yellow_card-kealey-adamson",
+      "anchor": "e-83-0-yellow-card-kealey-adamson",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Kealey Adamson"
+    },
+    {
+      "id": "86-0-yellow_card-jimmy-dunne",
+      "anchor": "e-86-0-yellow-card-jimmy-dunne",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jimmy Dunne"
+    },
+    {
+      "id": "86-0-substitution-kuryu-matsuki",
+      "anchor": "e-86-0-substitution-kuryu-matsuki",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "detail": "On: Samuel Edozie"
+    },
+    {
+      "id": "87-0-substitution-lewis-dobbin",
+      "anchor": "e-87-0-substitution-lewis-dobbin",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "detail": "On: Divin Mubama"
+    },
+    {
+      "id": "87-0-substitution-glen-kamara",
+      "anchor": "e-87-0-substitution-glen-kamara",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Glen Kamara",
+      "detail": "On: Ilias Chair"
+    },
+    {
+      "id": "90-2-substitution-cameron-bragg",
+      "anchor": "e-90-2-substitution-cameron-bragg",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cameron Bragg",
+      "detail": "On: Barnaby Williams"
+    },
+    {
+      "id": "90-2-substitution-ryan-manning",
+      "anchor": "e-90-2-substitution-ryan-manning",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Ryan Manning",
+      "detail": "On: Welington"
+    },
+    {
+      "id": "90-5-goal-welington",
+      "anchor": "e-90-5-goal-welington",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Welington",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK",
+          "slug": "daniel-peretz"
+        },
+        {
+          "number": 14,
+          "name": "J. Bree",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "K. Schlotterbeck",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF",
+          "slug": "r-manning"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "K. Matsuki",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF",
+          "slug": "f-azaz"
+        },
+        {
+          "number": 7,
+          "name": "Léo Scienza",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "F. Downes",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "D. Mubama",
+          "position": "FW",
+          "slug": "d-mubama"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 53,
+          "name": "Barnaby Williams",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "N. Wood-Gordon",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Z. Abbott",
+          "position": "DF",
+          "slug": "z-abbott"
+        }
+      ]
+    },
+    "away": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-4-2",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Dunne",
+          "position": "DF",
+          "slug": "j-dunne"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "B. Kemper",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 22,
+          "name": "R. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "FW",
+          "slug": "p-smyth"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "D. Cirkin",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Clarke-Salter",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "K. Dembélé",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Rayan Jawad Kolli",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "A. Lloyd",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "I. Chair",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "I. Alemayehu",
+          "position": "MF",
+          "slug": "i-alemayehu"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.15,
+      "away": 0.78,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 489,
+      "away": 417,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "K. Schlotterbeck",
+      "number": 13,
+      "position": "DF",
+      "rating": 8.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Cameron Bragg",
+      "number": 26,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 92,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Manning",
+      "slug": "r-manning",
+      "number": 3,
+      "position": "DF",
+      "rating": 8.2,
+      "minutes": 92,
+      "assists": 2
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kone",
+      "number": 22,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Matsuki",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Léo Scienza",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ward-Prowse",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stephens",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mubama",
+      "slug": "d-mubama",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "A. Lloyd",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "P. Charles",
+      "slug": "p-charles",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bree",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Peretz",
+      "slug": "daniel-peretz",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Smyth",
+      "slug": "p-smyth",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "L. Dobbin",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "F. Downes",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "G. Kamara",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "F. Azaz",
+      "slug": "f-azaz",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Varane",
+      "number": 40,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Edwards",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Edozie",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "K. Poku",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "K. Saito",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dunne",
+      "slug": "j-dunne",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Kemper",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "K. Adamson",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Cirkin",
+      "number": 19,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "K. Dembélé",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 31,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "I. Chair",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "H. Vale",
+      "slug": "h-vale",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "T. Fellows",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Long",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Welington",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Barnaby Williams",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Wood-Gordon",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Abbott",
+      "slug": "z-abbott",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Alemayehu",
+      "slug": "i-alemayehu",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Clarke-Salter",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Rayan Jawad Kolli",
+      "number": 26,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ward",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

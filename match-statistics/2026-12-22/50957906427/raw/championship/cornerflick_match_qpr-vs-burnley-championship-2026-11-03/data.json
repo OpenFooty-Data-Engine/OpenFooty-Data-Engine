@@ -1,0 +1,877 @@
+{
+  "meta": {
+    "id": "cornerflick:match:qpr-vs-burnley-championship-2026-11-03",
+    "url": "https://cornerflick.com/football/championship/matches/qpr-vs-burnley-championship-2026-11-03",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:53:09+00:00",
+    "last_updated_at": "2026-11-06T23:01:23+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:qpr-vs-burnley-championship-2026-11-03",
+    "slug": "qpr-vs-burnley-championship-2026-11-03",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-11-03T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Loftus Road",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tom Reeves"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    },
+    "away": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-goal-largie-ramazani",
+      "anchor": "e-38-0-goal-largie-ramazani",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "assist": "Jamie Vardy",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-goal-jonathan-varane",
+      "anchor": "e-65-0-goal-jonathan-varane",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Jonathan Varane",
+      "assist": "Ilias Chair",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-yellow_card-josh-laurent",
+      "anchor": "e-2-0-yellow-card-josh-laurent",
+      "minute": 2,
+      "clock": "2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Josh Laurent"
+    },
+    {
+      "id": "38-0-goal-largie-ramazani",
+      "anchor": "e-38-0-goal-largie-ramazani",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "assist": "Jamie Vardy",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-yellow_card-jonathan-varane",
+      "anchor": "e-50-0-yellow-card-jonathan-varane",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Jonathan Varane"
+    },
+    {
+      "id": "58-0-substitution-marcus-edwards",
+      "anchor": "e-58-0-substitution-marcus-edwards",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Marcus Edwards",
+      "detail": "On: Aaron Ramsey"
+    },
+    {
+      "id": "59-0-substitution-richard-kone",
+      "anchor": "e-59-0-substitution-richard-kone",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Richard Kone",
+      "detail": "On: Rayan Jawad Kolli"
+    },
+    {
+      "id": "60-0-substitution-koki-saito",
+      "anchor": "e-60-0-substitution-koki-saito",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Koki Saito",
+      "detail": "On: Ilias Chair"
+    },
+    {
+      "id": "65-0-goal-jonathan-varane",
+      "anchor": "e-65-0-goal-jonathan-varane",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Jonathan Varane",
+      "assist": "Ilias Chair",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-harvey-vale",
+      "anchor": "e-66-0-substitution-harvey-vale",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Harvey Vale",
+      "detail": "On: Karamoko Dembélé"
+    },
+    {
+      "id": "76-0-substitution-reo-hatate",
+      "anchor": "e-76-0-substitution-reo-hatate",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "detail": "On: Josh Cullen"
+    },
+    {
+      "id": "77-0-substitution-andreas-hountondji",
+      "anchor": "e-77-0-substitution-andreas-hountondji",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Andréas Hountondji",
+      "detail": "On: Jaydon Banel"
+    },
+    {
+      "id": "82-0-substitution-paul-smyth",
+      "anchor": "e-82-0-substitution-paul-smyth",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Justin Obikwu"
+    },
+    {
+      "id": "82-0-substitution-dennis-cirkin",
+      "anchor": "e-82-0-substitution-dennis-cirkin",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Dennis Cirkin",
+      "detail": "On: Boy Kemper"
+    },
+    {
+      "id": "88-0-substitution-jamie-vardy",
+      "anchor": "e-88-0-substitution-jamie-vardy",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Jamie Vardy",
+      "detail": "On: Oliver Sonne"
+    },
+    {
+      "id": "90-3-yellow_card-oliver-sonne",
+      "anchor": "e-90-3-yellow-card-oliver-sonne",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Oliver Sonne"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-4-2",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Dunne",
+          "position": "DF",
+          "slug": "j-dunne"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "D. Cirkin",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "R. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "FW",
+          "slug": "p-smyth"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "L. Morrison",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Justin Patrick Nnamdi Obikwu",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "I. Alemayehu",
+          "position": "MF",
+          "slug": "i-alemayehu"
+        },
+        {
+          "number": 10,
+          "name": "I. Chair",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "K. Dembélé",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "B. Kemper",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Rayan Jawad Kolli",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "F. Celestini",
+      "starting_xi": [
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Pires",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Edwards",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Vardy",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "DF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 34,
+          "name": "J. Banel",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "J. Cullen",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "U. Raghouber",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "C. Roberts",
+          "position": "DF",
+          "slug": "c-roberts"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "DF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 15,
+          "name": "A. Ahmedhodžić",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.79,
+      "away": 0.12,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 549,
+      "away": 407,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Varane",
+      "number": 40,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "H. Vale",
+      "slug": "h-vale",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "G. Kamara",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Igor",
+      "number": 44,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Edwards",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Walker",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ramazani",
+      "number": 19,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ekdal",
+      "slug": "hjalmar-ekdal",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Coudert",
+      "number": 37,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Dunne",
+      "slug": "j-dunne",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hatate",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "K. Dembélé",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "D. Cirkin",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vardy",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 88,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Lucas Pires",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Adamson",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Rayan Jawad Kolli",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "J. Laurent",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Justin Patrick Nnamdi Obikwu",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "J. Banel",
+      "number": 34,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "O. Sonne",
+      "slug": "o-sonne",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "I. Chair",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 30,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "P. Charles",
+      "slug": "p-charles",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kemper",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "K. Saito",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cullen",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ramsey",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kone",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "M. Edwards",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hountondji",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "P. Smyth",
+      "slug": "p-smyth",
+      "number": 11,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "L. Morrison",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Alemayehu",
+      "slug": "i-alemayehu",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Poku",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ward",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Weiß",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ahmedhodžić",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Max Alleyne",
+      "slug": "max-alleyne",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "U. Raghouber",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Roberts",
+      "slug": "c-roberts",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

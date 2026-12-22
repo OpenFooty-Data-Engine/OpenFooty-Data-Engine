@@ -1,0 +1,946 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-ham-vs-southampton-championship-2026-10-24",
+    "url": "https://cornerflick.com/football/championship/matches/west-ham-vs-southampton-championship-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:55:41+00:00",
+    "last_updated_at": "2026-10-27T23:01:34+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-ham-vs-southampton-championship-2026-10-24",
+    "slug": "west-ham-vs-southampton-championship-2026-10-24",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-10-24T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "London Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Salisbury"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    },
+    "away": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-kuryu-matsuki",
+      "anchor": "e-2-0-goal-kuryu-matsuki",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "credited_side": "away"
+    },
+    {
+      "id": "11-0-goal-james-bree",
+      "anchor": "e-11-0-goal-james-bree",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "James Bree",
+      "credited_side": "away"
+    },
+    {
+      "id": "24-0-goal-kyle-walker-peters",
+      "anchor": "e-24-0-goal-kyle-walker-peters",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters",
+      "assist": "Divine Mukasa",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-goal-lewis-dobbin",
+      "anchor": "e-34-0-goal-lewis-dobbin",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-tomas-soucek",
+      "anchor": "e-90-3-goal-tomas-soucek",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Tomáš Souček",
+      "assist": "Taty Castellanos",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-kuryu-matsuki",
+      "anchor": "e-2-0-goal-kuryu-matsuki",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "credited_side": "away"
+    },
+    {
+      "id": "11-0-goal-james-bree",
+      "anchor": "e-11-0-goal-james-bree",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "James Bree",
+      "credited_side": "away"
+    },
+    {
+      "id": "18-0-yellow_card-manor-solomon",
+      "anchor": "e-18-0-yellow-card-manor-solomon",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Manor Solomon"
+    },
+    {
+      "id": "24-0-goal-kyle-walker-peters",
+      "anchor": "e-24-0-goal-kyle-walker-peters",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters",
+      "assist": "Divine Mukasa",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-goal-lewis-dobbin",
+      "anchor": "e-34-0-goal-lewis-dobbin",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-felipe-morato",
+      "anchor": "e-45-0-substitution-felipe-morato",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Felipe Morato",
+      "detail": "On: Ollie Scarles"
+    },
+    {
+      "id": "51-0-yellow_card-caspar-jander",
+      "anchor": "e-51-0-yellow-card-caspar-jander",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Caspar Jander"
+    },
+    {
+      "id": "63-0-substitution-manor-solomon",
+      "anchor": "e-63-0-substitution-manor-solomon",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Manor Solomon",
+      "detail": "On: Tomáš Souček"
+    },
+    {
+      "id": "63-0-substitution-divine-mukasa",
+      "anchor": "e-63-0-substitution-divine-mukasa",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Divine Mukasa",
+      "detail": "On: Pablo Felipe Pereira de Jesus"
+    },
+    {
+      "id": "64-0-substitution-leo-scienza",
+      "anchor": "e-64-0-substitution-leo-scienza",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Léo Scienza",
+      "detail": "On: Samuel Edozie"
+    },
+    {
+      "id": "73-0-substitution-kuryu-matsuki",
+      "anchor": "e-73-0-substitution-kuryu-matsuki",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "detail": "On: Welington"
+    },
+    {
+      "id": "74-0-substitution-kyle-walker-peters",
+      "anchor": "e-74-0-substitution-kyle-walker-peters",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters",
+      "detail": "On: Edvin Austbö"
+    },
+    {
+      "id": "74-0-substitution-mohamadou-kante",
+      "anchor": "e-74-0-substitution-mohamadou-kante",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Mohamadou Kante",
+      "detail": "On: Joel Piroe"
+    },
+    {
+      "id": "78-0-yellow_card-lewis-dobbin",
+      "anchor": "e-78-0-yellow-card-lewis-dobbin",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin"
+    },
+    {
+      "id": "89-0-substitution-lewis-dobbin",
+      "anchor": "e-89-0-substitution-lewis-dobbin",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "detail": "On: Divin Mubama"
+    },
+    {
+      "id": "90-3-goal-tomas-soucek",
+      "anchor": "e-90-3-goal-tomas-soucek",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Tomáš Souček",
+      "assist": "Taty Castellanos",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-4-2",
+      "coach": "Nuno Espírito Santo",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker-Peters",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "K. Mavropanos",
+          "position": "DF",
+          "slug": "k-mavropanos"
+        },
+        {
+          "number": 3,
+          "name": "M. Kilman",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Bowen",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "MF",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "V. Castellanos",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "FW",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 58,
+          "name": "A. Golambeckis",
+          "position": "DF",
+          "slug": "a-golambeckis"
+        },
+        {
+          "number": 63,
+          "name": "Ezra Mayers",
+          "position": "DF"
+        },
+        {
+          "number": 61,
+          "name": "L. Orford",
+          "position": "MF",
+          "slug": "l-orford"
+        },
+        {
+          "number": 23,
+          "name": "A. Areola",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "Pablo",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "O. Scarles",
+          "position": "DF",
+          "slug": "o-scarles"
+        },
+        {
+          "number": 28,
+          "name": "T. Souček",
+          "position": "MF",
+          "slug": "t-soucek"
+        }
+      ]
+    },
+    "away": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK",
+          "slug": "daniel-peretz"
+        },
+        {
+          "number": 14,
+          "name": "J. Bree",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "K. Schlotterbeck",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF",
+          "slug": "r-manning"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Jander",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "K. Matsuki",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF",
+          "slug": "f-azaz"
+        },
+        {
+          "number": 7,
+          "name": "Léo Scienza",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "Z. Abbott",
+          "position": "DF",
+          "slug": "z-abbott"
+        },
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "D. Mubama",
+          "position": "FW",
+          "slug": "d-mubama"
+        },
+        {
+          "number": 2,
+          "name": "M. Roerslev",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "N. Wood-Gordon",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 28,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.55,
+      "away": 1.61,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 13,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 453,
+      "away": 373,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Daniel Peretz",
+      "slug": "daniel-peretz",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dobbin",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 89,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mukasa",
+      "slug": "d-mukasa",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 63,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "V. Castellanos",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bowen",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Matsuki",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 73,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bree",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Mavropanos",
+      "slug": "k-mavropanos",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kilman",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Walker-Peters",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 74,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Souček",
+      "slug": "t-soucek",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 27,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "A. Engels",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Schlotterbeck",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mubama",
+      "slug": "d-mubama",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stephens",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hermansen",
+      "slug": "m-hermansen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Solomon",
+      "slug": "m-solomon",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "E. Austbö",
+      "slug": "e-austbo",
+      "number": 35,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ward-Prowse",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Jander",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Scarles",
+      "slug": "o-scarles",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "J. Piroe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Léo Scienza",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kanté",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Welington",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "F. Azaz",
+      "slug": "f-azaz",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Edozie",
+      "number": 23,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "R. Manning",
+      "slug": "r-manning",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Morato",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "L. Orford",
+      "slug": "l-orford",
+      "number": 61,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ezra Mayers",
+      "number": 63,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Golambeckis",
+      "slug": "a-golambeckis",
+      "number": 58,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Areola",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Abbott",
+      "slug": "z-abbott",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Cameron Bragg",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Fellows",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Long",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Roerslev",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Wood-Gordon",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,1005 @@
+{
+  "meta": {
+    "id": "cornerflick:match:getafe-vs-rayo-vallecano-la-liga-2026-10-19",
+    "url": "https://cornerflick.com/football/la-liga/matches/getafe-vs-rayo-vallecano-la-liga-2026-10-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:51:27+00:00",
+    "last_updated_at": "2026-10-22T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:getafe-vs-rayo-vallecano-la-liga-2026-10-19",
+    "slug": "getafe-vs-rayo-vallecano-la-liga-2026-10-19",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-19T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Coliseum Alfonso Pérez",
+      "city": "Getafe"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jon Ander Gonzalez Esteban"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Getafe",
+      "slug": "getafe",
+      "code": "GET",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/getafe"
+    },
+    "away": {
+      "name": "Rayo Vallecano",
+      "slug": "rayo-vallecano",
+      "code": "RAY",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/rayo-vallecano"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-alvaro-garcia",
+      "anchor": "e-11-0-goal-alvaro-garcia",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "assist": "Jorge De Frutos",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-martin-satriano",
+      "anchor": "e-56-0-goal-martin-satriano",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "assist": "Francho Serrano Gracia",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-yellow_card-kiko-femenia",
+      "anchor": "e-1-0-yellow-card-kiko-femenia",
+      "minute": 1,
+      "clock": "1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Kiko Femenia"
+    },
+    {
+      "id": "11-0-goal-alvaro-garcia",
+      "anchor": "e-11-0-goal-alvaro-garcia",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "assist": "Jorge De Frutos",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-yellow_card-dakonam-ortega-djene",
+      "anchor": "e-16-0-yellow-card-dakonam-ortega-djene",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Dakonam Ortega Djené"
+    },
+    {
+      "id": "28-0-red_card-dakonam-ortega-djene",
+      "anchor": "e-28-0-red-card-dakonam-ortega-djene",
+      "minute": 28,
+      "clock": "28'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Dakonam Ortega Djené"
+    },
+    {
+      "id": "32-0-substitution-ramon-terrats",
+      "anchor": "e-32-0-substitution-ramon-terrats",
+      "minute": 32,
+      "clock": "32'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats",
+      "detail": "On: Abdel Abqar"
+    },
+    {
+      "id": "45-1-yellow_card-ivan-balliu",
+      "anchor": "e-45-1-yellow-card-ivan-balliu",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Ivan Balliu"
+    },
+    {
+      "id": "45-0-substitution-kiko-femenia",
+      "anchor": "e-45-0-substitution-kiko-femenia",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Kiko Femenia",
+      "detail": "On: Francho Serrano Gracia"
+    },
+    {
+      "id": "45-0-substitution-mario-martin-rielves",
+      "anchor": "e-45-0-substitution-mario-martin-rielves",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Mario Martín Rielves",
+      "detail": "On: Andrés García"
+    },
+    {
+      "id": "51-0-yellow_card-francho-serrano-gracia",
+      "anchor": "e-51-0-yellow-card-francho-serrano-gracia",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Francho Serrano Gracia"
+    },
+    {
+      "id": "56-0-goal-martin-satriano",
+      "anchor": "e-56-0-goal-martin-satriano",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "assist": "Francho Serrano Gracia",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-isi-palazon",
+      "anchor": "e-59-0-substitution-isi-palazon",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Isi Palazón",
+      "detail": "On: Óscar Valentín"
+    },
+    {
+      "id": "59-0-substitution-ivan-balliu",
+      "anchor": "e-59-0-substitution-ivan-balliu",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Ivan Balliu",
+      "detail": "On: Pedro Díaz"
+    },
+    {
+      "id": "65-0-substitution-jorge-de-frutos",
+      "anchor": "e-65-0-substitution-jorge-de-frutos",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Jorge De Frutos",
+      "detail": "On: Georgiy Tsitaishvili"
+    },
+    {
+      "id": "69-0-yellow_card-pathe-ciss",
+      "anchor": "e-69-0-yellow-card-pathe-ciss",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Pathé Ciss"
+    },
+    {
+      "id": "79-0-yellow_card-daniel-carvajal",
+      "anchor": "e-79-0-yellow-card-daniel-carvajal",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Daniel Carvajal"
+    },
+    {
+      "id": "80-0-substitution-daniel-carvajal",
+      "anchor": "e-80-0-substitution-daniel-carvajal",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Daniel Carvajal",
+      "detail": "On: Juan Sebastian Boselli Graf"
+    },
+    {
+      "id": "80-0-substitution-alvaro-garcia",
+      "anchor": "e-80-0-substitution-alvaro-garcia",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "detail": "On: Alexandre Zurawski"
+    },
+    {
+      "id": "80-0-substitution-unai-lopez",
+      "anchor": "e-80-0-substitution-unai-lopez",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Unai López",
+      "detail": "On: Francisco Pérez Martínez"
+    },
+    {
+      "id": "84-0-yellow_card-enes-unal",
+      "anchor": "e-84-0-yellow-card-enes-unal",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Enes Ünal"
+    },
+    {
+      "id": "87-0-yellow_card-nemanja-gudelj",
+      "anchor": "e-87-0-yellow-card-nemanja-gudelj",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Nemanja Gudelj"
+    },
+    {
+      "id": "87-0-substitution-enes-unal",
+      "anchor": "e-87-0-substitution-enes-unal",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Enes Ünal",
+      "detail": "On: Borja Mayoral"
+    },
+    {
+      "id": "90-3-yellow_card-sergio-camello",
+      "anchor": "e-90-3-yellow-card-sergio-camello",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Getafe",
+      "team_slug": "getafe",
+      "formation": "4-4-2",
+      "coach": "Pepe Bordalás",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "David Soria",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Daniel Carvajal",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "D. Dakonam",
+          "position": "DF",
+          "slug": "d-dakonam"
+        },
+        {
+          "number": 26,
+          "name": "J. Valou",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Mojica",
+          "position": "DF",
+          "slug": "johan-mojica"
+        },
+        {
+          "number": 17,
+          "name": "Kiko Femenía",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Gudelj",
+          "position": "MF",
+          "slug": "n-gudelj"
+        },
+        {
+          "number": 6,
+          "name": "Mario Martín",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Satriano",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Ramón Terrats",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "E. Ünal",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "Andrés García",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Francho Serrano",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "S. Sazonov",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Alberto Risco",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Borja Mayoral",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "J. Letáček",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "Diego Ferrer",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Davinchi",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Abqar",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Boselli",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Rayo Vallecano",
+      "team_slug": "rayo-vallecano",
+      "formation": "4-3-3",
+      "coach": "Beñat San José",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "E. Audero",
+          "position": "GK",
+          "slug": "e-audero"
+        },
+        {
+          "number": 20,
+          "name": "I. Balliu",
+          "position": "DF",
+          "slug": "i-balliu"
+        },
+        {
+          "number": 24,
+          "name": "F. Lejeune",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Mujaid Sadick",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Adrià Pedrosa",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Isi Palazón",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "P. Ciss",
+          "position": "MF",
+          "slug": "pathe-ciss"
+        },
+        {
+          "number": 8,
+          "name": "Unai López",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Jorge de Frutos",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Sergio Camello",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro García",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Dani Cárdenas",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "J. Vertrouwd",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Óscar Valentín",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "G. Tsitaishvili",
+          "position": "FW",
+          "slug": "g-tsitaishvili"
+        },
+        {
+          "number": 21,
+          "name": "Fran Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "M. Kumbulla",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pelayo Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Pedro Díaz",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "G. Bouare",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Rayane Belid",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Alemão",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Iván Alonso Martín",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 32,
+      "away": 68,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.64,
+      "away": 2.22,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 252,
+      "away": 575,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Satriano",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro García",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 80,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Óscar Valentín",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "E. Audero",
+      "slug": "e-audero",
+      "number": 25,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Lejeune",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Unai López",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "Pedro Díaz",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "Jorge de Frutos",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 65,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Mario Martín",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Isi Palazón",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "Mujaid Sadick",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Ciss",
+      "slug": "pathe-ciss",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Borja Mayoral",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "G. Tsitaishvili",
+      "slug": "g-tsitaishvili",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "Ramón Terrats",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "Andrés García",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Adrià Pedrosa",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Balliu",
+      "slug": "i-balliu",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "David Soria",
+      "number": 13,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Ünal",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "S. Boselli",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Alemão",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Fran Pérez",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Carvajal",
+      "rating": 6.4,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Francho Serrano",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 44,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Sergio Camello",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Valou",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Abqar",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "N. Gudelj",
+      "slug": "n-gudelj",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Mojica",
+      "slug": "johan-mojica",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Kiko Femenía",
+      "number": 17,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "D. Dakonam",
+      "slug": "d-dakonam",
+      "number": 2,
+      "position": "DF",
+      "rating": 4.9,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "S. Sazonov",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alberto Risco",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Letáček",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Ferrer",
+      "number": 35,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Davinchi",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Dani Cárdenas",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Rayane Belid",
+      "number": 37,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Bouare",
+      "number": 36,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Pelayo Fernández",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kumbulla",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vertrouwd",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Iván Alonso Martín",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

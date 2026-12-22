@@ -1,0 +1,981 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fsv-mainz-05-vs-werder-bremen-bundesliga-2026-10-24",
+    "url": "https://cornerflick.com/football/bundesliga/matches/fsv-mainz-05-vs-werder-bremen-bundesliga-2026-10-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:36:30+00:00",
+    "last_updated_at": "2026-10-27T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fsv-mainz-05-vs-werder-bremen-bundesliga-2026-10-24",
+    "slug": "fsv-mainz-05-vs-werder-bremen-bundesliga-2026-10-24",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-24T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "MEWA Arena",
+      "city": "Mainz"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Florian Badstubner"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FSV Mainz 05",
+      "slug": "fsv-mainz-05",
+      "code": "FSV",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/fsv-mainz-05"
+    },
+    "away": {
+      "name": "Werder Bremen",
+      "slug": "werder-bremen",
+      "code": "WER",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/werder-bremen"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-penalty-niclas-fullkrug",
+      "anchor": "e-7-0-penalty-niclas-fullkrug",
+      "minute": 7,
+      "clock": "7'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-penalty-niclas-fullkrug",
+      "anchor": "e-25-0-penalty-niclas-fullkrug",
+      "minute": 25,
+      "clock": "25'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-anthony-caci",
+      "anchor": "e-33-0-goal-anthony-caci",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Anthony Caci",
+      "assist": "Sheraldo Becker",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-ludovit-reis",
+      "anchor": "e-61-0-goal-ludovit-reis",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Ludovit Reis",
+      "assist": "Marco Grüll",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-lee-jae-sung",
+      "anchor": "e-63-0-goal-lee-jae-sung",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Lee Jae-Sung",
+      "assist": "Anthony Caci",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-penalty-niclas-fullkrug",
+      "anchor": "e-7-0-penalty-niclas-fullkrug",
+      "minute": 7,
+      "clock": "7'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-penalty-niclas-fullkrug",
+      "anchor": "e-25-0-penalty-niclas-fullkrug",
+      "minute": 25,
+      "clock": "25'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-anthony-caci",
+      "anchor": "e-33-0-goal-anthony-caci",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Anthony Caci",
+      "assist": "Sheraldo Becker",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-yellow_card-ludovit-reis",
+      "anchor": "e-38-0-yellow-card-ludovit-reis",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Ludovit Reis"
+    },
+    {
+      "id": "45-0-substitution-olivier-deman",
+      "anchor": "e-45-0-substitution-olivier-deman",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Olivier Deman",
+      "detail": "On: Mick Schmetgens"
+    },
+    {
+      "id": "59-0-substitution-mitchell-weiser",
+      "anchor": "e-59-0-substitution-mitchell-weiser",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Mitchell Weiser",
+      "detail": "On: Oskar Wójcik"
+    },
+    {
+      "id": "61-0-goal-ludovit-reis",
+      "anchor": "e-61-0-goal-ludovit-reis",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Ludovit Reis",
+      "assist": "Marco Grüll",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-lee-jae-sung",
+      "anchor": "e-63-0-goal-lee-jae-sung",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Lee Jae-Sung",
+      "assist": "Anthony Caci",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-yellow_card-phillipp-mwene",
+      "anchor": "e-69-0-yellow-card-phillipp-mwene",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Phillipp Mwene"
+    },
+    {
+      "id": "72-0-substitution-ivan-san-jose-cantalejo",
+      "anchor": "e-72-0-substitution-ivan-san-jose-cantalejo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Iván San José Cantalejo",
+      "detail": "On: Eren Dinkci"
+    },
+    {
+      "id": "75-0-substitution-lee-jae-sung",
+      "anchor": "e-75-0-substitution-lee-jae-sung",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Lee Jae-Sung",
+      "detail": "On: Ransford Königsdörffer"
+    },
+    {
+      "id": "75-0-substitution-anthony-caci",
+      "anchor": "e-75-0-substitution-anthony-caci",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Anthony Caci",
+      "detail": "On: Silvan Widmer"
+    },
+    {
+      "id": "81-0-substitution-niclas-fullkrug",
+      "anchor": "e-81-0-substitution-niclas-fullkrug",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "detail": "On: Cédric Itten"
+    },
+    {
+      "id": "85-0-substitution-sheraldo-becker",
+      "anchor": "e-85-0-substitution-sheraldo-becker",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Sheraldo Becker",
+      "detail": "On: Benedict Hollerbach"
+    },
+    {
+      "id": "85-0-substitution-danny-da-costa",
+      "anchor": "e-85-0-substitution-danny-da-costa",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Danny da Costa",
+      "detail": "On: Paul Nebel"
+    },
+    {
+      "id": "88-0-yellow_card-benedict-hollerbach",
+      "anchor": "e-88-0-yellow-card-benedict-hollerbach",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Benedict Hollerbach"
+    },
+    {
+      "id": "89-0-yellow_card-marco-grull",
+      "anchor": "e-89-0-yellow-card-marco-grull",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Marco Grüll"
+    },
+    {
+      "id": "90-1-substitution-kaishu-sano",
+      "anchor": "e-90-1-substitution-kaishu-sano",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Kaishu Sano",
+      "detail": "On: Eric Martel"
+    },
+    {
+      "id": "90-4-yellow_card-alexander-schwolow",
+      "anchor": "e-90-4-yellow-card-alexander-schwolow",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Alexander Schwolow"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FSV Mainz 05",
+      "team_slug": "fsv-mainz-05",
+      "formation": "3-5-2",
+      "coach": "U. Fischer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Schwolow",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "D. da Costa",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Posch",
+          "position": "DF",
+          "slug": "stefan-posch"
+        },
+        {
+          "number": 48,
+          "name": "K. Potulski",
+          "position": "DF",
+          "slug": "k-potulski"
+        },
+        {
+          "number": 19,
+          "name": "A. Caci",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Amiri",
+          "position": "MF",
+          "slug": "nadiem-amiri"
+        },
+        {
+          "number": 6,
+          "name": "K. Sano",
+          "position": "MF",
+          "slug": "kaishu-sano"
+        },
+        {
+          "number": 7,
+          "name": "Lee Jae-Sung",
+          "position": "MF",
+          "slug": "lee-jae-sung"
+        },
+        {
+          "number": 2,
+          "name": "P. Mwene",
+          "position": "MF",
+          "slug": "p-mwene"
+        },
+        {
+          "number": 9,
+          "name": "P. Tietz",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "S. Becker",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "B. Hollerbach",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "M. Kinzig",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "R. Königsdörffer",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "L. Maloney",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "F. Gruber",
+          "position": "DF",
+          "slug": "f-gruber"
+        },
+        {
+          "number": 5,
+          "name": "E. Martel",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "R. Nakuzola",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "P. Nebel",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Widmer",
+          "position": "DF",
+          "slug": "silvan-widmer"
+        }
+      ]
+    },
+    "away": {
+      "team": "Werder Bremen",
+      "team_slug": "werder-bremen",
+      "formation": "4-2-3-1",
+      "coach": "D. Thioune",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Hein",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Arthur",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Pieper",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Friedl",
+          "position": "DF",
+          "slug": "marco-friedl"
+        },
+        {
+          "number": 2,
+          "name": "O. Deman",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Reis",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Y. Regeer",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Weiser",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Chuky San José",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Grüll",
+          "position": "MF",
+          "slug": "m-grull"
+        },
+        {
+          "number": 10,
+          "name": "N. Füllkrug",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "E. Dinkçi",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "P. Erevbenagie",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "C. Itten",
+          "position": "FW",
+          "slug": "cedric-itten"
+        },
+        {
+          "number": 14,
+          "name": "S. Lynen",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Quetant",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "A. Schlager",
+          "position": "GK",
+          "slug": "alexander-schlager"
+        },
+        {
+          "number": 33,
+          "name": "Mick Schmetgens",
+          "position": "DF",
+          "slug": "mick-schmetgens"
+        },
+        {
+          "number": 23,
+          "name": "Dariusz Stalmach",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "O. Wójcik",
+          "position": "DF",
+          "slug": "o-wojcik"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.73,
+      "away": 2.48,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 556,
+      "away": 509,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Caci",
+      "number": 19,
+      "position": "MF",
+      "rating": 8.6,
+      "minutes": 75,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Reis",
+      "number": 15,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Hein",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lee Jae-Sung",
+      "slug": "lee-jae-sung",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 75,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Becker",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 85,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Füllkrug",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 81,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "M. Grüll",
+      "slug": "m-grull",
+      "number": 17,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Potulski",
+      "slug": "k-potulski",
+      "number": 48,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Weiser",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "K. Sano",
+      "slug": "kaishu-sano",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 91
+    },
+    {
+      "team_side": "home",
+      "name": "D. da Costa",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pieper",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Arthur",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Dinkçi",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Regeer",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Amiri",
+      "slug": "nadiem-amiri",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Schwolow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Friedl",
+      "slug": "marco-friedl",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Königsdörffer",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "C. Itten",
+      "slug": "cedric-itten",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "Chuky San José",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "P. Tietz",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mick Schmetgens",
+      "slug": "mick-schmetgens",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "B. Hollerbach",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "O. Wójcik",
+      "slug": "o-wojcik",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "S. Posch",
+      "slug": "stefan-posch",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Widmer",
+      "slug": "silvan-widmer",
+      "number": 30,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "P. Nebel",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "O. Deman",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "P. Mwene",
+      "slug": "p-mwene",
+      "number": 2,
+      "position": "MF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Nakuzola",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Martel",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Maloney",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kinzig",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Gruber",
+      "slug": "f-gruber",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Erevbenagie",
+      "number": 38,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lynen",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Quetant",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Schlager",
+      "slug": "alexander-schlager",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Dariusz Stalmach",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,1016 @@
+{
+  "meta": {
+    "id": "cornerflick:match:torino-vs-como-serie-a-2026-10-27",
+    "url": "https://cornerflick.com/football/serie-a/matches/torino-vs-como-serie-a-2026-10-27",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T00:51:28+00:00",
+    "last_updated_at": "2026-10-30T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:torino-vs-como-serie-a-2026-10-27",
+    "slug": "torino-vs-como-serie-a-2026-10-27",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-27T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Stadio Olimpico Grande Torino",
+      "city": "Turin"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Guiseppe Collu"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Torino",
+      "slug": "torino",
+      "code": "TOR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/torino"
+    },
+    "away": {
+      "name": "Como",
+      "slug": "como",
+      "code": "COM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/como"
+    }
+  },
+  "goals": [
+    {
+      "id": "24-0-goal-che-adams",
+      "anchor": "e-24-0-goal-che-adams",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Che Adams",
+      "assist": "Kian Fitz-Jim",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-jacobo-ramon",
+      "anchor": "e-81-0-goal-jacobo-ramon",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Jacobo Ramón",
+      "assist": "Nico Paz",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-nico-paz",
+      "anchor": "e-87-0-goal-nico-paz",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Nico Paz",
+      "assist": "Yan Couto",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-martin-baturina",
+      "anchor": "e-90-2-goal-martin-baturina",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-goal-che-adams",
+      "anchor": "e-24-0-goal-che-adams",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Che Adams",
+      "assist": "Kian Fitz-Jim",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-substitution-alessio-cacciamani",
+      "anchor": "e-55-0-substitution-alessio-cacciamani",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Alessio Cacciamani",
+      "detail": "On: Nathan Patterson"
+    },
+    {
+      "id": "55-0-substitution-kian-fitz-jim",
+      "anchor": "e-55-0-substitution-kian-fitz-jim",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Kian Fitz-Jim",
+      "detail": "On: Gvidas Gineitis"
+    },
+    {
+      "id": "58-0-substitution-maximo-perrone",
+      "anchor": "e-58-0-substitution-maximo-perrone",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Maximo Perrone",
+      "detail": "On: Jayden Addai"
+    },
+    {
+      "id": "58-0-substitution-maxence-caqueret",
+      "anchor": "e-58-0-substitution-maxence-caqueret",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Maxence Caqueret",
+      "detail": "On: Martin Baturina"
+    },
+    {
+      "id": "70-0-substitution-alex-valle",
+      "anchor": "e-70-0-substitution-alex-valle",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Álex Valle",
+      "detail": "On: Kaiki Bruno"
+    },
+    {
+      "id": "72-0-yellow_card-rafik-belghali",
+      "anchor": "e-72-0-yellow-card-rafik-belghali",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Rafik Belghali"
+    },
+    {
+      "id": "74-0-substitution-giovanni-simeone",
+      "anchor": "e-74-0-substitution-giovanni-simeone",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Giovanni Simeone",
+      "detail": "On: Sandro Kulenović"
+    },
+    {
+      "id": "78-0-substitution-luis-milla",
+      "anchor": "e-78-0-substitution-luis-milla",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Luis Milla",
+      "detail": "On: Ivan Smolcic"
+    },
+    {
+      "id": "78-0-substitution-jayden-addai",
+      "anchor": "e-78-0-substitution-jayden-addai",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Jayden Addai",
+      "detail": "On: Samuele Ricci"
+    },
+    {
+      "id": "81-0-goal-jacobo-ramon",
+      "anchor": "e-81-0-goal-jacobo-ramon",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Jacobo Ramón",
+      "assist": "Nico Paz",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-nico-paz",
+      "anchor": "e-87-0-goal-nico-paz",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Nico Paz",
+      "assist": "Yan Couto",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-substitution-rafik-belghali",
+      "anchor": "e-89-0-substitution-rafik-belghali",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Rafik Belghali",
+      "detail": "On: Gaetano Oristanio"
+    },
+    {
+      "id": "89-0-substitution-daniel-braganca",
+      "anchor": "e-89-0-substitution-daniel-braganca",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "Daniel Bragança",
+      "detail": "On: Emirhan İlkhan"
+    },
+    {
+      "id": "90-2-goal-martin-baturina",
+      "anchor": "e-90-2-goal-martin-baturina",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Torino",
+      "team_slug": "torino",
+      "formation": "3-5-2",
+      "coach": "Ignazio Abate",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "Lucas Perri",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Saúl Coco",
+          "position": "DF",
+          "slug": "saul-coco"
+        },
+        {
+          "number": 44,
+          "name": "A. Ismajli",
+          "position": "DF",
+          "slug": "a-ismajli"
+        },
+        {
+          "number": 15,
+          "name": "P. Comuzzo",
+          "position": "DF",
+          "slug": "p-comuzzo"
+        },
+        {
+          "number": 45,
+          "name": "R. Belghali",
+          "position": "MF",
+          "slug": "rafik-belghali"
+        },
+        {
+          "number": 28,
+          "name": "K. Fitz-Jim",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Daniel Bragança",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Vlašić",
+          "position": "MF",
+          "slug": "nikola-vlasic"
+        },
+        {
+          "number": 77,
+          "name": "A. Cacciamani",
+          "position": "MF",
+          "slug": "a-cacciamani"
+        },
+        {
+          "number": 18,
+          "name": "G. Simeone",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "C. Adams",
+          "position": "FW",
+          "slug": "che-adams"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "D. Mascardi",
+          "position": "GK",
+          "slug": "d-mascardi"
+        },
+        {
+          "number": 3,
+          "name": "C. Biraghi",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "C. Casadei",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "E. Cömert",
+          "position": "DF",
+          "slug": "eray-comert"
+        },
+        {
+          "number": 66,
+          "name": "G. Gineitis",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "S. Kulenović",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "E. İlkhan",
+          "position": "MF",
+          "slug": "e-ilkhan"
+        },
+        {
+          "number": 91,
+          "name": "D. Zapata",
+          "position": "FW"
+        },
+        {
+          "number": 76,
+          "name": "L. Siviero",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "P. Pellegri",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "N. Patterson",
+          "position": "DF",
+          "slug": "nathan-patterson"
+        },
+        {
+          "number": 11,
+          "name": "G. Oristanio",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Z. Aboukhlal",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Como",
+      "team_slug": "como",
+      "formation": "4-2-3-1",
+      "coach": "Cesc Fàbregas",
+      "starting_xi": [
+        {
+          "number": 97,
+          "name": "Robert Sánchez",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Yan Couto",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Jacobo Ramón Naveros",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "M. Kempf",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Álex Valle",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Perrone",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Luis Milla",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "L. da Cunha",
+          "position": "MF",
+          "slug": "lucas-da-cunha"
+        },
+        {
+          "number": 10,
+          "name": "N. Paz",
+          "position": "MF",
+          "slug": "nico-paz"
+        },
+        {
+          "number": 8,
+          "name": "M. Caqueret",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Douvikas",
+          "position": "FW",
+          "slug": "t-douvikas"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "E. Goldaniga",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Kaiki",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Vigorito",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "S. Ricci",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "J. Addai",
+          "position": "FW"
+        },
+        {
+          "number": 54,
+          "name": "Matteo Oliveira Papaccioli",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Lahdo",
+          "position": "MF"
+        },
+        {
+          "number": 53,
+          "name": "Willy Kambwala Ndengushi",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Dossena",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Butez",
+          "position": "GK",
+          "slug": "jean-butez"
+        },
+        {
+          "number": 20,
+          "name": "M. Baturina",
+          "position": "MF",
+          "slug": "martin-baturina"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 28,
+      "away": 72,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1,
+      "away": 2.16,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 265,
+      "away": 684,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "N. Paz",
+      "slug": "nico-paz",
+      "number": 10,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Jacobo Ramón Naveros",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Adams",
+      "slug": "che-adams",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Robert Sánchez",
+      "number": 97,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Yan Couto",
+      "number": 27,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Baturina",
+      "slug": "martin-baturina",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 32,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Fitz-Jim",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 55,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Luis Milla",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "L. da Cunha",
+      "slug": "lucas-da-cunha",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Perrone",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Bragança",
+      "number": 21,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "G. Simeone",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kempf",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Álex Valle",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ismajli",
+      "slug": "a-ismajli",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Vlašić",
+      "slug": "nikola-vlasic",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Douvikas",
+      "slug": "t-douvikas",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Patterson",
+      "slug": "nathan-patterson",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 35
+    },
+    {
+      "team_side": "home",
+      "name": "Saúl Coco",
+      "slug": "saul-coco",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Addai",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "M. Caqueret",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "S. Kulenović",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "P. Comuzzo",
+      "slug": "p-comuzzo",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ricci",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "I. Smolčić",
+      "slug": "ivan-smolcic",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "G. Gineitis",
+      "number": 66,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 35
+    },
+    {
+      "team_side": "away",
+      "name": "Kaiki",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "R. Belghali",
+      "slug": "rafik-belghali",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "G. Oristanio",
+      "number": 11,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. İlkhan",
+      "slug": "e-ilkhan",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Perri",
+      "number": 20,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cacciamani",
+      "slug": "a-cacciamani",
+      "number": 77,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 55
+    },
+    {
+      "team_side": "home",
+      "name": "P. Pellegri",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Siviero",
+      "number": 76,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Zapata",
+      "number": 91,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Cömert",
+      "slug": "eray-comert",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Casadei",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Biraghi",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mascardi",
+      "slug": "d-mascardi",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Aboukhlal",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Goldaniga",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Butez",
+      "slug": "jean-butez",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Dossena",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Willy Kambwala Ndengushi",
+      "number": 53,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Lahdo",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Matteo Oliveira Papaccioli",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Vigorito",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

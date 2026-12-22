@@ -1,0 +1,948 @@
+{
+  "meta": {
+    "id": "cornerflick:match:liverpool-vs-arsenal-premier-league-2026-11-01",
+    "url": "https://cornerflick.com/football/premier-league/matches/liverpool-vs-arsenal-premier-league-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:21:28+00:00",
+    "last_updated_at": "2026-11-04T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:liverpool-vs-arsenal-premier-league-2026-11-01",
+    "slug": "liverpool-vs-arsenal-premier-league-2026-11-01",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-11-01T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Anfield",
+      "city": "Liverpool"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andrew Madley"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Liverpool",
+      "slug": "liverpool",
+      "code": "LIV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/liverpool"
+    },
+    "away": {
+      "name": "Arsenal",
+      "slug": "arsenal",
+      "code": "ARS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/arsenal"
+    }
+  },
+  "goals": [
+    {
+      "id": "16-0-goal-kai-havertz",
+      "anchor": "e-16-0-goal-kai-havertz",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "assist": "Declan Rice",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-goal-kai-havertz",
+      "anchor": "e-16-0-goal-kai-havertz",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "assist": "Declan Rice",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-2-yellow_card-bradley-barcola",
+      "anchor": "e-45-2-yellow-card-bradley-barcola",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Bradley Barcola"
+    },
+    {
+      "id": "55-0-yellow_card-noni-madueke",
+      "anchor": "e-55-0-yellow-card-noni-madueke",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Noni Madueke"
+    },
+    {
+      "id": "59-0-substitution-treymaurice-nyoni",
+      "anchor": "e-59-0-substitution-treymaurice-nyoni",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Treymaurice Nyoni",
+      "detail": "On: Dominik Szoboszlai"
+    },
+    {
+      "id": "62-0-substitution-bruno-guimaraes",
+      "anchor": "e-62-0-substitution-bruno-guimaraes",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bruno Guimarães",
+      "detail": "On: Myles Lewis-Skelly"
+    },
+    {
+      "id": "67-0-substitution-cody-gakpo",
+      "anchor": "e-67-0-substitution-cody-gakpo",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Cody Gakpo",
+      "detail": "On: Rio Ngumoha"
+    },
+    {
+      "id": "67-0-yellow_card-milos-kerkez",
+      "anchor": "e-67-0-yellow-card-milos-kerkez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Milos Kerkez"
+    },
+    {
+      "id": "72-0-yellow_card-myles-lewis-skelly",
+      "anchor": "e-72-0-yellow-card-myles-lewis-skelly",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Myles Lewis-Skelly"
+    },
+    {
+      "id": "80-0-yellow_card-jurrien-timber",
+      "anchor": "e-80-0-yellow-card-jurrien-timber",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Jurriën Timber"
+    },
+    {
+      "id": "80-0-yellow_card-alexis-mac-allister",
+      "anchor": "e-80-0-yellow-card-alexis-mac-allister",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Alexis Mac Allister"
+    },
+    {
+      "id": "81-0-substitution-milos-kerkez",
+      "anchor": "e-81-0-substitution-milos-kerkez",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Milos Kerkez",
+      "detail": "On: Konstantinos Tsimikas"
+    },
+    {
+      "id": "81-0-substitution-ronald-araujo",
+      "anchor": "e-81-0-substitution-ronald-araujo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Ronald Araujo",
+      "detail": "On: Víctor Muñoz"
+    },
+    {
+      "id": "81-0-substitution-florian-wirtz",
+      "anchor": "e-81-0-substitution-florian-wirtz",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Florian Wirtz",
+      "detail": "On: Lewis Koumas"
+    },
+    {
+      "id": "84-0-substitution-christos-tzolis",
+      "anchor": "e-84-0-substitution-christos-tzolis",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Christos Tzolis",
+      "detail": "On: Piero Hincapié"
+    },
+    {
+      "id": "84-0-substitution-kai-havertz",
+      "anchor": "e-84-0-substitution-kai-havertz",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "detail": "On: Viktor Gyökeres"
+    },
+    {
+      "id": "88-0-substitution-martin-odegaard",
+      "anchor": "e-88-0-substitution-martin-odegaard",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "detail": "On: Mikel Merino"
+    },
+    {
+      "id": "90-3-yellow_card-david-raya",
+      "anchor": "e-90-3-yellow-card-david-raya",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "David Raya"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Liverpool",
+      "team_slug": "liverpool",
+      "formation": "4-2-3-1",
+      "coach": "Andoni Iraola",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alisson Becker",
+          "position": "GK",
+          "slug": "alisson-becker"
+        },
+        {
+          "number": 33,
+          "name": "R. Araújo",
+          "position": "DF",
+          "slug": "ronald-araujo"
+        },
+        {
+          "number": 5,
+          "name": "J. Jacquet",
+          "position": "DF",
+          "slug": "jeremy-jacquet"
+        },
+        {
+          "number": 4,
+          "name": "V. van Dijk",
+          "position": "DF",
+          "slug": "virgil-van-dijk"
+        },
+        {
+          "number": 6,
+          "name": "M. Kerkez",
+          "position": "DF",
+          "slug": "m-kerkez"
+        },
+        {
+          "number": 10,
+          "name": "A. Mac Allister",
+          "position": "MF",
+          "slug": "alexis-mac-allister"
+        },
+        {
+          "number": 42,
+          "name": "T. Nyoni",
+          "position": "MF",
+          "slug": "t-nyoni"
+        },
+        {
+          "number": 29,
+          "name": "B. Barcola",
+          "position": "MF",
+          "slug": "bradley-barcola"
+        },
+        {
+          "number": 7,
+          "name": "F. Wirtz",
+          "position": "MF",
+          "slug": "florian-wirtz"
+        },
+        {
+          "number": 18,
+          "name": "C. Gakpo",
+          "position": "MF",
+          "slug": "cody-gakpo"
+        },
+        {
+          "number": 9,
+          "name": "A. Isak",
+          "position": "FW",
+          "slug": "alexander-isak"
+        }
+      ],
+      "bench": [
+        {
+          "number": 73,
+          "name": "R. Ngumoha",
+          "position": "FW",
+          "slug": "rio-ngumoha"
+        },
+        {
+          "number": 67,
+          "name": "L. Koumas",
+          "position": "FW",
+          "slug": "l-koumas"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Muñoz",
+          "position": "FW",
+          "slug": "victor-munoz"
+        },
+        {
+          "number": 8,
+          "name": "D. Szoboszlai",
+          "position": "MF",
+          "slug": "d-szoboszlai"
+        },
+        {
+          "number": 38,
+          "name": "R. Gravenberch",
+          "position": "MF",
+          "slug": "ryan-gravenberch"
+        },
+        {
+          "number": 3,
+          "name": "W. Endo",
+          "position": "MF",
+          "slug": "wataru-endo"
+        },
+        {
+          "number": 21,
+          "name": "K. Tsimikas",
+          "position": "DF",
+          "slug": "k-tsimikas"
+        },
+        {
+          "number": 2,
+          "name": "J. Gomez",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "G. Mamardashvili",
+          "position": "GK",
+          "slug": "g-mamardashvili"
+        }
+      ]
+    },
+    "away": {
+      "team": "Arsenal",
+      "team_slug": "arsenal",
+      "formation": "4-2-3-1",
+      "coach": "Mikel Arteta",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "David Raya",
+          "position": "GK",
+          "slug": "david-raya"
+        },
+        {
+          "number": 12,
+          "name": "J. Timber",
+          "position": "DF",
+          "slug": "jurrien-timber"
+        },
+        {
+          "number": 15,
+          "name": "E. Konsa",
+          "position": "DF",
+          "slug": "ezri-konsa"
+        },
+        {
+          "number": 6,
+          "name": "Gabriel Magalhães",
+          "position": "DF",
+          "slug": "gabriel-magalhaes"
+        },
+        {
+          "number": 33,
+          "name": "R. Calafiori",
+          "position": "DF",
+          "slug": "r-calafiori"
+        },
+        {
+          "number": 41,
+          "name": "D. Rice",
+          "position": "MF",
+          "slug": "declan-rice"
+        },
+        {
+          "number": 39,
+          "name": "Bruno Guimarães",
+          "position": "MF",
+          "slug": "bruno-guimaraes"
+        },
+        {
+          "number": 20,
+          "name": "N. Madueke",
+          "position": "MF",
+          "slug": "noni-madueke"
+        },
+        {
+          "number": 8,
+          "name": "M. Ødegaard",
+          "position": "MF",
+          "slug": "martin-odegaard"
+        },
+        {
+          "number": 17,
+          "name": "C. Tzolis",
+          "position": "MF",
+          "slug": "c-tzolis"
+        },
+        {
+          "number": 29,
+          "name": "K. Havertz",
+          "position": "FW",
+          "slug": "kai-havertz"
+        }
+      ],
+      "bench": [
+        {
+          "number": 36,
+          "name": "Martín Zubimendi",
+          "position": "MF",
+          "slug": "martin-zubimendi"
+        },
+        {
+          "number": 14,
+          "name": "V. Gyökeres",
+          "position": "FW",
+          "slug": "viktor-gyokeres"
+        },
+        {
+          "number": 13,
+          "name": "Kepa",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Cristhian Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. White",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "P. Hincapié",
+          "position": "DF",
+          "slug": "piero-hincapie"
+        },
+        {
+          "number": 49,
+          "name": "M. Lewis-Skelly",
+          "position": "DF",
+          "slug": "myles-lewis-skelly"
+        },
+        {
+          "number": 10,
+          "name": "E. Eze",
+          "position": "MF",
+          "slug": "eberechi-eze"
+        },
+        {
+          "number": 23,
+          "name": "Mikel Merino",
+          "position": "MF",
+          "slug": "mikel-merino"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.23,
+      "away": 1.02,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 460,
+      "away": 370,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 18,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "E. Konsa",
+      "slug": "ezri-konsa",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Havertz",
+      "slug": "kai-havertz",
+      "number": 29,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 84,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Rice",
+      "slug": "declan-rice",
+      "number": 41,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Nyoni",
+      "slug": "t-nyoni",
+      "number": 42,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "P. Hincapié",
+      "slug": "piero-hincapie",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "Gabriel Magalhães",
+      "slug": "gabriel-magalhaes",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Bruno Guimarães",
+      "slug": "bruno-guimaraes",
+      "number": 39,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "V. van Dijk",
+      "slug": "virgil-van-dijk",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Timber",
+      "slug": "jurrien-timber",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kerkez",
+      "slug": "m-kerkez",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "Mikel Merino",
+      "slug": "mikel-merino",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "M. Lewis-Skelly",
+      "slug": "myles-lewis-skelly",
+      "number": 49,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Alisson Becker",
+      "slug": "alisson-becker",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ødegaard",
+      "slug": "martin-odegaard",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "N. Madueke",
+      "slug": "noni-madueke",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Araújo",
+      "slug": "ronald-araujo",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "J. Jacquet",
+      "slug": "jeremy-jacquet",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Szoboszlai",
+      "slug": "d-szoboszlai",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "V. Gyökeres",
+      "slug": "viktor-gyokeres",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "A. Mac Allister",
+      "slug": "alexis-mac-allister",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ngumoha",
+      "slug": "rio-ngumoha",
+      "number": 73,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "Víctor Muñoz",
+      "slug": "victor-munoz",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tzolis",
+      "slug": "c-tzolis",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "David Raya",
+      "slug": "david-raya",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Calafiori",
+      "slug": "r-calafiori",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Koumas",
+      "slug": "l-koumas",
+      "number": 67,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "F. Wirtz",
+      "slug": "florian-wirtz",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "C. Gakpo",
+      "slug": "cody-gakpo",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "A. Isak",
+      "slug": "alexander-isak",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Tsimikas",
+      "slug": "k-tsimikas",
+      "number": 21,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "B. Barcola",
+      "slug": "bradley-barcola",
+      "number": 29,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Gravenberch",
+      "slug": "ryan-gravenberch",
+      "number": 38,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "W. Endo",
+      "slug": "wataru-endo",
+      "number": 3,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gomez",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Mamardashvili",
+      "slug": "g-mamardashvili",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Martín Zubimendi",
+      "slug": "martin-zubimendi",
+      "number": 36,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Eze",
+      "slug": "eberechi-eze",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. White",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Cristhian Mosquera",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kepa",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,881 @@
+{
+  "meta": {
+    "id": "cornerflick:match:hull-city-vs-brentford-premier-league-2026-10-25",
+    "url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-brentford-premier-league-2026-10-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:06:29+00:00",
+    "last_updated_at": "2026-10-28T23:00:01+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:hull-city-vs-brentford-premier-league-2026-10-25",
+    "slug": "hull-city-vs-brentford-premier-league-2026-10-25",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-10-25T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "MKM Stadium",
+      "city": "Hull"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robert Jones"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Hull City",
+      "slug": "hull-city",
+      "code": "HUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/hull-city"
+    },
+    "away": {
+      "name": "Brentford",
+      "slug": "brentford",
+      "code": "BRE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/brentford"
+    }
+  },
+  "goals": [
+    {
+      "id": "24-0-penalty-oliver-mcburnie",
+      "anchor": "e-24-0-penalty-oliver-mcburnie",
+      "minute": 24,
+      "clock": "24'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-goal-dango-ouattara",
+      "anchor": "e-63-0-goal-dango-ouattara",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Dango Ouattara",
+      "assist": "Igor Thiago",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-yellow_card-aaron-hickey",
+      "anchor": "e-23-0-yellow-card-aaron-hickey",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Aaron Hickey"
+    },
+    {
+      "id": "24-0-penalty-oliver-mcburnie",
+      "anchor": "e-24-0-penalty-oliver-mcburnie",
+      "minute": 24,
+      "clock": "24'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-kevin-schade",
+      "anchor": "e-62-0-substitution-kevin-schade",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Kevin Schade",
+      "detail": "On: Jaidon Anthony"
+    },
+    {
+      "id": "62-0-substitution-aaron-hickey",
+      "anchor": "e-62-0-substitution-aaron-hickey",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Aaron Hickey",
+      "detail": "On: Mikkel Damsgaard"
+    },
+    {
+      "id": "63-0-goal-dango-ouattara",
+      "anchor": "e-63-0-goal-dango-ouattara",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Dango Ouattara",
+      "assist": "Igor Thiago",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-substitution-lewie-coyle",
+      "anchor": "e-65-0-substitution-lewie-coyle",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Lewie Coyle",
+      "detail": "On: Brooke Norton-Cuffy"
+    },
+    {
+      "id": "65-0-substitution-ryan-giles",
+      "anchor": "e-65-0-substitution-ryan-giles",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Ryan Giles",
+      "detail": "On: Mohamed Ali Cho"
+    },
+    {
+      "id": "72-0-substitution-tim-iroegbunam",
+      "anchor": "e-72-0-substitution-tim-iroegbunam",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Tim Iroegbunam",
+      "detail": "On: Hidemasa Morita"
+    },
+    {
+      "id": "78-0-substitution-dango-ouattara",
+      "anchor": "e-78-0-substitution-dango-ouattara",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Dango Ouattara",
+      "detail": "On: Callum Wilson"
+    },
+    {
+      "id": "78-0-substitution-keane-lewis-potter",
+      "anchor": "e-78-0-substitution-keane-lewis-potter",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "detail": "On: El Hadji Malick Diouf"
+    },
+    {
+      "id": "86-0-substitution-oliver-mcburnie",
+      "anchor": "e-86-0-substitution-oliver-mcburnie",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie",
+      "detail": "On: Robinio Vaz"
+    },
+    {
+      "id": "86-0-substitution-mohamed-belloumi",
+      "anchor": "e-86-0-substitution-mohamed-belloumi",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "detail": "On: Joe Gelhardt"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Hull City",
+      "team_slug": "hull-city",
+      "formation": "5-4-1",
+      "coach": "S. Jakirović",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "K. Tzolakis",
+          "position": "GK",
+          "slug": "k-tzolakis"
+        },
+        {
+          "number": 2,
+          "name": "L. Coyle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Ajayi",
+          "position": "DF",
+          "slug": "s-ajayi"
+        },
+        {
+          "number": 15,
+          "name": "J. Egan",
+          "position": "DF",
+          "slug": "j-egan"
+        },
+        {
+          "number": 22,
+          "name": "L. Herrington",
+          "position": "DF",
+          "slug": "lucas-herrington"
+        },
+        {
+          "number": 3,
+          "name": "R. Giles",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "M. Belloumi",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "T. Iroegbunam",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "R. Slater",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "E. Stroud",
+          "position": "MF",
+          "slug": "elliot-stroud"
+        },
+        {
+          "number": 9,
+          "name": "O. McBurnie",
+          "position": "FW",
+          "slug": "oliver-mcburnie"
+        }
+      ],
+      "bench": [
+        {
+          "number": 50,
+          "name": "M. Cho",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "R. Vaz",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "M. Crooks",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. Norton-Cuffy",
+          "position": "DF",
+          "slug": "b-norton-cuffy"
+        },
+        {
+          "number": 11,
+          "name": "J. Gelhardt",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "S. Thomas",
+          "position": "FW",
+          "slug": "s-thomas"
+        },
+        {
+          "number": 5,
+          "name": "H. Morita",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "P. McNair",
+          "position": "DF",
+          "slug": "p-mcnair"
+        },
+        {
+          "number": 12,
+          "name": "D. Phillips",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Brentford",
+      "team_slug": "brentford",
+      "formation": "4-2-3-1",
+      "coach": "Keith Andrews",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "C. Kelleher",
+          "position": "GK",
+          "slug": "c-kelleher"
+        },
+        {
+          "number": 33,
+          "name": "M. Kayode",
+          "position": "DF",
+          "slug": "m-kayode"
+        },
+        {
+          "number": 4,
+          "name": "S. van den Berg",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "K. Ajer",
+          "position": "DF",
+          "slug": "kristoffer-ajer"
+        },
+        {
+          "number": 2,
+          "name": "A. Hickey",
+          "position": "DF",
+          "slug": "aaron-hickey"
+        },
+        {
+          "number": 8,
+          "name": "M. Jensen",
+          "position": "MF",
+          "slug": "m-jensen"
+        },
+        {
+          "number": 18,
+          "name": "M. Sangaré",
+          "position": "MF",
+          "slug": "m-sangare"
+        },
+        {
+          "number": 11,
+          "name": "D. Ouattara",
+          "position": "MF",
+          "slug": "d-ouattara"
+        },
+        {
+          "number": 7,
+          "name": "K. Schade",
+          "position": "MF",
+          "slug": "k-schade"
+        },
+        {
+          "number": 23,
+          "name": "K. Lewis-Potter",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Thiago",
+          "position": "FW",
+          "slug": "igor-thiago"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Gustavo Gomes",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "C. Wilson",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "M. Damsgaard",
+          "position": "MF",
+          "slug": "m-damsgaard"
+        },
+        {
+          "number": 19,
+          "name": "J. Anthony",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "Jannik Schuster",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "B. Fredrick",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "E. Diouf",
+          "position": "DF",
+          "slug": "el-hadji-malick-diouf"
+        },
+        {
+          "number": 22,
+          "name": "N. Collins",
+          "position": "DF",
+          "slug": "n-collins"
+        },
+        {
+          "number": 12,
+          "name": "H. Valdimarsson",
+          "position": "GK",
+          "slug": "h-valdimarsson"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.95,
+      "away": 1.87,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 327,
+      "away": 441,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "S. Ajayi",
+      "slug": "s-ajayi",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ouattara",
+      "slug": "d-ouattara",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 78,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cho",
+      "number": 50,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "K. Tzolakis",
+      "slug": "k-tzolakis",
+      "number": 19,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. McBurnie",
+      "slug": "oliver-mcburnie",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Damsgaard",
+      "slug": "m-damsgaard",
+      "number": 24,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kayode",
+      "slug": "m-kayode",
+      "number": 33,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Anthony",
+      "number": 19,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "R. Vaz",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "Thiago",
+      "slug": "igor-thiago",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. van den Berg",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Belloumi",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "L. Herrington",
+      "slug": "lucas-herrington",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Ajer",
+      "slug": "kristoffer-ajer",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Coyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "B. Norton-Cuffy",
+      "slug": "b-norton-cuffy",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "C. Kelleher",
+      "slug": "c-kelleher",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sangaré",
+      "slug": "m-sangare",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Slater",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Egan",
+      "slug": "j-egan",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Jensen",
+      "slug": "m-jensen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hickey",
+      "slug": "aaron-hickey",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "E. Stroud",
+      "slug": "elliot-stroud",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Giles",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "C. Wilson",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gelhardt",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "H. Morita",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "E. Diouf",
+      "slug": "el-hadji-malick-diouf",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "T. Iroegbunam",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "K. Schade",
+      "slug": "k-schade",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "K. Lewis-Potter",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crooks",
+      "number": 25,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Thomas",
+      "slug": "s-thomas",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. McNair",
+      "slug": "p-mcnair",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Phillips",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Gustavo Gomes",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jannik Schuster",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Fredrick",
+      "number": 48,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Collins",
+      "slug": "n-collins",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Valdimarsson",
+      "slug": "h-valdimarsson",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

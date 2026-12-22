@@ -1,0 +1,934 @@
+{
+  "meta": {
+    "id": "cornerflick:match:preston-vs-sheffield-utd-championship-2026-11-03",
+    "url": "https://cornerflick.com/football/championship/matches/preston-vs-sheffield-utd-championship-2026-11-03",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:53:12+00:00",
+    "last_updated_at": "2026-11-06T23:01:23+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:preston-vs-sheffield-utd-championship-2026-11-03",
+    "slug": "preston-vs-sheffield-utd-championship-2026-11-03",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-11-03T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Deepdale Stadium",
+      "city": "Preston"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "John Busby"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Preston",
+      "slug": "preston",
+      "code": "PRE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/preston"
+    },
+    "away": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-leo-leroy",
+      "anchor": "e-2-0-goal-leo-leroy",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Leo Leroy",
+      "assist": "Andrija Vukčević",
+      "credited_side": "home"
+    },
+    {
+      "id": "27-0-goal-sydie-peck",
+      "anchor": "e-27-0-goal-sydie-peck",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Harrison Burrows",
+      "credited_side": "away"
+    },
+    {
+      "id": "37-0-goal-sydie-peck",
+      "anchor": "e-37-0-goal-sydie-peck",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Ben Brereton",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-1-goal-sydie-peck",
+      "anchor": "e-45-1-goal-sydie-peck",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Romelle Donovan",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-goal-callum-lang",
+      "anchor": "e-76-0-goal-callum-lang",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Callum Lang",
+      "assist": "Alfie Devine",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-leo-leroy",
+      "anchor": "e-2-0-goal-leo-leroy",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Leo Leroy",
+      "assist": "Andrija Vukčević",
+      "credited_side": "home"
+    },
+    {
+      "id": "13-0-substitution-johnny-kenny",
+      "anchor": "e-13-0-substitution-johnny-kenny",
+      "minute": 13,
+      "clock": "13'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Johnny Kenny",
+      "detail": "On: Callum Lang"
+    },
+    {
+      "id": "27-0-goal-sydie-peck",
+      "anchor": "e-27-0-goal-sydie-peck",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Harrison Burrows",
+      "credited_side": "away"
+    },
+    {
+      "id": "37-0-goal-sydie-peck",
+      "anchor": "e-37-0-goal-sydie-peck",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Ben Brereton",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-1-goal-sydie-peck",
+      "anchor": "e-45-1-goal-sydie-peck",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Romelle Donovan",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-andrija-vukcevic",
+      "anchor": "e-45-0-substitution-andrija-vukcevic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Andrija Vukčević",
+      "detail": "On: Caleb Wiley"
+    },
+    {
+      "id": "45-0-substitution-jordan-storey",
+      "anchor": "e-45-0-substitution-jordan-storey",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Jordan Storey",
+      "detail": "On: Liam Lindsay"
+    },
+    {
+      "id": "58-0-substitution-jairo-riedewald",
+      "anchor": "e-58-0-substitution-jairo-riedewald",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Jaïro Riedewald",
+      "detail": "On: Oliver Arblaster"
+    },
+    {
+      "id": "58-0-substitution-tahith-chong",
+      "anchor": "e-58-0-substitution-tahith-chong",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Tahith Chong",
+      "detail": "On: Femi Seriki"
+    },
+    {
+      "id": "64-0-substitution-jusef-erabi",
+      "anchor": "e-64-0-substitution-jusef-erabi",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Jusef Erabi",
+      "detail": "On: Alfie Devine"
+    },
+    {
+      "id": "66-0-yellow_card-leo-leroy",
+      "anchor": "e-66-0-yellow-card-leo-leroy",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Leo Leroy"
+    },
+    {
+      "id": "71-0-substitution-hamza-choudhury",
+      "anchor": "e-71-0-substitution-hamza-choudhury",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Hamza Choudhury",
+      "detail": "On: Jordan Ayew"
+    },
+    {
+      "id": "76-0-goal-callum-lang",
+      "anchor": "e-76-0-goal-callum-lang",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Callum Lang",
+      "assist": "Alfie Devine",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-substitution-romelle-donovan",
+      "anchor": "e-83-0-substitution-romelle-donovan",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Romelle Donovan",
+      "detail": "On: Sam McCallum"
+    },
+    {
+      "id": "90-0-substitution-stanley-mills",
+      "anchor": "e-90-0-substitution-stanley-mills",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Stanley Mills",
+      "detail": "On: Brad Potts"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Preston",
+      "team_slug": "preston",
+      "formation": "3-4-1-2",
+      "coach": "G. Alexander",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Iversen",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "O. Offiah",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Storey",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Hughes",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Mills",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. Leroy",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. Thompson",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Vukčević",
+          "position": "MF",
+          "slug": "a-vukcevic"
+        },
+        {
+          "number": 23,
+          "name": "A. Moran",
+          "position": "MF",
+          "slug": "a-moran"
+        },
+        {
+          "number": 9,
+          "name": "J. Erabi",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "J. Kenny",
+          "position": "FW",
+          "slug": "j-kenny"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "D. Burgzorg",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "A. Devine",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Lang",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "L. Lindsay",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "L. Nicholls",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "B. Potts",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Small",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "C. Wiley",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Ed Nolan",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "4-4-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "H. Choudhury",
+          "position": "DF",
+          "slug": "h-choudhury"
+        },
+        {
+          "number": 5,
+          "name": "J. Tanganga",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. McGuinness",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "H. Burrows",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Chong",
+          "position": "MF",
+          "slug": "tahith-chong"
+        },
+        {
+          "number": 42,
+          "name": "Sydie Peck",
+          "position": "MF",
+          "slug": "sydie-peck"
+        },
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Donovan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW",
+          "slug": "t-cannon"
+        },
+        {
+          "number": 22,
+          "name": "B. Brereton",
+          "position": "FW",
+          "slug": "b-brereton"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "J. Baptiste",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Campbell",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "M. Doherty",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF",
+          "slug": "r-norrington-davies"
+        },
+        {
+          "number": 38,
+          "name": "F. Seriki",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "J. Ayew",
+          "position": "FW",
+          "slug": "jordan-ayew"
+        },
+        {
+          "number": 4,
+          "name": "O. Arblaster",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Tommy Betts",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 39,
+      "away": 61,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.96,
+      "away": 1.96,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 312,
+      "away": 496,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Sydie Peck",
+      "slug": "sydie-peck",
+      "number": 42,
+      "position": "MF",
+      "rating": 9.3,
+      "minutes": 90,
+      "goals": 3
+    },
+    {
+      "team_side": "away",
+      "name": "B. Brereton",
+      "slug": "b-brereton",
+      "number": 22,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Leroy",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Donovan",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 83,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Lang",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tanganga",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Burrows",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Vukčević",
+      "slug": "a-vukcevic",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 46,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. McGuinness",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Chong",
+      "slug": "tahith-chong",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "J. Riedewald",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "J. Storey",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ayew",
+      "slug": "jordan-ayew",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "H. Choudhury",
+      "slug": "h-choudhury",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "J. Erabi",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kenny",
+      "slug": "j-kenny",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lindsay",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "S. McCallum",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "F. Seriki",
+      "number": 38,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "A. Devine",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 26,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hughes",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Arblaster",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "T. Cannon",
+      "slug": "t-cannon",
+      "number": 9,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Iversen",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Wiley",
+      "number": 12,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. Cooper",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mills",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Thompson",
+      "number": 15,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Moran",
+      "slug": "a-moran",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Offiah",
+      "number": 24,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Small",
+      "number": 11,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Potts",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Nicholls",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Burgzorg",
+      "number": 37,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ed Nolan",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Baptiste",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Campbell",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Doherty",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Norrington-Davies",
+      "slug": "r-norrington-davies",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tommy Betts",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

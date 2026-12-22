@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cambuur-vs-go-ahead-eagles-eredivisie-2026-10-31",
+    "url": "https://cornerflick.com/football/eredivisie/matches/cambuur-vs-go-ahead-eagles-eredivisie-2026-10-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:15:17+00:00",
+    "last_updated_at": "2026-11-03T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cambuur-vs-go-ahead-eagles-eredivisie-2026-10-31",
+    "slug": "cambuur-vs-go-ahead-eagles-eredivisie-2026-10-31",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-31T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0,
+      "shootout_home": 0,
+      "shootout_away": 0
+    },
+    "venue": {
+      "name": "Kooi Stadion",
+      "city": "Leeuwarden"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Serdar Gozubuyuk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Cambuur",
+      "slug": "cambuur",
+      "code": "CAM",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/cambuur"
+    },
+    "away": {
+      "name": "GO Ahead Eagles",
+      "slug": "go-ahead-eagles",
+      "code": "GOA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/go-ahead-eagles"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-ismael-baouf",
+      "anchor": "e-7-0-goal-ismael-baouf",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ismaël Baouf",
+      "assist": "Rafik El Arguioui",
+      "credited_side": "home"
+    },
+    {
+      "id": "15-0-goal-jason-ceka",
+      "anchor": "e-15-0-goal-jason-ceka",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Jason Ceka",
+      "assist": "Devid Eugene Bouah",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-goal-billy-van-duijl",
+      "anchor": "e-41-0-goal-billy-van-duijl",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Billy van Duijl",
+      "assist": "Ilyes Hamache",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-goal-rafik-el-arguioui",
+      "anchor": "e-80-0-goal-rafik-el-arguioui",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Rafik El Arguioui",
+      "assist": "Sami Bouhoudane",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-ismael-baouf",
+      "anchor": "e-7-0-goal-ismael-baouf",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ismaël Baouf",
+      "assist": "Rafik El Arguioui",
+      "credited_side": "home"
+    },
+    {
+      "id": "15-0-goal-jason-ceka",
+      "anchor": "e-15-0-goal-jason-ceka",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Jason Ceka",
+      "assist": "Devid Eugene Bouah",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-goal-billy-van-duijl",
+      "anchor": "e-41-0-goal-billy-van-duijl",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Billy van Duijl",
+      "assist": "Ilyes Hamache",
+      "credited_side": "home"
+    },
+    {
+      "id": "44-0-yellow_card-nicky-souren",
+      "anchor": "e-44-0-yellow-card-nicky-souren",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Nicky Souren"
+    },
+    {
+      "id": "45-0-substitution-evert-linthorst",
+      "anchor": "e-45-0-substitution-evert-linthorst",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Evert Linthorst",
+      "detail": "On: Stefán Ingi Sigurdarson"
+    },
+    {
+      "id": "45-0-substitution-oskar-siira-sivertsen",
+      "anchor": "e-45-0-substitution-oskar-siira-sivertsen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Oskar Siira Sivertsen",
+      "detail": "On: Thibo Baeten"
+    },
+    {
+      "id": "45-0-substitution-dean-ruben-james",
+      "anchor": "e-45-0-substitution-dean-ruben-james",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Dean Ruben James",
+      "detail": "On: Tomas Galvez"
+    },
+    {
+      "id": "51-0-yellow_card-thibo-baeten",
+      "anchor": "e-51-0-yellow-card-thibo-baeten",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Thibo Baeten"
+    },
+    {
+      "id": "67-0-yellow_card-nicolas-binder",
+      "anchor": "e-67-0-yellow-card-nicolas-binder",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Nicolas Binder"
+    },
+    {
+      "id": "68-0-substitution-nicolas-binder",
+      "anchor": "e-68-0-substitution-nicolas-binder",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Nicolas Binder",
+      "detail": "On: Sami Bouhoudane"
+    },
+    {
+      "id": "68-0-substitution-mathieu-maertens",
+      "anchor": "e-68-0-substitution-mathieu-maertens",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Mathieu Maertens",
+      "detail": "On: Ethan Apkakou"
+    },
+    {
+      "id": "75-0-substitution-victor-kaj-edvardsen",
+      "anchor": "e-75-0-substitution-victor-kaj-edvardsen",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Victor Kaj Edvardsen",
+      "detail": "On: Richonell Margaret"
+    },
+    {
+      "id": "78-0-substitution-nicky-souren",
+      "anchor": "e-78-0-substitution-nicky-souren",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Nicky Souren",
+      "detail": "On: Daan Visser"
+    },
+    {
+      "id": "78-0-substitution-jason-ceka",
+      "anchor": "e-78-0-substitution-jason-ceka",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Jason Ceka",
+      "detail": "On: Iwan Henstra"
+    },
+    {
+      "id": "80-0-goal-rafik-el-arguioui",
+      "anchor": "e-80-0-goal-rafik-el-arguioui",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Rafik El Arguioui",
+      "assist": "Sami Bouhoudane",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-substitution-mathis-suray",
+      "anchor": "e-80-0-substitution-mathis-suray",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Mathis Suray",
+      "detail": "On: Yassir Salah Rahmouni"
+    },
+    {
+      "id": "81-0-substitution-rafik-el-arguioui",
+      "anchor": "e-81-0-substitution-rafik-el-arguioui",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Rafik El Arguioui",
+      "detail": "On: Skye Vink"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cambuur",
+      "team_slug": "cambuur",
+      "formation": "4-2-3-1",
+      "coach": "J. Plat",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Jansen",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "D. Bouah",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "I. Baouf",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "B. van Duijl",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Costarelli",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "M. Maertens",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Souren",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Çeka",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. El Arguioui",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "I. Hamache",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "N. Binder",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "J. Berkhout",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Ethan Apkakou",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "S. Bouhoudane",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Iwan Henstra",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "L. Jetten",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "M. Kalisvaart",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "W. Kooistra",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "F. Kvam",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "R. Mulders",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "L. Plogmann",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "S. Vink",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Daan Visser",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "GO Ahead Eagles",
+      "team_slug": "go-ahead-eagles",
+      "formation": "4-2-3-1",
+      "coach": "J. Oosting",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "J. Cillessen",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "A. Sampsted",
+          "position": "DF",
+          "slug": "a-sampsted"
+        },
+        {
+          "number": 26,
+          "name": "J. Dirksen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Kramer",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "D. James",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "M. Meulensteen",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Linthorst",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "O. Sivertsen",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Tengstedt",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Suray",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "V. Edvardsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "T. Baeten",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "E. Flataker",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Tomas Galvez",
+          "position": "DF",
+          "slug": "tomas-galvez"
+        },
+        {
+          "number": 1,
+          "name": "K. Haug",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "R. Margaret",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "G. Nauber",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Y. Rahmouni",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "S. Sigurðarson",
+          "position": "FW",
+          "slug": "s-sigurdarson"
+        },
+        {
+          "number": 25,
+          "name": "G. van Zwam",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "N. Verdoni",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "R. Weijenberg",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "T. Jukić",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": null
+}

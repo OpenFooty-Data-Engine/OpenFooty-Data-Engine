@@ -1,0 +1,884 @@
+{
+  "meta": {
+    "id": "cornerflick:match:arouca-vs-nacional-primeira-liga-2026-11-01",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/arouca-vs-nacional-primeira-liga-2026-11-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:53:38+00:00",
+    "last_updated_at": "2026-11-04T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:arouca-vs-nacional-primeira-liga-2026-11-01",
+    "slug": "arouca-vs-nacional-primeira-liga-2026-11-01",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-11-01T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Estádio Municipal de Arouca",
+      "city": "Aruca"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luis Miguel Branco Godinho"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Arouca",
+      "slug": "arouca",
+      "code": "ARO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/arouca"
+    },
+    "away": {
+      "name": "Nacional",
+      "slug": "nacional",
+      "code": "NAC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nacional"
+    }
+  },
+  "goals": [
+    {
+      "id": "64-0-goal-tiago-esgaio",
+      "anchor": "e-64-0-goal-tiago-esgaio",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Tiago Esgaio",
+      "assist": "Näis Djouahra",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "59-0-substitution-taichi-fukui",
+      "anchor": "e-59-0-substitution-taichi-fukui",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Taichi Fukui",
+      "detail": "On: Pablo Gozálbez"
+    },
+    {
+      "id": "64-0-goal-tiago-esgaio",
+      "anchor": "e-64-0-goal-tiago-esgaio",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Tiago Esgaio",
+      "assist": "Näis Djouahra",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-stavros-gavriel",
+      "anchor": "e-70-0-substitution-stavros-gavriel",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "Stavros Gavriel",
+      "detail": "On: Matchoi Djaló"
+    },
+    {
+      "id": "70-0-substitution-chiheb-labidi",
+      "anchor": "e-70-0-substitution-chiheb-labidi",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "Chiheb Labidi",
+      "detail": "On: Danel Dongmo"
+    },
+    {
+      "id": "71-0-substitution-n-kader",
+      "anchor": "e-71-0-substitution-n-kader",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "N. Kader",
+      "detail": "On: Pablo Ruan"
+    },
+    {
+      "id": "71-0-substitution-ivan-barbero",
+      "anchor": "e-71-0-substitution-ivan-barbero",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "detail": "On: Dylan Nandín"
+    },
+    {
+      "id": "74-0-yellow_card-matchoi-djalo",
+      "anchor": "e-74-0-yellow-card-matchoi-djalo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "Matchoi Djaló"
+    },
+    {
+      "id": "75-0-substitution-mateo-flores",
+      "anchor": "e-75-0-substitution-mateo-flores",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Mateo Flores",
+      "detail": "On: Lee Hyun-ju "
+    },
+    {
+      "id": "75-0-substitution-alfonso-trezza",
+      "anchor": "e-75-0-substitution-alfonso-trezza",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Alfonso Trezza",
+      "detail": "On: Brian Mansilla"
+    },
+    {
+      "id": "76-0-yellow_card-orest-lebedenko",
+      "anchor": "e-76-0-yellow-card-orest-lebedenko",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Orest Lebedenko"
+    },
+    {
+      "id": "78-0-yellow_card-danel-dongmo",
+      "anchor": "e-78-0-yellow-card-danel-dongmo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "Danel Dongmo"
+    },
+    {
+      "id": "81-0-substitution-miguel-baeza",
+      "anchor": "e-81-0-substitution-miguel-baeza",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "Miguel Baeza",
+      "detail": "On: Daniel de Melo Araujo Junior"
+    },
+    {
+      "id": "81-0-substitution-song-min-kyu",
+      "anchor": "e-81-0-substitution-song-min-kyu",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nacional",
+      "player": "Song Min-kyu",
+      "detail": "On: Allen Obando"
+    },
+    {
+      "id": "90-4-yellow_card-pablo-gozalbez",
+      "anchor": "e-90-4-yellow-card-pablo-gozalbez",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Pablo Gozálbez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Arouca",
+      "team_slug": "arouca",
+      "formation": "4-2-3-1",
+      "coach": "Vítor Severino",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "I. de Arruabarrena",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Tiago Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Javi Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "José Fontán",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "O. Lebedenko",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. van Ee",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Mateo Flores",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Trezza",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Fukui",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "N. Djouahra",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Barbero",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "Mario Climent",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Pablo Gozálbez",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Lee Hyun-Ju",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "B. Mansilla",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "F. Mayulu",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Diogo Monteiro",
+          "position": "DF",
+          "slug": "diogo-monteiro"
+        },
+        {
+          "number": 23,
+          "name": "D. Nandín",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "S. Park",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "B. Popović",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "L. Shahar",
+          "position": "DF",
+          "slug": "l-shahar"
+        },
+        {
+          "number": 1,
+          "name": "J. Vinarčík",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Mamadu Balde",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nacional",
+      "team_slug": "nacional",
+      "formation": "4-2-3-1",
+      "coach": "João Henriques",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Renato Bellucci",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "M. Jensen",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Francisco Gonçalves",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "Zé Vitor",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "W. Kokolo",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Matheus Dias",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Miguel Baeza",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Gavriel",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "C. Labidi",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Song Min-Kyu",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "N. Kader",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 99,
+          "name": "Pablo Ruan",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "A. Obando",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "José Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "João Gonçalves",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Ivanildo Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "D. Dongmo",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Matchoi Djaló",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Daniel Júnior",
+          "position": "MF"
+        },
+        {
+          "number": 88,
+          "name": "Deivison",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.74,
+      "away": 0.34,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 552,
+      "away": 337,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "José Fontán",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Djouahra",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Javi Sánchez",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Tiago Esgaio",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Renato Bellucci",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Lebedenko",
+      "number": 18,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. van Ee",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Mateo Flores",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "Zé Vitor",
+      "number": 38,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lee Hyun-Ju",
+      "number": 14,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "I. de Arruabarrena",
+      "number": 12,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Nandín",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "T. Fukui",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "B. Mansilla",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "W. Kokolo",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Francisco Gonçalves",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Gozálbez",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "A. Trezza",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "M. Jensen",
+      "number": 7,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Júnior",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "C. Labidi",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Pablo Ruan",
+      "number": 99,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "Miguel Baeza",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "Barbero",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "A. Obando",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "Matheus Dias",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Dongmo",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "Song Min-Kyu",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "Matchoi Djaló",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kader",
+      "number": 29,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "S. Gavriel",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vinarčík",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Shahar",
+      "slug": "l-shahar",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Popović",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Park",
+      "number": 77,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Monteiro",
+      "slug": "diogo-monteiro",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Mayulu",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mario Climent",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mamadu Balde",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "José Gomes",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "João Gonçalves",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ivanildo Fernandes",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Deivison",
+      "number": 88,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

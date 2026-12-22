@@ -1,0 +1,929 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lecce-vs-juventus-serie-a-2026-10-25",
+    "url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-juventus-serie-a-2026-10-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T01:06:27+00:00",
+    "last_updated_at": "2026-10-28T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lecce-vs-juventus-serie-a-2026-10-25",
+    "slug": "lecce-vs-juventus-serie-a-2026-10-25",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-10-25T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadio Via del Mare",
+      "city": "Lecce"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Fabio Maresca"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lecce",
+      "slug": "lecce",
+      "code": "LEC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lecce"
+    },
+    "away": {
+      "name": "Juventus",
+      "slug": "juventus",
+      "code": "JUV",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/juventus"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-weston-mckennie",
+      "anchor": "e-29-0-goal-weston-mckennie",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Weston McKennie",
+      "assist": "Douglas Luiz Soares",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-douglas-luiz-soares",
+      "anchor": "e-41-0-goal-douglas-luiz-soares",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Douglas Luiz Soares",
+      "assist": "Federico Gatti",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "29-0-goal-weston-mckennie",
+      "anchor": "e-29-0-goal-weston-mckennie",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Weston McKennie",
+      "assist": "Douglas Luiz Soares",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-douglas-luiz-soares",
+      "anchor": "e-41-0-goal-douglas-luiz-soares",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Douglas Luiz Soares",
+      "assist": "Federico Gatti",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-amar-fatah",
+      "anchor": "e-45-0-substitution-amar-fatah",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Amar Fatah",
+      "detail": "On: Joel Almada Monteiro"
+    },
+    {
+      "id": "45-0-substitution-mohamed-kaba",
+      "anchor": "e-45-0-substitution-mohamed-kaba",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Mohamed Kaba",
+      "detail": "On: Jamil Siebert"
+    },
+    {
+      "id": "60-0-substitution-tiago-gabriel",
+      "anchor": "e-60-0-substitution-tiago-gabriel",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Tiago Gabriel",
+      "detail": "On: Corrie Ndaba"
+    },
+    {
+      "id": "68-0-substitution-andrea-cambiaso",
+      "anchor": "e-68-0-substitution-andrea-cambiaso",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Andrea Cambiaso",
+      "detail": "On: Juan Cabal"
+    },
+    {
+      "id": "68-0-substitution-randal-kolo-muani",
+      "anchor": "e-68-0-substitution-randal-kolo-muani",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Randal Kolo Muani",
+      "detail": "On: Jérémie Boga"
+    },
+    {
+      "id": "71-0-substitution-willem-geubbels",
+      "anchor": "e-71-0-substitution-willem-geubbels",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Willem Geubbels",
+      "detail": "On: Paco Esteban"
+    },
+    {
+      "id": "76-0-yellow_card-kialonda-gaspar",
+      "anchor": "e-76-0-yellow-card-kialonda-gaspar",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Kialonda Gaspar"
+    },
+    {
+      "id": "83-0-substitution-douglas-luiz-soares",
+      "anchor": "e-83-0-substitution-douglas-luiz-soares",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Douglas Luiz Soares",
+      "detail": "On: Pape Matar Sarr"
+    },
+    {
+      "id": "86-0-substitution-konan-ndri",
+      "anchor": "e-86-0-substitution-konan-ndri",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Konan N'Dri",
+      "detail": "On: Nikola Stulic"
+    },
+    {
+      "id": "90-0-substitution-weston-mckennie",
+      "anchor": "e-90-0-substitution-weston-mckennie",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Weston McKennie",
+      "detail": "On: Kerim Alajbegovic"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lecce",
+      "team_slug": "lecce",
+      "formation": "4-3-3",
+      "coach": "E. Di Francesco",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "W. Falcone",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Danilo Veiga",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Kialonda Gaspar",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Tiago Gabriel",
+          "position": "DF",
+          "slug": "tiago-gabriel"
+        },
+        {
+          "number": 25,
+          "name": "A. Gallo",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "M. Kaba",
+          "position": "MF"
+        },
+        {
+          "number": 79,
+          "name": "O. Ngom",
+          "position": "MF",
+          "slug": "o-ngom"
+        },
+        {
+          "number": 14,
+          "name": "Y. Maleh",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "K. N’Dri",
+          "position": "FW",
+          "slug": "k-ndri"
+        },
+        {
+          "number": 69,
+          "name": "W. Geubbels",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "A. Ahmed Fatah",
+          "position": "FW",
+          "slug": "a-ahmed-fatah"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "M. Bleve",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "J. Siebert",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "N. Štulić",
+          "position": "FW",
+          "slug": "n-stulic"
+        },
+        {
+          "number": 31,
+          "name": "E. Scott",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "A. Borbei",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "A. Dembélé",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Paco Esteban",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "S. Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "O. Gandelman",
+          "position": "MF",
+          "slug": "o-gandelman"
+        },
+        {
+          "number": 28,
+          "name": "Olaf Gorter",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Jean",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "Joël Monteiro",
+          "position": "FW",
+          "slug": "joel-almada-monteiro"
+        },
+        {
+          "number": 3,
+          "name": "C. Ndaba",
+          "position": "DF",
+          "slug": "c-ndaba"
+        }
+      ]
+    },
+    "away": {
+      "team": "Juventus",
+      "team_slug": "juventus",
+      "formation": "3-4-1-2",
+      "coach": "L. Spalletti",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "G. Vicario",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "F. Gatti",
+          "position": "DF",
+          "slug": "f-gatti"
+        },
+        {
+          "number": 3,
+          "name": "Bremer",
+          "position": "DF",
+          "slug": "bremer"
+        },
+        {
+          "number": 26,
+          "name": "J. Lucumí",
+          "position": "DF",
+          "slug": "jhon-lucumi"
+        },
+        {
+          "number": 15,
+          "name": "P. Kalulu",
+          "position": "MF",
+          "slug": "pierre-kalulu"
+        },
+        {
+          "number": 12,
+          "name": "Douglas Luiz",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Koopmeiners",
+          "position": "MF",
+          "slug": "teun-koopmeiners"
+        },
+        {
+          "number": 20,
+          "name": "A. Cambiaso",
+          "position": "MF",
+          "slug": "a-cambiaso"
+        },
+        {
+          "number": 22,
+          "name": "W. McKennie",
+          "position": "MF",
+          "slug": "weston-mckennie"
+        },
+        {
+          "number": 27,
+          "name": "N. Woltemade",
+          "position": "FW",
+          "slug": "nick-woltemade"
+        },
+        {
+          "number": 9,
+          "name": "R. Kolo Muani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "P. Sarr",
+          "position": "MF",
+          "slug": "pape-matar-sarr"
+        },
+        {
+          "number": 24,
+          "name": "D. Rugani",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Pinsoglio",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Neto",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "J. Cabal",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "J. Boga",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Kerim-Sam Alajbegović",
+          "position": "FW",
+          "slug": "kerim-sam-alajbegovic"
+        },
+        {
+          "number": 11,
+          "name": "E. Zhegrova",
+          "position": "FW",
+          "slug": "e-zhegrova"
+        },
+        {
+          "number": 6,
+          "name": "L. Kelly",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.02,
+      "away": 1.13,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 333,
+      "away": 474,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Douglas Luiz",
+      "number": 12,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 83,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "W. McKennie",
+      "slug": "weston-mckennie",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Gatti",
+      "slug": "f-gatti",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Lucumí",
+      "slug": "jhon-lucumi",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Bremer",
+      "slug": "bremer",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cabal",
+      "number": 32,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 22
+    },
+    {
+      "team_side": "away",
+      "name": "P. Kalulu",
+      "slug": "pierre-kalulu",
+      "number": 15,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Paco Esteban",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "G. Vicario",
+      "number": 25,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Sarr",
+      "slug": "pape-matar-sarr",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Tiago Gabriel",
+      "slug": "tiago-gabriel",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cambiaso",
+      "slug": "a-cambiaso",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "J. Boga",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Kialonda Gaspar",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Joël Monteiro",
+      "slug": "joel-almada-monteiro",
+      "number": 99,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "T. Koopmeiners",
+      "slug": "teun-koopmeiners",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Maleh",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Woltemade",
+      "slug": "nick-woltemade",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Geubbels",
+      "number": 69,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "Danilo Veiga",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Štulić",
+      "slug": "n-stulic",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "K. N’Dri",
+      "slug": "k-ndri",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kolo Muani",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ahmed Fatah",
+      "slug": "a-ahmed-fatah",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "A. Gallo",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kaba",
+      "number": 77,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ndaba",
+      "slug": "c-ndaba",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "J. Siebert",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "O. Ngom",
+      "slug": "o-ngom",
+      "number": 79,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Falcone",
+      "number": 30,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Scott",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bleve",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Borbei",
+      "number": 32,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Dembélé",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Fofana",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Gandelman",
+      "slug": "o-gandelman",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Olaf Gorter",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Jean",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Zhegrova",
+      "slug": "e-zhegrova",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kerim-Sam Alajbegović",
+      "slug": "kerim-sam-alajbegovic",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Neto",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Pinsoglio",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Rugani",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Kelly",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

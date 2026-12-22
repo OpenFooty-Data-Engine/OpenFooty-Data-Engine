@@ -1,0 +1,1064 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sporting-cp-vs-lask-linz-champions-league-2026-10-21",
+    "url": "https://cornerflick.com/football/champions-league/matches/sporting-cp-vs-lask-linz-champions-league-2026-10-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:08+00:00",
+    "last_updated_at": "2026-10-24T23:00:16+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sporting-cp-vs-lask-linz-champions-league-2026-10-21",
+    "slug": "sporting-cp-vs-lask-linz-champions-league-2026-10-21",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-10-21T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Estádio José Alvalade",
+      "city": "Lisbon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Nick Walsh"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sporting CP",
+      "slug": "sporting-cp",
+      "code": "SPO",
+      "country_code": "PR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sporting-cp"
+    },
+    "away": {
+      "name": "Lask Linz",
+      "slug": "lask-linz",
+      "code": "LAS",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/lask-linz"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-penalty-luis-suarez",
+      "anchor": "e-5-0-penalty-luis-suarez",
+      "minute": 5,
+      "clock": "5'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "credited_side": "home"
+    },
+    {
+      "id": "15-0-goal-christoph-lang",
+      "anchor": "e-15-0-goal-christoph-lang",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Christoph Lang",
+      "assist": "Kasper Jorgensen",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-sasa-kalajdzic",
+      "anchor": "e-63-0-goal-sasa-kalajdzic",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Sasa Kalajdzic",
+      "assist": "Robert Ljubicic",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-goal-krystof-danek",
+      "anchor": "e-68-0-goal-krystof-danek",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Krystof Danek",
+      "assist": "Samuel Adeniran",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-goal-luis-suarez",
+      "anchor": "e-89-0-goal-luis-suarez",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-penalty-luis-suarez",
+      "anchor": "e-5-0-penalty-luis-suarez",
+      "minute": 5,
+      "clock": "5'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "credited_side": "home"
+    },
+    {
+      "id": "15-0-goal-christoph-lang",
+      "anchor": "e-15-0-goal-christoph-lang",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Christoph Lang",
+      "assist": "Kasper Jorgensen",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-yellow_card-christoph-lang",
+      "anchor": "e-33-0-yellow-card-christoph-lang",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Christoph Lang"
+    },
+    {
+      "id": "45-0-yellow_card-sascha-horvath",
+      "anchor": "e-45-0-yellow-card-sascha-horvath",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Sascha Horvath"
+    },
+    {
+      "id": "52-0-substitution-lukas-jungwirth",
+      "anchor": "e-52-0-substitution-lukas-jungwirth",
+      "minute": 52,
+      "clock": "52'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Lukas Jungwirth",
+      "detail": "On: Tobias Schützenauer"
+    },
+    {
+      "id": "63-0-goal-sasa-kalajdzic",
+      "anchor": "e-63-0-goal-sasa-kalajdzic",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Sasa Kalajdzic",
+      "assist": "Robert Ljubicic",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-yellow_card-issa-doumbia",
+      "anchor": "e-64-0-yellow-card-issa-doumbia",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Issa Doumbia"
+    },
+    {
+      "id": "65-0-yellow_card-joao-simoes",
+      "anchor": "e-65-0-yellow-card-joao-simoes",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "João Simões"
+    },
+    {
+      "id": "65-0-substitution-sascha-horvath",
+      "anchor": "e-65-0-substitution-sascha-horvath",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Sascha Horvath",
+      "detail": "On: Alessandro Schöpf"
+    },
+    {
+      "id": "65-0-substitution-christoph-lang",
+      "anchor": "e-65-0-substitution-christoph-lang",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Christoph Lang",
+      "detail": "On: Samuel Adeniran"
+    },
+    {
+      "id": "67-0-substitution-joao-simoes",
+      "anchor": "e-67-0-substitution-joao-simoes",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "João Simões",
+      "detail": "On: Flávio Gonçalves"
+    },
+    {
+      "id": "68-0-goal-krystof-danek",
+      "anchor": "e-68-0-goal-krystof-danek",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Krystof Danek",
+      "assist": "Samuel Adeniran",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-yellow_card-sasa-kalajdzic",
+      "anchor": "e-72-0-yellow-card-sasa-kalajdzic",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Sasa Kalajdzic"
+    },
+    {
+      "id": "79-0-substitution-geny-catamo",
+      "anchor": "e-79-0-substitution-geny-catamo",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Geny Catamo",
+      "detail": "On: Luís Guilherme"
+    },
+    {
+      "id": "79-0-substitution-nestory-irankunda",
+      "anchor": "e-79-0-substitution-nestory-irankunda",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Nestory Irankunda",
+      "detail": "On: Jesse Derry"
+    },
+    {
+      "id": "80-0-substitution-issa-doumbia",
+      "anchor": "e-80-0-substitution-issa-doumbia",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Issa Doumbia",
+      "detail": "On: Fotis Ioannidis"
+    },
+    {
+      "id": "83-0-substitution-sasa-kalajdzic",
+      "anchor": "e-83-0-substitution-sasa-kalajdzic",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Sasa Kalajdzic",
+      "detail": "On: Moses Usor"
+    },
+    {
+      "id": "83-0-substitution-kasper-jorgensen",
+      "anchor": "e-83-0-substitution-kasper-jorgensen",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Kasper Jorgensen",
+      "detail": "On: Florian Flecker"
+    },
+    {
+      "id": "89-0-goal-luis-suarez",
+      "anchor": "e-89-0-goal-luis-suarez",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-yellow_card-tobias-schutzenauer",
+      "anchor": "e-89-0-yellow-card-tobias-schutzenauer",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Tobias Schützenauer"
+    },
+    {
+      "id": "90-1-yellow_card-krystof-danek",
+      "anchor": "e-90-1-yellow-card-krystof-danek",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Krystof Danek"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sporting CP",
+      "team_slug": "sporting-cp",
+      "formation": "4-3-3",
+      "coach": "Rui Borges",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Kaique",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Iván Fresneda",
+          "position": "DF",
+          "slug": "ivan-fresneda"
+        },
+        {
+          "number": 72,
+          "name": "Eduardo Quaresma",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Gonçalo Inácio",
+          "position": "DF",
+          "slug": "goncalo-inacio"
+        },
+        {
+          "number": 20,
+          "name": "M. Araújo",
+          "position": "DF",
+          "slug": "maxi-araujo"
+        },
+        {
+          "number": 77,
+          "name": "I. Doumbia",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Sergi Altimira",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "João Simões",
+          "position": "MF",
+          "slug": "joao-simoes"
+        },
+        {
+          "number": 10,
+          "name": "Geny Catamo",
+          "position": "FW"
+        },
+        {
+          "number": 97,
+          "name": "L. Suárez",
+          "position": "FW",
+          "slug": "luis-suarez"
+        },
+        {
+          "number": 19,
+          "name": "N. Irankunda",
+          "position": "FW",
+          "slug": "nestory-irankunda"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Rui Silva",
+          "position": "GK"
+        },
+        {
+          "number": 55,
+          "name": "Ibrahima Ba",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "J. Derry",
+          "position": "FW",
+          "slug": "j-derry"
+        },
+        {
+          "number": 58,
+          "name": "Flávio Gonçalves",
+          "position": "FW",
+          "slug": "flavio-goncalves"
+        },
+        {
+          "number": 9,
+          "name": "Rafael Ferreira Nel",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "F. Ioannidis",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Pedro Lima",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Luis Guilherme",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "S. Andersen",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "G. Vagiannidis",
+          "position": "DF",
+          "slug": "g-vagiannidis"
+        },
+        {
+          "number": 73,
+          "name": "Eduardo Felicíssimo",
+          "position": "MF",
+          "slug": "eduardo-felicissimo"
+        },
+        {
+          "number": 50,
+          "name": "Rodrigo Dias",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lask Linz",
+      "team_slug": "lask-linz",
+      "formation": "5-4-1",
+      "coach": "D. Kühbauer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Jungwirth",
+          "position": "GK",
+          "slug": "lukas-jungwirth"
+        },
+        {
+          "number": 20,
+          "name": "K. Jørgensen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Mbuyamba",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "Alemão",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Andrade",
+          "position": "DF",
+          "slug": "andres-andrade"
+        },
+        {
+          "number": 25,
+          "name": "Y. Dibango",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "K. Daněk",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Ljubičić",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Horvath",
+          "position": "MF",
+          "slug": "s-horvath"
+        },
+        {
+          "number": 27,
+          "name": "C. Lang",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Kalajdzic",
+          "position": "FW",
+          "slug": "sasa-kalajdzic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "M. Verhaeghe",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "S. Adeniran",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "M. Bogarde",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Daniel Elfadli",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "F. Flecker",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "M. Freckleton",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "N. Kane",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "Christof Katzmayr",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "A. Schöpf",
+          "position": "MF",
+          "slug": "alessandro-schopf"
+        },
+        {
+          "number": 33,
+          "name": "T. Schützenauer",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "M. Usor",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.18,
+      "away": 1.14,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 567,
+      "away": 352,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Suárez",
+      "slug": "luis-suarez",
+      "number": 97,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "S. Kalajdzic",
+      "slug": "sasa-kalajdzic",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Daněk",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lang",
+      "number": 27,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 65,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Ljubičić",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "X. Mbuyamba",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Flecker",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Luis Guilherme",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "M. Usor",
+      "number": 8,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Kaique",
+      "number": 30,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Gonçalo Inácio",
+      "slug": "goncalo-inacio",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Sergi Altimira",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Jørgensen",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 83,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Adeniran",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 25,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Flávio Gonçalves",
+      "slug": "flavio-goncalves",
+      "number": 58,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "Geny Catamo",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "S. Horvath",
+      "slug": "s-horvath",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "Alemão",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Irankunda",
+      "slug": "nestory-irankunda",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "F. Ioannidis",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "A. Andrade",
+      "slug": "andres-andrade",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Iván Fresneda",
+      "slug": "ivan-fresneda",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Eduardo Quaresma",
+      "number": 72,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Derry",
+      "slug": "j-derry",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "João Simões",
+      "slug": "joao-simoes",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "A. Schöpf",
+      "slug": "alessandro-schopf",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Dibango",
+      "number": 25,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Araújo",
+      "slug": "maxi-araujo",
+      "number": 20,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Doumbia",
+      "number": 77,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jungwirth",
+      "slug": "lukas-jungwirth",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 52
+    },
+    {
+      "team_side": "away",
+      "name": "T. Schützenauer",
+      "number": 33,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 38
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Dias",
+      "number": 50,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Eduardo Felicíssimo",
+      "slug": "eduardo-felicissimo",
+      "number": 73,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Vagiannidis",
+      "slug": "g-vagiannidis",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Andersen",
+      "number": 4,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Lima",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rafael Ferreira Nel",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rui Silva",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ibrahima Ba",
+      "number": 55,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Verhaeghe",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bogarde",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Elfadli",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Freckleton",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kane",
+      "number": 45,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Christof Katzmayr",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

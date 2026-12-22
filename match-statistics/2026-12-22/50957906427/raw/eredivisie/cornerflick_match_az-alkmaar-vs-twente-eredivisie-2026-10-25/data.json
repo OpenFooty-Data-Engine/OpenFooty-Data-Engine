@@ -1,0 +1,954 @@
+{
+  "meta": {
+    "id": "cornerflick:match:az-alkmaar-vs-twente-eredivisie-2026-10-25",
+    "url": "https://cornerflick.com/football/eredivisie/matches/az-alkmaar-vs-twente-eredivisie-2026-10-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:54:53+00:00",
+    "last_updated_at": "2026-10-28T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:az-alkmaar-vs-twente-eredivisie-2026-10-25",
+    "slug": "az-alkmaar-vs-twente-eredivisie-2026-10-25",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-25T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "AFAS Stadion（Alkmaar）",
+      "city": "Alkmaar"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alex Bos"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AZ Alkmaar",
+      "slug": "az-alkmaar",
+      "code": "AZA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/az-alkmaar"
+    },
+    "away": {
+      "name": "Twente",
+      "slug": "twente",
+      "code": "TWE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/twente"
+    }
+  },
+  "goals": [
+    {
+      "id": "84-0-goal-sondre-holmlund-orjasaeter",
+      "anchor": "e-84-0-goal-sondre-holmlund-orjasaeter",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "assist": "Younes Taha El Idrissi",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-lucas-hesselink-of-vennegoor",
+      "anchor": "e-90-3-goal-lucas-hesselink-of-vennegoor",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Lucas hesselink of vennegoor",
+      "assist": "Joel Drommel",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-yellow_card-ro-zangelo-daal",
+      "anchor": "e-4-0-yellow-card-ro-zangelo-daal",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal"
+    },
+    {
+      "id": "19-0-yellow_card-elijah-dijkstra",
+      "anchor": "e-19-0-yellow-card-elijah-dijkstra",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Elijah Dijkstra"
+    },
+    {
+      "id": "43-0-yellow_card-robin-propper",
+      "anchor": "e-43-0-yellow-card-robin-propper",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Robin Propper"
+    },
+    {
+      "id": "50-0-yellow_card-daouda-weidmann",
+      "anchor": "e-50-0-yellow-card-daouda-weidmann",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Daouda Weidmann"
+    },
+    {
+      "id": "63-0-substitution-ro-zangelo-daal",
+      "anchor": "e-63-0-substitution-ro-zangelo-daal",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal",
+      "detail": "On: Ayoub Oufkir"
+    },
+    {
+      "id": "63-0-substitution-wesley-hoedt",
+      "anchor": "e-63-0-substitution-wesley-hoedt",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Wesley Hoedt",
+      "detail": "On: Jordy Clasie"
+    },
+    {
+      "id": "70-0-yellow_card-ayoub-oufkir",
+      "anchor": "e-70-0-yellow-card-ayoub-oufkir",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Ayoub Oufkir"
+    },
+    {
+      "id": "73-0-substitution-bart-van-rooij",
+      "anchor": "e-73-0-substitution-bart-van-rooij",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Bart van Rooij",
+      "detail": "On: Michal Rosiak"
+    },
+    {
+      "id": "73-0-substitution-wout-weghorst",
+      "anchor": "e-73-0-substitution-wout-weghorst",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Wout Weghorst",
+      "detail": "On: Lucas hesselink of vennegoor"
+    },
+    {
+      "id": "75-0-substitution-elijah-dijkstra",
+      "anchor": "e-75-0-substitution-elijah-dijkstra",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Elijah Dijkstra",
+      "detail": "On: Denso Kasius"
+    },
+    {
+      "id": "75-0-substitution-valdemar-byskov-andreasen",
+      "anchor": "e-75-0-substitution-valdemar-byskov-andreasen",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Valdemar Byskov Andreasen",
+      "detail": "On: Calvin Stengs"
+    },
+    {
+      "id": "84-0-goal-sondre-holmlund-orjasaeter",
+      "anchor": "e-84-0-goal-sondre-holmlund-orjasaeter",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "assist": "Younes Taha El Idrissi",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-younes-taha-el-idrissi",
+      "anchor": "e-85-0-substitution-younes-taha-el-idrissi",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Younes Taha El Idrissi",
+      "detail": "On: Thomas Van den Belt"
+    },
+    {
+      "id": "85-0-substitution-sondre-holmlund-orjasaeter",
+      "anchor": "e-85-0-substitution-sondre-holmlund-orjasaeter",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "detail": "On: Marko Pjaca"
+    },
+    {
+      "id": "87-0-substitution-mateo-chavez",
+      "anchor": "e-87-0-substitution-mateo-chavez",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mateo Chávez",
+      "detail": "On: Bendegúz Kovács"
+    },
+    {
+      "id": "88-0-red_card-daouda-weidmann",
+      "anchor": "e-88-0-red-card-daouda-weidmann",
+      "minute": 88,
+      "clock": "88'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Daouda Weidmann"
+    },
+    {
+      "id": "90-0-substitution-daan-rots",
+      "anchor": "e-90-0-substitution-daan-rots",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Daan Rots",
+      "detail": "On: Jordy Bawuah"
+    },
+    {
+      "id": "90-3-goal-lucas-hesselink-of-vennegoor",
+      "anchor": "e-90-3-goal-lucas-hesselink-of-vennegoor",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Lucas hesselink of vennegoor",
+      "assist": "Joel Drommel",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AZ Alkmaar",
+      "team_slug": "az-alkmaar",
+      "formation": "4-2-3-1",
+      "coach": "L. Echteld",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "J. De Busser",
+          "position": "GK",
+          "slug": "jari-de-busser"
+        },
+        {
+          "number": 22,
+          "name": "E. Dijkstra",
+          "position": "DF",
+          "slug": "e-dijkstra"
+        },
+        {
+          "number": 4,
+          "name": "L. Schouten",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "W. Hoedt",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Chávez",
+          "position": "DF",
+          "slug": "mateo-chavez"
+        },
+        {
+          "number": 21,
+          "name": "D. Kwakman",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "P. Koopmeiners",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Weslley Patati",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "V. Byskov",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Daal",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Meerdink",
+          "position": "FW",
+          "slug": "mexx-meerdink"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "D. Kasius",
+          "position": "DF"
+        },
+        {
+          "number": 54,
+          "name": "Jerolldino Bergraaf",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Wassim bouziane",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "J. Clasie",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "R. Ichihara",
+          "position": "DF",
+          "slug": "r-ichihara"
+        },
+        {
+          "number": 18,
+          "name": "B. Kovacs",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "S. Maikuma",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "A. Oufkir",
+          "position": "FW",
+          "slug": "a-oufkir"
+        },
+        {
+          "number": 1,
+          "name": "R. Owusu-Oduro",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "C. Stengs",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "M. de Wit",
+          "position": "DF"
+        },
+        {
+          "number": 75,
+          "name": "H. de Wit",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Twente",
+      "team_slug": "twente",
+      "formation": "4-2-3-1",
+      "coach": "J. van den Brom",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "J. Drommel",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "B. van Rooij",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Pröpper",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Nijstad",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "A. Adelgaard",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Zerrouki",
+          "position": "MF",
+          "slug": "ramiz-zerrouki"
+        },
+        {
+          "number": 8,
+          "name": "D. Weidmann",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Rots",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Y. Taha",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Ørjasæter",
+          "position": "MF",
+          "slug": "s-orjasaeter"
+        },
+        {
+          "number": 9,
+          "name": "W. Weghorst",
+          "position": "FW",
+          "slug": "wout-weghorst"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "Jordy Bawuah",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Yannick Gerritsen",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "K. Hlynsson",
+          "position": "MF",
+          "slug": "k-hlynsson"
+        },
+        {
+          "number": 39,
+          "name": "J. Meilink",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "R. Pasveer",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "M. Pjaca",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "M. Rosiak",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Lucas Vennegoor of Hesselink",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "T. van den Belt",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.27,
+      "away": 2.01,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 438,
+      "away": 415,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "S. Ørjasæter",
+      "slug": "s-orjasaeter",
+      "number": 27,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Drommel",
+      "number": 16,
+      "position": "GK",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Taha",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 85,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kwakman",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Adelgaard",
+      "number": 29,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Pröpper",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Weslley Patati",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Nijstad",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Hoedt",
+      "number": 29,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "L. Schouten",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Rosiak",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "B. van Rooij",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "V. Byskov",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "T. van den Belt",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "C. Stengs",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "A. Oufkir",
+      "slug": "a-oufkir",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "R. Zerrouki",
+      "slug": "ramiz-zerrouki",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Dijkstra",
+      "slug": "e-dijkstra",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "M. Chávez",
+      "slug": "mateo-chavez",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kovacs",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kasius",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "Lucas Vennegoor of Hesselink",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pjaca",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "J. Clasie",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "D. Rots",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. De Busser",
+      "slug": "jari-de-busser",
+      "number": 28,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Weidmann",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "P. Koopmeiners",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Daal",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "W. Weghorst",
+      "slug": "wout-weghorst",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "M. Meerdink",
+      "slug": "mexx-meerdink",
+      "number": 9,
+      "position": "FW",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. de Wit",
+      "number": 75,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Wit",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Owusu-Oduro",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Maikuma",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ichihara",
+      "slug": "r-ichihara",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Wassim bouziane",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jerolldino Bergraaf",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Pasveer",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Meilink",
+      "number": 39,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Hlynsson",
+      "slug": "k-hlynsson",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Yannick Gerritsen",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jordy Bawuah",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

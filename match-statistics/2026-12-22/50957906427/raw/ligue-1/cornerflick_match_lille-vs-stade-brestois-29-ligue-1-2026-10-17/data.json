@@ -1,0 +1,835 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lille-vs-stade-brestois-29-ligue-1-2026-10-17",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lille-vs-stade-brestois-29-ligue-1-2026-10-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:56:56+00:00",
+    "last_updated_at": "2026-10-20T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lille-vs-stade-brestois-29-ligue-1-2026-10-17",
+    "slug": "lille-vs-stade-brestois-29-ligue-1-2026-10-17",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-17T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade Pierre-Mauroy",
+      "city": "Lille"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Clement Turpin"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lille",
+      "slug": "lille",
+      "code": "LIL",
+      "country_code": "FR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lille"
+    },
+    "away": {
+      "name": "Stade Brestois 29",
+      "slug": "stade-brestois-29",
+      "code": "STA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/stade-brestois-29"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-mama-balde",
+      "anchor": "e-6-0-goal-mama-balde",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Mama Baldé",
+      "assist": "Gautier Lloris",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-penalty-olivier-giroud",
+      "anchor": "e-64-0-penalty-olivier-giroud",
+      "minute": 64,
+      "clock": "64'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Olivier Giroud",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-mama-balde",
+      "anchor": "e-6-0-goal-mama-balde",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Mama Baldé",
+      "assist": "Gautier Lloris",
+      "credited_side": "away"
+    },
+    {
+      "id": "13-0-yellow_card-kamory-doumbia",
+      "anchor": "e-13-0-yellow-card-kamory-doumbia",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia"
+    },
+    {
+      "id": "45-0-substitution-mama-balde",
+      "anchor": "e-45-0-substitution-mama-balde",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Mama Baldé",
+      "detail": "On: Joseph Nonge"
+    },
+    {
+      "id": "54-0-substitution-romain-perraud",
+      "anchor": "e-54-0-substitution-romain-perraud",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Romain Perraud",
+      "detail": "On: Calvin Verdonk"
+    },
+    {
+      "id": "58-0-yellow_card-bradley-locko",
+      "anchor": "e-58-0-yellow-card-bradley-locko",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Bradley Locko"
+    },
+    {
+      "id": "64-0-penalty-olivier-giroud",
+      "anchor": "e-64-0-penalty-olivier-giroud",
+      "minute": 64,
+      "clock": "64'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Olivier Giroud",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-substitution-dilane-bakwa",
+      "anchor": "e-65-0-substitution-dilane-bakwa",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Dilane Bakwa",
+      "detail": "On: Soriba Diaoune"
+    },
+    {
+      "id": "65-0-substitution-benjamin-andre",
+      "anchor": "e-65-0-substitution-benjamin-andre",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Benjamin André",
+      "detail": "On: Nabil Bentaleb"
+    },
+    {
+      "id": "77-0-substitution-pathe-mboup",
+      "anchor": "e-77-0-substitution-pathe-mboup",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Pathé Mboup",
+      "detail": "On: Ibrahim Yayiya Kanté"
+    },
+    {
+      "id": "77-0-substitution-ngalayel-mukau",
+      "anchor": "e-77-0-substitution-ngalayel-mukau",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Ngal'ayel Mukau",
+      "detail": "On: Maurits Kjaergaard"
+    },
+    {
+      "id": "82-0-substitution-kamory-doumbia",
+      "anchor": "e-82-0-substitution-kamory-doumbia",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "detail": "On: Mamady Diambou"
+    },
+    {
+      "id": "90-0-yellow_card-calvin-verdonk",
+      "anchor": "e-90-0-yellow-card-calvin-verdonk",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Calvin Verdonk"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lille",
+      "team_slug": "lille",
+      "formation": "4-2-3-1",
+      "coach": "Davide Ancelotti",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "O. Gill",
+          "position": "GK",
+          "slug": "o-gill"
+        },
+        {
+          "number": 38,
+          "name": "M. Goffi",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Ngoy",
+          "position": "DF",
+          "slug": "nathan-ngoy"
+        },
+        {
+          "number": 23,
+          "name": "T. Nianzou",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "R. Perraud",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "B. André",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "N. Mukau",
+          "position": "MF",
+          "slug": "ngalayel-mukau"
+        },
+        {
+          "number": 8,
+          "name": "E. Mbappé",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Haraldsson",
+          "position": "MF",
+          "slug": "h-haraldsson"
+        },
+        {
+          "number": 7,
+          "name": "D. Bakwa",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "O. Giroud",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 35,
+          "name": "S. Diaoune",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "I. Cossier",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "N. Bentaleb",
+          "position": "MF",
+          "slug": "nabil-bentaleb"
+        },
+        {
+          "number": 14,
+          "name": "M. Kjærgaard",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "Zadig Lanssade",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "G. Perrin",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "C. Verdonk",
+          "position": "DF",
+          "slug": "c-verdonk"
+        },
+        {
+          "number": 33,
+          "name": "Matah Yondjio",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "B. Önal",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stade Brestois 29",
+      "team_slug": "stade-brestois-29",
+      "formation": "4-2-3-1",
+      "coach": "Julien Lachuer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Selvik",
+          "position": "GK",
+          "slug": "egil-selvik"
+        },
+        {
+          "number": 70,
+          "name": "K. Lala",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Tousart",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Lloris",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "B. Locko",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "J. Chotard",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Magnetti",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Mama Baldé",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "K. Doumbia",
+          "position": "MF",
+          "slug": "k-doumbia"
+        },
+        {
+          "number": 9,
+          "name": "P. Mboup",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ajorque",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "Ibrahim Yayiya Kante",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "M. Diambou",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Bourgault",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Enzo Monchatre",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "L. Zogbe",
+          "position": "DF",
+          "slug": "l-zogbe"
+        },
+        {
+          "number": 30,
+          "name": "M. Patouillet",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "J. Nonge Boende",
+          "position": "MF",
+          "slug": "j-nonge-boende"
+        },
+        {
+          "number": 39,
+          "name": "D. N´Guessan",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 68,
+      "away": 32,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.57,
+      "away": 0.82,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 648,
+      "away": 316,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "E. Selvik",
+      "slug": "egil-selvik",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mama Baldé",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 46,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Goffi",
+      "number": 38,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Lloris",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Giroud",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Bentaleb",
+      "slug": "nabil-bentaleb",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bakwa",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "L. Tousart",
+      "number": 29,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Perraud",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 54
+    },
+    {
+      "team_side": "home",
+      "name": "O. Gill",
+      "slug": "o-gill",
+      "number": 12,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Ngoy",
+      "slug": "nathan-ngoy",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Nonge Boende",
+      "slug": "j-nonge-boende",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "T. Nianzou",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Diaoune",
+      "number": 35,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "B. Locko",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mukau",
+      "slug": "ngalayel-mukau",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "Ibrahim Yayiya Kante",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "K. Lala",
+      "number": 70,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. André",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "H. Magnetti",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Doumbia",
+      "slug": "k-doumbia",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kjærgaard",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "J. Chotard",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Mboup",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ajorque",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Mbappé",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Haraldsson",
+      "slug": "h-haraldsson",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Diambou",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "C. Verdonk",
+      "slug": "c-verdonk",
+      "number": 24,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 36
+    },
+    {
+      "team_side": "home",
+      "name": "B. Önal",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Matah Yondjio",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Perrin",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Zadig Lanssade",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Cossier",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Enzo Monchatre",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bourgault",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Zogbe",
+      "slug": "l-zogbe",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Patouillet",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. N´Guessan",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,1051 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fenerbahce-vs-liverpool-champions-league-2026-11-04",
+    "url": "https://cornerflick.com/football/champions-league/matches/fenerbahce-vs-liverpool-champions-league-2026-11-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T02:52:55+00:00",
+    "last_updated_at": "2026-11-07T23:00:17+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fenerbahce-vs-liverpool-champions-league-2026-11-04",
+    "slug": "fenerbahce-vs-liverpool-champions-league-2026-11-04",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-11-04T17:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Chobani Stadium",
+      "city": "Istanbul"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Clement Turpin"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Fenerbahçe",
+      "slug": "fenerbahce",
+      "code": "FEN",
+      "country_code": "TR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/fenerbahce"
+    },
+    "away": {
+      "name": "Liverpool",
+      "slug": "liverpool",
+      "code": "LIV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/liverpool"
+    }
+  },
+  "goals": [
+    {
+      "id": "25-0-goal-treymaurice-nyoni",
+      "anchor": "e-25-0-goal-treymaurice-nyoni",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Treymaurice Nyoni",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-mason-greenwood",
+      "anchor": "e-29-0-goal-mason-greenwood",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Mason Greenwood",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-alexander-isak",
+      "anchor": "e-69-0-goal-alexander-isak",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Alexander Isak",
+      "assist": "Cody Gakpo",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-goal-archie-brown",
+      "anchor": "e-73-0-goal-archie-brown",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Archie Brown",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-vedat-muriqi",
+      "anchor": "e-79-0-goal-vedat-muriqi",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Vedat Muriqi",
+      "assist": "Archie Brown",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "25-0-yellow_card-archie-brown",
+      "anchor": "e-25-0-yellow-card-archie-brown",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Archie Brown"
+    },
+    {
+      "id": "25-0-goal-treymaurice-nyoni",
+      "anchor": "e-25-0-goal-treymaurice-nyoni",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Treymaurice Nyoni",
+      "credited_side": "away"
+    },
+    {
+      "id": "27-0-yellow_card-dirk-kuijt",
+      "anchor": "e-27-0-yellow-card-dirk-kuijt",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Dirk Kuijt"
+    },
+    {
+      "id": "29-0-goal-mason-greenwood",
+      "anchor": "e-29-0-goal-mason-greenwood",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Mason Greenwood",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-romelu-lukaku",
+      "anchor": "e-63-0-substitution-romelu-lukaku",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Romelu Lukaku",
+      "detail": "On: Vedat Muriqi"
+    },
+    {
+      "id": "66-0-substitution-joe-gomez",
+      "anchor": "e-66-0-substitution-joe-gomez",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Joe Gomez",
+      "detail": "On: Florian Wirtz"
+    },
+    {
+      "id": "66-0-substitution-victor-munoz",
+      "anchor": "e-66-0-substitution-victor-munoz",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Víctor Muñoz",
+      "detail": "On: Alexander Isak"
+    },
+    {
+      "id": "66-0-substitution-rio-ngumoha",
+      "anchor": "e-66-0-substitution-rio-ngumoha",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Rio Ngumoha",
+      "detail": "On: Cody Gakpo"
+    },
+    {
+      "id": "69-0-goal-alexander-isak",
+      "anchor": "e-69-0-goal-alexander-isak",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Alexander Isak",
+      "assist": "Cody Gakpo",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-goal-archie-brown",
+      "anchor": "e-73-0-goal-archie-brown",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Archie Brown",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-irfan-can-kahveci",
+      "anchor": "e-75-0-substitution-irfan-can-kahveci",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "İrfan Can Kahveci",
+      "detail": "On: Kerem Aktürkoğlu"
+    },
+    {
+      "id": "75-0-substitution-nelson-semedo",
+      "anchor": "e-75-0-substitution-nelson-semedo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Nélson Semedo",
+      "detail": "On: Mert Müldür"
+    },
+    {
+      "id": "76-0-substitution-konstantinos-tsimikas",
+      "anchor": "e-76-0-substitution-konstantinos-tsimikas",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Konstantinos Tsimikas",
+      "detail": "On: Milos Kerkez"
+    },
+    {
+      "id": "79-0-goal-vedat-muriqi",
+      "anchor": "e-79-0-goal-vedat-muriqi",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Vedat Muriqi",
+      "assist": "Archie Brown",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-yellow_card-alexis-mac-allister",
+      "anchor": "e-85-0-yellow-card-alexis-mac-allister",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Alexis Mac Allister"
+    },
+    {
+      "id": "85-0-substitution-treymaurice-nyoni",
+      "anchor": "e-85-0-substitution-treymaurice-nyoni",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Treymaurice Nyoni",
+      "detail": "On: Lewis Koumas"
+    },
+    {
+      "id": "89-0-substitution-mason-greenwood",
+      "anchor": "e-89-0-substitution-mason-greenwood",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fenerbahçe",
+      "player": "Mason Greenwood",
+      "detail": "On: Oğuz Aydın"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Fenerbahçe",
+      "team_slug": "fenerbahce",
+      "formation": "4-3-3",
+      "coach": "E. Belözoğlu",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Ederson",
+          "position": "GK",
+          "slug": "ederson"
+        },
+        {
+          "number": 27,
+          "name": "Nélson Semedo",
+          "position": "DF",
+          "slug": "nelson-semedo"
+        },
+        {
+          "number": 37,
+          "name": "M. Škriniar",
+          "position": "DF",
+          "slug": "m-skriniar"
+        },
+        {
+          "number": 21,
+          "name": "K. Peprah Oppong",
+          "position": "DF",
+          "slug": "kojo-peprah-oppong"
+        },
+        {
+          "number": 3,
+          "name": "A. Brown",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "M. Guendouzi",
+          "position": "MF"
+        },
+        {
+          "number": 91,
+          "name": "N. Kanté",
+          "position": "MF",
+          "slug": "ngolo-kante"
+        },
+        {
+          "number": 5,
+          "name": "İ. Yüksek",
+          "position": "MF",
+          "slug": "ismail-yuksek"
+        },
+        {
+          "number": 11,
+          "name": "M. Greenwood",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "R. Lukaku",
+          "position": "FW",
+          "slug": "romelu-lukaku"
+        },
+        {
+          "number": 17,
+          "name": "İ. Kahveci",
+          "position": "FW",
+          "slug": "irfan-can-kahveci"
+        }
+      ],
+      "bench": [
+        {
+          "number": 45,
+          "name": "N. Dorgeles",
+          "position": "FW",
+          "slug": "n-dorgeles"
+        },
+        {
+          "number": 19,
+          "name": "V. Muriqi",
+          "position": "FW",
+          "slug": "v-muriqi"
+        },
+        {
+          "number": 18,
+          "name": "M. Müldür",
+          "position": "DF",
+          "slug": "mert-muldur"
+        },
+        {
+          "number": 77,
+          "name": "O. MimoviÄ",
+          "position": "DF",
+          "slug": "o-mimovia"
+        },
+        {
+          "number": 22,
+          "name": "L. Mercan",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "M. Günok",
+          "position": "GK",
+          "slug": "mert-gunok"
+        },
+        {
+          "number": 28,
+          "name": "B. Elmaz",
+          "position": "MF",
+          "slug": "b-elmaz"
+        },
+        {
+          "number": 14,
+          "name": "Y. Demir",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "T. Çetin",
+          "position": "GK"
+        },
+        {
+          "number": 70,
+          "name": "O. Aydın",
+          "position": "FW",
+          "slug": "oguz-aydin"
+        },
+        {
+          "number": 7,
+          "name": "K. Aktürkoğlu",
+          "position": "FW",
+          "slug": "kerem-akturkoglu"
+        }
+      ]
+    },
+    "away": {
+      "team": "Liverpool",
+      "team_slug": "liverpool",
+      "formation": "4-2-3-1",
+      "coach": "Andoni Iraola",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alisson Becker",
+          "position": "GK",
+          "slug": "alisson-becker"
+        },
+        {
+          "number": 2,
+          "name": "J. Gomez",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Jacquet",
+          "position": "DF",
+          "slug": "jeremy-jacquet"
+        },
+        {
+          "number": 4,
+          "name": "V. van Dijk",
+          "position": "DF",
+          "slug": "virgil-van-dijk"
+        },
+        {
+          "number": 21,
+          "name": "K. Tsimikas",
+          "position": "DF",
+          "slug": "k-tsimikas"
+        },
+        {
+          "number": 10,
+          "name": "A. Mac Allister",
+          "position": "MF",
+          "slug": "alexis-mac-allister"
+        },
+        {
+          "number": 42,
+          "name": "T. Nyoni",
+          "position": "MF",
+          "slug": "t-nyoni"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Muñoz",
+          "position": "MF",
+          "slug": "victor-munoz"
+        },
+        {
+          "number": 8,
+          "name": "D. Szoboszlai",
+          "position": "MF",
+          "slug": "d-szoboszlai"
+        },
+        {
+          "number": 73,
+          "name": "R. Ngumoha",
+          "position": "MF",
+          "slug": "rio-ngumoha"
+        },
+        {
+          "number": 29,
+          "name": "B. Barcola",
+          "position": "FW",
+          "slug": "bradley-barcola"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "F. Woodman",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "F. Wirtz",
+          "position": "MF",
+          "slug": "florian-wirtz"
+        },
+        {
+          "number": 53,
+          "name": "J. McConnell",
+          "position": "MF",
+          "slug": "j-mcconnell"
+        },
+        {
+          "number": 25,
+          "name": "G. Mamardashvili",
+          "position": "GK",
+          "slug": "g-mamardashvili"
+        },
+        {
+          "number": 67,
+          "name": "L. Koumas",
+          "position": "FW",
+          "slug": "l-koumas"
+        },
+        {
+          "number": 6,
+          "name": "M. Kerkez",
+          "position": "DF",
+          "slug": "m-kerkez"
+        },
+        {
+          "number": 9,
+          "name": "A. Isak",
+          "position": "FW",
+          "slug": "alexander-isak"
+        },
+        {
+          "number": 18,
+          "name": "C. Gakpo",
+          "position": "FW",
+          "slug": "cody-gakpo"
+        },
+        {
+          "number": 76,
+          "name": "J. Danns",
+          "position": "FW",
+          "slug": "j-danns"
+        },
+        {
+          "number": 44,
+          "name": "L. Chambers",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "R. Araújo",
+          "position": "DF",
+          "slug": "ronald-araujo"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 32,
+      "away": 68,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.74,
+      "away": 1.55,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 259,
+      "away": 529,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Greenwood",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 89,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Nyoni",
+      "slug": "t-nyoni",
+      "number": 42,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "V. Muriqi",
+      "slug": "v-muriqi",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 27,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Isak",
+      "slug": "alexander-isak",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 24,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Brown",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Gakpo",
+      "slug": "cody-gakpo",
+      "number": 18,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 24,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Szoboszlai",
+      "slug": "d-szoboszlai",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Tsimikas",
+      "slug": "k-tsimikas",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "M. Guendouzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Víctor Muñoz",
+      "slug": "victor-munoz",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "K. Aktürkoğlu",
+      "slug": "kerem-akturkoglu",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Ederson",
+      "slug": "ederson",
+      "number": 31,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "V. van Dijk",
+      "slug": "virgil-van-dijk",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gomez",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "O. Aydın",
+      "slug": "oguz-aydin",
+      "number": 70,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Lukaku",
+      "slug": "romelu-lukaku",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "B. Barcola",
+      "slug": "bradley-barcola",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Ngumoha",
+      "slug": "rio-ngumoha",
+      "number": 73,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "İ. Kahveci",
+      "slug": "irfan-can-kahveci",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "M. Škriniar",
+      "slug": "m-skriniar",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Koumas",
+      "slug": "l-koumas",
+      "number": 67,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "İ. Yüksek",
+      "slug": "ismail-yuksek",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Kanté",
+      "slug": "ngolo-kante",
+      "number": 91,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Mac Allister",
+      "slug": "alexis-mac-allister",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Alisson Becker",
+      "slug": "alisson-becker",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Müldür",
+      "slug": "mert-muldur",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Nélson Semedo",
+      "slug": "nelson-semedo",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "J. Jacquet",
+      "slug": "jeremy-jacquet",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kerkez",
+      "slug": "m-kerkez",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "F. Wirtz",
+      "slug": "florian-wirtz",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "K. Peprah Oppong",
+      "slug": "kojo-peprah-oppong",
+      "number": 21,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Dorgeles",
+      "slug": "n-dorgeles",
+      "number": 45,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. MimoviÄ",
+      "slug": "o-mimovia",
+      "number": 77,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mercan",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Günok",
+      "slug": "mert-gunok",
+      "number": 34,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Elmaz",
+      "slug": "b-elmaz",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Demir",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Çetin",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Woodman",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Araújo",
+      "slug": "ronald-araujo",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Chambers",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Danns",
+      "slug": "j-danns",
+      "number": 76,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Mamardashvili",
+      "slug": "g-mamardashvili",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. McConnell",
+      "slug": "j-mcconnell",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}
