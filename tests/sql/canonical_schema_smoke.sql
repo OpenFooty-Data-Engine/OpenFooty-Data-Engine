@@ -1,4 +1,4 @@
--- Read-only smoke test for migration 002. Run against an isolated Neon branch.
+-- Read-only smoke test for the canonical Neon schema on an isolated branch.
 DO $$
 DECLARE
     canonical_table_count INTEGER;
@@ -25,10 +25,11 @@ BEGIN
         RAISE EXCEPTION 'Expected at least 50 foreign keys, found %', foreign_key_count;
     END IF;
 
-    IF to_regclass('public.collection_runs') IS NULL
-       OR to_regclass('public.diagnostic_reports') IS NULL
-       OR to_regclass('public.backup_archives') IS NULL THEN
-        RAISE EXCEPTION 'Legacy operational tables must remain intact';
+    IF to_regclass('openfooty.source_model_eligibility') IS NOT NULL
+       OR to_regclass('public.collection_runs') IS NOT NULL
+       OR to_regclass('public.diagnostic_reports') IS NOT NULL
+       OR to_regclass('public.backup_archives') IS NOT NULL THEN
+        RAISE EXCEPTION 'Retired eligibility or operational metadata objects must not exist';
     END IF;
 
     IF EXISTS (SELECT 1 FROM openfooty.sources)
@@ -38,7 +39,7 @@ BEGIN
        OR EXISTS (SELECT 1 FROM openfooty.teams)
        OR EXISTS (SELECT 1 FROM openfooty.fixtures)
        OR EXISTS (SELECT 1 FROM openfooty.players) THEN
-        RAISE EXCEPTION 'Clean-slate canonical domain tables must remain unseeded';
+        RAISE EXCEPTION 'Clean-slate canonical domain tables must remain unseeded in this schema smoke test';
     END IF;
 END
 $$;
