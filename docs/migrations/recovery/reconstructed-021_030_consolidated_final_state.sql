@@ -1,4 +1,6 @@
 -- CONSOLIDATED RECONSTRUCTED CANDIDATE FOR MIGRATIONS 021–030.
+-- The prediction-qualified statistics view joins the exact source_model_eligibility
+-- scope and requires verified evidence, source URL and content hash; it is fail-closed.
 -- Original migration SQL files for 021–030 were not recovered.
 -- This candidate was reconstructed from the 020 recovery snapshot and the final
 -- 030 dev schema, then replayed on Neon test branch br-sweet-block-bikwj7xl.
@@ -1332,8 +1334,8 @@ CREATE OR REPLACE VIEW openfooty.v_prediction_qualified_team_statistics AS
      JOIN openfooty.sources src ON src.source_id = er.source_id
      JOIN openfooty.fixtures f ON f.fixture_id = st.fixture_id
      JOIN openfooty.competition_seasons cs ON cs.season_id = f.season_id
-  WHERE st.status = 'accepted'::text;;
-
+     JOIN openfooty.source_model_eligibility sme ON sme.source_id = src.source_id AND sme.competition_id = cs.competition_id AND sme.season_id = f.season_id AND sme.statistic_id = st.statistic_id
+  WHERE st.status = 'accepted'::text AND sme.prediction_allowed = true AND er.classification = 'verified'::text AND er.source_url IS NOT NULL AND er.content_sha256 IS NOT NULL;;
 ALTER VIEW openfooty.v_prediction_qualified_team_statistics OWNER TO openfooty_owner;
 
 CREATE OR REPLACE VIEW openfooty.v_prediction_data_readiness AS
@@ -1662,7 +1664,7 @@ CREATE OR REPLACE VIEW openfooty.v_prediction_data_readiness_evidence AS
 
 ALTER VIEW openfooty.v_prediction_data_readiness_evidence OWNER TO openfooty_owner;
 
-COMMENT ON VIEW openfooty.v_prediction_qualified_team_statistics IS 'Accepted evidence-backed team statistics for prediction use. Source URL is retained for attribution; no provider approval or eligibility gate is applied.';
+COMMENT ON VIEW openfooty.v_prediction_qualified_team_statistics IS 'Accepted, evidence-backed team statistics eligible for prediction only when an exact source, competition, season and metric approval exists. Absence of a matching source_model_eligibility row means the statistic is excluded. Training permission is separate.';
 
 COMMENT ON VIEW openfooty.v_prediction_data_readiness IS 'Prediction readiness calculated only from explicitly source/competition/season/metric-qualified team statistics; fail-closed when no eligibility rows exist.';
 

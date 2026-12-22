@@ -60,3 +60,8 @@ The 2026/27 Bundesliga (58 fixtures), Championship (187), La Liga (44) and Serie
 - The 829 evidence rows without accepted canonical results and the 33 provisional records do not enter prediction history.
 - Other providers remain ineligible unless separately qualified. PitchAPI's explicit training/prediction exclusion is unchanged; Cornerflick's API-Football lineage is not treated as independent.
 - No production database was changed; eligibility records are applied only to Neon `rebuild-schema-dev`.
+
+
+## Applied prediction-scope result
+
+After inserting 92 exact prediction-only eligibility rows (23 competition-season scopes × four metrics) into Neon `rebuild-schema-dev`, the corrected fail-closed prediction view contains only `football-data-co-uk` and `premier-league-pulselive` statistics. Readiness is **1,211 of 2,894** upcoming fixtures; **1,682** remain statistics-blocked and **1** remains tactical-profile-blocked. No unapproved PitchAPI, FBref or Cornerflick rows appear in the qualified statistics view. Training remains disabled for Football-Data.co.uk.
