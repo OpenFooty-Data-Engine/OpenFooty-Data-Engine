@@ -85,6 +85,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  # One-time historical page backfill is explicitly gated by its push commit message.
   backfill:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, 'run pulselive page backfill')
     runs-on: ubuntu-latest
