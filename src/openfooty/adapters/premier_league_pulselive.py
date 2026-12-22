@@ -278,14 +278,17 @@ def collect_premier_league_stats(
     output_dir: str | Path,
     *,
     days: int = 7,
+    page: int = 0,
     max_fixtures: int = MAX_FIXTURES,
     max_requests: int = MAX_REQUESTS,
     opener: Callable[..., Any] = urllib.request.urlopen,
     sleeper: Callable[[float], None] = time.sleep,
     control_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    if days < 1 or days > 45:
-        raise ValueError("days must be between 1 and 45")
+    if days < 1 or days > 365:
+        raise ValueError("days must be between 1 and 365")
+    if page < 0 or page > 3:
+        raise ValueError("page must be between 0 and 3")
     if max_fixtures < 1 or max_fixtures > MAX_FIXTURES:
         raise ValueError(f"max_fixtures must be between 1 and {MAX_FIXTURES}")
     if max_requests < 2 or max_requests > MAX_REQUESTS:
@@ -304,7 +307,7 @@ def collect_premier_league_stats(
         {
             "comps": 1,
             "compSeasons": COMP_SEASON_ID,
-            "page": 0,
+            "page": page,
             "pageSize": 100,
             "sort": "desc",
             "statuses": "C",
@@ -374,6 +377,7 @@ def collect_premier_league_stats(
         "source_id": SOURCE_ID,
         "status": "COMPLETED" if not client.stop_reason and not errors else "COMPLETED_WITH_GAPS",
         "days": days,
+        "page": page,
         "request_budget": max_requests,
         "requests_attempted": client.requests,
         "stop_reason": client.stop_reason,
@@ -415,12 +419,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/quarantine/premier-league-pulselive")
     parser.add_argument("--days", type=int, default=7)
+    parser.add_argument("--page", type=int, default=0)
     parser.add_argument("--max-fixtures", type=int, default=MAX_FIXTURES)
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS)
     args = parser.parse_args()
     report = collect_premier_league_stats(
         args.output_dir,
         days=args.days,
+        page=args.page,
         max_fixtures=args.max_fixtures,
         max_requests=args.max_requests,
     )
