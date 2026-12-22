@@ -113,11 +113,11 @@ jobs:
           INPUT_MAX_FIXTURES: "40"
           INPUT_MAX_REQUESTS: "41"
         run: |
-          python -m openfooty.adapters.premier_league_pulselive \\
-            --output-dir "data/quarantine/premier-league-pulselive-page-${{ matrix.page }}" \\
-            --days "$INPUT_DAYS" \\
-            --page "$INPUT_PAGE" \\
-            --max-fixtures "$INPUT_MAX_FIXTURES" \\
+          python -m openfooty.adapters.premier_league_pulselive \
+            --output-dir "data/quarantine/premier-league-pulselive-page-${{ matrix.page }}" \
+            --days "$INPUT_DAYS" \
+            --page "$INPUT_PAGE" \
+            --max-fixtures "$INPUT_MAX_FIXTURES" \
             --max-requests "$INPUT_MAX_REQUESTS"
 
       - name: Publish backfill summary
