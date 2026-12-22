@@ -284,8 +284,8 @@ def collect_premier_league_stats(
     sleeper: Callable[[float], None] = time.sleep,
     control_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    if days < 1 or days > 30:
-        raise ValueError("days must be between 1 and 30")
+    if days < 1 or days > 45:
+        raise ValueError("days must be between 1 and 45")
     if max_fixtures < 1 or max_fixtures > MAX_FIXTURES:
         raise ValueError(f"max_fixtures must be between 1 and {MAX_FIXTURES}")
     if max_requests < 2 or max_requests > MAX_REQUESTS:
