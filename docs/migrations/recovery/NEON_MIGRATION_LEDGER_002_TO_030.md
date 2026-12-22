@@ -49,8 +49,8 @@ These diffs establish final catalog-level schema deltas but do not reconstruct i
 ## Reconstruction notes
 
 - 011–012 are recoverable only as a catalog diff from the 010 baseline to the 012 recovery snapshot; their original SQL and data transformations remain unrecovered.
-- 013 exact original SQL is preserved at `original-013_fixture_identity_immutable_fields.sql`, sourced from orphaned commit `8abeacff3917d0a9ee94422a9fce32da896e9d2b`.
+- 013 original SQL is preserved at `original-013_fixture_identity_immutable_fields.sql`, sourced from orphaned commit `8abeacff3917d0a9ee94422a9fce32da896e9d2b`. The original file omits the statement-terminating semicolon after the function body; `replayable-013_fixture_identity_immutable_fields.sql` adds that single terminator and was successfully replayed on a clean child branch from migration 012 (`phase1-migration-013-replay`, branch `br-solitary-sound-bite8lun`) at 2026-12-22 06:42:31 UTC.
 - 014–030 are recoverable only as a combined catalog diff from the 012 recovery snapshot to the current 030 dev branch; their individual SQL bodies and data transformations remain unrecovered.
 - The 012–030 diff includes two dev-only objects created during Phase 1 work on 2026-12-22; exclude them from deployable migration reconstruction.
-- Exact original SQL for 013 has been recovered. Exact original SQL for 011–012 and 014–030 was not found in prior conversation context, main-branch migration files, or the recovered commit.
+- Exact original SQL body for 013 has been recovered, and the replayable copy has passed a clean 012→013 replay. The 012→013 schema diff confirms the function changes cover normalized team identity matching, immutable fixture identity comparison, and statistic-definition validation. Exact original SQL for 011–012 and 014–030 remains unrecovered.
 - The `schema_migrations` ledger stores version, description, and applied timestamp, but no migration checksum or SQL body. The recovered 013 source file itself inserts version 013 into that ledger.
