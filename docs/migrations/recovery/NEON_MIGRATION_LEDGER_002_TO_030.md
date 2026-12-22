@@ -1,3 +1,5 @@
+> **Current architecture correction (2026-12-22):** The active flow is **ChatGPT → Neon Official Storage → Prediction App**. Migration 033 removes `openfooty.source_model_eligibility` and the retired `public.collection_runs`, `public.diagnostic_reports`, and `public.backup_archives` tables. References to source eligibility or operational metadata below are historical migration context only; do not recreate those objects or use them as active architecture.
+
 # Neon migration ledger recovery
 
 Database: openfooty
