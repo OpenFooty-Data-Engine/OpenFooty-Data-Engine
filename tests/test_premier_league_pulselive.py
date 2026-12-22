@@ -182,3 +182,38 @@ def test_premier_league_statistics_ingest_into_exact_canonical_fixture(tmp_path)
         ("t-arsenal", "possession_percentage", SOURCE_ID),
         ("t-chelsea", "possession_percentage", SOURCE_ID),
     }
+
+
+def test_premier_league_collector_supports_older_fixture_pages(tmp_path):
+    requested_urls = []
+
+    def opener(request, timeout=30):
+        url = request.full_url
+        requested_urls.append(url)
+        if "/fixtures?" in url:
+            return _Response(_fixture_payload())
+        if "/stats/match/" in url:
+            return _Response(_stats_payload())
+        raise AssertionError(url)
+
+    report = collect_premier_league_stats(
+        tmp_path / "quarantine",
+        days=365,
+        page=2,
+        max_fixtures=1,
+        max_requests=2,
+        opener=opener,
+        sleeper=lambda _seconds: None,
+    )
+
+    assert report["status"] == "COMPLETED"
+    assert report["page"] == 2
+    assert "page=2" in requested_urls[0]
+    assert "pageSize=40" in requested_urls[0]
+
+
+def test_premier_league_collector_rejects_out_of_range_page(tmp_path):
+    import pytest
+
+    with pytest.raises(ValueError, match="page must be between 0 and 9"):
+        collect_premier_league_stats(tmp_path / "quarantine", page=10)

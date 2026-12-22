@@ -1,22 +1,32 @@
 name: Collect Premier League deep statistics
 
 on:
+  push:
+    branches:
+      - data/pulselive-history-coverage
+    paths:
+      - .github/workflows/collect-premier-league-stats.yml
+      - src/openfooty/adapters/premier_league_pulselive.py
   schedule:
     - cron: "45 7 * * *"
   workflow_dispatch:
     inputs:
       days:
-        description: Completed-match lookback in days (1-30)
+        description: Completed-match lookback in days (1-365)
         required: false
-        default: "7"
+        default: "45"
+      page:
+        description: Fixture API page (0 newest; 1-9 older)
+        required: false
+        default: "0"
       max_fixtures:
-        description: Maximum completed fixtures to enrich (1-8)
+        description: Maximum completed fixtures to enrich (1-40)
         required: false
-        default: "8"
+        default: "40"
       max_requests:
-        description: Request cap (2-12)
+        description: Request cap (2-41)
         required: false
-        default: "12"
+        default: "41"
 
 permissions:
   contents: read
@@ -27,6 +37,7 @@ concurrency:
 
 jobs:
   collect:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -44,13 +55,15 @@ jobs:
 
       - name: Collect bounded Premier League fixtures and deep statistics
         env:
-          INPUT_DAYS: ${{ inputs.days || '7' }}
-          INPUT_MAX_FIXTURES: ${{ inputs.max_fixtures || '8' }}
-          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '12' }}
+          INPUT_DAYS: ${{ inputs.days || '45' }}
+          INPUT_PAGE: ${{ inputs.page || '0' }}
+          INPUT_MAX_FIXTURES: ${{ inputs.max_fixtures || '40' }}
+          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '41' }}
         run: |
           python -m openfooty.adapters.premier_league_pulselive \
             --output-dir data/quarantine/premier-league-pulselive \
             --days "$INPUT_DAYS" \
+            --page "$INPUT_PAGE" \
             --max-fixtures "$INPUT_MAX_FIXTURES" \
             --max-requests "$INPUT_MAX_REQUESTS"
 
@@ -69,5 +82,57 @@ jobs:
         with:
           name: premier-league-stats-${{ github.run_id }}
           path: data/quarantine/premier-league-pulselive/
+          if-no-files-found: warn
+          retention-days: 90
+
+  # One-time historical page backfill is explicitly gated by its push commit message.
+  backfill:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'run pulselive page backfill')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      matrix:
+        page: [1, 2, 3, 4]
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install engine
+        run: python -m pip install -e .
+
+      - name: Collect older completed-match pages
+        env:
+          INPUT_DAYS: "365"
+          INPUT_PAGE: ${{ matrix.page }}
+          INPUT_MAX_FIXTURES: "40"
+          INPUT_MAX_REQUESTS: "41"
+        run: |
+          python -m openfooty.adapters.premier_league_pulselive \
+            --output-dir "data/quarantine/premier-league-pulselive-page-${{ matrix.page }}" \
+            --days "$INPUT_DAYS" \
+            --page "$INPUT_PAGE" \
+            --max-fixtures "$INPUT_MAX_FIXTURES" \
+            --max-requests "$INPUT_MAX_REQUESTS"
+
+      - name: Publish backfill summary
+        if: always()
+        run: |
+          for report in data/quarantine/premier-league-pulselive-page-*/report.md; do
+            [ -s "$report" ] && cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload backfill records and raw response hashes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: premier-league-stats-page-${{ matrix.page }}-${{ github.run_id }}
+          path: data/quarantine/premier-league-pulselive-page-${{ matrix.page }}/
           if-no-files-found: warn
           retention-days: 90
