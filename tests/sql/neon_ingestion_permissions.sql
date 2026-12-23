@@ -58,6 +58,17 @@ BEGIN
        AND has_function_privilege('openfooty_cloudflare_worker', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE') THEN
         RAISE EXCEPTION 'Cloudflare Worker still has verified-promotion capability';
     END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
+       AND NOT has_function_privilege('openfooty_cloudflare_worker', 'openfooty.stage_ai_ingestion_batch(uuid,jsonb)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Cloudflare Worker lost its staging-only function';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
+       AND (has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixtures', 'INSERT')
+         OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixtures', 'UPDATE')
+         OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'INSERT')
+         OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'UPDATE')) THEN
+        RAISE EXCEPTION 'Cloudflare Worker has direct canonical write privileges';
+    END IF;
     IF NOT has_function_privilege('openfooty_owner', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE') THEN
         RAISE EXCEPTION 'Owner promotion capability unexpectedly removed';
     END IF;
