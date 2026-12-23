@@ -27,9 +27,6 @@ ALLOWED_PERIMETERS = frozenset({
     "team_statistic", "player_statistic", "standing_snapshot",
     "tactical_assessment", "tactical_profile", "availability",
 })
-EVIDENCE_CLASSIFICATIONS = frozenset({
-    "verified", "provisional", "conflicted", "rejected", "unknown",
-})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
