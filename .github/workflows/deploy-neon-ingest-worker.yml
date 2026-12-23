@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           deploy_output="$(npx wrangler deploy --config wrangler.toml 2>&1)"
           printf '%s\n' "$deploy_output"
-          worker_url="$(printf '%s\n' "$deploy_output" | grep -Eo 'https://[A-Za-z0-9.-]+\.workers\\.dev' | tail -n 1)"
+          worker_url="$(printf '%s\n' "$deploy_output" | grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev' | tail -n 1)"
           test -n "$worker_url" || { echo "Could not determine the deployed workers.dev URL"; exit 1; }
           health="$(curl --fail --silent --show-error "$worker_url/healthz")"
           printf '%s' "$health" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const h=JSON.parse(s);if(h.ok!==true||h.service!=="openfooty-neon-ingest"||h.mode!=="staging-only")process.exit(1);console.log("Worker health check passed (staging-only)")})'
