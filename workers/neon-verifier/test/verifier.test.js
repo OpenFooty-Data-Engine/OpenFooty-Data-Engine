@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createVerifierWorker } from "../src/index.js";
 
-function mockSql({ pending = [], groups = [], onUnsafe = () => [] } = {}) {
+function mockSql({ pending = [], groups = [], schemaReady = true, onUnsafe = () => [] } = {}) {
   const calls = [];
   return {
     calls,
     unsafe: async (query, params) => {
       calls.push({ query, params });
+      if (query.includes("FROM openfooty.schema_migrations")) return [{ migration_applied: schemaReady, attestation_table_exists: schemaReady }];
       return onUnsafe(query, params, calls) ?? [];
     },
     end: async () => {}
@@ -206,4 +207,21 @@ test("scheduled verifier fetches a shared evidence URL once for paired team obse
   assert.equal(fetchCount,1);
   assert.equal(sql.calls.filter(x=>x.query.includes("attest_team_statistic_source_fetch")).length,2);
   assert.equal(sql.calls.filter(x=>x.query.includes("record_source_fetch_failure")).length,0);
+});
+
+
+test("scheduled verifier waits safely when migration 040 is not applied", async () => {
+  const sql = mockSql({ schemaReady: false });
+  const warnings = [];
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => { throw new Error("fetch must not run before migration 040"); },
+    logger: { info() {}, warn: (...args) => warnings.push(args), error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  assert.equal(sql.calls.length, 1);
+  assert.match(sql.calls[0].query, /schema_migrations/);
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0][1].reason, "migration_040_not_applied");
+  assert.equal(sql.calls.some(x => x.query.includes("FROM openfooty.ingestion_item_observations")), false);
 });

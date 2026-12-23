@@ -141,6 +141,19 @@ export function createVerifierWorker({
       const summary = { examined: 0, fetched: 0, attested: 0, fetch_failed: 0, registered: 0, promoted: 0, unchanged: 0, quarantined: 0, conflicted: 0, provisional: 0, promotion_failed: 0 };
       try {
         sql = connect(env.VERIFIER_DB.connectionString);
+        const schemaReadiness = await sql.unsafe(
+          `SELECT EXISTS (
+                    SELECT 1 FROM openfooty.schema_migrations WHERE version='040'
+                  ) AS migration_applied,
+                  to_regclass('openfooty.evidence_observation_fetch_attestations') IS NOT NULL
+                    AS attestation_table_exists`
+        );
+        if (!schemaReadiness[0]?.migration_applied || !schemaReadiness[0]?.attestation_table_exists) {
+          logger.warn("openfooty source verifier waiting for migration 040", {
+            reason: "migration_040_not_applied"
+          });
+          return;
+        }
         const pending = await sql.unsafe(
           `SELECT o.observation_id,o.evidence_id,o.candidate_payload,e.structured_claim,
                   e.source_url,s.base_url,
