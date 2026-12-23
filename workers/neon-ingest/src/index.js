@@ -83,6 +83,7 @@ export function createWorker({ connect = connectionString => postgres(connection
         }
         const safeReasons = new Map([
           ["batch id and JSON array required", "invalid_batch_envelope"],
+          ["batch ID reused with different payload", "batch_id_payload_conflict"],
           ["batch must contain between 1 and 10 items", "invalid_batch_size"],
           ["each item must contain item_key, perimeter, natural_key, candidate_payload and evidence", "invalid_item_contract"],
           ["unsupported perimeter or malformed item", "invalid_perimeter_or_payload"],
