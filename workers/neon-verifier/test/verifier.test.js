@@ -70,14 +70,18 @@ test("scheduled verifier refuses a source URL outside its registered base path",
 
 test("scheduled verifier follows bounded same-origin redirects and refuses cross-origin redirects", async () => {
   const sql = mockSql({
-    onUnsafe: (query) => query.includes("FROM openfooty.ingestion_item_observations") ? [{
-      observation_id: "obs-3", evidence_id: "ev-3",
-      candidate_payload: { numeric_value: 12 },
-      structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
-      source_url: "https://stats.example.test/match/1",
-      base_url: "https://stats.example.test",
-      is_attested: false, is_registered: false
-    }] : query.includes("attest_team_statistic_source_fetch") ? [{ attest_team_statistic_source_fetch: "ev-3" }] : [];
+    onUnsafe: (query) => {
+      if (query.includes("FROM openfooty.ingestion_item_observations")) return [{
+        observation_id: "obs-3", evidence_id: "ev-3",
+        candidate_payload: { numeric_value: 12 },
+        structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
+        source_url: "https://stats.example.test/match/1",
+        base_url: "https://stats.example.test",
+        is_attested: false, is_registered: false
+      }];
+      if (query.includes("attest_team_statistic_source_fetch")) return [{ attest_team_statistic_source_fetch: "ev-3" }];
+      return [];
+    }
   });
   let calls = 0;
   const worker = createVerifierWorker({
