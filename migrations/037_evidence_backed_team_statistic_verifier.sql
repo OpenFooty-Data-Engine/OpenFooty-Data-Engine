@@ -119,6 +119,7 @@ CREATE TABLE openfooty.ingestion_candidate_group_evidence (
     observation_id UUID NOT NULL UNIQUE REFERENCES openfooty.ingestion_item_observations(observation_id),
     evidence_id UUID NOT NULL REFERENCES openfooty.evidence_records(evidence_id),
     source_id UUID NOT NULL REFERENCES openfooty.sources(source_id),
+    natural_key JSONB NOT NULL,
     root_source_id UUID REFERENCES openfooty.sources(source_id),
     linked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY(candidate_group_id,evidence_id)
@@ -247,9 +248,9 @@ BEGIN
        AND g.normalized_value_sha256=v_value_hash;
 
     INSERT INTO openfooty.ingestion_candidate_group_evidence(
-        candidate_group_id,observation_id,evidence_id,source_id
+        candidate_group_id,observation_id,evidence_id,source_id,natural_key
     )
-    VALUES(v_group_id,p_observation_id,v_observation.evidence_id,v_observation.source_id)
+    VALUES(v_group_id,p_observation_id,v_observation.evidence_id,v_observation.source_id,v_observation.natural_key)
     ON CONFLICT(candidate_group_id,evidence_id) DO NOTHING;
 
     RETURN v_group_id;
@@ -271,19 +272,12 @@ DECLARE
     v_roots UUID[] := ARRAY[]::uuid[];
     v_reason TEXT := NULL;
     v_count INTEGER := 0;
-    v_competition TEXT;
-    v_season TEXT;
-    v_metric TEXT;
 BEGIN
     SELECT * INTO v_group
       FROM openfooty.ingestion_candidate_groups
      WHERE candidate_group_id=p_candidate_group_id
      FOR UPDATE;
     IF NOT FOUND THEN RAISE EXCEPTION 'candidate group not found'; END IF;
-
-    v_competition := COALESCE(v_group.natural_key->>'competition_key','*');
-    v_season := COALESCE(v_group.natural_key->>'season_key','*');
-    v_metric := COALESCE(v_group.natural_key->>'metric_key','*');
 
     IF EXISTS (
         SELECT 1 FROM openfooty.ingestion_candidate_groups other
@@ -300,7 +294,7 @@ BEGIN
     END IF;
 
     FOR v_link IN
-        SELECT l.evidence_id,l.source_id,e.structured_claim,e.content_sha256,
+        SELECT l.evidence_id,l.source_id,l.natural_key,e.structured_claim,e.content_sha256,
                COALESCE(e.observed_at,e.retrieved_at) AS evidence_time,
                c.content_sha256 AS capture_sha256,c.raw_content
           FROM openfooty.ingestion_candidate_group_evidence l
@@ -326,9 +320,9 @@ BEGIN
              WHERE a.source_id=v_link.source_id
                AND a.perimeter='team_statistic'
                AND a.approval_status='approved'
-               AND a.competition_key IN ('*',v_competition)
-               AND a.season_key IN ('*',v_season)
-               AND a.metric_key IN ('*',v_metric)
+               AND a.competition_key IN ('*',COALESCE(v_link.natural_key->>'competition_key','*'))
+               AND a.season_key IN ('*',COALESCE(v_link.natural_key->>'season_key','*'))
+               AND a.metric_key IN ('*',COALESCE(v_link.natural_key->>'metric_key','*'))
                AND a.valid_from <= v_link.evidence_time
                AND (a.valid_to IS NULL OR a.valid_to >= v_link.evidence_time)
         ) THEN
