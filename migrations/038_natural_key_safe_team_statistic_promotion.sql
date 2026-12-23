@@ -30,15 +30,29 @@ RETURNS trigger
 LANGUAGE plpgsql
 SET search_path TO 'pg_catalog','openfooty'
 AS $function$
+DECLARE
+    v_canonical_team_id UUID;
 BEGIN
     IF NEW.status IN ('accepted','provisional') THEN
+        SELECT COALESCE((
+            SELECT m.canonical_team_id FROM openfooty.team_identity_merges m
+             WHERE m.old_team_id=NEW.team_id AND m.approval_status='approved'
+             LIMIT 1
+        ),NEW.team_id) INTO v_canonical_team_id;
         PERFORM pg_advisory_xact_lock(
-            hashtextextended(NEW.fixture_id::text || '|' || NEW.team_id::text || '|' || NEW.statistic_id::text,0)
+            hashtextextended(NEW.fixture_id::text || '|' || v_canonical_team_id::text || '|' || NEW.statistic_id::text,0)
         );
         IF EXISTS (
             SELECT 1 FROM openfooty.fixture_team_statistics existing
              WHERE existing.fixture_id=NEW.fixture_id
-               AND existing.team_id=NEW.team_id
+               AND (
+                   existing.team_id=v_canonical_team_id
+                   OR COALESCE((
+                       SELECT m.canonical_team_id FROM openfooty.team_identity_merges m
+                        WHERE m.old_team_id=existing.team_id AND m.approval_status='approved'
+                        LIMIT 1
+                   ),existing.team_id)=v_canonical_team_id
+               )
                AND existing.statistic_id=NEW.statistic_id
                AND existing.status IN ('accepted','provisional')
         ) THEN
@@ -109,7 +123,14 @@ BEGIN
      FOR UPDATE;
     IF NOT FOUND THEN RAISE EXCEPTION 'candidate group not found'; END IF;
 
-    IF v_group.verification_status='promoted' AND v_group.canonical_team_stat_id IS NOT NULL THEN
+    IF v_group.verification_status='promoted'
+       AND v_group.canonical_team_stat_id IS NOT NULL
+       AND NOT EXISTS (
+           SELECT 1 FROM openfooty.ingestion_candidate_group_evidence l
+           JOIN openfooty.ingestion_item_observations o ON o.observation_id=l.observation_id
+           WHERE l.candidate_group_id=p_candidate_group_id
+             AND o.promotion_status='provisional'
+       ) THEN
         RETURN QUERY SELECT 'unchanged'::text,'CANDIDATE_GROUP_ALREADY_PROMOTED'::text,v_group.canonical_team_stat_id;
         RETURN;
     END IF;
@@ -137,6 +158,12 @@ BEGIN
         RETURN QUERY SELECT 'provisional'::text,'DEPENDENCY_FIXTURE_OR_TEAM_NOT_FOUND'::text,NULL::uuid;
         RETURN;
     END IF;
+
+    SELECT COALESCE((
+        SELECT m.canonical_team_id FROM openfooty.team_identity_merges m
+         WHERE m.old_team_id=v_team_id AND m.approval_status='approved'
+         LIMIT 1
+    ),v_team_id) INTO v_team_id;
 
     IF NOT EXISTS (
         SELECT 1 FROM openfooty.fixtures f
@@ -240,8 +267,6 @@ BEGIN
             VALUES('team_statistic',v_key,v_existing_id,
                    encode(public.digest(convert_to(jsonb_build_object('natural_key',v_group.natural_key,'numeric_value',v_group.normalized_numeric_value)::text,'UTF8'),'sha256'),'hex'))
             ON CONFLICT(entity_type,entity_key) DO NOTHING;
-            v_evidence_id := NULL;
-            v_existing_id := v_existing_id;
         END IF;
     ELSE
         IF v_existing_key_id IS NOT NULL THEN
