@@ -1,0 +1,16 @@
+name = "openfooty-source-verifier"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Create a dedicated least-privilege Hyperdrive after migrations 037/038
+# are approved and the openfooty_evidence_verifier DB role is provisioned.
+# [[hyperdrive]]
+# binding = "VERIFIER_DB"
+# id = "REPLACE_AFTER_PROVISIONING"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
