@@ -70,7 +70,7 @@ BEGIN
     ));
     v_items_b := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-b','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/fixture',
           'content',v_content_b,'method_version','verifier-test-v1',
@@ -121,7 +121,7 @@ BEGIN
     -- A second value for the same business key must conflict, never qualify.
     v_items_conflict := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-conflict','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',13),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/conflict',
           'content',v_content_conflict,'method_version','verifier-test-v1',
@@ -152,7 +152,7 @@ BEGIN
     ));
     v_items_lineage_c := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-lineage-c','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:lineage-fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_lineage_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_c,'source_url','https://example.invalid/c/lineage',
           'content',v_content_lineage_c,'method_version','verifier-test-v1',
