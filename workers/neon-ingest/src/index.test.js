@@ -172,7 +172,8 @@ test("rejects source URLs that the verifier cannot safely fetch", async () => {
     "https://example.org:8443/match/1",
     "https://127.0.0.1/match/1",
     "https://[::1]/match/1",
-    "https://localhost/match/1"
+    "https://localhost/match/1",
+    "https://service.localhost/match/1"
   ]) {
     const body = structuredClone(packet);
     body.items[0].evidence.source_url = sourceUrl;
