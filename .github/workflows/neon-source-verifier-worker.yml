@@ -24,3 +24,9 @@ jobs:
       - name: Run verifier worker tests
         working-directory: workers/neon-verifier
         run: npm test
+      - name: Install ingestion worker dependencies
+        working-directory: workers/neon-ingest
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run ingestion worker tests
+        working-directory: workers/neon-ingest
+        run: npm test
