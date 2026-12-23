@@ -321,3 +321,43 @@ Do not change grants or credentials in this documentation pass. Before any permi
 A fresh read-only Cloudflare architecture inspection confirms the deployed `openfooty-neon-ingest` Worker is on one 100%-traffic version, with the expected Hyperdrive resource binding and workers.dev endpoint. No Cron schedule, custom domain, route, or incoming Worker service binding was reported in the inspected relationships. Logs are enabled and traces are disabled. This is deployed-configuration evidence; it does not establish observed traffic or prove that no external caller knows the workers.dev URL. The Worker source and previous successful smoke test still show that its POST handler calls only the provisional staging function.
 
 This inspection made no Cloudflare configuration or deployment changes.
+
+
+## 17. Containment implementation prepared on the safety branch (2026-12-23)
+
+### Corrected effective privilege matrix
+
+A fresh direct ACL and effective-privilege query confirms:
+
+| Role | Direct promoter EXECUTE | Verified-wrapper EXECUTE | Staging function EXECUTE |
+|---|---:|---:|---:|
+| `openfooty_ingest` (NOLOGIN group) | No | Yes | No |
+| `openfooty_ingest_runtime` (LOGIN, inherits group) | No | Yes (inherited) | No |
+| `openfooty_cloudflare_worker` (LOGIN) | No | Yes | Yes |
+| `openfooty_ingestion_worker` (LOGIN) | No | Yes | No |
+| `openfooty_owner` (LOGIN, function owner) | Yes | Yes | Yes |
+
+The actual function ACLs show the underlying promoter is owner-only. The verified wrapper is executable by the group role and both separate ingestion logins. The Worker role has staging-function execution. The Python runtime inherits the wrapper grant from `openfooty_ingest`. The owner role is a member of several roles, including `neon_superuser`; do not use it as a service credential.
+
+This resolves a previous ambiguity: the Python CLI's direct promoter call should fail under its intended runtime login, while the wrapper remains an effective promotion path unless its grant is removed.
+
+### Python path containment change (safety branch only)
+
+The Python `NeonIngestionService.submit()` implementation on this PR branch now:
+- rejects any incoming evidence classification other than `provisional`;
+- stages the evidence and observation rows;
+- marks the batch `partial` (staged/pending);
+- never calls either `promote_ingestion_batch` or `promote_verified_ingestion_batch`;
+- returns an explicit response that no canonical promotion was attempted.
+
+Unit tests were updated to expect provisional staging, same-payload replay, and rejection of caller-supplied `verified`. The fake database cursor also asserts that submission emits no promotion-function SQL. These tests have not yet been observed running in CI; no successful workflow run is claimed.
+
+### Proposed permission containment migration 035
+
+A new, un-applied candidate `migrations/035_revoke_unverified_promotion_execution.sql` revokes both promotion functions from PUBLIC, `openfooty_ingest`, `openfooty_ingestion_worker`, and `openfooty_cloudflare_worker`, while preserving owner execution. The inherited runtime loses the wrapper capability when the group grant is revoked. The migration includes post-revoke assertions and records schema migration 035.
+
+The SQL permission test was updated to assert that ingestion roles cannot execute either promotion function and retain only staging privileges. Migration 035 and its SQL test are not yet validated on an isolated database branch; the Neon project branch limit remains full. The migration has not been applied to the live development branch.
+
+### Deployment/operational status
+
+The repository safety branch is still a draft PR. Main has not received these Python, test, permission-migration or documentation changes. The deployed Worker remains on the previous staging-only implementation. No Neon roles, grants, data, migration ledger, Cloudflare configuration or deployments were changed.
