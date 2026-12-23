@@ -1,0 +1,15 @@
+name = "openfooty-source-verifier"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Development-only Hyperdrive; connects as openfooty_evidence_verifier.
+[[hyperdrive]]
+binding = "VERIFIER_DB"
+id = "f4921ea3366e4777930a10737d81d99e"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
