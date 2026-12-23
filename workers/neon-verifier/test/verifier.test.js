@@ -119,6 +119,8 @@ test("scheduled verifier fetch queue is limited to approved source scopes and ve
   assert.match(pendingQuery, /scope\.season_key IN/);
   assert.match(pendingQuery, /scope\.metric_key IN/);
   assert.match(pendingQuery, /scope\.valid_from <= COALESCE/);
+  assert.match(pendingQuery, /a\.attested_numeric_value/);
+  assert.match(pendingQuery, /AS is_attested/);
   assert.match(pendingQuery, /length\(btrim\(COALESCE\(e\.structured_claim->>'quote'/);
   assert.equal(fetchCount, 0);
 });
