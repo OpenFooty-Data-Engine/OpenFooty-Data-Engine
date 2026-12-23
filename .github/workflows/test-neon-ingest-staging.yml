@@ -1,5 +1,9 @@
 name: Neon Ingest Staging Smoke Test
 
+# Prerequisite: migration 033 (openfooty.stage_ai_ingestion_batch) must be applied to the
+# development Neon branch and the Worker must be deployed with it, or the Worker has no
+# staging function to call and every submission returns 502 staging_failed.
+
 on:
   workflow_dispatch:
     inputs:
@@ -89,7 +93,24 @@ jobs:
             https://openfooty-neon-ingest.jacksonader002.workers.dev/v1/ingest/batches)"
           echo "HTTP status: $status"
           cat response.json
-          test "$status" = "202"
+          if [ "$status" != "202" ]; then
+            node -e '
+              const r = require("./response.json");
+              const hints = {
+                staging_function_missing: "apply migrations/033_ai_ingestion_staging_function.sql to the development branch",
+                permission_denied: "grant EXECUTE on the staging function and USAGE on the openfooty schema to the Hyperdrive role",
+                schema_missing: "apply the canonical schema migrations to the development branch",
+                staging_schema_incomplete: "apply the canonical schema migrations to the development branch",
+                reference_not_registered: "register the referenced source or team in the development branch",
+                batch_conflict: "retry with a new batch_id; this UUID was already used for a different payload",
+                database_unavailable: "the database refused the connection; retry once the branch is reachable",
+                retryable_conflict: "retry the batch"
+              };
+              const reason = r.reason || "unknown";
+              console.error("Staging rejected with reason: " + reason + (hints[reason] ? " — " + hints[reason] : ""));
+            '
+            exit 1
+          fi
           node -e '
             const r = require("./response.json");
             if (r.staged_items !== 1 || r.evidence_classification !== "provisional" || r.canonical_promotion !== false || r.batch_status !== "partial") {

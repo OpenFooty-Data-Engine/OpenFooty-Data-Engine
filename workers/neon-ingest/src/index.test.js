@@ -70,3 +70,43 @@ test("logs safe database diagnostic metadata without exposing error messages", a
   });
   assert.doesNotMatch(JSON.stringify(entries), /sensitive parameter|private detail/);
 });
+
+test("classifies a staging failure without leaking database internals", async () => {
+  const cases = [
+    ["42883", "staging_function_missing"],
+    ["42501", "permission_denied"],
+    ["42P01", "staging_schema_incomplete"],
+    ["23503", "reference_not_registered"],
+    ["23505", "batch_conflict"],
+    ["23514", "value_rejected"],
+    ["22P02", "invalid_value"],
+    ["40001", "retryable_conflict"],
+    ["53300", "database_unavailable"],
+    ["08006", "database_unavailable"],
+    ["P0001", "rejected"],
+    ["XX000", "unclassified"]
+  ];
+  for (const [code, reason] of cases) {
+    const dbError = Object.assign(new Error("must not be exposed"), {
+      code, constraint: "private_constraint", table: "private_table", detail: "private detail"
+    });
+    const worker = createWorker({
+      logger: { error: () => {} },
+      connect: () => ({ unsafe: async () => { throw dbError; }, end: async () => {} })
+    });
+    const response = await worker.fetch(req(), env);
+    assert.equal(response.status, 502);
+    const body = await response.json();
+    assert.equal(body.error, "staging_failed");
+    assert.equal(body.reason, reason, "SQLSTATE " + code + " must map to " + reason);
+    assert.doesNotMatch(JSON.stringify(body), /private_constraint|private_table|private detail/);
+  }
+});
+
+test("a successful staging response carries no failure reason", async () => {
+  const worker = createWorker({
+    connect: () => ({ unsafe: async () => [{ batch_id: packet.batch_id, staged_items: 1, batch_status: "partial" }], end: async () => {} })
+  });
+  const body = await (await worker.fetch(req(), env)).json();
+  assert.equal(body.reason, undefined);
+});

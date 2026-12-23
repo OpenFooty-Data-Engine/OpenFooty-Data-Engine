@@ -4,6 +4,37 @@ const MAX_BODY_BYTES = 1_000_000;
 const MAX_ITEMS = 10;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ALLOWED_PERIMETERS = new Set(["fixture", "fixture_schedule", "result", "team_statistic", "player_statistic", "tactical_assessment", "tactical_profile", "availability", "standing_snapshot"]);
+// A coarse, non-sensitive classification of a staging failure. It names the class of
+// precondition that failed, never SQL text, parameter values, constraint names or
+// database messages, so an operator can act on a 502 instead of guessing.
+const STAGING_REASONS = new Map([
+  ["42883", "staging_function_missing"],
+  ["42501", "permission_denied"],
+  ["3F000", "schema_missing"],
+  ["42P01", "staging_schema_incomplete"],
+  ["23503", "reference_not_registered"],
+  ["23505", "batch_conflict"],
+  ["23514", "value_rejected"],
+  ["22007", "invalid_value"],
+  ["22P02", "invalid_value"],
+  ["22003", "invalid_value"],
+  ["40001", "retryable_conflict"],
+  ["40P01", "retryable_conflict"],
+  ["53300", "database_unavailable"],
+  ["57014", "database_unavailable"],
+  ["57P01", "database_unavailable"],
+  ["08000", "database_unavailable"],
+  ["08001", "database_unavailable"],
+  ["08003", "database_unavailable"],
+  ["08004", "database_unavailable"],
+  ["08006", "database_unavailable"],
+  ["P0001", "rejected"]
+]);
+
+function stagingReason(error) {
+  const code = typeof error?.code === "string" ? error.code : "";
+  return STAGING_REASONS.get(code) || "unclassified";
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -79,7 +110,7 @@ export function createWorker({ connect = connectionString => postgres(connection
           if (typeof error?.[key] === "string" && error[key].length <= 200) diagnostic[key] = error[key];
         }
         logger.error("openfooty-neon-ingest staging database failure", diagnostic);
-        return json({ error: "staging_failed", message: "The batch was not accepted. Check source registration, batch identity, and database availability." }, 502);
+        return json({ error: "staging_failed", reason: stagingReason(error), message: "The batch was not accepted. Check source registration, batch identity, and database availability." }, 502);
       } finally {
         if (sql) { try { await sql.end({ timeout: 1 }); } catch { /* Hyperdrive owns pooled connections. */ } }
       }
