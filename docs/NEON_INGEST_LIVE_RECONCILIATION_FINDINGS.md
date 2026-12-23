@@ -314,3 +314,10 @@ A deeper source-to-permission trace found a second ingestion implementation that
 The canonical-promotion risk is not that the ordinary least-privilege Python runtime can directly execute the promoter; it cannot. The risk is that the SECURITY DEFINER verified-promotion wrapper is broadly executable and trusts a mutable/caller-provided `verified` classification. Until that boundary is repaired, the wrapper must not be called by the Worker, Python CLI, or any external integration. The existing Python CLI is not a safe workaround: it attempts a direct call that its intended runtime role is not permitted to make, and its documentation overstates the validation guarantees.
 
 Do not change grants or credentials in this documentation pass. Before any permission repair, inventory all configured uses of `OPENFOOTY_CANONICAL_DATABASE_URL`, identify whether any operator intentionally uses the owner login, test the replacement orchestrator in an isolated branch, and then remove wrapper EXECUTE from non-owner ingestion logins as part of a reviewed, tested migration. Keep the Worker staging-only. No canonical writes, role changes, permission changes, branch mutations or deployments were made in this pass.
+
+
+## 16. Deployed Worker configuration rechecked (2026-12-23)
+
+A fresh read-only Cloudflare architecture inspection confirms the deployed `openfooty-neon-ingest` Worker is on one 100%-traffic version, with the expected Hyperdrive resource binding and workers.dev endpoint. No Cron schedule, custom domain, route, or incoming Worker service binding was reported in the inspected relationships. Logs are enabled and traces are disabled. This is deployed-configuration evidence; it does not establish observed traffic or prove that no external caller knows the workers.dev URL. The Worker source and previous successful smoke test still show that its POST handler calls only the provisional staging function.
+
+This inspection made no Cloudflare configuration or deployment changes.
