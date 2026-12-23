@@ -101,7 +101,7 @@ async function fetchEvidence(row, fetchImpl) {
   if (!numericValue || !quote.includes(numericValue)) throw new Error("quote_does_not_contain_candidate_value");
   const finalUrl = response.url || requested.toString();
   if (!sameRegisteredOrigin(finalUrl, row.base_url)) throw new Error("redirect_origin_mismatch");
-  return { finalUrl, contentType, responseText: extracted };
+  return { finalUrl, contentType, rawResponse: body };
 }
 
 export function createVerifierWorker({
@@ -120,7 +120,7 @@ export function createVerifierWorker({
       try {
         sql = connect(env.VERIFIER_DB.connectionString);
         const pending = await sql.unsafe(
-          `SELECT o.observation_id,o.evidence_id,o.candidate_payload,o.structured_claim,
+          `SELECT o.observation_id,o.evidence_id,o.candidate_payload,e.structured_claim,
                   e.source_url,s.base_url,
                   (a.evidence_id IS NOT NULL) AS is_attested,
                   (g.observation_id IS NOT NULL) AS is_registered
@@ -146,7 +146,7 @@ export function createVerifierWorker({
               const fetched = await fetchEvidence(row, fetchImpl);
               await sql.unsafe(
                 "SELECT openfooty.attest_team_statistic_source_fetch($1::uuid,$2::text,200::smallint,$3::text,$4::text,$5::text)",
-                [row.observation_id, fetched.finalUrl, fetched.contentType, fetched.responseText, FETCHER_VERSION]
+                [row.observation_id, fetched.finalUrl, fetched.contentType, fetched.rawResponse, FETCHER_VERSION]
               );
               summary.fetched += 1;
               summary.attested += 1;
@@ -162,7 +162,7 @@ export function createVerifierWorker({
           } catch (error) {
             summary.fetch_failed += 1;
             logger.warn("openfooty source evidence item deferred", {
-              reason: error instanceof Error ? error.message.slice(0, 100) : "unknown_error"
+              reason: ["source_host_not_registered","redirect_not_followed","source_http_not_200","unsupported_content_type","response_too_large","source_quote_not_found","quote_does_not_contain_candidate_value","redirect_origin_mismatch"].includes(error?.message) ? error.message : "source_fetch_or_database_failed"
             });
           }
         }
@@ -193,7 +193,7 @@ export function createVerifierWorker({
       } catch (error) {
         logger.error("openfooty source verifier run failed", {
           code: typeof error?.code === "string" ? error.code : "unknown",
-          reason: error instanceof Error ? error.message.slice(0, 120) : "unknown_error"
+          reason: "database_or_scheduler_failure"
         });
       } finally {
         if (sql) { try { await sql.end({ timeout: 1 }); } catch { /* Hyperdrive owns pooled connections. */ } }
