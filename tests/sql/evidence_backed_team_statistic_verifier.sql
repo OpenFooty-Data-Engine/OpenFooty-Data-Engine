@@ -164,6 +164,14 @@ BEGIN
     SELECT o.observation_id INTO v_obs_lineage_c
       FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
      WHERE i.batch_id=v_batch_lineage_c;
+    PERFORM openfooty.record_source_fetch_failure(v_obs_lineage_c,'source_http_not_200');
+    IF NOT EXISTS (
+        SELECT 1 FROM openfooty.evidence_fetch_retry_state
+         WHERE evidence_id=(SELECT evidence_id FROM openfooty.ingestion_item_observations WHERE observation_id=v_obs_lineage_c)
+           AND attempts=1 AND next_attempt_at>now()
+    ) THEN
+        RAISE EXCEPTION 'Source fetch failure was not recorded with a retry delay';
+    END IF;
     PERFORM openfooty.attest_team_statistic_source_fetch(
         v_obs_lineage_a,'https://example.invalid/a/lineage',200::smallint,'text/plain',v_content_lineage_a,'verifier-test-v1'
     );
