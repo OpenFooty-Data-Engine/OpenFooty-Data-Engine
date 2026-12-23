@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
           status="$(curl --silent --show-error --output auth.json --write-out '%{http_code}' \
             --request POST \
-            --header "Authorization: Bearer intentionally-invalid-smoke-token" \
+            --header "Authorization: Invalid" \
             --header "Content-Type: application/json" \
             --data '{}' \
             https://openfooty-neon-ingest.jacksonader002.workers.dev/v1/ingest/batches)"
