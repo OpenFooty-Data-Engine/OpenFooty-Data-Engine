@@ -1,0 +1,689 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rio-ave-vs-estrela-primeira-liga-2026-09-14",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/rio-ave-vs-estrela-primeira-liga-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:48+00:00",
+    "last_updated_at": "2026-09-17T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rio-ave-vs-estrela-primeira-liga-2026-09-14",
+    "slug": "rio-ave-vs-estrela-primeira-liga-2026-09-14",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-14T17:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 3
+    },
+    "venue": {
+      "name": "Estádio do Rio Ave FC",
+      "city": "Vila do Conde"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Gustavo Correia"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Rio Ave",
+      "slug": "rio-ave",
+      "code": "RIO",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/rio-ave"
+    },
+    "away": {
+      "name": "Estrela",
+      "slug": "estrela",
+      "code": "EST",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/estrela"
+    }
+  },
+  "goals": [
+    {
+      "id": "21-0-goal-ianis-stoica",
+      "anchor": "e-21-0-goal-ianis-stoica",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Ianis Stoica",
+      "assist": "Leandro Antonetti",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-goal-francisco-petrasso",
+      "anchor": "e-45-3-goal-francisco-petrasso",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Francisco Petrasso",
+      "assist": "Diogo Bezerra",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-abraham-marcus",
+      "anchor": "e-53-0-goal-abraham-marcus",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Abraham Marcus",
+      "assist": "Max Scholze",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-roland-galcik",
+      "anchor": "e-56-0-goal-roland-galcik",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Roland Galcik",
+      "assist": "Diogo Bezerra",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-abraham-marcus",
+      "anchor": "e-61-0-goal-abraham-marcus",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Abraham Marcus",
+      "assist": "Ianis Stoica",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-penalty-jalen-blesa",
+      "anchor": "e-78-0-penalty-jalen-blesa",
+      "minute": 78,
+      "clock": "78'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Jalen Blesa",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-goal-ianis-stoica",
+      "anchor": "e-21-0-goal-ianis-stoica",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Ianis Stoica",
+      "assist": "Leandro Antonetti",
+      "credited_side": "away"
+    },
+    {
+      "id": "26-0-yellow_card-max-scholze",
+      "anchor": "e-26-0-yellow-card-max-scholze",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Max Scholze"
+    },
+    {
+      "id": "44-0-yellow_card-francisco-petrasso",
+      "anchor": "e-44-0-yellow-card-francisco-petrasso",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Francisco Petrasso"
+    },
+    {
+      "id": "45-3-goal-francisco-petrasso",
+      "anchor": "e-45-3-goal-francisco-petrasso",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Francisco Petrasso",
+      "assist": "Diogo Bezerra",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-abraham-marcus",
+      "anchor": "e-53-0-goal-abraham-marcus",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Abraham Marcus",
+      "assist": "Max Scholze",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-substitution-sebastian-clemensen",
+      "anchor": "e-54-0-substitution-sebastian-clemensen",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Sebastian Clemensen",
+      "detail": "On: Roland Galcik"
+    },
+    {
+      "id": "56-0-goal-roland-galcik",
+      "anchor": "e-56-0-goal-roland-galcik",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Roland Galcik",
+      "assist": "Diogo Bezerra",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-yellow_card-eddy-doue",
+      "anchor": "e-58-0-yellow-card-eddy-doue",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Eddy Doué"
+    },
+    {
+      "id": "61-0-goal-abraham-marcus",
+      "anchor": "e-61-0-goal-abraham-marcus",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Abraham Marcus",
+      "assist": "Ianis Stoica",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-substitution-miguel-patricio",
+      "anchor": "e-63-0-substitution-miguel-patricio",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Miguel Patricío",
+      "detail": "On: Tamble Ulisses Folgado Monteiro"
+    },
+    {
+      "id": "63-0-substitution-eddy-doue",
+      "anchor": "e-63-0-substitution-eddy-doue",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Eddy Doué",
+      "detail": "On: Joan Jordan"
+    },
+    {
+      "id": "68-0-substitution-joao-tome-baptista",
+      "anchor": "e-68-0-substitution-joao-tome-baptista",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "João Tomé Baptista",
+      "detail": "On: Nelson Abbey"
+    },
+    {
+      "id": "68-0-substitution-tamas-nikitscher",
+      "anchor": "e-68-0-substitution-tamas-nikitscher",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Tamas Nikitscher",
+      "detail": "On: Malik Sellouki"
+    },
+    {
+      "id": "68-0-substitution-pedro-amaral",
+      "anchor": "e-68-0-substitution-pedro-amaral",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Pedro Amaral",
+      "detail": "On: Marios Vrushai"
+    },
+    {
+      "id": "71-0-substitution-max-scholze",
+      "anchor": "e-71-0-substitution-max-scholze",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Max Scholze",
+      "detail": "On: Kevin Hoog Jansson"
+    },
+    {
+      "id": "72-0-substitution-santiago-serra",
+      "anchor": "e-72-0-substitution-santiago-serra",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Santiago Serra",
+      "detail": "On: Jefferson Encada"
+    },
+    {
+      "id": "76-0-yellow_card-stefan-lekovic",
+      "anchor": "e-76-0-yellow-card-stefan-lekovic",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Stefan Lekovic"
+    },
+    {
+      "id": "78-0-penalty-jalen-blesa",
+      "anchor": "e-78-0-penalty-jalen-blesa",
+      "minute": 78,
+      "clock": "78'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Jalen Blesa",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-substitution-abraham-marcus",
+      "anchor": "e-84-0-substitution-abraham-marcus",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Abraham Marcus",
+      "detail": "On: Beni Souza"
+    },
+    {
+      "id": "84-0-substitution-ianis-stoica",
+      "anchor": "e-84-0-substitution-ianis-stoica",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Ianis Stoica",
+      "detail": "On: Alisson Souza"
+    },
+    {
+      "id": "90-1-yellow_card-tamble-ulisses-folgado-monteiro",
+      "anchor": "e-90-1-yellow-card-tamble-ulisses-folgado-monteiro",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rio Ave",
+      "player": "Tamble Ulisses Folgado Monteiro"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Rio Ave",
+      "team_slug": "rio-ave",
+      "formation": "4-2-3-1",
+      "coach": "S. Silaidopoulos",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "E. van der Gouw",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "João Tomé",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "F. Petrasso",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Pedro Amaral",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Ntoi",
+          "position": "MF",
+          "slug": "a-ntoi"
+        },
+        {
+          "number": 44,
+          "name": "T. Nikitscher",
+          "position": "MF"
+        },
+        {
+          "number": 79,
+          "name": "M. Patricio",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "S. Clemmensen",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Diogo Bezerra",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Blesa",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "N. Abbey",
+          "position": "DF"
+        },
+        {
+          "number": 54,
+          "name": "G. Liavas",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "M. Sellouki",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Šiler",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "D. Špikić",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "Gustavo Mancha",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Tamble Monteiro",
+          "position": "FW",
+          "slug": "tamble-monteiro"
+        },
+        {
+          "number": 32,
+          "name": "Vitor Hugo",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "M. Vrousai",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "R. Galčík",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "A. Wenck",
+          "position": "MF"
+        },
+        {
+          "number": 60,
+          "name": "Caike",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estrela",
+      "team_slug": "estrela",
+      "formation": "4-2-3-1",
+      "coach": "Pepa",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Léo Linck",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "M. Scholze",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "S. Leković",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Patrick Luan",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "Rafa Soares",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Eddy Doue",
+          "position": "MF"
+        },
+        {
+          "number": 78,
+          "name": "Santiago Serra",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "A. Marcus",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Zvonarek",
+          "position": "MF",
+          "slug": "l-zvonarek"
+        },
+        {
+          "number": 10,
+          "name": "I. Stoica",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Antonetti",
+          "position": "FW",
+          "slug": "l-antonetti"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Jefferson Encada",
+          "position": "DF",
+          "slug": "jefferson-encada"
+        },
+        {
+          "number": 6,
+          "name": "K. Höög Jansson",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Joan Jordán",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "L. Mincarelli Davin",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "R. Muteba",
+          "position": "FW"
+        },
+        {
+          "number": 71,
+          "name": "E. Pedro Vanga",
+          "position": "MF"
+        },
+        {
+          "number": 51,
+          "name": "Diogo Pinto",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "Robinho",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "B. Souza",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Alisson",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "David Grilo",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 297,
+      "away": 475,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

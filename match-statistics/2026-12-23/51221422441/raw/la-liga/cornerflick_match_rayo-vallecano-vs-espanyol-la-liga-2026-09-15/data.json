@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rayo-vallecano-vs-espanyol-la-liga-2026-09-15",
+    "url": "https://cornerflick.com/football/la-liga/matches/rayo-vallecano-vs-espanyol-la-liga-2026-09-15",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:06:25+00:00",
+    "last_updated_at": "2026-09-18T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rayo-vallecano-vs-espanyol-la-liga-2026-09-15",
+    "slug": "rayo-vallecano-vs-espanyol-la-liga-2026-09-15",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-15T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Municipal de Butarque",
+      "city": "Leganes"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Isidro Diaz de Mera Escuderos"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Rayo Vallecano",
+      "slug": "rayo-vallecano",
+      "code": "RAY",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/rayo-vallecano"
+    },
+    "away": {
+      "name": "Espanyol",
+      "slug": "espanyol",
+      "code": "ESP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/espanyol"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-alvaro-garcia",
+      "anchor": "e-3-0-goal-alvaro-garcia",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-adria-pedrosa",
+      "anchor": "e-26-0-goal-adria-pedrosa",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Adrià Pedrosa",
+      "assist": "Álvaro García",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-roberto-fernandez-jaen",
+      "anchor": "e-54-0-goal-roberto-fernandez-jaen",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Roberto Fernández Jaén",
+      "assist": "Francisco Javier Hernandez Coarasa",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-alvaro-garcia",
+      "anchor": "e-3-0-goal-alvaro-garcia",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-adria-pedrosa",
+      "anchor": "e-26-0-goal-adria-pedrosa",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Adrià Pedrosa",
+      "assist": "Álvaro García",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-yellow_card-unai-lopez",
+      "anchor": "e-45-2-yellow-card-unai-lopez",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Unai López"
+    },
+    {
+      "id": "45-0-substitution-roger-hinojo",
+      "anchor": "e-45-0-substitution-roger-hinojo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Roger Hinojo",
+      "detail": "On: Marcos Fernández"
+    },
+    {
+      "id": "45-0-substitution-rafel-bauza",
+      "anchor": "e-45-0-substitution-rafel-bauza",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Rafel Bauzà",
+      "detail": "On: Bryan Zaragoza"
+    },
+    {
+      "id": "45-0-substitution-gabriel-moscardo",
+      "anchor": "e-45-0-substitution-gabriel-moscardo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Gabriel Moscardo",
+      "detail": "On: Eduardo Expósito Jaén"
+    },
+    {
+      "id": "54-0-goal-roberto-fernandez-jaen",
+      "anchor": "e-54-0-goal-roberto-fernandez-jaen",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Roberto Fernández Jaén",
+      "assist": "Francisco Javier Hernandez Coarasa",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-mujaid-sadick",
+      "anchor": "e-61-0-substitution-mujaid-sadick",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Mujaid Sadick",
+      "detail": "On: Óscar Valentín"
+    },
+    {
+      "id": "61-0-substitution-unai-lopez",
+      "anchor": "e-61-0-substitution-unai-lopez",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Unai López",
+      "detail": "On: Gnangoro Bouare"
+    },
+    {
+      "id": "63-0-yellow_card-marcos-fernandez",
+      "anchor": "e-63-0-yellow-card-marcos-fernandez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Marcos Fernández"
+    },
+    {
+      "id": "67-0-yellow_card-georgiy-tsitaishvili",
+      "anchor": "e-67-0-yellow-card-georgiy-tsitaishvili",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Georgiy Tsitaishvili"
+    },
+    {
+      "id": "70-0-yellow_card-pathe-ciss",
+      "anchor": "e-70-0-yellow-card-pathe-ciss",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Pathé Ciss"
+    },
+    {
+      "id": "74-0-substitution-francisco-javier-hernandez-coarasa",
+      "anchor": "e-74-0-substitution-francisco-javier-hernandez-coarasa",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Francisco Javier Hernandez Coarasa",
+      "detail": "On: Álex Calatrava Torrado"
+    },
+    {
+      "id": "76-0-substitution-georgiy-tsitaishvili",
+      "anchor": "e-76-0-substitution-georgiy-tsitaishvili",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Georgiy Tsitaishvili",
+      "detail": "On: Francisco Pérez Martínez"
+    },
+    {
+      "id": "76-0-substitution-sergio-camello",
+      "anchor": "e-76-0-substitution-sergio-camello",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello",
+      "detail": "On: Alexandre Zurawski"
+    },
+    {
+      "id": "80-0-yellow_card-gnangoro-bouare",
+      "anchor": "e-80-0-yellow-card-gnangoro-bouare",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Gnangoro Bouare"
+    },
+    {
+      "id": "84-0-substitution-urko-gonzalez",
+      "anchor": "e-84-0-substitution-urko-gonzalez",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Urko Gonzalez",
+      "detail": "On: Pol Lozano"
+    },
+    {
+      "id": "84-0-substitution-alvaro-garcia",
+      "anchor": "e-84-0-substitution-alvaro-garcia",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "detail": "On: Ivan Balliu"
+    },
+    {
+      "id": "90-1-yellow_card-alexandre-zurawski",
+      "anchor": "e-90-1-yellow-card-alexandre-zurawski",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Alexandre Zurawski"
+    },
+    {
+      "id": "90-8-red_card-omar-el-hilali",
+      "anchor": "e-90-8-red-card-omar-el-hilali",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Espanyol",
+      "player": "Omar El Hilali"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Rayo Vallecano",
+      "team_slug": "rayo-vallecano",
+      "formation": "4-3-3",
+      "coach": "Beñat San José",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "E. Audero",
+          "position": "GK",
+          "slug": "e-audero"
+        },
+        {
+          "number": 2,
+          "name": "A. Rațiu",
+          "position": "DF",
+          "slug": "a-ratiu"
+        },
+        {
+          "number": 24,
+          "name": "F. Lejeune",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Mujaid Sadick",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Adrià Pedrosa",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Pedro Díaz",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "P. Ciss",
+          "position": "MF",
+          "slug": "pathe-ciss"
+        },
+        {
+          "number": 8,
+          "name": "Unai López",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "G. Tsitaishvili",
+          "position": "FW",
+          "slug": "g-tsitaishvili"
+        },
+        {
+          "number": 10,
+          "name": "Sergio Camello",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro García",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "Rayane Belid",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "I. Balliu",
+          "position": "DF",
+          "slug": "i-balliu"
+        },
+        {
+          "number": 36,
+          "name": "G. Bouare",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Dani Cárdenas",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Pelayo Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Kumbulla",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Adrián Molina",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Fran Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "M. Roman",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Óscar Valentín",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Alemão",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Marco de las Sías",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Espanyol",
+      "team_slug": "espanyol",
+      "formation": "4-2-3-1",
+      "coach": "Manolo González",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "M. Dmitrović",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "O. El Hilali",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "C. Riedel",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Cabrera",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Roger Hinojo",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Gabriel Moscardo",
+          "position": "MF",
+          "slug": "gabriel-moscardo"
+        },
+        {
+          "number": 4,
+          "name": "Urko González",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Rafel Bauzà",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Javier Hernandez",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Q. Hartman",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Roberto Fernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "T. Dolan",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "V. Drkušić",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Edu Expósito",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Marcos Fernández",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "Ángel Fortuño",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "Pol Lozano",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "J. A. Lopez",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Pere Milla",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Unai Núñez",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Llorenç Serred",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Bryan Zaragoza",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Álex Calatrava",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 449,
+      "away": 360,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

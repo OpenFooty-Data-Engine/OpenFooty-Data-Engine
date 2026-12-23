@@ -1,0 +1,910 @@
+{
+  "meta": {
+    "id": "cornerflick:match:birmingham-vs-preston-championship-2026-10-13",
+    "url": "https://cornerflick.com/football/championship/matches/birmingham-vs-preston-championship-2026-10-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:48+00:00",
+    "last_updated_at": "2026-10-16T23:01:33+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:birmingham-vs-preston-championship-2026-10-13",
+    "slug": "birmingham-vs-preston-championship-2026-10-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-13T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "St. Andrew's Stadium",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sam Allison"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    },
+    "away": {
+      "name": "Preston",
+      "slug": "preston",
+      "code": "PRE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/preston"
+    }
+  },
+  "goals": [
+    {
+      "id": "34-0-goal-liam-millar",
+      "anchor": "e-34-0-goal-liam-millar",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Patrick Roberts",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-goal-august-priske",
+      "anchor": "e-45-2-goal-august-priske",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "assist": "Alex Cochrane",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-4-goal-august-priske",
+      "anchor": "e-45-4-goal-august-priske",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "assist": "Jay Stansfield",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-demarai-gray",
+      "anchor": "e-76-0-goal-demarai-gray",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Demarai Gray",
+      "assist": "Max Bird",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-substitution-liam-gibbs",
+      "anchor": "e-24-0-substitution-liam-gibbs",
+      "minute": 24,
+      "clock": "24'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Liam Gibbs",
+      "detail": "On: Delano Burgzorg"
+    },
+    {
+      "id": "34-0-goal-liam-millar",
+      "anchor": "e-34-0-goal-liam-millar",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Patrick Roberts",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-goal-august-priske",
+      "anchor": "e-45-2-goal-august-priske",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "assist": "Alex Cochrane",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-4-goal-august-priske",
+      "anchor": "e-45-4-goal-august-priske",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "assist": "Jay Stansfield",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-callum-lang",
+      "anchor": "e-45-0-substitution-callum-lang",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Callum Lang",
+      "detail": "On: Andrew Moran"
+    },
+    {
+      "id": "47-0-yellow_card-stanley-mills",
+      "anchor": "e-47-0-yellow-card-stanley-mills",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Stanley Mills"
+    },
+    {
+      "id": "50-0-yellow_card-liam-millar",
+      "anchor": "e-50-0-yellow-card-liam-millar",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar"
+    },
+    {
+      "id": "56-0-red_card-stanley-mills",
+      "anchor": "e-56-0-red-card-stanley-mills",
+      "minute": 56,
+      "clock": "56'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Stanley Mills"
+    },
+    {
+      "id": "61-0-substitution-jhon-elmer-solis-romero",
+      "anchor": "e-61-0-substitution-jhon-elmer-solis-romero",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jhon Elmer Solís Romero",
+      "detail": "On: Max Bird"
+    },
+    {
+      "id": "61-0-substitution-liam-millar",
+      "anchor": "e-61-0-substitution-liam-millar",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "detail": "On: Demarai Gray"
+    },
+    {
+      "id": "61-0-substitution-alfie-devine",
+      "anchor": "e-61-0-substitution-alfie-devine",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Alfie Devine",
+      "detail": "On: Lewis Gibson"
+    },
+    {
+      "id": "75-0-substitution-patrick-roberts",
+      "anchor": "e-75-0-substitution-patrick-roberts",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Patrick Roberts",
+      "detail": "On: Carlos Vicente"
+    },
+    {
+      "id": "75-0-substitution-tomoki-iwata",
+      "anchor": "e-75-0-substitution-tomoki-iwata",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Tomoki Iwata",
+      "detail": "On: Taylor·Gardner Hickman"
+    },
+    {
+      "id": "76-0-goal-demarai-gray",
+      "anchor": "e-76-0-goal-demarai-gray",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Demarai Gray",
+      "assist": "Max Bird",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-substitution-jay-stansfield",
+      "anchor": "e-84-0-substitution-jay-stansfield",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "detail": "On: Marvin Ducksch"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Beadle",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "P. Roberts",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 9,
+          "name": "A. Priske",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "M. Bird",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Ducksch",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Fry",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Gardner-Hickman",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Gray",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "E. Laird",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Preston",
+      "team_slug": "preston",
+      "formation": "4-2-3-1",
+      "coach": "G. Alexander",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Iversen",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "L. Gibbs",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Storey",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "O. Offiah",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Hughes",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "L. Leroy",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. Thompson",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "S. Mills",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Devine",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Small",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Lang",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "J. Erabi",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "L. Gibson",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "G. Gryba",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "L. Lindsay",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "A. Moran",
+          "position": "MF",
+          "slug": "a-moran"
+        },
+        {
+          "number": 21,
+          "name": "L. Nicholls",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Pol Valentín",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Vukčević",
+          "position": "DF",
+          "slug": "a-vukcevic"
+        },
+        {
+          "number": 37,
+          "name": "D. Burgzorg",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 76,
+      "away": 24,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.82,
+      "away": 0.52,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 532,
+      "away": 180,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Priske",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.8,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cochrane",
+      "number": 20,
+      "position": "DF",
+      "rating": 8.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Millar",
+      "slug": "liam-millar",
+      "number": 17,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 61,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Klarer",
+      "number": 4,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bird",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 29,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "P. Roberts",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 75,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stansfield",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 84,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "P. Neumann",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Gray",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 29,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Osayi-Samuel",
+      "slug": "b-osayi-samuel",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gardner-Hickman",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "J. Solis",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "J. Beadle",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Iwata",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ducksch",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "D. Burgzorg",
+      "number": 37,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lang",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Carlos Vicente",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "J. Storey",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Gibbs",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "A. Devine",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "O. Offiah",
+      "number": 24,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Leroy",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Thompson",
+      "number": 15,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Moran",
+      "slug": "a-moran",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "D. Iversen",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Gibson",
+      "number": 19,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "T. Small",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hughes",
+      "number": 16,
+      "position": "DF",
+      "rating": 5.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mills",
+      "number": 17,
+      "position": "MF",
+      "rating": 5,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "L. Vázquez",
+      "number": 32,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Laird",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Fry",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Allsop",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Vukčević",
+      "slug": "a-vukcevic",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Erabi",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Gryba",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lindsay",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Nicholls",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Pol Valentín",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

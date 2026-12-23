@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "id": "cornerflick:match:brentford-vs-chelsea-premier-league-2026-09-18",
+    "url": "https://cornerflick.com/football/premier-league/matches/brentford-vs-chelsea-premier-league-2026-09-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:26+00:00",
+    "last_updated_at": "2026-09-21T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:brentford-vs-chelsea-premier-league-2026-09-18",
+    "slug": "brentford-vs-chelsea-premier-league-2026-09-18",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-18T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "Gtech Community Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andrew Madley"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Brentford",
+      "slug": "brentford",
+      "code": "BRE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/brentford"
+    },
+    "away": {
+      "name": "Chelsea",
+      "slug": "chelsea",
+      "code": "CHE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/chelsea"
+    }
+  },
+  "goals": [
+    {
+      "id": "61-0-goal-jaidon-anthony",
+      "anchor": "e-61-0-goal-jaidon-anthony",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Jaidon Anthony",
+      "assist": "Jannik Schuster",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-igor-thiago",
+      "anchor": "e-83-0-goal-igor-thiago",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Igor Thiago",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-fabio-carvalho",
+      "anchor": "e-90-4-goal-fabio-carvalho",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Fabio Carvalho",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "61-0-goal-jaidon-anthony",
+      "anchor": "e-61-0-goal-jaidon-anthony",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Jaidon Anthony",
+      "assist": "Jannik Schuster",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-michael-kayode",
+      "anchor": "e-69-0-substitution-michael-kayode",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Michael Kayode",
+      "detail": "On: Aaron Hickey"
+    },
+    {
+      "id": "69-0-substitution-yehor-yarmoliuk",
+      "anchor": "e-69-0-substitution-yehor-yarmoliuk",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Yehor Yarmoliuk",
+      "detail": "On: Mamadou Sangare"
+    },
+    {
+      "id": "71-0-substitution-danny-welbeck",
+      "anchor": "e-71-0-substitution-danny-welbeck",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Danny Welbeck",
+      "detail": "On: Geovany Quenda"
+    },
+    {
+      "id": "71-0-substitution-wesley-fofana",
+      "anchor": "e-71-0-substitution-wesley-fofana",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Wesley Fofana",
+      "detail": "On: Josh Acheampong"
+    },
+    {
+      "id": "81-0-substitution-jaidon-anthony",
+      "anchor": "e-81-0-substitution-jaidon-anthony",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Jaidon Anthony",
+      "detail": "On: Dango Ouattara"
+    },
+    {
+      "id": "81-0-substitution-keane-lewis-potter",
+      "anchor": "e-81-0-substitution-keane-lewis-potter",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "detail": "On: El Hadji Malick Diouf"
+    },
+    {
+      "id": "83-0-goal-igor-thiago",
+      "anchor": "e-83-0-goal-igor-thiago",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Igor Thiago",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-yellow_card-igor-thiago",
+      "anchor": "e-84-0-yellow-card-igor-thiago",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Igor Thiago"
+    },
+    {
+      "id": "85-0-yellow_card-mamadou-sangare",
+      "anchor": "e-85-0-yellow-card-mamadou-sangare",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Mamadou Sangare"
+    },
+    {
+      "id": "87-0-substitution-valentin-barco",
+      "anchor": "e-87-0-substitution-valentin-barco",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Valentin Barco",
+      "detail": "On: Mahdi Nicoll-Jazuli"
+    },
+    {
+      "id": "87-0-substitution-pedro-neto",
+      "anchor": "e-87-0-substitution-pedro-neto",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Pedro Neto",
+      "detail": "On: Estêvão Willian Almeida de Oliveira Gonçalves"
+    },
+    {
+      "id": "87-0-substitution-mikkel-damsgaard",
+      "anchor": "e-87-0-substitution-mikkel-damsgaard",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Mikkel Damsgaard",
+      "detail": "On: Fabio Carvalho"
+    },
+    {
+      "id": "90-4-goal-fabio-carvalho",
+      "anchor": "e-90-4-goal-fabio-carvalho",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Fabio Carvalho",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Brentford",
+      "team_slug": "brentford",
+      "formation": "4-2-3-1",
+      "coach": "Keith Andrews",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "C. Kelleher",
+          "position": "GK",
+          "slug": "c-kelleher"
+        },
+        {
+          "number": 33,
+          "name": "M. Kayode",
+          "position": "DF",
+          "slug": "m-kayode"
+        },
+        {
+          "number": 44,
+          "name": "Jannik Schuster",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "K. Ajer",
+          "position": "DF",
+          "slug": "kristoffer-ajer"
+        },
+        {
+          "number": 23,
+          "name": "K. Lewis-Potter",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Y. Yarmolyuk",
+          "position": "MF",
+          "slug": "y-yarmolyuk"
+        },
+        {
+          "number": 27,
+          "name": "V. Janelt",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Anthony",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "M. Damsgaard",
+          "position": "MF",
+          "slug": "m-damsgaard"
+        },
+        {
+          "number": 7,
+          "name": "K. Schade",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Thiago",
+          "position": "FW",
+          "slug": "igor-thiago"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "E. Balcombe",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Fábio Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "E. Diouf",
+          "position": "DF",
+          "slug": "el-hadji-malick-diouf"
+        },
+        {
+          "number": 48,
+          "name": "B. Fredrick",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Henry",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "A. Hickey",
+          "position": "DF",
+          "slug": "aaron-hickey"
+        },
+        {
+          "number": 11,
+          "name": "D. Ouattara",
+          "position": "FW",
+          "slug": "d-ouattara"
+        },
+        {
+          "number": 18,
+          "name": "M. Sangaré",
+          "position": "MF",
+          "slug": "m-sangare"
+        },
+        {
+          "number": 13,
+          "name": "C. Wilson",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Chelsea",
+      "team_slug": "chelsea",
+      "formation": "3-4-2-1",
+      "coach": "Xabi Alonso",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "W. Fofana",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Lacroix",
+          "position": "DF",
+          "slug": "maxence-lacroix"
+        },
+        {
+          "number": 6,
+          "name": "L. Colwill",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Pedro Neto",
+          "position": "MF",
+          "slug": "pedro-neto"
+        },
+        {
+          "number": 14,
+          "name": "J. Henderson",
+          "position": "MF",
+          "slug": "jordan-henderson"
+        },
+        {
+          "number": 4,
+          "name": "V. Barco",
+          "position": "MF",
+          "slug": "valentin-barco"
+        },
+        {
+          "number": 29,
+          "name": "Pep Chavarría",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Palmer",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Rogers",
+          "position": "MF",
+          "slug": "morgan-rogers"
+        },
+        {
+          "number": 18,
+          "name": "D. Welbeck",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "Geovany Tcherno Quenda",
+          "position": "MF",
+          "slug": "geovany-tcherno-quenda"
+        },
+        {
+          "number": 39,
+          "name": "M. Penders",
+          "position": "GK",
+          "slug": "mike-penders"
+        },
+        {
+          "number": 32,
+          "name": "M. Nicoll-Jazuli",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "R. Lavia",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "J. Hato",
+          "position": "DF",
+          "slug": "jorrel-hato"
+        },
+        {
+          "number": 27,
+          "name": "M. Gusto",
+          "position": "DF",
+          "slug": "malo-gusto"
+        },
+        {
+          "number": 11,
+          "name": "J. Bynoe-Gittens",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "Estêvão",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Joshua Kofi Acheampong",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 343,
+      "away": 495,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

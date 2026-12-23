@@ -1,0 +1,595 @@
+{
+  "meta": {
+    "id": "cornerflick:match:le-mans-vs-lorient-ligue-1-2026-09-19",
+    "url": "https://cornerflick.com/football/ligue-1/matches/le-mans-vs-lorient-ligue-1-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T23:54:35+00:00",
+    "last_updated_at": "2026-09-22T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:le-mans-vs-lorient-ligue-1-2026-09-19",
+    "slug": "le-mans-vs-lorient-ligue-1-2026-09-19",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "MMArena",
+      "city": "Le Mans"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Geoffrey Kubler"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Le Mans",
+      "slug": "le-mans",
+      "code": "LEM",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/le-mans"
+    },
+    "away": {
+      "name": "Lorient",
+      "slug": "lorient",
+      "code": "LOR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lorient"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-adil-bourabaa",
+      "anchor": "e-3-0-goal-adil-bourabaa",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa",
+      "assist": "Rayan Bamba",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-habib-diallo",
+      "anchor": "e-57-0-goal-habib-diallo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Habib Diallo",
+      "assist": "Lucas Bretelle",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-goal-isak-jensen",
+      "anchor": "e-78-0-goal-isak-jensen",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Isak Jensen",
+      "assist": "Arsène Kouassi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-adil-bourabaa",
+      "anchor": "e-3-0-goal-adil-bourabaa",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa",
+      "assist": "Rayan Bamba",
+      "credited_side": "home"
+    },
+    {
+      "id": "11-0-yellow_card-jean-victor-makengo",
+      "anchor": "e-11-0-yellow-card-jean-victor-makengo",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Jean-Victor Makengo"
+    },
+    {
+      "id": "17-0-substitution-panos-katseris",
+      "anchor": "e-17-0-substitution-panos-katseris",
+      "minute": 17,
+      "clock": "17'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Panos Katseris",
+      "detail": "On: Théo Le Bris"
+    },
+    {
+      "id": "19-0-yellow_card-arsene-kouassi",
+      "anchor": "e-19-0-yellow-card-arsene-kouassi",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Arsène Kouassi"
+    },
+    {
+      "id": "51-0-yellow_card-habib-diallo",
+      "anchor": "e-51-0-yellow-card-habib-diallo",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Habib Diallo"
+    },
+    {
+      "id": "57-0-goal-habib-diallo",
+      "anchor": "e-57-0-goal-habib-diallo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Habib Diallo",
+      "assist": "Lucas Bretelle",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-yasser-larouci",
+      "anchor": "e-58-0-substitution-yasser-larouci",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Yasser Larouci",
+      "detail": "On: Lucas Calodat"
+    },
+    {
+      "id": "59-0-substitution-habib-diallo",
+      "anchor": "e-59-0-substitution-habib-diallo",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Habib Diallo",
+      "detail": "On: Dame Gueye"
+    },
+    {
+      "id": "61-0-yellow_card-arthur-avom",
+      "anchor": "e-61-0-yellow-card-arthur-avom",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Arthur Avom"
+    },
+    {
+      "id": "65-0-substitution-gabin-bernardeau",
+      "anchor": "e-65-0-substitution-gabin-bernardeau",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Gabin Bernardeau",
+      "detail": "On: Souleymane Faye"
+    },
+    {
+      "id": "65-0-substitution-ibrahima-balde",
+      "anchor": "e-65-0-substitution-ibrahima-balde",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Ibrahima Balde",
+      "detail": "On: Mamadou Kone"
+    },
+    {
+      "id": "72-0-substitution-lucas-bretelle",
+      "anchor": "e-72-0-substitution-lucas-bretelle",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Lucas Bretelle",
+      "detail": "On: Antoine Rabillard"
+    },
+    {
+      "id": "72-0-substitution-jean-vercruysse",
+      "anchor": "e-72-0-substitution-jean-vercruysse",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Jean Vercruysse",
+      "detail": "On: Alexandre Lauray"
+    },
+    {
+      "id": "74-0-yellow_card-djibril-sidibe",
+      "anchor": "e-74-0-yellow-card-djibril-sidibe",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Djibril Sidibé"
+    },
+    {
+      "id": "75-0-substitution-jean-victor-makengo",
+      "anchor": "e-75-0-substitution-jean-victor-makengo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Jean-Victor Makengo",
+      "detail": "On: Isak Jensen"
+    },
+    {
+      "id": "75-0-substitution-nathaniel-adjei",
+      "anchor": "e-75-0-substitution-nathaniel-adjei",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Nathaniel Adjei",
+      "detail": "On: Nosa Edward Obaretin"
+    },
+    {
+      "id": "78-0-yellow_card-adil-bourabaa",
+      "anchor": "e-78-0-yellow-card-adil-bourabaa",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa"
+    },
+    {
+      "id": "78-0-goal-isak-jensen",
+      "anchor": "e-78-0-goal-isak-jensen",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lorient",
+      "player": "Isak Jensen",
+      "assist": "Arsène Kouassi",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-adil-bourabaa",
+      "anchor": "e-85-0-substitution-adil-bourabaa",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa",
+      "detail": "On: Bilal Brahimi"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Le Mans",
+      "team_slug": "le-mans",
+      "formation": "3-1-4-2",
+      "coach": "P. Videira",
+      "starting_xi": [
+        {
+          "number": 98,
+          "name": "N. Kocik",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "D. Sidibé",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Yohou",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "H. Voyer",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Bretelle",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "R. Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Vercruysse",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Bourabaa",
+          "position": "MF"
+        },
+        {
+          "number": 76,
+          "name": "Y. Larouci",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Mafouta",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "H. Diallo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "D. Traoré",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Raúl Torrente",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "A. Rabillard",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "A. Lauray",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "E. Hatfout",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "D. Guèye",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "L. Calodat",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "B. Brahimi",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "N. Boissé",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lorient",
+      "team_slug": "lorient",
+      "formation": "3-4-2-1",
+      "coach": "A. Dujeux",
+      "starting_xi": [
+        {
+          "number": 38,
+          "name": "Y. Mvogo",
+          "position": "GK",
+          "slug": "yvon-mvogo"
+        },
+        {
+          "number": 20,
+          "name": "D. Sylla",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Talbi",
+          "position": "DF",
+          "slug": "montassar-talbi"
+        },
+        {
+          "number": 32,
+          "name": "N. Adjei",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "P. Katseris",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Cadiou",
+          "position": "MF"
+        },
+        {
+          "number": 62,
+          "name": "A. Avom",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "K. Kouassi",
+          "position": "MF",
+          "slug": "k-kouassi"
+        },
+        {
+          "number": 33,
+          "name": "G. Bernardeau",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Makengo",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "I. Baldé",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 95,
+          "name": "S. Touré",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "N. Obaretin",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "T. Le Bris",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Kuzmić",
+          "position": "DF",
+          "slug": "s-kuzmic"
+        },
+        {
+          "number": 42,
+          "name": "M. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "B. Kamara",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "I. Jensen",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Georgen",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "S. Faye",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 461,
+      "away": 439,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

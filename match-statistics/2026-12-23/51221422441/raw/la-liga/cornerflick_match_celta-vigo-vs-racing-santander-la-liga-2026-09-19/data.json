@@ -1,0 +1,701 @@
+{
+  "meta": {
+    "id": "cornerflick:match:celta-vigo-vs-racing-santander-la-liga-2026-09-19",
+    "url": "https://cornerflick.com/football/la-liga/matches/celta-vigo-vs-racing-santander-la-liga-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:01+00:00",
+    "last_updated_at": "2026-09-22T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:celta-vigo-vs-racing-santander-la-liga-2026-09-19",
+    "slug": "celta-vigo-vs-racing-santander-la-liga-2026-09-19",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-19T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 0
+    },
+    "venue": {
+      "name": "Municipal de Balaídos",
+      "city": "Vigo"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "R. De Burgos"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Celta Vigo",
+      "slug": "celta-vigo",
+      "code": "CEL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/celta-vigo"
+    },
+    "away": {
+      "name": "Racing Santander",
+      "slug": "racing-santander",
+      "code": "RAC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/racing-santander"
+    }
+  },
+  "goals": [
+    {
+      "id": "32-0-penalty-hugo-gonzalez",
+      "anchor": "e-32-0-penalty-hugo-gonzalez",
+      "minute": 32,
+      "clock": "32'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Hugo González",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-ilaix-moriba",
+      "anchor": "e-43-0-goal-ilaix-moriba",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ilaix Moriba",
+      "assist": "Miguel Roman",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-miguel-roman",
+      "anchor": "e-69-0-goal-miguel-roman",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Miguel Roman",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-goal-pablo-duran-fernandez",
+      "anchor": "e-78-0-goal-pablo-duran-fernandez",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Pablo Durán Fernández",
+      "assist": "Hugo Alvarez Antunez",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-pablo-duran-fernandez",
+      "anchor": "e-90-2-goal-pablo-duran-fernandez",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Pablo Durán Fernández",
+      "assist": "Hugo Alvarez Antunez",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-var-ferran-jutgla",
+      "anchor": "e-28-0-var-ferran-jutgla",
+      "minute": 28,
+      "clock": "28'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ferran Jutglà",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "32-0-penalty-hugo-gonzalez",
+      "anchor": "e-32-0-penalty-hugo-gonzalez",
+      "minute": 32,
+      "clock": "32'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Hugo González",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-ilaix-moriba",
+      "anchor": "e-43-0-goal-ilaix-moriba",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ilaix Moriba",
+      "assist": "Miguel Roman",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-3-yellow_card-javier-rueda-garcia",
+      "anchor": "e-45-3-yellow-card-javier-rueda-garcia",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Javier Rueda García"
+    },
+    {
+      "id": "45-0-substitution-hugo-gonzalez",
+      "anchor": "e-45-0-substitution-hugo-gonzalez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Hugo González",
+      "detail": "On: Pablo Durán Fernández"
+    },
+    {
+      "id": "45-0-substitution-javier-rueda-garcia",
+      "anchor": "e-45-0-substitution-javier-rueda-garcia",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Javier Rueda García",
+      "detail": "On: Sergio Carreira Vilarino"
+    },
+    {
+      "id": "57-0-yellow_card-yassir-zabiri",
+      "anchor": "e-57-0-yellow-card-yassir-zabiri",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri"
+    },
+    {
+      "id": "63-0-substitution-andre-almeida",
+      "anchor": "e-63-0-substitution-andre-almeida",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "André Almeida",
+      "detail": "On: Sergio Canales"
+    },
+    {
+      "id": "63-0-substitution-alvaro-mantilla",
+      "anchor": "e-63-0-substitution-alvaro-mantilla",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Alvaro Mantilla",
+      "detail": "On: Aarón Martin Caricol"
+    },
+    {
+      "id": "63-0-substitution-pablo-garcia",
+      "anchor": "e-63-0-substitution-pablo-garcia",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pablo García",
+      "detail": "On: Asier Villalibre"
+    },
+    {
+      "id": "63-0-substitution-ferran-jutgla",
+      "anchor": "e-63-0-substitution-ferran-jutgla",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ferran Jutglà",
+      "detail": "On: Borja Iglesias"
+    },
+    {
+      "id": "64-0-substitution-williot-swedberg",
+      "anchor": "e-64-0-substitution-williot-swedberg",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Williot Swedberg",
+      "detail": "On: Javi Galán"
+    },
+    {
+      "id": "64-0-yellow_card-jeanuel-belocian",
+      "anchor": "e-64-0-yellow-card-jeanuel-belocian",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Jeanuël Belocian"
+    },
+    {
+      "id": "69-0-goal-miguel-roman",
+      "anchor": "e-69-0-goal-miguel-roman",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Miguel Roman",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-yellow_card-yoel-lago",
+      "anchor": "e-73-0-yellow-card-yoel-lago",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Yoel Lago"
+    },
+    {
+      "id": "75-0-yellow_card-pablo-ramon-parra",
+      "anchor": "e-75-0-yellow-card-pablo-ramon-parra",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pablo Ramon Parra"
+    },
+    {
+      "id": "75-0-substitution-yassir-zabiri",
+      "anchor": "e-75-0-substitution-yassir-zabiri",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "detail": "On: Giorgi Guliashvili"
+    },
+    {
+      "id": "78-0-goal-pablo-duran-fernandez",
+      "anchor": "e-78-0-goal-pablo-duran-fernandez",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Pablo Durán Fernández",
+      "assist": "Hugo Alvarez Antunez",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-substitution-miguel-roman",
+      "anchor": "e-84-0-substitution-miguel-roman",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Miguel Roman",
+      "detail": "On: Hugo Burcio"
+    },
+    {
+      "id": "84-0-substitution-ivan-martin",
+      "anchor": "e-84-0-substitution-ivan-martin",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Iván Martín",
+      "detail": "On: Íñigo Sáinz-Maza"
+    },
+    {
+      "id": "90-0-yellow_card-sergio-canales",
+      "anchor": "e-90-0-yellow-card-sergio-canales",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Sergio Canales"
+    },
+    {
+      "id": "90-2-goal-pablo-duran-fernandez",
+      "anchor": "e-90-2-goal-pablo-duran-fernandez",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Pablo Durán Fernández",
+      "assist": "Hugo Alvarez Antunez",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-inigo-vicente",
+      "anchor": "e-90-3-yellow-card-inigo-vicente",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Iñigo Vicente"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Celta Vigo",
+      "team_slug": "celta-vigo",
+      "formation": "3-4-3",
+      "coach": "Claudio Giráldez",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "I. Radu",
+          "position": "GK",
+          "slug": "i-radu"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Núñez",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Yoel Lago",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "S. Cáceres",
+          "position": "DF",
+          "slug": "sebastian-caceres"
+        },
+        {
+          "number": 17,
+          "name": "Javi Rueda",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "I. Moriba",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Miguel Román",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Hugo Álvarez",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Hugo González",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Jutglà",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "W. Swedberg",
+          "position": "FW",
+          "slug": "w-swedberg"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "A. Bayındır",
+          "position": "GK",
+          "slug": "altay-bayindir"
+        },
+        {
+          "number": 2,
+          "name": "C. Starfelt",
+          "position": "DF",
+          "slug": "carl-starfelt"
+        },
+        {
+          "number": 20,
+          "name": "Javi Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Borja Iglesias",
+          "position": "FW",
+          "slug": "borja-iglesias"
+        },
+        {
+          "number": 22,
+          "name": "Javi Galán",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Aleix Febas",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "A. Faye",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Pablo Durán",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "C. Driouech",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Sergio Carreira",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "H. Burcio",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Marcos Alonso",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Racing Santander",
+      "team_slug": "racing-santander",
+      "formation": "4-2-3-1",
+      "coach": "José Alberto López",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Julen Agirrezabala",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Álvaro Mantilla",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Pablo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Belocian",
+          "position": "DF",
+          "slug": "j-belocian"
+        },
+        {
+          "number": 17,
+          "name": "Jorge Salinas",
+          "position": "DF",
+          "slug": "jorge-salinas"
+        },
+        {
+          "number": 8,
+          "name": "André Almeida",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Iván Martín",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Pablo García",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Iñigo Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Iker Luque",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "M. Zabiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "M. Gueye",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Facundo González",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Laro Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Sergio Canales",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Juan Carlos Arana",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "G. Guliashvili",
+          "position": "FW",
+          "slug": "g-guliashvili"
+        },
+        {
+          "number": 4,
+          "name": "Manu Hernando",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Felipe",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Prati",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Íñigo Sainz-Maza",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Asier Villalibre",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 424,
+      "away": 606,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

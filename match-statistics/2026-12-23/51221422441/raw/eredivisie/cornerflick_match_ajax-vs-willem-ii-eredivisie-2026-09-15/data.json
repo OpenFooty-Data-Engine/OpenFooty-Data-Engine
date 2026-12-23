@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "id": "cornerflick:match:ajax-vs-willem-ii-eredivisie-2026-09-15",
+    "url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-willem-ii-eredivisie-2026-09-15",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:41+00:00",
+    "last_updated_at": "2026-09-18T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:ajax-vs-willem-ii-eredivisie-2026-09-15",
+    "slug": "ajax-vs-willem-ii-eredivisie-2026-09-15",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-15T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 1
+    },
+    "venue": {
+      "name": "Johan Cruijff Arena",
+      "city": "Amsterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Allard Lindhout"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Ajax",
+      "slug": "ajax",
+      "code": "AJA",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/ajax"
+    },
+    "away": {
+      "name": "Willem II",
+      "slug": "willem-ii",
+      "code": "WIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/willem-ii"
+    }
+  },
+  "goals": [
+    {
+      "id": "41-0-goal-davy-klaassen",
+      "anchor": "e-41-0-goal-davy-klaassen",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Davy Klaassen",
+      "assist": "Kasper Dolberg",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-goal-julian-brandt",
+      "anchor": "e-45-0-goal-julian-brandt",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "assist": "Lucas Oliveira·Rosa",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-viktor-tsygankov",
+      "anchor": "e-69-0-goal-viktor-tsygankov",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Viktor Tsygankov",
+      "assist": "Oscar Gloukh",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-oscar-gloukh",
+      "anchor": "e-74-0-goal-oscar-gloukh",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Oscar Gloukh",
+      "assist": "Kasper Dolberg",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-alessandro-ciranni",
+      "anchor": "e-76-0-goal-alessandro-ciranni",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Alessandro Ciranni",
+      "assist": "Uriël van Aalst",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-kasper-dolberg",
+      "anchor": "e-87-0-goal-kasper-dolberg",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Kasper Dolberg",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "41-0-goal-davy-klaassen",
+      "anchor": "e-41-0-goal-davy-klaassen",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Davy Klaassen",
+      "assist": "Kasper Dolberg",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-goal-julian-brandt",
+      "anchor": "e-45-0-goal-julian-brandt",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "assist": "Lucas Oliveira·Rosa",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-per-van-loon",
+      "anchor": "e-45-0-substitution-per-van-loon",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Per van Loon",
+      "detail": "On: Alessandro Ciranni"
+    },
+    {
+      "id": "45-0-substitution-tonny-vilhena",
+      "anchor": "e-45-0-substitution-tonny-vilhena",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Tonny Vilhena",
+      "detail": "On: Mats Lemmens"
+    },
+    {
+      "id": "57-0-substitution-steven-berghuis",
+      "anchor": "e-57-0-substitution-steven-berghuis",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Steven Berghuis",
+      "detail": "On: Viktor Tsygankov"
+    },
+    {
+      "id": "57-0-substitution-davy-klaassen",
+      "anchor": "e-57-0-substitution-davy-klaassen",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Davy Klaassen",
+      "detail": "On: Sofyan Amrabat"
+    },
+    {
+      "id": "61-0-substitution-hidde-ter-avest",
+      "anchor": "e-61-0-substitution-hidde-ter-avest",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Hidde ter Avest",
+      "detail": "On: A. Et-Taibi"
+    },
+    {
+      "id": "67-0-substitution-owen-wijndal",
+      "anchor": "e-67-0-substitution-owen-wijndal",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Owen Wijndal",
+      "detail": "On: Caio Henrique"
+    },
+    {
+      "id": "67-0-substitution-julian-brandt",
+      "anchor": "e-67-0-substitution-julian-brandt",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "detail": "On: Abdellah Ouazane"
+    },
+    {
+      "id": "69-0-goal-viktor-tsygankov",
+      "anchor": "e-69-0-goal-viktor-tsygankov",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Viktor Tsygankov",
+      "assist": "Oscar Gloukh",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-jaden-slory",
+      "anchor": "e-70-0-substitution-jaden-slory",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Jaden Slory",
+      "detail": "On: Chido Obi"
+    },
+    {
+      "id": "74-0-goal-oscar-gloukh",
+      "anchor": "e-74-0-goal-oscar-gloukh",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Oscar Gloukh",
+      "assist": "Kasper Dolberg",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-alessandro-ciranni",
+      "anchor": "e-76-0-goal-alessandro-ciranni",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Alessandro Ciranni",
+      "assist": "Uriël van Aalst",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-substitution-thilo-kehrer",
+      "anchor": "e-77-0-substitution-thilo-kehrer",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Thilo Kehrer",
+      "detail": "On: Dies Janse"
+    },
+    {
+      "id": "84-0-substitution-maxim-dekker",
+      "anchor": "e-84-0-substitution-maxim-dekker",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Maxim Dekker",
+      "detail": "On: Eser Gürbüz"
+    },
+    {
+      "id": "87-0-goal-kasper-dolberg",
+      "anchor": "e-87-0-goal-kasper-dolberg",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Kasper Dolberg",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Ajax",
+      "team_slug": "ajax",
+      "formation": "4-3-3",
+      "coach": "Míchel",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Paes",
+          "position": "GK",
+          "slug": "m-paes"
+        },
+        {
+          "number": 2,
+          "name": "Lucas Rosa",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "T. Kehrer",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Y. Baas",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "O. Wijndal",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "D. Klaassen",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. Mokio",
+          "position": "MF",
+          "slug": "j-mokio"
+        },
+        {
+          "number": 8,
+          "name": "J. Brandt",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Berghuis",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "K. Dolberg",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "O. Gloukh",
+          "position": "FW",
+          "slug": "o-gloukh"
+        }
+      ],
+      "bench": [
+        {
+          "number": 99,
+          "name": "T. Arokodare",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "M. ter Stegen",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "O. Edvardsen",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "A. Gaaei",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "D. Janse",
+          "position": "DF",
+          "slug": "d-janse"
+        },
+        {
+          "number": 12,
+          "name": "Caio Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 68,
+          "name": "A. Ouazane",
+          "position": "MF",
+          "slug": "a-ouazane"
+        },
+        {
+          "number": 38,
+          "name": "Marcos Leonardo",
+          "position": "FW"
+        },
+        {
+          "number": 51,
+          "name": "C. Setford",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Jofre Torrents",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "V. Tsygankov",
+          "position": "FW",
+          "slug": "v-tsygankov"
+        },
+        {
+          "number": 4,
+          "name": "S. Amrabat",
+          "position": "MF",
+          "slug": "sofyan-amrabat"
+        }
+      ]
+    },
+    "away": {
+      "team": "Willem II",
+      "team_slug": "willem-ii",
+      "formation": "4-2-3-1",
+      "coach": "J. Stegeman",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Delanghe",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "H. ter Avest",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "F. Stam",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "M. Dekker",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Tjoe-A-On",
+          "position": "DF",
+          "slug": "n-tjoe-a-on"
+        },
+        {
+          "number": 6,
+          "name": "C. Twigt",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "T. Vilhena",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Per van Loon",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Uriel van Aalst",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Slory",
+          "position": "MF",
+          "slug": "j-slory"
+        },
+        {
+          "number": 9,
+          "name": "D. Haen",
+          "position": "FW",
+          "slug": "d-haen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 83,
+          "name": "M. Lemmens",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "A. Ciranni",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Et-Taïbi",
+          "position": "DF"
+        },
+        {
+          "number": 50,
+          "name": "E. Gürbüz",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Jens Mathijsen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "O. Martin",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "J. Schuurman",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "T. Verheydt",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Anass Zarrouk",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "K. de Leeuw",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "W. van der Steen",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 32,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 13,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 14,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 746,
+      "away": 326,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

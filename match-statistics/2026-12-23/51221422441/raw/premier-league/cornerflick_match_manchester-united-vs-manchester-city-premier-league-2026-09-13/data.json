@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-united-vs-manchester-city-premier-league-2026-09-13",
+    "url": "https://cornerflick.com/football/premier-league/matches/manchester-united-vs-manchester-city-premier-league-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:59+00:00",
+    "last_updated_at": "2026-09-16T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-united-vs-manchester-city-premier-league-2026-09-13",
+    "slug": "manchester-united-vs-manchester-city-premier-league-2026-09-13",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-13T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Old Trafford",
+      "city": "Manchester"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Oliver"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    },
+    "away": {
+      "name": "Manchester City",
+      "slug": "manchester-city",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/manchester-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "60-0-goal-erling-haaland",
+      "anchor": "e-60-0-goal-erling-haaland",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-red_card-phil-foden",
+      "anchor": "e-23-0-red-card-phil-foden",
+      "minute": 23,
+      "clock": "23'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Phil Foden"
+    },
+    {
+      "id": "45-1-yellow_card-vincenzo-maresca",
+      "anchor": "e-45-1-yellow-card-vincenzo-maresca",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Vincenzo Maresca"
+    },
+    {
+      "id": "45-0-substitution-rayan-cherki",
+      "anchor": "e-45-0-substitution-rayan-cherki",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Rayan Cherki",
+      "detail": "On: Iliman Ndiaye"
+    },
+    {
+      "id": "60-0-goal-erling-haaland",
+      "anchor": "e-60-0-goal-erling-haaland",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-var-erling-haaland",
+      "anchor": "e-60-0-var-erling-haaland",
+      "minute": 60,
+      "clock": "60'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "67-0-substitution-youri-tielemans",
+      "anchor": "e-67-0-substitution-youri-tielemans",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Youri Tielemans",
+      "detail": "On: Benjamin Šeško"
+    },
+    {
+      "id": "79-0-yellow_card-josko-gvardiol",
+      "anchor": "e-79-0-yellow-card-josko-gvardiol",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Josko Gvardiol"
+    },
+    {
+      "id": "80-0-yellow_card-enzo-fernandez",
+      "anchor": "e-80-0-yellow-card-enzo-fernandez",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Enzo Fernández"
+    },
+    {
+      "id": "81-0-yellow_card-harry-maguire",
+      "anchor": "e-81-0-yellow-card-harry-maguire",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Harry Maguire"
+    },
+    {
+      "id": "82-0-substitution-enzo-fernandez",
+      "anchor": "e-82-0-substitution-enzo-fernandez",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester City",
+      "player": "Enzo Fernández",
+      "detail": "On: Nico O'Reilly"
+    },
+    {
+      "id": "83-0-substitution-marcus-rashford",
+      "anchor": "e-83-0-substitution-marcus-rashford",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Marcus Rashford",
+      "detail": "On: Joshua Zirkzee"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Carrick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Lisandro Martínez",
+          "position": "DF",
+          "slug": "lisandro-martinez"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF",
+          "slug": "p-dorgu"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF",
+          "slug": "youri-tielemans"
+        },
+        {
+          "number": 37,
+          "name": "K. Mainoo",
+          "position": "MF",
+          "slug": "kobbie-mainoo"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 9,
+          "name": "M. Rashford",
+          "position": "MF",
+          "slug": "marcus-rashford"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "FW",
+          "slug": "estevao"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF",
+          "slug": "a-heaven"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 15,
+          "name": "L. Yoro",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "B. Šeško",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Manchester City",
+      "team_slug": "manchester-city",
+      "formation": "4-2-3-1",
+      "coach": "E. Maresca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Donnarumma",
+          "position": "GK",
+          "slug": "g-donnarumma"
+        },
+        {
+          "number": 27,
+          "name": "Matheus Nunes",
+          "position": "DF",
+          "slug": "matheus-nunes"
+        },
+        {
+          "number": 3,
+          "name": "Rúben Dias",
+          "position": "DF",
+          "slug": "ruben-dias"
+        },
+        {
+          "number": 6,
+          "name": "M. Guéhi",
+          "position": "DF",
+          "slug": "marc-guehi"
+        },
+        {
+          "number": 24,
+          "name": "J. Gvardiol",
+          "position": "DF",
+          "slug": "josko-gvardiol"
+        },
+        {
+          "number": 17,
+          "name": "E. Fernández",
+          "position": "MF",
+          "slug": "enzo-fernandez"
+        },
+        {
+          "number": 5,
+          "name": "E. Anderson",
+          "position": "MF",
+          "slug": "elliot-anderson"
+        },
+        {
+          "number": 47,
+          "name": "P. Foden",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Cherki",
+          "position": "MF",
+          "slug": "rayan-cherki"
+        },
+        {
+          "number": 42,
+          "name": "A. Semenyo",
+          "position": "MF",
+          "slug": "antoine-semenyo"
+        },
+        {
+          "number": 9,
+          "name": "E. Haaland",
+          "position": "FW",
+          "slug": "erling-haaland"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "I. Ndiaye",
+          "position": "FW",
+          "slug": "iliman-ndiaye"
+        },
+        {
+          "number": 28,
+          "name": "G. Rulli",
+          "position": "GK",
+          "slug": "geronimo-rulli"
+        },
+        {
+          "number": 37,
+          "name": "Allan",
+          "position": "FW"
+        },
+        {
+          "number": 82,
+          "name": "R. Lewis",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "A. Khusanov",
+          "position": "DF",
+          "slug": "abdukodir-khusanov"
+        },
+        {
+          "number": 33,
+          "name": "N. O&apos;Reilly",
+          "position": "DF",
+          "slug": "nico-oreilly"
+        },
+        {
+          "number": 22,
+          "name": "Vitor Nunes",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Kovačić",
+          "position": "MF",
+          "slug": "mateo-kovacic"
+        },
+        {
+          "number": 32,
+          "name": "A. Bouaddi",
+          "position": "MF",
+          "slug": "ayyoub-bouaddi"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 472,
+      "away": 396,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

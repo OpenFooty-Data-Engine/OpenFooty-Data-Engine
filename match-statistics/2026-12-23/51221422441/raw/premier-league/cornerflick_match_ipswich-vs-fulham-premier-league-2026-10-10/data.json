@@ -1,0 +1,942 @@
+{
+  "meta": {
+    "id": "cornerflick:match:ipswich-vs-fulham-premier-league-2026-10-10",
+    "url": "https://cornerflick.com/football/premier-league/matches/ipswich-vs-fulham-premier-league-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:55+00:00",
+    "last_updated_at": "2026-10-13T23:00:01+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:ipswich-vs-fulham-premier-league-2026-10-10",
+    "slug": "ipswich-vs-fulham-premier-league-2026-10-10",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-10T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Portman Road Stadium",
+      "city": "Ipswich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Lewis Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Ipswich",
+      "slug": "ipswich",
+      "code": "IPS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/ipswich"
+    },
+    "away": {
+      "name": "Fulham",
+      "slug": "fulham",
+      "code": "FUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fulham"
+    }
+  },
+  "goals": [
+    {
+      "id": "55-0-goal-ryan-sessegnon",
+      "anchor": "e-55-0-goal-ryan-sessegnon",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Ryan Sessegnon",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-abdoul-ouattara",
+      "anchor": "e-88-0-goal-abdoul-ouattara",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Abdoul Ouattara",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-dara-oshea",
+      "anchor": "e-90-1-goal-dara-oshea",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Dara O'Shea",
+      "assist": "Jack Clarke",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-yellow_card-leif-davis",
+      "anchor": "e-19-0-yellow-card-leif-davis",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Leif Davis"
+    },
+    {
+      "id": "44-0-yellow_card-josh-king",
+      "anchor": "e-44-0-yellow-card-josh-king",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Josh King"
+    },
+    {
+      "id": "51-0-yellow_card-calvin-bassey",
+      "anchor": "e-51-0-yellow-card-calvin-bassey",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Calvin Bassey"
+    },
+    {
+      "id": "55-0-goal-ryan-sessegnon",
+      "anchor": "e-55-0-goal-ryan-sessegnon",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Ryan Sessegnon",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-substitution-florentino-luis",
+      "anchor": "e-63-0-substitution-florentino-luis",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Florentino Luís",
+      "detail": "On: Exequiel Palacios"
+    },
+    {
+      "id": "63-0-substitution-jaden-philogene-bidace",
+      "anchor": "e-63-0-substitution-jaden-philogene-bidace",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Jaden Philogene-Bidace",
+      "detail": "On: Jack Clarke"
+    },
+    {
+      "id": "71-0-substitution-julio-enciso",
+      "anchor": "e-71-0-substitution-julio-enciso",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Julio Enciso",
+      "detail": "On: Chuba Akpom"
+    },
+    {
+      "id": "71-0-substitution-emersonn",
+      "anchor": "e-71-0-substitution-emersonn",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Emersonn",
+      "detail": "On: Zian Flemming"
+    },
+    {
+      "id": "71-0-substitution-shea-charles",
+      "anchor": "e-71-0-substitution-shea-charles",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Shea Charles",
+      "detail": "On: Manuel Ángel Morán"
+    },
+    {
+      "id": "76-0-substitution-josh-king",
+      "anchor": "e-76-0-substitution-josh-king",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Josh King",
+      "detail": "On: Rodrigo Muniz"
+    },
+    {
+      "id": "76-0-substitution-oscar-bobb",
+      "anchor": "e-76-0-substitution-oscar-bobb",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Oscar Bobb",
+      "detail": "On: Kevin Santos Lopes de Macedo"
+    },
+    {
+      "id": "81-0-substitution-daizen-maeda",
+      "anchor": "e-81-0-substitution-daizen-maeda",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Daizen Maeda",
+      "detail": "On: Sindre Walle Egeli"
+    },
+    {
+      "id": "84-0-yellow_card-manuel-angel-moran",
+      "anchor": "e-84-0-yellow-card-manuel-angel-moran",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Manuel Ángel Morán"
+    },
+    {
+      "id": "87-0-substitution-gonzalo-garcia",
+      "anchor": "e-87-0-substitution-gonzalo-garcia",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Gonzalo García",
+      "detail": "On: Hugo Larsson"
+    },
+    {
+      "id": "87-0-substitution-alex-iwobi",
+      "anchor": "e-87-0-substitution-alex-iwobi",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Alex Iwobi",
+      "detail": "On: Emile Smith Rowe"
+    },
+    {
+      "id": "88-0-goal-abdoul-ouattara",
+      "anchor": "e-88-0-goal-abdoul-ouattara",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Abdoul Ouattara",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-dara-oshea",
+      "anchor": "e-90-1-goal-dara-oshea",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ipswich",
+      "player": "Dara O'Shea",
+      "assist": "Jack Clarke",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-yellow_card-emile-smith-rowe",
+      "anchor": "e-90-4-yellow-card-emile-smith-rowe",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fulham",
+      "player": "Emile Smith Rowe"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Ipswich",
+      "team_slug": "ipswich",
+      "formation": "4-2-3-1",
+      "coach": "G. O'Neil",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "C. Walton",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "A. Ouattara",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "I. Diop",
+          "position": "DF",
+          "slug": "issa-diop"
+        },
+        {
+          "number": 26,
+          "name": "D. O&apos;Shea",
+          "position": "DF",
+          "slug": "d-oaposshea"
+        },
+        {
+          "number": 3,
+          "name": "L. Davis",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "S. Lukić",
+          "position": "MF",
+          "slug": "s-lukic"
+        },
+        {
+          "number": 12,
+          "name": "Florentino",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "D. Maeda",
+          "position": "MF",
+          "slug": "daizen-maeda"
+        },
+        {
+          "number": 10,
+          "name": "J. Enciso",
+          "position": "MF",
+          "slug": "j-enciso"
+        },
+        {
+          "number": 11,
+          "name": "J. Philogene",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Emersonn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "C. Akpom",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "J. Clarke",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Z. Flemming",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "D. Furlong",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Greaves",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Matusiwa",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "E. Palacios",
+          "position": "MF",
+          "slug": "exequiel-palacios"
+        },
+        {
+          "number": 37,
+          "name": "K. Scherpen",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "S. Egeli",
+          "position": "FW",
+          "slug": "s-egeli"
+        }
+      ]
+    },
+    "away": {
+      "team": "Fulham",
+      "team_slug": "fulham",
+      "formation": "4-2-3-1",
+      "coach": "Álvaro Arbeloa",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Leno",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Tete",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Affengruber",
+          "position": "DF",
+          "slug": "david-affengruber"
+        },
+        {
+          "number": 3,
+          "name": "C. Bassey",
+          "position": "DF",
+          "slug": "c-bassey"
+        },
+        {
+          "number": 30,
+          "name": "R. Sessegnon",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "S. Berge",
+          "position": "MF",
+          "slug": "sander-berge"
+        },
+        {
+          "number": 19,
+          "name": "S. Charles",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Oscar Bobb",
+          "position": "MF",
+          "slug": "oscar-bobb"
+        },
+        {
+          "number": 24,
+          "name": "Joshua King",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Iwobi",
+          "position": "MF",
+          "slug": "a-iwobi"
+        },
+        {
+          "number": 7,
+          "name": "Gonzalo García",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Kevin",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "César Palacios",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Muniz",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Manuel Ángel",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "B. Lecomte",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "H. Larsson",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "T. Castagne",
+          "position": "DF",
+          "slug": "timothy-castagne"
+        },
+        {
+          "number": 5,
+          "name": "J. Andersen",
+          "position": "DF",
+          "slug": "j-andersen"
+        },
+        {
+          "number": 32,
+          "name": "E. Smith Rowe",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.22,
+      "away": 1.85,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 455,
+      "away": 503,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Ouattara",
+      "number": 42,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Sessegnon",
+      "number": 30,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. O&apos;Shea",
+      "slug": "d-oaposshea",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lukić",
+      "slug": "s-lukic",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Iwobi",
+      "slug": "a-iwobi",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "E. Palacios",
+      "slug": "exequiel-palacios",
+      "number": 25,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "I. Diop",
+      "slug": "issa-diop",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Bassey",
+      "slug": "c-bassey",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Clarke",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 27,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Tete",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Egeli",
+      "slug": "s-egeli",
+      "number": 8,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "J. Enciso",
+      "slug": "j-enciso",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "S. Berge",
+      "slug": "sander-berge",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Akpom",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "Florentino",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "S. Charles",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "J. Philogene",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "Kevin",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "B. Leno",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Flemming",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "C. Walton",
+      "number": 28,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Muniz",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "L. Davis",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Maeda",
+      "slug": "daizen-maeda",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "Emersonn",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Joshua King",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "H. Larsson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "D. Affengruber",
+      "slug": "david-affengruber",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Smith Rowe",
+      "number": 32,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "Manuel Ángel",
+      "number": 20,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "Oscar Bobb",
+      "slug": "oscar-bobb",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "Gonzalo García",
+      "number": 7,
+      "position": "FW",
+      "rating": 5.6,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "K. Scherpen",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Matusiwa",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Greaves",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Furlong",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Andersen",
+      "slug": "j-andersen",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Castagne",
+      "slug": "timothy-castagne",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Lecomte",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "César Palacios",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

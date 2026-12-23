@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nice-vs-lille-ligue-1-2026-09-20",
+    "url": "https://cornerflick.com/football/ligue-1/matches/nice-vs-lille-ligue-1-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:32+00:00",
+    "last_updated_at": "2026-09-23T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nice-vs-lille-ligue-1-2026-09-20",
+    "slug": "nice-vs-lille-ligue-1-2026-09-20",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Allianz Riviera",
+      "city": "Nice"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Willy Delajod"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Nice",
+      "slug": "nice",
+      "code": "NIC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nice"
+    },
+    "away": {
+      "name": "Lille",
+      "slug": "lille",
+      "code": "LIL",
+      "country_code": "FR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lille"
+    }
+  },
+  "goals": [
+    {
+      "id": "22-0-own_goal-nathan-ngoy",
+      "anchor": "e-22-0-own-goal-nathan-ngoy",
+      "minute": 22,
+      "clock": "22'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Nathan Ngoy",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-goal-mohamed-amoura",
+      "anchor": "e-67-0-goal-mohamed-amoura",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Mohamed Amoura",
+      "assist": "Gauthier Hein",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-ayase-ueda",
+      "anchor": "e-79-0-goal-ayase-ueda",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "assist": "Maurits Kjaergaard",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-yellow_card-mohamed-abdelmoneim",
+      "anchor": "e-5-0-yellow-card-mohamed-abdelmoneim",
+      "minute": 5,
+      "clock": "5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Mohamed Abdelmoneim"
+    },
+    {
+      "id": "22-0-own_goal-nathan-ngoy",
+      "anchor": "e-22-0-own-goal-nathan-ngoy",
+      "minute": 22,
+      "clock": "22'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Nathan Ngoy",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-yellow_card-xavier-mandza",
+      "anchor": "e-45-1-yellow-card-xavier-mandza",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Xavier Mandza"
+    },
+    {
+      "id": "55-0-substitution-ethan-mbappe",
+      "anchor": "e-55-0-substitution-ethan-mbappe",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ethan Mbappe",
+      "detail": "On: Dilane Bakwa"
+    },
+    {
+      "id": "57-0-yellow_card-mohamed-amoura",
+      "anchor": "e-57-0-yellow-card-mohamed-amoura",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Mohamed Amoura"
+    },
+    {
+      "id": "58-0-substitution-youssouf-ndayishimiye",
+      "anchor": "e-58-0-substitution-youssouf-ndayishimiye",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Youssouf Ndayishimiye",
+      "detail": "On: Alidu Seidu"
+    },
+    {
+      "id": "64-0-substitution-basar-onal",
+      "anchor": "e-64-0-substitution-basar-onal",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Basar Onal",
+      "detail": "On: Osame Sahraoui"
+    },
+    {
+      "id": "64-0-substitution-benjamin-andre",
+      "anchor": "e-64-0-substitution-benjamin-andre",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Benjamin André",
+      "detail": "On: Maurits Kjaergaard"
+    },
+    {
+      "id": "64-0-substitution-hakon-arnar-haraldsson",
+      "anchor": "e-64-0-substitution-hakon-arnar-haraldsson",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Hákon Arnar Haraldsson",
+      "detail": "On: Olivier Giroud"
+    },
+    {
+      "id": "67-0-goal-mohamed-amoura",
+      "anchor": "e-67-0-goal-mohamed-amoura",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Mohamed Amoura",
+      "assist": "Gauthier Hein",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-substitution-djibril-coulibaly",
+      "anchor": "e-73-0-substitution-djibril-coulibaly",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Djibril Coulibaly",
+      "detail": "On: Everton Pereira"
+    },
+    {
+      "id": "74-0-substitution-sepe-elye-wahi",
+      "anchor": "e-74-0-substitution-sepe-elye-wahi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi",
+      "detail": "On: Sofiane Diop"
+    },
+    {
+      "id": "77-0-substitution-nabil-bentaleb",
+      "anchor": "e-77-0-substitution-nabil-bentaleb",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Nabil Bentaleb",
+      "detail": "On: Ngal'ayel Mukau"
+    },
+    {
+      "id": "77-0-substitution-mohamed-amoura",
+      "anchor": "e-77-0-substitution-mohamed-amoura",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Mohamed Amoura",
+      "detail": "On: Nathan Ngoumou"
+    },
+    {
+      "id": "78-0-substitution-niels-nkounkou",
+      "anchor": "e-78-0-substitution-niels-nkounkou",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Niels Nkounkou",
+      "detail": "On: Ali Abdi"
+    },
+    {
+      "id": "79-0-goal-ayase-ueda",
+      "anchor": "e-79-0-goal-ayase-ueda",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "assist": "Maurits Kjaergaard",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-yellow_card-maurits-kjaergaard",
+      "anchor": "e-90-1-yellow-card-maurits-kjaergaard",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Maurits Kjaergaard"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nice",
+      "team_slug": "nice",
+      "formation": "3-4-2-1",
+      "coach": "O. Pantaloni",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "Y. Diouf",
+          "position": "GK",
+          "slug": "yehvann-diouf"
+        },
+        {
+          "number": 5,
+          "name": "Mohamed Abdelmonem",
+          "position": "DF",
+          "slug": "mohamed-abdelmonem"
+        },
+        {
+          "number": 55,
+          "name": "Y. Ndayishimiye",
+          "position": "DF",
+          "slug": "y-ndayishimiye"
+        },
+        {
+          "number": 35,
+          "name": "X. Mandza Tsiendi",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "J. Clauss",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "D. Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Witsel",
+          "position": "MF",
+          "slug": "axel-witsel"
+        },
+        {
+          "number": 27,
+          "name": "N. Nkounkou",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "G. Hein",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Amoura",
+          "position": "MF",
+          "slug": "mohamed-amoura"
+        },
+        {
+          "number": 11,
+          "name": "E. Wahi",
+          "position": "FW",
+          "slug": "e-wahi"
+        }
+      ],
+      "bench": [
+        {
+          "number": 87,
+          "name": "E. Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "A. Seidu",
+          "position": "DF",
+          "slug": "alidu-seidu"
+        },
+        {
+          "number": 2,
+          "name": "A. Abdi",
+          "position": "DF",
+          "slug": "ali-abdi"
+        },
+        {
+          "number": 6,
+          "name": "H. Boudaoui",
+          "position": "MF",
+          "slug": "hicham-boudaoui"
+        },
+        {
+          "number": 77,
+          "name": "T. Boulhendi",
+          "position": "GK",
+          "slug": "t-boulhendi"
+        },
+        {
+          "number": 10,
+          "name": "S. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Jansson",
+          "position": "FW"
+        },
+        {
+          "number": 84,
+          "name": "H. Koutoune",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "N. Ngoumou",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lille",
+      "team_slug": "lille",
+      "formation": "4-2-3-1",
+      "coach": "Davide Ancelotti",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Özer",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Tiago Santos",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Ngoy",
+          "position": "DF",
+          "slug": "nathan-ngoy"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "R. Perraud",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "B. André",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "N. Bentaleb",
+          "position": "MF",
+          "slug": "nabil-bentaleb"
+        },
+        {
+          "number": 8,
+          "name": "E. Mbappé",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Haraldsson",
+          "position": "MF",
+          "slug": "h-haraldsson"
+        },
+        {
+          "number": 19,
+          "name": "B. Önal",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "A. Ueda",
+          "position": "FW",
+          "slug": "ayase-ueda"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "I. Cossier",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "O. Gill",
+          "position": "GK",
+          "slug": "o-gill"
+        },
+        {
+          "number": 9,
+          "name": "O. Giroud",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "M. Kjærgaard",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "N. Mukau",
+          "position": "MF",
+          "slug": "ngalayel-mukau"
+        },
+        {
+          "number": 28,
+          "name": "G. Perrin",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "O. Sahraoui",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "C. Verdonk",
+          "position": "DF",
+          "slug": "c-verdonk"
+        },
+        {
+          "number": 7,
+          "name": "D. Bakwa",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 391,
+      "away": 534,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

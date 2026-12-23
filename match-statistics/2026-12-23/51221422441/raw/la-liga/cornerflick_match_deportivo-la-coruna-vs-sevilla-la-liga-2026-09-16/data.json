@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-sevilla-la-liga-2026-09-16",
+    "url": "https://cornerflick.com/football/la-liga/matches/deportivo-la-coruna-vs-sevilla-la-liga-2026-09-16",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:06:25+00:00",
+    "last_updated_at": "2026-09-19T22:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-sevilla-la-liga-2026-09-16",
+    "slug": "deportivo-la-coruna-vs-sevilla-la-liga-2026-09-16",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-16T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Riazor",
+      "city": "La Coruna"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alejandro Hernandez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Deportivo La Coruna",
+      "slug": "deportivo-la-coruna",
+      "code": "DEP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/deportivo-la-coruna"
+    },
+    "away": {
+      "name": "Sevilla",
+      "slug": "sevilla",
+      "code": "SEV",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sevilla"
+    }
+  },
+  "goals": [
+    {
+      "id": "52-0-goal-miguel-sierra",
+      "anchor": "e-52-0-goal-miguel-sierra",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Miguel Sierra",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-0-substitution-bil-nsongo",
+      "anchor": "e-45-0-substitution-bil-nsongo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Bil Nsongo",
+      "detail": "On: Adama Traoré"
+    },
+    {
+      "id": "52-0-goal-miguel-sierra",
+      "anchor": "e-52-0-goal-miguel-sierra",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Miguel Sierra",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-riki-rodriguez",
+      "anchor": "e-57-0-substitution-riki-rodriguez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Riki Rodríguez",
+      "detail": "On: Mario Soriano"
+    },
+    {
+      "id": "57-0-substitution-yeremay-hernandez",
+      "anchor": "e-57-0-substitution-yeremay-hernandez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Yeremay Hernández",
+      "detail": "On: Jonathan Asp Jensen"
+    },
+    {
+      "id": "58-0-var-angelino",
+      "anchor": "e-58-0-var-angelino",
+      "minute": 58,
+      "clock": "58'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Angeliño",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "59-0-red_card-angelino",
+      "anchor": "e-59-0-red-card-angelino",
+      "minute": 59,
+      "clock": "59'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Angeliño"
+    },
+    {
+      "id": "61-0-substitution-luismi-cruz",
+      "anchor": "e-61-0-substitution-luismi-cruz",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Luismi Cruz",
+      "detail": "On: Giacomo Quagliata"
+    },
+    {
+      "id": "65-0-yellow_card-kike-salas",
+      "anchor": "e-65-0-yellow-card-kike-salas",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Kike Salas"
+    },
+    {
+      "id": "76-0-substitution-lucas-stassin",
+      "anchor": "e-76-0-substitution-lucas-stassin",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Lucas Stassin",
+      "detail": "On: Isaac Romero"
+    },
+    {
+      "id": "77-0-yellow_card-lorenzo-amatucci",
+      "anchor": "e-77-0-yellow-card-lorenzo-amatucci",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Lorenzo Amatucci"
+    },
+    {
+      "id": "79-0-yellow_card-jon-guridi",
+      "anchor": "e-79-0-yellow-card-jon-guridi",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Jon Guridi"
+    },
+    {
+      "id": "81-0-substitution-jon-guridi",
+      "anchor": "e-81-0-substitution-jon-guridi",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Jon Guridi",
+      "detail": "On: Giorgi Kochorashvili"
+    },
+    {
+      "id": "81-0-substitution-felix-correia",
+      "anchor": "e-81-0-substitution-felix-correia",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Felix Correia",
+      "detail": "On: Julio Diaz"
+    },
+    {
+      "id": "83-0-substitution-jose-maria-gimenez",
+      "anchor": "e-83-0-substitution-jose-maria-gimenez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "José María Giménez",
+      "detail": "On: Zakaria Eddahchouri"
+    },
+    {
+      "id": "90-1-substitution-miguel-sierra",
+      "anchor": "e-90-1-substitution-miguel-sierra",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Miguel Sierra",
+      "detail": "On: Robbie Ure"
+    },
+    {
+      "id": "90-4-yellow_card-isaac-romero",
+      "anchor": "e-90-4-yellow-card-isaac-romero",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Isaac Romero"
+    },
+    {
+      "id": "90-6-yellow_card-juan-antonio-iglesias-sanchez",
+      "anchor": "e-90-6-yellow-card-juan-antonio-iglesias-sanchez",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sevilla",
+      "player": "Juan Antonio Iglesias Sánchez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Deportivo La Coruna",
+      "team_slug": "deportivo-la-coruna",
+      "formation": "4-4-2",
+      "coach": "Antonio Hidalgo",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Leo Román",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Adrià Alti",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Miguel Loureiro",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Giménez",
+          "position": "DF",
+          "slug": "jose-maria-gimenez"
+        },
+        {
+          "number": 17,
+          "name": "Angeliño",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Luismi Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Riki Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "L. Amatucci",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Peke",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "B. Nsongo",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "P. Aubameyang",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "Diego Villares",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Marc Casadó",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Z. Eddahchouri",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "B. Ede",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Álvaro Fernández",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "Jonathan Asp Jensen",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "David Mella",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Ximo Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "L. Noubi",
+          "position": "DF",
+          "slug": "l-noubi"
+        },
+        {
+          "number": 12,
+          "name": "G. Quagliata",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Mario Soriano",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Adama Traoré",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sevilla",
+      "team_slug": "sevilla",
+      "formation": "4-2-3-1",
+      "coach": "Luis García",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Vlachodimos",
+          "position": "GK",
+          "slug": "o-vlachodimos"
+        },
+        {
+          "number": 2,
+          "name": "Juan Iglesias",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Andrés Castrín",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Kike Salas",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "G. Suazo",
+          "position": "DF",
+          "slug": "g-suazo"
+        },
+        {
+          "number": 6,
+          "name": "L. Agoumé",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Y. Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Sierra",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Jon Guridi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Félix Correia",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Stassin",
+          "position": "FW",
+          "slug": "l-stassin"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "José Ángel Carmona",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Julio Díaz del Romo",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "C. Ejuke",
+          "position": "FW",
+          "slug": "c-ejuke"
+        },
+        {
+          "number": 10,
+          "name": "Peque Fernández",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Alfon González",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Fran González",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "G. Kochorashvili",
+          "position": "MF",
+          "slug": "g-kochorashvili"
+        },
+        {
+          "number": 34,
+          "name": "Iker Ortín Muñoz",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Isaac",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "R. Ure",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Marcão",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Manu Bueno",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 4,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 498,
+      "away": 444,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rb-leipzig-vs-psv-eindhoven-champions-league-2026-10-13",
+    "url": "https://cornerflick.com/football/champions-league/matches/rb-leipzig-vs-psv-eindhoven-champions-league-2026-10-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:54+00:00",
+    "last_updated_at": "2026-10-16T23:00:18+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rb-leipzig-vs-psv-eindhoven-champions-league-2026-10-13",
+    "slug": "rb-leipzig-vs-psv-eindhoven-champions-league-2026-10-13",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-10-13T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Leipzig Red Bull Arena",
+      "city": "Leipzig"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Nick Walsh"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    },
+    "away": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    }
+  },
+  "goals": [
+    {
+      "id": "75-0-goal-brajan-gruda",
+      "anchor": "e-75-0-goal-brajan-gruda",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Brajan Gruda",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-var-ruben-van-bommel",
+      "anchor": "e-16-0-var-ruben-van-bommel",
+      "minute": 16,
+      "clock": "16'",
+      "type": "var",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ruben van Bommel",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "19-0-missed_penalty-ivan-perisic",
+      "anchor": "e-19-0-missed-penalty-ivan-perisic",
+      "minute": 19,
+      "clock": "19'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ivan Perišić"
+    },
+    {
+      "id": "43-0-yellow_card-sergino-dest",
+      "anchor": "e-43-0-yellow-card-sergino-dest",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Sergiño Dest"
+    },
+    {
+      "id": "61-0-substitution-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-61-0-substitution-romulo-jose-cardoso-da-cruz",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "detail": "On: Tidiam Gomis"
+    },
+    {
+      "id": "75-0-goal-brajan-gruda",
+      "anchor": "e-75-0-goal-brajan-gruda",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Brajan Gruda",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-brajan-gruda",
+      "anchor": "e-76-0-substitution-brajan-gruda",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Brajan Gruda",
+      "detail": "On: Rocco Reitz"
+    },
+    {
+      "id": "77-0-substitution-lutsharel-geertruida",
+      "anchor": "e-77-0-substitution-lutsharel-geertruida",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida",
+      "detail": "On: Ryan Flamingo"
+    },
+    {
+      "id": "77-0-substitution-filip-kostic",
+      "anchor": "e-77-0-substitution-filip-kostic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Filip Kostić",
+      "detail": "On: Yarek Gasiorowski"
+    },
+    {
+      "id": "81-0-var-david-raum",
+      "anchor": "e-81-0-var-david-raum",
+      "minute": 81,
+      "clock": "81'",
+      "type": "var",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "David Raum",
+      "detail": "Original decision changed"
+    },
+    {
+      "id": "81-0-yellow_card-antonio-nusa",
+      "anchor": "e-81-0-yellow-card-antonio-nusa",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Antonio Nusa"
+    },
+    {
+      "id": "84-0-substitution-ruben-van-bommel",
+      "anchor": "e-84-0-substitution-ruben-van-bommel",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ruben van Bommel",
+      "detail": "On: Ayoni Santos"
+    },
+    {
+      "id": "84-0-substitution-sven-mijnans",
+      "anchor": "e-84-0-substitution-sven-mijnans",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "detail": "On: Mikkel Bro Hansen"
+    },
+    {
+      "id": "85-0-yellow_card-armando-obispo",
+      "anchor": "e-85-0-yellow-card-armando-obispo",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Armando Obispo"
+    },
+    {
+      "id": "86-0-substitution-ridle-baku",
+      "anchor": "e-86-0-substitution-ridle-baku",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Ridle Baku",
+      "detail": "On: Nicolas Seiwald"
+    },
+    {
+      "id": "86-0-substitution-ezechiel-banzuzi",
+      "anchor": "e-86-0-substitution-ezechiel-banzuzi",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Ezechiel Banzuzi",
+      "detail": "On: Lukas Klostermann"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-2-3-1",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK",
+          "slug": "maarten-vandevoordt"
+        },
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF",
+          "slug": "w-orban"
+        },
+        {
+          "number": 23,
+          "name": "C. Lukeba",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF",
+          "slug": "david-raum"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF",
+          "slug": "neil-el-aynaoui"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF",
+          "slug": "e-banzuzi"
+        },
+        {
+          "number": 10,
+          "name": "B. Gruda",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Nkunku",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "MF",
+          "slug": "antonio-nusa"
+        },
+        {
+          "number": 40,
+          "name": "Rômulo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "J. Bakayoko",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "M. Estève",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "L. Klostermann",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "A. Koné",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF",
+          "slug": "a-maksimovia"
+        },
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK",
+          "slug": "orjan-nyland"
+        },
+        {
+          "number": 20,
+          "name": "R. Reitz",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "N. Seiwald",
+          "position": "MF",
+          "slug": "nicolas-seiwald"
+        }
+      ]
+    },
+    "away": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-2-3-1",
+      "coach": "P. Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "M. Kovář",
+          "position": "GK",
+          "slug": "m-kovar"
+        },
+        {
+          "number": 8,
+          "name": "S. Dest",
+          "position": "DF",
+          "slug": "sergino-dest"
+        },
+        {
+          "number": 2,
+          "name": "L. Geertruida",
+          "position": "DF",
+          "slug": "l-geertruida"
+        },
+        {
+          "number": 4,
+          "name": "A. Obispo",
+          "position": "DF",
+          "slug": "armando-obispo"
+        },
+        {
+          "number": 18,
+          "name": "F. Kostić",
+          "position": "DF",
+          "slug": "f-kostic"
+        },
+        {
+          "number": 24,
+          "name": "K. Sano",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Mauro Júnior",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "I. Perišić",
+          "position": "MF",
+          "slug": "ivan-perisic"
+        },
+        {
+          "number": 20,
+          "name": "G. Til",
+          "position": "MF",
+          "slug": "guus-til"
+        },
+        {
+          "number": 7,
+          "name": "R. van Bommel",
+          "position": "MF",
+          "slug": "ruben-van-bommel"
+        },
+        {
+          "number": 21,
+          "name": "S. Mijnans",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 51,
+          "name": "T. Smolenaars",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "A. Santos",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "N. Olij",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "D. Man",
+          "position": "FW",
+          "slug": "d-man"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "N. Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "S. Cornecion",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "M. Hansen",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "A. Bouhamdi",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "E. Bajraktarevic",
+          "position": "FW",
+          "slug": "esmir-bajraktarevic"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 43,
+      "away": 57,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.19,
+      "away": 1.36,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 330,
+      "away": 420,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Vandevoordt",
+      "slug": "maarten-vandevoordt",
+      "number": 26,
+      "position": "GK",
+      "rating": 8.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Gruda",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 76,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kovář",
+      "slug": "m-kovar",
+      "number": 32,
+      "position": "GK",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Baku",
+      "number": 17,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "W. Orbán",
+      "slug": "w-orban",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Raum",
+      "slug": "david-raum",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Lukeba",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. El Aynaoui",
+      "slug": "neil-el-aynaoui",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Geertruida",
+      "slug": "l-geertruida",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "L. Klostermann",
+      "number": 16,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kostić",
+      "slug": "f-kostic",
+      "number": 18,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "R. Flamingo",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "R. Reitz",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "N. Seiwald",
+      "slug": "nicolas-seiwald",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "R. van Bommel",
+      "slug": "ruben-van-bommel",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "E. Banzuzi",
+      "slug": "e-banzuzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gomis",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "A. Obispo",
+      "slug": "armando-obispo",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Perišić",
+      "slug": "ivan-perisic",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mauro Júnior",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sano",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Yarek Gasiorowski",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "A. Santos",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "A. Nusa",
+      "slug": "antonio-nusa",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Dest",
+      "slug": "sergino-dest",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mijnans",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "G. Til",
+      "slug": "guus-til",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Nkunku",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Rômulo",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hansen",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bakayoko",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Estève",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Max Finkgräfe",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Henrichs",
+      "number": 39,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Koné",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. MaksimoviÄ",
+      "slug": "a-maksimovia",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ø. Nyland",
+      "slug": "orjan-nyland",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Bajraktarevic",
+      "slug": "esmir-bajraktarevic",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bouhamdi",
+      "number": 37,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Cornecion",
+      "number": 42,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Fernandez",
+      "number": 31,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Man",
+      "slug": "d-man",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Olij",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Smolenaars",
+      "number": 51,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "id": "cornerflick:match:burnley-vs-charlton-championship-2026-10-13",
+    "url": "https://cornerflick.com/football/championship/matches/burnley-vs-charlton-championship-2026-10-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:59+00:00",
+    "last_updated_at": "2026-10-16T23:01:33+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:burnley-vs-charlton-championship-2026-10-13",
+    "slug": "burnley-vs-charlton-championship-2026-10-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-13T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Turf Moor",
+      "city": "Burnley"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Anthony Backhouse"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    },
+    "away": {
+      "name": "Charlton",
+      "slug": "charlton",
+      "code": "CHA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/charlton"
+    }
+  },
+  "goals": [
+    {
+      "id": "36-0-goal-jacob-bruun-larsen",
+      "anchor": "e-36-0-goal-jacob-bruun-larsen",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jacob Bruun Larsen",
+      "assist": "Josh Laurent",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-goal-kayne-ramsay",
+      "anchor": "e-50-0-goal-kayne-ramsay",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Kayne Ramsay",
+      "assist": "Lloyd Jones",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-largie-ramazani",
+      "anchor": "e-57-0-goal-largie-ramazani",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "assist": "Igor Júlio",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-6-goal-ivan-mesik",
+      "anchor": "e-90-6-goal-ivan-mesik",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Ivan Mesik",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "36-0-goal-jacob-bruun-larsen",
+      "anchor": "e-36-0-goal-jacob-bruun-larsen",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jacob Bruun Larsen",
+      "assist": "Josh Laurent",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-goal-kayne-ramsay",
+      "anchor": "e-50-0-goal-kayne-ramsay",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Kayne Ramsay",
+      "assist": "Lloyd Jones",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-largie-ramazani",
+      "anchor": "e-57-0-goal-largie-ramazani",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "assist": "Igor Júlio",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-yellow_card-conor-coventry",
+      "anchor": "e-62-0-yellow-card-conor-coventry",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Conor Coventry"
+    },
+    {
+      "id": "66-0-yellow_card-igor-julio",
+      "anchor": "e-66-0-yellow-card-igor-julio",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Igor Júlio"
+    },
+    {
+      "id": "71-0-substitution-jamie-vardy",
+      "anchor": "e-71-0-substitution-jamie-vardy",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jamie Vardy",
+      "detail": "On: Armando Broja"
+    },
+    {
+      "id": "71-0-substitution-jacob-bruun-larsen",
+      "anchor": "e-71-0-substitution-jacob-bruun-larsen",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jacob Bruun Larsen",
+      "detail": "On: Marcus Edwards"
+    },
+    {
+      "id": "74-0-substitution-miles-leaburn",
+      "anchor": "e-74-0-substitution-miles-leaburn",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Miles Leaburn",
+      "detail": "On: Micah Mbick"
+    },
+    {
+      "id": "74-0-substitution-dan-mcnamara",
+      "anchor": "e-74-0-substitution-dan-mcnamara",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Dan McNamara",
+      "detail": "On: Harvey Knibbs"
+    },
+    {
+      "id": "75-0-substitution-amari-bell",
+      "anchor": "e-75-0-substitution-amari-bell",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Amari Bell",
+      "detail": "On: Ivan Mesik"
+    },
+    {
+      "id": "75-0-substitution-oliver-skipp",
+      "anchor": "e-75-0-substitution-oliver-skipp",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Oliver Skipp",
+      "detail": "On: Charlie Kelman"
+    },
+    {
+      "id": "80-0-substitution-largie-ramazani",
+      "anchor": "e-80-0-substitution-largie-ramazani",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "detail": "On: Andréas Hountondji"
+    },
+    {
+      "id": "86-0-substitution-tyreece-campbell",
+      "anchor": "e-86-0-substitution-tyreece-campbell",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Tyreece Campbell",
+      "detail": "On: Millenic Alli"
+    },
+    {
+      "id": "90-0-substitution-anel-ahmedhodzic",
+      "anchor": "e-90-0-substitution-anel-ahmedhodzic",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Anel Ahmedhodzic",
+      "detail": "On: Hjalmar Ekdal"
+    },
+    {
+      "id": "90-4-yellow_card-max-alleyne",
+      "anchor": "e-90-4-yellow-card-max-alleyne",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Max Alleyne"
+    },
+    {
+      "id": "90-6-goal-ivan-mesik",
+      "anchor": "e-90-6-goal-ivan-mesik",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Ivan Mesik",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "N. Hayen",
+      "starting_xi": [
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Ahmedhodžić",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Pires",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "MF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Bruun Larsen",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Vardy",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "U. Raghouber",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "DF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 14,
+          "name": "C. Roberts",
+          "position": "DF",
+          "slug": "c-roberts"
+        },
+        {
+          "number": 27,
+          "name": "A. Broja",
+          "position": "FW",
+          "slug": "a-broja"
+        },
+        {
+          "number": 30,
+          "name": "L. Castell",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Edwards",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Charlton",
+      "team_slug": "charlton",
+      "formation": "4-2-3-1",
+      "coach": "N. Jones",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "A. Okonkwo",
+          "position": "GK",
+          "slug": "a-okonkwo"
+        },
+        {
+          "number": 20,
+          "name": "D. McNamara",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Jones",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Billy Dawson Koumetio",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Bell",
+          "position": "DF",
+          "slug": "a-bell"
+        },
+        {
+          "number": 6,
+          "name": "C. Coventry",
+          "position": "MF",
+          "slug": "c-coventry"
+        },
+        {
+          "number": 34,
+          "name": "O. Skipp",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "K. Ahearne-Grant",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "K. Ramsay",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Campbell",
+          "position": "MF",
+          "slug": "t-campbell"
+        },
+        {
+          "number": 11,
+          "name": "M. Leaburn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "I. Mesík",
+          "position": "DF",
+          "slug": "i-mesik"
+        },
+        {
+          "number": 33,
+          "name": "Micah Mbick",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "W. Mannion",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "H. Knibbs",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Carey",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Tyler Bindon",
+          "position": "DF",
+          "slug": "tyler-bindon"
+        },
+        {
+          "number": 19,
+          "name": "M. Alli",
+          "position": "FW",
+          "slug": "m-alli"
+        },
+        {
+          "number": 32,
+          "name": "A. Mwamba",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Kelman",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.09,
+      "away": 2.01,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 353,
+      "away": 412,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Ramazani",
+      "number": 19,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 80,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bruun Larsen",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Ramsay",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Laurent",
+      "number": 29,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jones",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Edwards",
+      "number": 10,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "Igor",
+      "number": 44,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Walker",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ahmedhodžić",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Max Alleyne",
+      "slug": "max-alleyne",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Coventry",
+      "slug": "c-coventry",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. McNamara",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hountondji",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vardy",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "M. Alli",
+      "slug": "m-alli",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "G. Coudert",
+      "number": 37,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Pires",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Campbell",
+      "slug": "t-campbell",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "C. Kelman",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "Micah Mbick",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "M. Leaburn",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hatate",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Skipp",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "A. Broja",
+      "slug": "a-broja",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "H. Knibbs",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Billy Dawson Koumetio",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Mesík",
+      "slug": "i-mesik",
+      "number": 18,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bell",
+      "slug": "a-bell",
+      "number": 17,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "K. Ahearne-Grant",
+      "number": 9,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Okonkwo",
+      "slug": "a-okonkwo",
+      "number": 13,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Weiß",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Sonne",
+      "slug": "o-sonne",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Roberts",
+      "slug": "c-roberts",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "U. Raghouber",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Ekdal",
+      "slug": "hjalmar-ekdal",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Castell",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Mwamba",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Mannion",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Carey",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tyler Bindon",
+      "slug": "tyler-bindon",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

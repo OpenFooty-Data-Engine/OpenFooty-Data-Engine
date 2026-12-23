@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "id": "cornerflick:match:gil-vicente-vs-maritimo-primeira-liga-2026-09-19",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/gil-vicente-vs-maritimo-primeira-liga-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:04+00:00",
+    "last_updated_at": "2026-09-22T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:gil-vicente-vs-maritimo-primeira-liga-2026-09-19",
+    "slug": "gil-vicente-vs-maritimo-primeira-liga-2026-09-19",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-19T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Cidade de Barcelos",
+      "city": "Barcelos"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bruno Pires Costa"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "GIL Vicente",
+      "slug": "gil-vicente",
+      "code": "GIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/gil-vicente"
+    },
+    "away": {
+      "name": "Maritimo",
+      "slug": "maritimo",
+      "code": "MAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/maritimo"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-murilo-souza",
+      "anchor": "e-7-0-goal-murilo-souza",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Murilo Souza",
+      "assist": "Gil Pinto Martins",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-israel-isaac-ayuma",
+      "anchor": "e-90-3-goal-israel-isaac-ayuma",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Israel Isaac Ayuma",
+      "assist": "Maurice Boakye",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-murilo-souza",
+      "anchor": "e-7-0-goal-murilo-souza",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Murilo Souza",
+      "assist": "Gil Pinto Martins",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-vladan-danilovic",
+      "anchor": "e-45-0-substitution-vladan-danilovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "detail": "On: Nilton Varela"
+    },
+    {
+      "id": "54-0-yellow_card-santiago-garcia-gonzalez",
+      "anchor": "e-54-0-yellow-card-santiago-garcia-gonzalez",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Santiago García González"
+    },
+    {
+      "id": "56-0-yellow_card-rodri-andrade",
+      "anchor": "e-56-0-yellow-card-rodri-andrade",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rodri Andrade"
+    },
+    {
+      "id": "67-0-substitution-adrian-butzke",
+      "anchor": "e-67-0-substitution-adrian-butzke",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Adrián Butzke",
+      "detail": "On: Maurice Boakye"
+    },
+    {
+      "id": "67-0-substitution-maxime-dominguez",
+      "anchor": "e-67-0-substitution-maxime-dominguez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Maxime Dominguez",
+      "detail": "On: Israel Isaac Ayuma"
+    },
+    {
+      "id": "71-0-substitution-hector-hernandez",
+      "anchor": "e-71-0-substitution-hector-hernandez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez",
+      "detail": "On: Mohamed Kaba"
+    },
+    {
+      "id": "78-0-substitution-martin-tejon",
+      "anchor": "e-78-0-substitution-martin-tejon",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón",
+      "detail": "On: Mons Rogeani Bassouamina"
+    },
+    {
+      "id": "78-0-substitution-rodri-andrade",
+      "anchor": "e-78-0-substitution-rodri-andrade",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rodri Andrade",
+      "detail": "On: Ibrahim Akitunde Alani"
+    },
+    {
+      "id": "84-0-substitution-murilo-souza",
+      "anchor": "e-84-0-substitution-murilo-souza",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Murilo Souza",
+      "detail": "On: Joelson Fernandes"
+    },
+    {
+      "id": "88-0-substitution-andreas-lausen",
+      "anchor": "e-88-0-substitution-andreas-lausen",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Andreas Lausen",
+      "detail": "On: Martin Fernandez"
+    },
+    {
+      "id": "88-0-substitution-gil-pinto-martins",
+      "anchor": "e-88-0-substitution-gil-pinto-martins",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Gil Pinto Martins",
+      "detail": "On: Antonio Espigares"
+    },
+    {
+      "id": "90-3-goal-israel-isaac-ayuma",
+      "anchor": "e-90-3-goal-israel-isaac-ayuma",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Israel Isaac Ayuma",
+      "assist": "Maurice Boakye",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "GIL Vicente",
+      "team_slug": "gil-vicente",
+      "formation": "4-2-3-1",
+      "coach": "Luís Pinto",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Lucão",
+          "position": "GK"
+        },
+        {
+          "number": 47,
+          "name": "Ricardo Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Jonathan Buatu",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Elimbi Gilbert",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "David Moreira",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "A. Lausen",
+          "position": "MF"
+        },
+        {
+          "number": 86,
+          "name": "Diogo Ferreira Prioste",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Murilo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Santi García",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Gil Pinto Martins",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Héctor Hernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Sergio Bermejo",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Weverson",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "T. Touré",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Espigares",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Joelson Fernandes",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "M. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Guilherme",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "M. Kaba",
+          "position": "FW"
+        },
+        {
+          "number": 82,
+          "name": "Gonçalo  Maia Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "A. Moreira",
+          "position": "FW"
+        },
+        {
+          "number": 94,
+          "name": "Samuel",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "José Silva",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Maritimo",
+      "team_slug": "maritimo",
+      "formation": "4-4-2",
+      "coach": "M. van der Gaag",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Fran Vieites",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Igor Julião",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Romain Correia",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "G. Szalai",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Paulo Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Dominguez",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "V. Danilović",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Rodrigo Andrade",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Martín Tejón",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Raphael Guzzo",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Adrián Butzke",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Alfonso Pastor",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Nilton Varela",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "B. Limbombe",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "M. Bassouamina",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "S. Bamba",
+          "position": "FW"
+        },
+        {
+          "number": 66,
+          "name": "I. Ayuma",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Alani",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Gonçalo Tabuaço",
+          "position": "GK"
+        },
+        {
+          "number": 90,
+          "name": "Maurice Osei Boakye",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 505,
+      "away": 325,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

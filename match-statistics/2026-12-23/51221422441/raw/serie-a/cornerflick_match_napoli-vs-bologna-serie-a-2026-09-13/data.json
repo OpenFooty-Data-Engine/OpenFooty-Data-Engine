@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "id": "cornerflick:match:napoli-vs-bologna-serie-a-2026-09-13",
+    "url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-bologna-serie-a-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:58+00:00",
+    "last_updated_at": "2026-09-16T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:napoli-vs-bologna-serie-a-2026-09-13",
+    "slug": "napoli-vs-bologna-serie-a-2026-09-13",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-13T16:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stadio Diego Armando Maradona",
+      "city": "Naples"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Kevin Bonacina"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    },
+    "away": {
+      "name": "Bologna",
+      "slug": "bologna",
+      "code": "BOL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bologna"
+    }
+  },
+  "goals": [
+    {
+      "id": "66-0-goal-s-lobotka",
+      "anchor": "e-66-0-goal-s-lobotka",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "S. Lobotka",
+      "assist": "C. Favasuli",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-var-a-theate",
+      "anchor": "e-7-0-var-a-theate",
+      "minute": 7,
+      "clock": "7'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "A. Theate",
+      "detail": "Goal Disallowed - offside"
+    },
+    {
+      "id": "31-0-yellow_card-m-amondarain",
+      "anchor": "e-31-0-yellow-card-m-amondarain",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "M. Amondarain"
+    },
+    {
+      "id": "46-0-substitution-a-vergara",
+      "anchor": "e-46-0-substitution-a-vergara",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "A. Vergara",
+      "detail": "On: N. Lang"
+    },
+    {
+      "id": "46-0-substitution-m-politano",
+      "anchor": "e-46-0-substitution-m-politano",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "M. Politano",
+      "detail": "On: C. Favasuli"
+    },
+    {
+      "id": "58-0-substitution-t-pobega",
+      "anchor": "e-58-0-substitution-t-pobega",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "T. Pobega",
+      "detail": "On: M. Libra"
+    },
+    {
+      "id": "58-0-substitution-r-piccoli",
+      "anchor": "e-58-0-substitution-r-piccoli",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "R. Piccoli",
+      "detail": "On: J. Odgaard"
+    },
+    {
+      "id": "66-0-substitution-m-amondarain",
+      "anchor": "e-66-0-substitution-m-amondarain",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "M. Amondarain",
+      "detail": "On: N. Moro"
+    },
+    {
+      "id": "66-0-goal-s-lobotka",
+      "anchor": "e-66-0-goal-s-lobotka",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "S. Lobotka",
+      "assist": "C. Favasuli",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-r-hojlund",
+      "anchor": "e-75-0-substitution-r-hojlund",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "R. Hojlund",
+      "detail": "On: L. Lucca"
+    },
+    {
+      "id": "82-0-substitution-n-cambiaghi",
+      "anchor": "e-82-0-substitution-n-cambiaghi",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "N. Cambiaghi",
+      "detail": "On: S. Mbangula"
+    },
+    {
+      "id": "82-0-substitution-f-bernardeschi",
+      "anchor": "e-82-0-substitution-f-bernardeschi",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "F. Bernardeschi",
+      "detail": "On: J. Enem"
+    },
+    {
+      "id": "88-0-substitution-k-de-bruyne",
+      "anchor": "e-88-0-substitution-k-de-bruyne",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "K. De Bruyne",
+      "detail": "On: M. Olivera"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "4-3-3",
+      "coach": "Massimiliano Allegri",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "Vanja Milinković-Savić",
+          "position": "GK",
+          "slug": "v-milinkovic-savic"
+        },
+        {
+          "number": 22,
+          "name": "Giovanni Di Lorenzo",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Amir Rrahmani",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Rafa Marín",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Leonardo Spinazzola",
+          "position": "DF",
+          "slug": "l-spinazzola"
+        },
+        {
+          "number": 6,
+          "name": "Billy Gilmour",
+          "position": "MF"
+        },
+        {
+          "number": 68,
+          "name": "Stanislav Lobotka",
+          "position": "MF",
+          "slug": "s-lobotka"
+        },
+        {
+          "number": 11,
+          "name": "Kevin De Bruyne",
+          "position": "MF",
+          "slug": "kevin-de-bruyne"
+        },
+        {
+          "number": 21,
+          "name": "Matteo Politano",
+          "position": "FW",
+          "slug": "m-politano"
+        },
+        {
+          "number": 19,
+          "name": "Rasmus Højlund",
+          "position": "FW",
+          "slug": "r-hojlund"
+        },
+        {
+          "number": 26,
+          "name": "Antonio Vergara",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "Claudio Pugliese",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Nikita Contini",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Sam Beukema",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Benoît Badiashile",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Mathías Olivera",
+          "position": "DF",
+          "slug": "mathias-olivera"
+        },
+        {
+          "number": 2,
+          "name": "Costantino Favasuli",
+          "position": "DF",
+          "slug": "c-favasuli"
+        },
+        {
+          "number": 7,
+          "name": "David Neres",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Lorenzo Lucca",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "Noa Lang",
+          "position": "FW",
+          "slug": "noa-lang"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bologna",
+      "team_slug": "bologna",
+      "formation": "4-3-3",
+      "coach": "Domenico Tedesco",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "Massimo Pessina",
+          "position": "GK",
+          "slug": "m-pessina"
+        },
+        {
+          "number": 2,
+          "name": "Emil Holm",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Torbjørn Heggem",
+          "position": "DF",
+          "slug": "torbjorn-heggem"
+        },
+        {
+          "number": 3,
+          "name": "Arthur Theate",
+          "position": "DF",
+          "slug": "arthur-theate"
+        },
+        {
+          "number": 33,
+          "name": "Juan Miranda",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Tommaso Pobega",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Lewis Ferguson",
+          "position": "MF",
+          "slug": "lewis-ferguson"
+        },
+        {
+          "number": 8,
+          "name": "Mikel Amondarain",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Federico Bernardeschi",
+          "position": "FW"
+        },
+        {
+          "number": 91,
+          "name": "Roberto Piccoli",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Nicolò Cambiaghi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Łukasz Skorupski",
+          "position": "GK"
+        },
+        {
+          "number": 82,
+          "name": "Matteo Franceschelli",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "Lorenzo De Silvestri",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Eivind Helland",
+          "position": "DF",
+          "slug": "e-helland"
+        },
+        {
+          "number": 23,
+          "name": "Abdel Rahim",
+          "position": "DF",
+          "slug": "r-alhassane"
+        },
+        {
+          "number": 41,
+          "name": "Martin Vitík",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Nicolò Casale",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jens Odgaard",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Marco Libra",
+          "position": "DF",
+          "slug": "m-libra"
+        },
+        {
+          "number": 11,
+          "name": "Samuel Mbangula",
+          "position": "FW",
+          "slug": "s-mbangula"
+        },
+        {
+          "number": 6,
+          "name": "Nikola Moro",
+          "position": "MF",
+          "slug": "nikola-moro"
+        },
+        {
+          "number": 22,
+          "name": "Jay Enem",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.81,
+      "away": 0.25,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 549,
+      "away": 401,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 90,
+      "away": 88,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

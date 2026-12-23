@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "id": "cornerflick:match:benfica-vs-gil-vicente-primeira-liga-2026-09-13",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/benfica-vs-gil-vicente-primeira-liga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:57+00:00",
+    "last_updated_at": "2026-09-16T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:benfica-vs-gil-vicente-primeira-liga-2026-09-13",
+    "slug": "benfica-vs-gil-vicente-primeira-liga-2026-09-13",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-13T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "city": "Lisbon"
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Benfica",
+      "slug": "benfica",
+      "code": "BEN",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/benfica"
+    },
+    "away": {
+      "name": "GIL Vicente",
+      "slug": "gil-vicente",
+      "code": "GIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/gil-vicente"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-hector-hernandez",
+      "anchor": "e-7-0-goal-hector-hernandez",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez",
+      "assist": "Gil Pinto Martins",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-vangelis-pavlidis",
+      "anchor": "e-29-0-goal-vangelis-pavlidis",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-penalty-vangelis-pavlidis",
+      "anchor": "e-87-0-penalty-vangelis-pavlidis",
+      "minute": 87,
+      "clock": "87'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-gianluca-prestianni",
+      "anchor": "e-90-3-goal-gianluca-prestianni",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Gianluca Prestianni",
+      "assist": "Claudio Echeverri",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-hector-hernandez",
+      "anchor": "e-7-0-goal-hector-hernandez",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez",
+      "assist": "Gil Pinto Martins",
+      "credited_side": "away"
+    },
+    {
+      "id": "12-0-yellow_card-enzo-barrenechea",
+      "anchor": "e-12-0-yellow-card-enzo-barrenechea",
+      "minute": 12,
+      "clock": "12'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Enzo Barrenechea"
+    },
+    {
+      "id": "26-0-yellow_card-hector-hernandez",
+      "anchor": "e-26-0-yellow-card-hector-hernandez",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez"
+    },
+    {
+      "id": "29-0-goal-vangelis-pavlidis",
+      "anchor": "e-29-0-goal-vangelis-pavlidis",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-substitution-agustin-moreira",
+      "anchor": "e-56-0-substitution-agustin-moreira",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Agustín Moreira",
+      "detail": "On: Santiago García González"
+    },
+    {
+      "id": "56-0-substitution-hector-hernandez",
+      "anchor": "e-56-0-substitution-hector-hernandez",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez",
+      "detail": "On: Mohamed Kaba"
+    },
+    {
+      "id": "58-0-substitution-leandro-barreiro",
+      "anchor": "e-58-0-substitution-leandro-barreiro",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Leandro Barreiro",
+      "detail": "On: Fredrik Aursnes"
+    },
+    {
+      "id": "58-0-substitution-enzo-barrenechea",
+      "anchor": "e-58-0-substitution-enzo-barrenechea",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Enzo Barrenechea",
+      "detail": "On: João Palhinha"
+    },
+    {
+      "id": "63-0-yellow_card-joao-palhinha",
+      "anchor": "e-63-0-yellow-card-joao-palhinha",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "João Palhinha"
+    },
+    {
+      "id": "70-0-yellow_card-lucao",
+      "anchor": "e-70-0-yellow-card-lucao",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Lucão"
+    },
+    {
+      "id": "72-0-substitution-andreas-schjelderup",
+      "anchor": "e-72-0-substitution-andreas-schjelderup",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Andreas Schjelderup",
+      "detail": "On: Claudio Echeverri"
+    },
+    {
+      "id": "72-0-substitution-rafa-silva",
+      "anchor": "e-72-0-substitution-rafa-silva",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Rafa Silva",
+      "detail": "On: Dodi Lukebakio"
+    },
+    {
+      "id": "81-0-substitution-david-moreira",
+      "anchor": "e-81-0-substitution-david-moreira",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "David Moreira",
+      "detail": "On: José Silva"
+    },
+    {
+      "id": "81-0-substitution-gil-pinto-martins",
+      "anchor": "e-81-0-substitution-gil-pinto-martins",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Gil Pinto Martins",
+      "detail": "On: Tidjany Chabrol Toure"
+    },
+    {
+      "id": "81-0-substitution-daniel-banjaqui",
+      "anchor": "e-81-0-substitution-daniel-banjaqui",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Daniel Banjaqui",
+      "detail": "On: Jhon Durán"
+    },
+    {
+      "id": "87-0-penalty-vangelis-pavlidis",
+      "anchor": "e-87-0-penalty-vangelis-pavlidis",
+      "minute": 87,
+      "clock": "87'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-substitution-marvin-elimbi-gilbert",
+      "anchor": "e-88-0-substitution-marvin-elimbi-gilbert",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Marvin Elimbi Gilbert",
+      "detail": "On: Antonio Espigares"
+    },
+    {
+      "id": "90-3-goal-gianluca-prestianni",
+      "anchor": "e-90-3-goal-gianluca-prestianni",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Benfica",
+      "player": "Gianluca Prestianni",
+      "assist": "Claudio Echeverri",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-yellow_card-ricardo-esgaio",
+      "anchor": "e-90-5-yellow-card-ricardo-esgaio",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "GIL Vicente",
+      "player": "Ricardo Esgaio"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Benfica",
+      "team_slug": "benfica",
+      "formation": "4-2-3-1",
+      "coach": "Marco Silva",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Samuel Soares",
+          "position": "GK"
+        },
+        {
+          "number": 58,
+          "name": "Daniel Banjaqui",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Tomás Araújo",
+          "position": "DF",
+          "slug": "tomas-araujo"
+        },
+        {
+          "number": 2,
+          "name": "C. Lenglet",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "S. Dahl",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "E. Barrenechea",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "L. Barreiro",
+          "position": "MF",
+          "slug": "l-barreiro"
+        },
+        {
+          "number": 27,
+          "name": "Rafa",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Prestianni",
+          "position": "MF",
+          "slug": "g-prestianni"
+        },
+        {
+          "number": 21,
+          "name": "A. Schjelderup",
+          "position": "MF",
+          "slug": "andreas-schjelderup"
+        },
+        {
+          "number": 14,
+          "name": "V. Pavlidis",
+          "position": "FW",
+          "slug": "v-pavlidis"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "A. Circati",
+          "position": "DF",
+          "slug": "alessandro-circati"
+        },
+        {
+          "number": 22,
+          "name": "J. Durán",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "C. Echeverri",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "S. El Karouani",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "A. Cabral",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "J. Kamiński",
+          "position": "MF",
+          "slug": "j-kaminski"
+        },
+        {
+          "number": 36,
+          "name": "João Palhinha",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Lukebakio",
+          "position": "FW",
+          "slug": "dodi-lukebakio"
+        },
+        {
+          "number": 16,
+          "name": "Manu",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Sudakov",
+          "position": "MF",
+          "slug": "h-sudakov"
+        },
+        {
+          "number": 1,
+          "name": "A. Trubin",
+          "position": "GK",
+          "slug": "a-trubin"
+        },
+        {
+          "number": 8,
+          "name": "F. Aursnes",
+          "position": "MF",
+          "slug": "fredrik-aursnes"
+        }
+      ]
+    },
+    "away": {
+      "team": "GIL Vicente",
+      "team_slug": "gil-vicente",
+      "formation": "4-2-3-1",
+      "coach": "Luís Pinto",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Lucão",
+          "position": "GK"
+        },
+        {
+          "number": 47,
+          "name": "Ricardo Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Elimbi Gilbert",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Jonathan Buatu",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "David Moreira",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Zé Carlos",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "A. Lausen",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Murilo",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Gil Pinto Martins",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "A. Moreira",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Héctor Hernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Sergio Bermejo",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Guilherme",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Touré",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Espigares",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Santi García",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "M. Kaba",
+          "position": "FW"
+        },
+        {
+          "number": 82,
+          "name": "Gonçalo  Maia Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Joelson Fernandes",
+          "position": "FW"
+        },
+        {
+          "number": 94,
+          "name": "Samuel",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "José Silva",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Manuel Maria Torres Teixeira",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 14,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 554,
+      "away": 320,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

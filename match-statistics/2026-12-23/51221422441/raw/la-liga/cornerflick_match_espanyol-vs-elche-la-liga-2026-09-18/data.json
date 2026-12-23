@@ -1,0 +1,652 @@
+{
+  "meta": {
+    "id": "cornerflick:match:espanyol-vs-elche-la-liga-2026-09-18",
+    "url": "https://cornerflick.com/football/la-liga/matches/espanyol-vs-elche-la-liga-2026-09-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:27+00:00",
+    "last_updated_at": "2026-09-21T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:espanyol-vs-elche-la-liga-2026-09-18",
+    "slug": "espanyol-vs-elche-la-liga-2026-09-18",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-18T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "RCDE Stadium",
+      "city": "Cornella de Llobregat"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "J. A. Gonzalez Esteban"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Espanyol",
+      "slug": "espanyol",
+      "code": "ESP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/espanyol"
+    },
+    "away": {
+      "name": "Elche",
+      "slug": "elche",
+      "code": "ELC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/elche"
+    }
+  },
+  "goals": [
+    {
+      "id": "26-0-goal-fernando-nino-rodriguez",
+      "anchor": "e-26-0-goal-fernando-nino-rodriguez",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "assist": "Roy Revivo",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-fernando-nino-rodriguez",
+      "anchor": "e-29-0-goal-fernando-nino-rodriguez",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "assist": "Roy Revivo",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-own_goal-victor-chust",
+      "anchor": "e-72-0-own-goal-victor-chust",
+      "minute": 72,
+      "clock": "72'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Víctor Chust",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-goal-german-valera",
+      "anchor": "e-78-0-goal-german-valera",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Germán Valera",
+      "assist": "Tete Morente",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-var-federico-redondo-solari",
+      "anchor": "e-4-0-var-federico-redondo-solari",
+      "minute": 4,
+      "clock": "4'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Federico Redondo Solari",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "6-0-red_card-federico-redondo-solari",
+      "anchor": "e-6-0-red-card-federico-redondo-solari",
+      "minute": 6,
+      "clock": "6'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Federico Redondo Solari"
+    },
+    {
+      "id": "22-0-yellow_card-fernando-nino-rodriguez",
+      "anchor": "e-22-0-yellow-card-fernando-nino-rodriguez",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez"
+    },
+    {
+      "id": "26-0-goal-fernando-nino-rodriguez",
+      "anchor": "e-26-0-goal-fernando-nino-rodriguez",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "assist": "Roy Revivo",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-fernando-nino-rodriguez",
+      "anchor": "e-29-0-goal-fernando-nino-rodriguez",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "assist": "Roy Revivo",
+      "credited_side": "away"
+    },
+    {
+      "id": "37-0-substitution-buba-sangare",
+      "anchor": "e-37-0-substitution-buba-sangare",
+      "minute": 37,
+      "clock": "37'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Buba Sangaré",
+      "detail": "On: Ruben Sanchez Saez"
+    },
+    {
+      "id": "45-4-yellow_card-eduardo-exposito-jaen",
+      "anchor": "e-45-4-yellow-card-eduardo-exposito-jaen",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Eduardo Expósito Jaén"
+    },
+    {
+      "id": "45-0-substitution-roger-hinojo",
+      "anchor": "e-45-0-substitution-roger-hinojo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Roger Hinojo",
+      "detail": "On: Quilindschy Hartman"
+    },
+    {
+      "id": "45-0-substitution-urko-gonzalez",
+      "anchor": "e-45-0-substitution-urko-gonzalez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Urko Gonzalez",
+      "detail": "On: Marcos Fernández"
+    },
+    {
+      "id": "60-0-substitution-gonzalo-villar",
+      "anchor": "e-60-0-substitution-gonzalo-villar",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Gonzalo Villar",
+      "detail": "On: Pedro Bigas"
+    },
+    {
+      "id": "61-0-substitution-fernando-nino-rodriguez",
+      "anchor": "e-61-0-substitution-fernando-nino-rodriguez",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "detail": "On: Abiel Alessio Osorio"
+    },
+    {
+      "id": "61-0-substitution-alex-calatrava-torrado",
+      "anchor": "e-61-0-substitution-alex-calatrava-torrado",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Álex Calatrava Torrado",
+      "detail": "On: Pere Milla"
+    },
+    {
+      "id": "67-0-substitution-bryan-zaragoza",
+      "anchor": "e-67-0-substitution-bryan-zaragoza",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Bryan Zaragoza",
+      "detail": "On: Tyrhys Dolan"
+    },
+    {
+      "id": "67-0-substitution-unai-nunez",
+      "anchor": "e-67-0-substitution-unai-nunez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Unai Núñez",
+      "detail": "On: Clemens Riedel"
+    },
+    {
+      "id": "72-0-own_goal-victor-chust",
+      "anchor": "e-72-0-own-goal-victor-chust",
+      "minute": 72,
+      "clock": "72'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Víctor Chust",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-substitution-thomas-lemar",
+      "anchor": "e-77-0-substitution-thomas-lemar",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Thomas Lemar",
+      "detail": "On: Tete Morente"
+    },
+    {
+      "id": "77-0-substitution-roy-revivo",
+      "anchor": "e-77-0-substitution-roy-revivo",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Roy Revivo",
+      "detail": "On: Matia Barzic"
+    },
+    {
+      "id": "78-0-goal-german-valera",
+      "anchor": "e-78-0-goal-german-valera",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Germán Valera",
+      "assist": "Tete Morente",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-yellow_card-clemens-riedel",
+      "anchor": "e-82-0-yellow-card-clemens-riedel",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Espanyol",
+      "player": "Clemens Riedel"
+    },
+    {
+      "id": "90-1-yellow_card-lucas-cepeda",
+      "anchor": "e-90-1-yellow-card-lucas-cepeda",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Lucas Cepeda"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Espanyol",
+      "team_slug": "espanyol",
+      "formation": "4-2-3-1",
+      "coach": "Manolo González",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "M. Dmitrović",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "J. A. Lopez",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Unai Núñez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Cabrera",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Roger Hinojo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Edu Expósito",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Urko González",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Álex Calatrava",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Javier Hernandez",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Bryan Zaragoza",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Roberto Fernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Pere Milla",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "C. Riedel",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Q. Hartman",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Gabriel Moscardo",
+          "position": "MF",
+          "slug": "gabriel-moscardo"
+        },
+        {
+          "number": 1,
+          "name": "Ángel Fortuño",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "Marcos Fernández",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "V. Drkušić",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Dolan",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Rafel Bauzà",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Llorenç Serred",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "Víctor Mullerat Tomas",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Pol Lozano",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Elche",
+      "team_slug": "elche",
+      "formation": "4-3-3",
+      "coach": "M. Anselmi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Dituro",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Buba Sangaré",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "F. Redondo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Chust",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Revivo",
+          "position": "DF",
+          "slug": "r-revivo"
+        },
+        {
+          "number": 18,
+          "name": "T. Lemar",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "J. Morcillo",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Gonzalo Villar",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "L. Cepeda",
+          "position": "FW",
+          "slug": "l-cepeda"
+        },
+        {
+          "number": 14,
+          "name": "Fer Niño",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Germán Valera",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "Matia Barzic Gutiérrez",
+          "position": "DF",
+          "slug": "matia-barzic-gutierrez"
+        },
+        {
+          "number": 20,
+          "name": "Tete Morente",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Bigas",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "F. Buonanotte",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "G. Diangana",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Alejandro Iturbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Josan",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Martim Neto",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "A. Osorio",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Ponce",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Rubén Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Marc Aguado",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 66,
+      "away": 34,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 9,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 503,
+      "away": 282,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

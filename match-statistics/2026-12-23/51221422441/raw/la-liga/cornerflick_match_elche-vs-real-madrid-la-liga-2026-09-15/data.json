@@ -1,0 +1,693 @@
+{
+  "meta": {
+    "id": "cornerflick:match:elche-vs-real-madrid-la-liga-2026-09-15",
+    "url": "https://cornerflick.com/football/la-liga/matches/elche-vs-real-madrid-la-liga-2026-09-15",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:06:25+00:00",
+    "last_updated_at": "2026-09-18T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:elche-vs-real-madrid-la-liga-2026-09-15",
+    "slug": "elche-vs-real-madrid-la-liga-2026-09-15",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-15T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Estadio Manuel Martínez Valero",
+      "city": "Elche"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jesus Gil Manzano"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Elche",
+      "slug": "elche",
+      "code": "ELC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/elche"
+    },
+    "away": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "25-0-own_goal-matias-dituro",
+      "anchor": "e-25-0-own-goal-matias-dituro",
+      "minute": 25,
+      "clock": "25'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Matías Dituro",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-kylian-mbappe",
+      "anchor": "e-33-0-goal-kylian-mbappe",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "assist": "Yan Diomande",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-goal-abiel-alessio-osorio",
+      "anchor": "e-71-0-goal-abiel-alessio-osorio",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Abiel Alessio Osorio",
+      "assist": "Lucas Cepeda",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-fernando-nino-rodriguez",
+      "anchor": "e-83-0-goal-fernando-nino-rodriguez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "assist": "José Antonio Ferrández Pomares",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-carlos-espi",
+      "anchor": "e-90-1-goal-carlos-espi",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Carlos Espí",
+      "assist": "Kylian Mbappé",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-yellow_card-yan-diomande",
+      "anchor": "e-4-0-yellow-card-yan-diomande",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Yan Diomande"
+    },
+    {
+      "id": "25-0-own_goal-matias-dituro",
+      "anchor": "e-25-0-own-goal-matias-dituro",
+      "minute": 25,
+      "clock": "25'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Matías Dituro",
+      "credited_side": "away"
+    },
+    {
+      "id": "31-0-yellow_card-marc-aguado",
+      "anchor": "e-31-0-yellow-card-marc-aguado",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Marc Aguado"
+    },
+    {
+      "id": "33-0-goal-kylian-mbappe",
+      "anchor": "e-33-0-goal-kylian-mbappe",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "assist": "Yan Diomande",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-substitution-marc-aguado",
+      "anchor": "e-58-0-substitution-marc-aguado",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Marc Aguado",
+      "detail": "On: Lucas Cepeda"
+    },
+    {
+      "id": "58-0-substitution-german-valera",
+      "anchor": "e-58-0-substitution-german-valera",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Germán Valera",
+      "detail": "On: Thomas Lemar"
+    },
+    {
+      "id": "68-0-substitution-vinicius",
+      "anchor": "e-68-0-substitution-vinicius",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Vinícius",
+      "detail": "On: Brahim Díaz"
+    },
+    {
+      "id": "68-0-substitution-arda-guler",
+      "anchor": "e-68-0-substitution-arda-guler",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Arda Güler",
+      "detail": "On: Jude Bellingham"
+    },
+    {
+      "id": "68-0-substitution-buba-sangare",
+      "anchor": "e-68-0-substitution-buba-sangare",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Buba Sangaré",
+      "detail": "On: Ruben Sanchez Saez"
+    },
+    {
+      "id": "68-0-substitution-martim-neto",
+      "anchor": "e-68-0-substitution-martim-neto",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Martim Neto",
+      "detail": "On: Fernando Niño Rodríguez"
+    },
+    {
+      "id": "71-0-goal-abiel-alessio-osorio",
+      "anchor": "e-71-0-goal-abiel-alessio-osorio",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Abiel Alessio Osorio",
+      "assist": "Lucas Cepeda",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-yellow_card-ibrahima-konate",
+      "anchor": "e-73-0-yellow-card-ibrahima-konate",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Ibrahima Konaté"
+    },
+    {
+      "id": "78-0-yellow_card-lucas-cepeda",
+      "anchor": "e-78-0-yellow-card-lucas-cepeda",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Lucas Cepeda"
+    },
+    {
+      "id": "80-0-substitution-tete-morente",
+      "anchor": "e-80-0-substitution-tete-morente",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Tete Morente",
+      "detail": "On: José Antonio Ferrández Pomares"
+    },
+    {
+      "id": "83-0-goal-fernando-nino-rodriguez",
+      "anchor": "e-83-0-goal-fernando-nino-rodriguez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "assist": "José Antonio Ferrández Pomares",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-substitution-aurelien-tchouameni",
+      "anchor": "e-86-0-substitution-aurelien-tchouameni",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Aurelien Tchouameni",
+      "detail": "On: Endrick Felipe Moreira de Sousa"
+    },
+    {
+      "id": "87-0-substitution-trent-alexander-arnold",
+      "anchor": "e-87-0-substitution-trent-alexander-arnold",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Trent Alexander-Arnold",
+      "detail": "On: Carlos Espí"
+    },
+    {
+      "id": "90-1-goal-carlos-espi",
+      "anchor": "e-90-1-goal-carlos-espi",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Carlos Espí",
+      "assist": "Kylian Mbappé",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-substitution-yan-diomande",
+      "anchor": "e-90-2-substitution-yan-diomande",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Yan Diomande",
+      "detail": "On: Denzel Dumfries"
+    },
+    {
+      "id": "90-3-yellow_card-jose-antonio-ferrandez-pomares",
+      "anchor": "e-90-3-yellow-card-jose-antonio-ferrandez-pomares",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "José Antonio Ferrández Pomares"
+    },
+    {
+      "id": "90-4-yellow_card-gonzalo-villar",
+      "anchor": "e-90-4-yellow-card-gonzalo-villar",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Gonzalo Villar"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Elche",
+      "team_slug": "elche",
+      "formation": "3-4-3",
+      "coach": "M. Anselmi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Dituro",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Buba Sangaré",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "F. Redondo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Chust",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Tete Morente",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Gonzalo Villar",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Marc Aguado",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "R. Revivo",
+          "position": "MF",
+          "slug": "r-revivo"
+        },
+        {
+          "number": 16,
+          "name": "Martim Neto",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "A. Osorio",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Germán Valera",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "Matia Barzic Gutiérrez",
+          "position": "DF",
+          "slug": "matia-barzic-gutierrez"
+        },
+        {
+          "number": 6,
+          "name": "Bigas",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "F. Buonanotte",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "L. Cepeda",
+          "position": "FW",
+          "slug": "l-cepeda"
+        },
+        {
+          "number": 19,
+          "name": "G. Diangana",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Alejandro Iturbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Josan",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Lemar",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Fer Niño",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Ponce",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Rubén Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "J. Morcillo",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-2-3-1",
+      "coach": "José Mourinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Courtois",
+          "position": "GK",
+          "slug": "thibaut-courtois"
+        },
+        {
+          "number": 12,
+          "name": "T. Alexander-Arnold",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "I. Konaté",
+          "position": "DF",
+          "slug": "ibrahima-konate"
+        },
+        {
+          "number": 4,
+          "name": "D. Huijsen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF",
+          "slug": "marc-cucurella"
+        },
+        {
+          "number": 8,
+          "name": "F. Valverde",
+          "position": "MF",
+          "slug": "federico-valverde"
+        },
+        {
+          "number": 14,
+          "name": "A. Tchouaméni",
+          "position": "MF",
+          "slug": "aurelien-tchouameni"
+        },
+        {
+          "number": 25,
+          "name": "Y. Diomande",
+          "position": "MF",
+          "slug": "y-diomande"
+        },
+        {
+          "number": 15,
+          "name": "A. Güler",
+          "position": "MF",
+          "slug": "a-guler"
+        },
+        {
+          "number": 7,
+          "name": "Vinícius Júnior",
+          "position": "MF",
+          "slug": "vinicius-junior"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW",
+          "slug": "kylian-mbappe"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "Bernardo Silva",
+          "position": "MF",
+          "slug": "bernardo-silva"
+        },
+        {
+          "number": 22,
+          "name": "A. Rüdiger",
+          "position": "DF",
+          "slug": "antonio-rudiger"
+        },
+        {
+          "number": 27,
+          "name": "Thiago Pitarch",
+          "position": "MF",
+          "slug": "thiago-pitarch"
+        },
+        {
+          "number": 13,
+          "name": "A. Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Endrick",
+          "position": "FW",
+          "slug": "endrick"
+        },
+        {
+          "number": 24,
+          "name": "D. Dumfries",
+          "position": "DF",
+          "slug": "denzel-dumfries"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "MF",
+          "slug": "brahim-diaz"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Camavinga",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Raúl Asencio",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Bellingham",
+          "position": "MF",
+          "slug": "jude-bellingham"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 542,
+      "away": 430,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 21,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

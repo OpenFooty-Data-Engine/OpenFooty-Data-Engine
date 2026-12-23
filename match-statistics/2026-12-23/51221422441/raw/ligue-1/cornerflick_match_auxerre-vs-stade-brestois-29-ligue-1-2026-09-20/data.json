@@ -1,0 +1,546 @@
+{
+  "meta": {
+    "id": "cornerflick:match:auxerre-vs-stade-brestois-29-ligue-1-2026-09-20",
+    "url": "https://cornerflick.com/football/ligue-1/matches/auxerre-vs-stade-brestois-29-ligue-1-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:42+00:00",
+    "last_updated_at": "2026-09-23T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:auxerre-vs-stade-brestois-29-ligue-1-2026-09-20",
+    "slug": "auxerre-vs-stade-brestois-29-ligue-1-2026-09-20",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade de l'Abbé-Deschamps",
+      "city": "Auxerre"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Guillaume Paradis"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Auxerre",
+      "slug": "auxerre",
+      "code": "AUX",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/auxerre"
+    },
+    "away": {
+      "name": "Stade Brestois 29",
+      "slug": "stade-brestois-29",
+      "code": "STA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/stade-brestois-29"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-pathe-mboup",
+      "anchor": "e-23-0-goal-pathe-mboup",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Pathé Mboup",
+      "assist": "Joris Chotard",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-goal-cameron-archer",
+      "anchor": "e-46-0-goal-cameron-archer",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Cameron Archer",
+      "assist": "Danny Namaso",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-own_goal-raphael-le-guen",
+      "anchor": "e-83-0-own-goal-raphael-le-guen",
+      "minute": 83,
+      "clock": "83'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Raphaël Le Guen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-goal-pathe-mboup",
+      "anchor": "e-23-0-goal-pathe-mboup",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Pathé Mboup",
+      "assist": "Joris Chotard",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-remy-labeau-lascary",
+      "anchor": "e-45-0-substitution-remy-labeau-lascary",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Remy Labeau Lascary",
+      "detail": "On: Romain Faivre"
+    },
+    {
+      "id": "45-0-substitution-arthur-piedfort",
+      "anchor": "e-45-0-substitution-arthur-piedfort",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Arthur Piedfort",
+      "detail": "On: Naouirou Ahamada"
+    },
+    {
+      "id": "46-0-goal-cameron-archer",
+      "anchor": "e-46-0-goal-cameron-archer",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Cameron Archer",
+      "assist": "Danny Namaso",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-substitution-giovani-versini",
+      "anchor": "e-68-0-substitution-giovani-versini",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Giovani Versini",
+      "detail": "On: Mama Baldé"
+    },
+    {
+      "id": "73-0-yellow_card-christ-makosso",
+      "anchor": "e-73-0-yellow-card-christ-makosso",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Christ Makosso"
+    },
+    {
+      "id": "78-0-substitution-gautier-lloris",
+      "anchor": "e-78-0-substitution-gautier-lloris",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Gautier Lloris",
+      "detail": "On: Lucas Tousart"
+    },
+    {
+      "id": "78-0-substitution-pathe-mboup",
+      "anchor": "e-78-0-substitution-pathe-mboup",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Pathé Mboup",
+      "detail": "On: Djylian N´Guessan"
+    },
+    {
+      "id": "82-0-yellow_card-kenny-lala",
+      "anchor": "e-82-0-yellow-card-kenny-lala",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kenny Lala"
+    },
+    {
+      "id": "83-0-own_goal-raphael-le-guen",
+      "anchor": "e-83-0-own-goal-raphael-le-guen",
+      "minute": 83,
+      "clock": "83'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Raphaël Le Guen",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-substitution-joris-chotard",
+      "anchor": "e-86-0-substitution-joris-chotard",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Joris Chotard",
+      "detail": "On: Joseph Nonge"
+    },
+    {
+      "id": "86-0-substitution-ludovic-ajorque",
+      "anchor": "e-86-0-substitution-ludovic-ajorque",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Ludovic Ajorque",
+      "detail": "On: Mathis Lainé"
+    },
+    {
+      "id": "86-0-substitution-fredrik-oppegard",
+      "anchor": "e-86-0-substitution-fredrik-oppegard",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Fredrik Oppegard",
+      "detail": "On: Rayan Mandengue"
+    },
+    {
+      "id": "87-0-substitution-danny-namaso",
+      "anchor": "e-87-0-substitution-danny-namaso",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Danny Namaso",
+      "detail": "On: Pierre Ekwah"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Auxerre",
+      "team_slug": "auxerre",
+      "formation": "3-4-3",
+      "coach": "W. Still",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "M. Diop",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "C. Makosso",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Tuanzebe",
+          "position": "DF",
+          "slug": "axel-tuanzebe"
+        },
+        {
+          "number": 92,
+          "name": "C. Akpa",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "L. Sy",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "A. Piedfort",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "K. Danois",
+          "position": "MF",
+          "slug": "k-danois"
+        },
+        {
+          "number": 22,
+          "name": "F. Oppegård",
+          "position": "MF",
+          "slug": "f-oppegard"
+        },
+        {
+          "number": 10,
+          "name": "D. Namaso",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "C. Archer",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "R. Labeau Lascary",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "N. Ahamada",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "S. Diomandé",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "L. Dioubate",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "P. Ekwah",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Faivre",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "Sékou Fofana",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "E. Legros",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "R. Mandengue",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "P. Nardi",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stade Brestois 29",
+      "team_slug": "stade-brestois-29",
+      "formation": "4-2-3-1",
+      "coach": "Julien Lachuer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Selvik",
+          "position": "GK",
+          "slug": "egil-selvik"
+        },
+        {
+          "number": 70,
+          "name": "K. Lala",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "R. Le Guen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Lloris",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "B. Locko",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "J. Chotard",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Magnetti",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "G. Versini",
+          "position": "MF",
+          "slug": "g-versini"
+        },
+        {
+          "number": 23,
+          "name": "K. Doumbia",
+          "position": "MF",
+          "slug": "k-doumbia"
+        },
+        {
+          "number": 9,
+          "name": "P. Mboup",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ajorque",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "D. N´Guessan",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "J. Nonge Boende",
+          "position": "MF",
+          "slug": "j-nonge-boende"
+        },
+        {
+          "number": 30,
+          "name": "M. Patouillet",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "L. Tousart",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "L. Zogbe",
+          "position": "DF",
+          "slug": "l-zogbe"
+        },
+        {
+          "number": 32,
+          "name": "L. C. Laine M.",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Ibrahim Yayiya Kante",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "J. Bourgault",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Mama Baldé",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 412,
+      "away": 389,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,1018 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cardiff-vs-watford-championship-2026-10-13",
+    "url": "https://cornerflick.com/football/championship/matches/cardiff-vs-watford-championship-2026-10-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:00+00:00",
+    "last_updated_at": "2026-10-16T23:01:33+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cardiff-vs-watford-championship-2026-10-13",
+    "slug": "cardiff-vs-watford-championship-2026-10-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-13T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 1
+    },
+    "venue": {
+      "name": "Cardiff City Stadium",
+      "city": "Cardiff"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "John Busby"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    },
+    "away": {
+      "name": "Watford",
+      "slug": "watford",
+      "code": "WAT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/watford"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-penalty-jack-moylan",
+      "anchor": "e-11-0-penalty-jack-moylan",
+      "minute": 11,
+      "clock": "11'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-goal-jack-moylan",
+      "anchor": "e-35-0-goal-jack-moylan",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-own_goal-matthew-pollock",
+      "anchor": "e-41-0-own-goal-matthew-pollock",
+      "minute": 41,
+      "clock": "41'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Matthew Pollock",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-5-goal-ollietanner",
+      "anchor": "e-45-5-goal-ollietanner",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "assist": "Perry Tian Hee Ng",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-goal-callum-robinson",
+      "anchor": "e-85-0-goal-callum-robinson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Callum Robinson",
+      "assist": "David Turnbull",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-goal-hector-kyprianou",
+      "anchor": "e-87-0-goal-hector-kyprianou",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Hector Kyprianou",
+      "assist": "Iker Bravo",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "9-0-yellow_card-martin-payero",
+      "anchor": "e-9-0-yellow-card-martin-payero",
+      "minute": 9,
+      "clock": "9'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Martin Payero"
+    },
+    {
+      "id": "11-0-penalty-jack-moylan",
+      "anchor": "e-11-0-penalty-jack-moylan",
+      "minute": 11,
+      "clock": "11'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-substitution-dylan-lawlor",
+      "anchor": "e-29-0-substitution-dylan-lawlor",
+      "minute": 29,
+      "clock": "29'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Dylan Lawlor",
+      "detail": "On: William Fish"
+    },
+    {
+      "id": "35-0-goal-jack-moylan",
+      "anchor": "e-35-0-goal-jack-moylan",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-own_goal-matthew-pollock",
+      "anchor": "e-41-0-own-goal-matthew-pollock",
+      "minute": 41,
+      "clock": "41'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Matthew Pollock",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-5-goal-ollietanner",
+      "anchor": "e-45-5-goal-ollietanner",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "assist": "Perry Tian Hee Ng",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-substitution-myron-boadu",
+      "anchor": "e-56-0-substitution-myron-boadu",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Myron Boadu",
+      "detail": "On: Mamadou Doumbia"
+    },
+    {
+      "id": "56-0-substitution-jordan-zemura",
+      "anchor": "e-56-0-substitution-jordan-zemura",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Jordan Zemura",
+      "detail": "On: Marc Bola"
+    },
+    {
+      "id": "56-0-substitution-stephy-mavididi",
+      "anchor": "e-56-0-substitution-stephy-mavididi",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Stephy Mavididi",
+      "detail": "On: Amin Nabizada"
+    },
+    {
+      "id": "65-0-missed_penalty-christopher-willock",
+      "anchor": "e-65-0-missed-penalty-christopher-willock",
+      "minute": 65,
+      "clock": "65'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Christopher Willock"
+    },
+    {
+      "id": "67-0-substitution-martin-payero",
+      "anchor": "e-67-0-substitution-martin-payero",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Martin Payero",
+      "detail": "On: Iker Bravo"
+    },
+    {
+      "id": "69-0-substitution-jack-moylan",
+      "anchor": "e-69-0-substitution-jack-moylan",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "detail": "On: David Turnbull"
+    },
+    {
+      "id": "69-0-substitution-christopher-willock",
+      "anchor": "e-69-0-substitution-christopher-willock",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "detail": "On: Calum Scanlon"
+    },
+    {
+      "id": "69-0-substitution-othmane-maamma",
+      "anchor": "e-69-0-substitution-othmane-maamma",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Othmane Maamma",
+      "detail": "On: Krépin Diatta"
+    },
+    {
+      "id": "73-0-yellow_card-edo-kayembe",
+      "anchor": "e-73-0-yellow-card-edo-kayembe",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Edo Kayembe"
+    },
+    {
+      "id": "82-0-substitution-ollietanner",
+      "anchor": "e-82-0-substitution-ollietanner",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "detail": "On: Callum Robinson"
+    },
+    {
+      "id": "82-0-substitution-joel-bagan",
+      "anchor": "e-82-0-substitution-joel-bagan",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Joel Bagan",
+      "detail": "On: Isaak Davies"
+    },
+    {
+      "id": "85-0-goal-callum-robinson",
+      "anchor": "e-85-0-goal-callum-robinson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Callum Robinson",
+      "assist": "David Turnbull",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-yellow_card-amin-nabizada",
+      "anchor": "e-86-0-yellow-card-amin-nabizada",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Amin Nabizada"
+    },
+    {
+      "id": "86-0-yellow_card-perry-tian-hee-ng",
+      "anchor": "e-86-0-yellow-card-perry-tian-hee-ng",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Perry Tian Hee Ng"
+    },
+    {
+      "id": "87-0-goal-hector-kyprianou",
+      "anchor": "e-87-0-goal-hector-kyprianou",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Hector Kyprianou",
+      "assist": "Iker Bravo",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-5-yellow_card-hector-kyprianou",
+      "anchor": "e-90-5-yellow-card-hector-kyprianou",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Watford",
+      "player": "Hector Kyprianou"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-2-3-1",
+      "coach": "B. Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "P. Ng",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "D. Lawlor",
+          "position": "DF",
+          "slug": "d-lawlor"
+        },
+        {
+          "number": 4,
+          "name": "G. Osho",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Robertson",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "MF",
+          "slug": "j-colwill"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "FW",
+          "slug": "j-moylan"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "C. Robinson",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "P. Moreno",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF",
+          "slug": "r-kpakio"
+        },
+        {
+          "number": 2,
+          "name": "W. Fish",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "I. Davies",
+          "position": "FW",
+          "slug": "i-davies"
+        },
+        {
+          "number": 50,
+          "name": "Charlie Holt",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Watford",
+      "team_slug": "watford",
+      "formation": "4-2-3-1",
+      "coach": "A. Dionisi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Ravaglia",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "O. Traoré",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "M. Pollock",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Keben",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "J. Zemura",
+          "position": "DF",
+          "slug": "j-zemura"
+        },
+        {
+          "number": 39,
+          "name": "E. Kayembe",
+          "position": "MF",
+          "slug": "edo-kayembe"
+        },
+        {
+          "number": 5,
+          "name": "H. Kyprianou",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "O. Maamma",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "M. Payero",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "S. Mavididi",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Boadu",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "M. Doumbia",
+          "position": "FW",
+          "slug": "m-doumbia"
+        },
+        {
+          "number": 15,
+          "name": "K. Diatta",
+          "position": "MF",
+          "slug": "krepin-diatta"
+        },
+        {
+          "number": 3,
+          "name": "S. Coulibaly",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Iker Bravo",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "M. Bola",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "D. Bachmann",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "L. Kjerrumgaard",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Branimir Mlačić",
+          "position": "DF",
+          "slug": "branimir-mlacic"
+        },
+        {
+          "number": 21,
+          "name": "Amin Nabizada",
+          "position": "FW",
+          "slug": "amin-nabizada"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.75,
+      "away": 1.62,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 491,
+      "away": 357,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "O. Tanner",
+      "number": 11,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 82,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Moylan",
+      "slug": "j-moylan",
+      "number": 8,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 69,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "H. Kyprianou",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Cian Ashford",
+      "number": 45,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Robinson",
+      "number": 47,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 8,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Robertson",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Osho",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Ng",
+      "number": 38,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Lawlor",
+      "slug": "d-lawlor",
+      "number": 48,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "W. Fish",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bagan",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "F. Ravaglia",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Turnbull",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 21,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Trott",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Iker Bravo",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 23,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Colwill",
+      "slug": "j-colwill",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Scanlon",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "I. Davies",
+      "slug": "i-davies",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "M. Boadu",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "C. Willock",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "M. Doumbia",
+      "slug": "m-doumbia",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "Amin Nabizada",
+      "slug": "amin-nabizada",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mavididi",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "E. Kayembe",
+      "slug": "edo-kayembe",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Maamma",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "J. Zemura",
+      "slug": "j-zemura",
+      "number": 33,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "O. Traoré",
+      "number": 23,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bola",
+      "number": 16,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "M. Payero",
+      "number": 22,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "K. Keben",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Diatta",
+      "slug": "krepin-diatta",
+      "number": 15,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pollock",
+      "number": 6,
+      "position": "DF",
+      "rating": 4.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Tyrer",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Moreno",
+      "number": 43,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kpakio",
+      "slug": "r-kpakio",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Charlie Holt",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Coulibaly",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bachmann",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Kjerrumgaard",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Branimir Mlačić",
+      "slug": "branimir-mlacic",
+      "number": 29,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

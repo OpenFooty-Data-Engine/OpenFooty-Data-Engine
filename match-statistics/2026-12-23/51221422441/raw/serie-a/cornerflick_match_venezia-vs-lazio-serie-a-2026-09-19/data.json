@@ -1,0 +1,613 @@
+{
+  "meta": {
+    "id": "cornerflick:match:venezia-vs-lazio-serie-a-2026-09-19",
+    "url": "https://cornerflick.com/football/serie-a/matches/venezia-vs-lazio-serie-a-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:52+00:00",
+    "last_updated_at": "2026-09-22T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:venezia-vs-lazio-serie-a-2026-09-19",
+    "slug": "venezia-vs-lazio-serie-a-2026-09-19",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadio Pierluigi Penzo",
+      "city": "Venice"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Simone Sozza"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Venezia",
+      "slug": "venezia",
+      "code": "VEN",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/venezia"
+    },
+    "away": {
+      "name": "Lazio",
+      "slug": "lazio",
+      "code": "LAZ",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lazio"
+    }
+  },
+  "goals": [
+    {
+      "id": "51-0-penalty-m-zaccagni",
+      "anchor": "e-51-0-penalty-m-zaccagni",
+      "minute": 51,
+      "clock": "51'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "M. Zaccagni",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-t-noslin",
+      "anchor": "e-60-0-goal-t-noslin",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "T. Noslin",
+      "assist": "N. Tavares",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "17-0-missed_penalty-j-yeboah",
+      "anchor": "e-17-0-missed-penalty-j-yeboah",
+      "minute": 17,
+      "clock": "17'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "J. Yeboah"
+    },
+    {
+      "id": "29-0-yellow_card-k-perez",
+      "anchor": "e-29-0-yellow-card-k-perez",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "K. Perez"
+    },
+    {
+      "id": "51-0-penalty-m-zaccagni",
+      "anchor": "e-51-0-penalty-m-zaccagni",
+      "minute": 51,
+      "clock": "51'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "M. Zaccagni",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-yellow_card-juan-jesus",
+      "anchor": "e-59-0-yellow-card-juan-jesus",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "Juan Jesus"
+    },
+    {
+      "id": "60-0-goal-t-noslin",
+      "anchor": "e-60-0-goal-t-noslin",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "T. Noslin",
+      "assist": "N. Tavares",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-a-adams",
+      "anchor": "e-73-0-substitution-a-adams",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "A. Adams",
+      "detail": "On: A. Rrahmani"
+    },
+    {
+      "id": "73-0-substitution-t-j-helgason",
+      "anchor": "e-73-0-substitution-t-j-helgason",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "T. J. Helgason",
+      "detail": "On: L. Fanne"
+    },
+    {
+      "id": "74-0-yellow_card-t-correia",
+      "anchor": "e-74-0-yellow-card-t-correia",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "T. Correia"
+    },
+    {
+      "id": "76-0-substitution-t-correia",
+      "anchor": "e-76-0-substitution-t-correia",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "T. Correia",
+      "detail": "On: R. Sagrado"
+    },
+    {
+      "id": "77-0-substitution-k-taylor",
+      "anchor": "e-77-0-substitution-k-taylor",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "K. Taylor",
+      "detail": "On: A. Gudmundsson"
+    },
+    {
+      "id": "77-0-substitution-t-noslin",
+      "anchor": "e-77-0-substitution-t-noslin",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "T. Noslin",
+      "detail": "On: A. Pinamonti"
+    },
+    {
+      "id": "77-0-substitution-r-floriani",
+      "anchor": "e-77-0-substitution-r-floriani",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "R. Floriani",
+      "detail": "On: M. Lazzari"
+    },
+    {
+      "id": "84-0-substitution-n-tavares",
+      "anchor": "e-84-0-substitution-n-tavares",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "N. Tavares",
+      "detail": "On: A. Pedraza"
+    },
+    {
+      "id": "87-0-substitution-m-zaccagni",
+      "anchor": "e-87-0-substitution-m-zaccagni",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "M. Zaccagni",
+      "detail": "On: G. Isaksen"
+    },
+    {
+      "id": "87-0-substitution-j-yeboah",
+      "anchor": "e-87-0-substitution-j-yeboah",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "J. Yeboah",
+      "detail": "On: T. Fernandez"
+    },
+    {
+      "id": "90-0-yellow_card-t-fernandez",
+      "anchor": "e-90-0-yellow-card-t-fernandez",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "T. Fernandez"
+    },
+    {
+      "id": "90-1-yellow_card-j-schingtienne",
+      "anchor": "e-90-1-yellow-card-j-schingtienne",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "J. Schingtienne"
+    },
+    {
+      "id": "90-2-yellow_card-m-moreno",
+      "anchor": "e-90-2-yellow-card-m-moreno",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Venezia",
+      "player": "M. Moreno"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Venezia",
+      "team_slug": "venezia",
+      "formation": "3-5-2",
+      "coach": "Giovanni Stroppa",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Filip Stanković",
+          "position": "GK",
+          "slug": "f-stankovic"
+        },
+        {
+          "number": 3,
+          "name": "Joel Schingtienne",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Juan Jesus",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Matias Moreno",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Antoine Hainaut",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Kike Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Simon Sohm",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Þórir Jóhann Helgason",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Thierry Correia",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "John Yeboah",
+          "position": "FW",
+          "slug": "john-yeboah"
+        },
+        {
+          "number": 45,
+          "name": "Akor Adams",
+          "position": "FW",
+          "slug": "a-adams"
+        }
+      ],
+      "bench": [
+        {
+          "number": 96,
+          "name": "Lorenzo Montipò",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Rufai Mohammed",
+          "position": "DF"
+        },
+        {
+          "number": 95,
+          "name": "Ale Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Redouane Halhal",
+          "position": "DF",
+          "slug": "redouane-halhal"
+        },
+        {
+          "number": 77,
+          "name": "Toni Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Richie Sagrado",
+          "position": "DF"
+        },
+        {
+          "number": 56,
+          "name": "Kornel Lisman",
+          "position": "FW"
+        },
+        {
+          "number": 36,
+          "name": "Lorenzo Berardi",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Lamine Fanne",
+          "position": "MF"
+        },
+        {
+          "number": 55,
+          "name": "Simone Panada",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Albion Rrahmani",
+          "position": "FW",
+          "slug": "a-rrahmani"
+        },
+        {
+          "number": 29,
+          "name": "Lion Lauberbach",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lazio",
+      "team_slug": "lazio",
+      "formation": "4-3-3",
+      "coach": "Gennaro Gattuso",
+      "starting_xi": [
+        {
+          "number": 35,
+          "name": "Christos Mandas",
+          "position": "GK",
+          "slug": "c-mandas"
+        },
+        {
+          "number": 15,
+          "name": "Romano Floriani Mussolini",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Josip Šutalo",
+          "position": "DF",
+          "slug": "josip-sutalo"
+        },
+        {
+          "number": 25,
+          "name": "Oliver Provstgaard",
+          "position": "DF",
+          "slug": "o-provstgaard"
+        },
+        {
+          "number": 17,
+          "name": "Nuno Tavares",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Davide Frattesi",
+          "position": "MF",
+          "slug": "d-frattesi"
+        },
+        {
+          "number": 21,
+          "name": "Reda Belahyane",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Kenneth Taylor",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Matteo Cancellieri",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Tijjani Noslin",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Mattia Zaccagni",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "Davide Renzetti",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Edoardo Motta",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Leite",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Danilho Doekhi",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Alfonso Pedraza",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Manuel Lazzari",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Valerio Farcomeni",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Danilo Cataldi",
+          "position": "MF"
+        },
+        {
+          "number": 63,
+          "name": "Federico Serra",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Gustav Isaksen",
+          "position": "FW",
+          "slug": "g-isaksen"
+        },
+        {
+          "number": 9,
+          "name": "Andrea Pinamonti",
+          "position": "FW"
+        },
+        {
+          "number": 80,
+          "name": "Albert Guðmundsson",
+          "position": "FW",
+          "slug": "a-gudmundsson"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 50,
+      "away": 50,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.88,
+      "away": 1.6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 479,
+      "away": 493,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 85,
+      "away": 87,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "id": "cornerflick:match:watford-vs-charlton-championship-2026-10-17",
+    "url": "https://cornerflick.com/football/championship/matches/watford-vs-charlton-championship-2026-10-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:26+00:00",
+    "last_updated_at": "2026-10-20T23:01:31+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:watford-vs-charlton-championship-2026-10-17",
+    "slug": "watford-vs-charlton-championship-2026-10-17",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-17T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Vicarage Road",
+      "city": "Watford"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Bramall"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Watford",
+      "slug": "watford",
+      "code": "WAT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/watford"
+    },
+    "away": {
+      "name": "Charlton",
+      "slug": "charlton",
+      "code": "CHA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/charlton"
+    }
+  },
+  "goals": [
+    {
+      "id": "58-0-goal-luca-kjerrumgaard",
+      "anchor": "e-58-0-goal-luca-kjerrumgaard",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Luca Kjerrumgaard",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-jordan-zemura",
+      "anchor": "e-90-4-goal-jordan-zemura",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Jordan Zemura",
+      "assist": "Rocco Vata",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-yellow_card-dan-mcnamara",
+      "anchor": "e-10-0-yellow-card-dan-mcnamara",
+      "minute": 10,
+      "clock": "10'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Dan McNamara"
+    },
+    {
+      "id": "17-0-yellow_card-myron-boadu",
+      "anchor": "e-17-0-yellow-card-myron-boadu",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Myron Boadu"
+    },
+    {
+      "id": "31-0-yellow_card-iker-bravo",
+      "anchor": "e-31-0-yellow-card-iker-bravo",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo"
+    },
+    {
+      "id": "32-0-yellow_card-oliver-skipp",
+      "anchor": "e-32-0-yellow-card-oliver-skipp",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Oliver Skipp"
+    },
+    {
+      "id": "44-0-yellow_card-tyreece-campbell",
+      "anchor": "e-44-0-yellow-card-tyreece-campbell",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Tyreece Campbell"
+    },
+    {
+      "id": "45-0-substitution-oliver-skipp",
+      "anchor": "e-45-0-substitution-oliver-skipp",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Oliver Skipp",
+      "detail": "On: Alan Mwamba"
+    },
+    {
+      "id": "47-0-yellow_card-conor-coventry",
+      "anchor": "e-47-0-yellow-card-conor-coventry",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Conor Coventry"
+    },
+    {
+      "id": "58-0-goal-luca-kjerrumgaard",
+      "anchor": "e-58-0-goal-luca-kjerrumgaard",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Luca Kjerrumgaard",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-conor-coventry",
+      "anchor": "e-62-0-substitution-conor-coventry",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Conor Coventry",
+      "detail": "On: sonny carey"
+    },
+    {
+      "id": "63-0-substitution-karlan-grant",
+      "anchor": "e-63-0-substitution-karlan-grant",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Karlan Grant",
+      "detail": "On: Harvey Knibbs"
+    },
+    {
+      "id": "63-0-substitution-dan-mcnamara",
+      "anchor": "e-63-0-substitution-dan-mcnamara",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Dan McNamara",
+      "detail": "On: Charlie Kelman"
+    },
+    {
+      "id": "66-0-substitution-krepin-diatta",
+      "anchor": "e-66-0-substitution-krepin-diatta",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Krépin Diatta",
+      "detail": "On: Jordan Zemura"
+    },
+    {
+      "id": "66-0-substitution-myron-boadu",
+      "anchor": "e-66-0-substitution-myron-boadu",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Myron Boadu",
+      "detail": "On: Martin Payero"
+    },
+    {
+      "id": "76-0-substitution-marc-bola",
+      "anchor": "e-76-0-substitution-marc-bola",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Marc Bola",
+      "detail": "On: Branimir Mlacic"
+    },
+    {
+      "id": "76-0-substitution-luca-kjerrumgaard",
+      "anchor": "e-76-0-substitution-luca-kjerrumgaard",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Luca Kjerrumgaard",
+      "detail": "On: Mamadou Doumbia"
+    },
+    {
+      "id": "77-0-substitution-tyreece-campbell",
+      "anchor": "e-77-0-substitution-tyreece-campbell",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Tyreece Campbell",
+      "detail": "On: Millenic Alli"
+    },
+    {
+      "id": "79-0-yellow_card-jordan-zemura",
+      "anchor": "e-79-0-yellow-card-jordan-zemura",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Jordan Zemura"
+    },
+    {
+      "id": "86-0-substitution-iker-bravo",
+      "anchor": "e-86-0-substitution-iker-bravo",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo",
+      "detail": "On: Rocco Vata"
+    },
+    {
+      "id": "90-2-yellow_card-alan-mwamba",
+      "anchor": "e-90-2-yellow-card-alan-mwamba",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Charlton",
+      "player": "Alan Mwamba"
+    },
+    {
+      "id": "90-4-goal-jordan-zemura",
+      "anchor": "e-90-4-goal-jordan-zemura",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Jordan Zemura",
+      "assist": "Rocco Vata",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Watford",
+      "team_slug": "watford",
+      "formation": "4-2-3-1",
+      "coach": "A. Dionisi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Ravaglia",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "K. Diatta",
+          "position": "DF",
+          "slug": "krepin-diatta"
+        },
+        {
+          "number": 6,
+          "name": "M. Pollock",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Keben",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. Coulibaly",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "E. Kayembe",
+          "position": "MF",
+          "slug": "edo-kayembe"
+        },
+        {
+          "number": 5,
+          "name": "H. Kyprianou",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "M. Bola",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Boadu",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Iker Bravo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Kjerrumgaard",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "D. Bachmann",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "M. Doumbia",
+          "position": "FW",
+          "slug": "m-doumbia"
+        },
+        {
+          "number": 7,
+          "name": "O. Maamma",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "S. Mavididi",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Branimir Mlačić",
+          "position": "DF",
+          "slug": "branimir-mlacic"
+        },
+        {
+          "number": 21,
+          "name": "Amin Nabizada",
+          "position": "FW",
+          "slug": "amin-nabizada"
+        },
+        {
+          "number": 22,
+          "name": "M. Payero",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Vata",
+          "position": "FW",
+          "slug": "r-vata"
+        },
+        {
+          "number": 33,
+          "name": "J. Zemura",
+          "position": "DF",
+          "slug": "j-zemura"
+        }
+      ]
+    },
+    "away": {
+      "team": "Charlton",
+      "team_slug": "charlton",
+      "formation": "4-2-3-1",
+      "coach": "N. Jones",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "A. Okonkwo",
+          "position": "GK",
+          "slug": "a-okonkwo"
+        },
+        {
+          "number": 20,
+          "name": "D. McNamara",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Jones",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Billy Dawson Koumetio",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "I. Mesík",
+          "position": "DF",
+          "slug": "i-mesik"
+        },
+        {
+          "number": 6,
+          "name": "C. Coventry",
+          "position": "MF",
+          "slug": "c-coventry"
+        },
+        {
+          "number": 34,
+          "name": "O. Skipp",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "K. Ahearne-Grant",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "K. Ramsay",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Campbell",
+          "position": "MF",
+          "slug": "t-campbell"
+        },
+        {
+          "number": 11,
+          "name": "M. Leaburn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "M. Alli",
+          "position": "FW",
+          "slug": "m-alli"
+        },
+        {
+          "number": 17,
+          "name": "A. Bell",
+          "position": "DF",
+          "slug": "a-bell"
+        },
+        {
+          "number": 44,
+          "name": "Tyler Bindon",
+          "position": "DF",
+          "slug": "tyler-bindon"
+        },
+        {
+          "number": 14,
+          "name": "S. Carey",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "C. Kelman",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "H. Knibbs",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "W. Mannion",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Micah Mbick",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "A. Mwamba",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.4,
+      "away": 1.36,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 358,
+      "away": 359,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Kjerrumgaard",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 76,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Diatta",
+      "slug": "krepin-diatta",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "S. Coulibaly",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Zemura",
+      "slug": "j-zemura",
+      "number": 33,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 24,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pollock",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kayembe",
+      "slug": "edo-kayembe",
+      "number": 39,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Iker Bravo",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "A. Okonkwo",
+      "slug": "a-okonkwo",
+      "number": 13,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Payero",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "R. Vata",
+      "slug": "r-vata",
+      "number": 11,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 4,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Branimir Mlačić",
+      "slug": "branimir-mlacic",
+      "number": 29,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jones",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Keben",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bola",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "F. Ravaglia",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Doumbia",
+      "slug": "m-doumbia",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "H. Kyprianou",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Kelman",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "K. Ramsay",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Boadu",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "M. Leaburn",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Billy Dawson Koumetio",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Carey",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "I. Mesík",
+      "slug": "i-mesik",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Alli",
+      "slug": "m-alli",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "D. McNamara",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "H. Knibbs",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "O. Skipp",
+      "number": 34,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "C. Coventry",
+      "slug": "c-coventry",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "T. Campbell",
+      "slug": "t-campbell",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "A. Mwamba",
+      "number": 32,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "K. Ahearne-Grant",
+      "number": 9,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "Amin Nabizada",
+      "slug": "amin-nabizada",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mavididi",
+      "number": 45,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Maamma",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bachmann",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bell",
+      "slug": "a-bell",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tyler Bindon",
+      "slug": "tyler-bindon",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Mannion",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Micah Mbick",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

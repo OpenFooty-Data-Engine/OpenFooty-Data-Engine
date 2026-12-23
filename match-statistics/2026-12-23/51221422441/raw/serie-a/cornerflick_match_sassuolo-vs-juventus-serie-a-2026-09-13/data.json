@@ -1,0 +1,682 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sassuolo-vs-juventus-serie-a-2026-09-13",
+    "url": "https://cornerflick.com/football/serie-a/matches/sassuolo-vs-juventus-serie-a-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:53+00:00",
+    "last_updated_at": "2026-09-16T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sassuolo-vs-juventus-serie-a-2026-09-13",
+    "slug": "sassuolo-vs-juventus-serie-a-2026-09-13",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-13T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Mapei Stadium",
+      "city": "Reggio Emilia"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Juan Luca Sacchi"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sassuolo",
+      "slug": "sassuolo",
+      "code": "SAS",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/sassuolo"
+    },
+    "away": {
+      "name": "Juventus",
+      "slug": "juventus",
+      "code": "JUV",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/juventus"
+    }
+  },
+  "goals": [
+    {
+      "id": "65-0-goal-s-esposito",
+      "anchor": "e-65-0-goal-s-esposito",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "S. Esposito",
+      "assist": "N. Matic",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-e-zhegrova",
+      "anchor": "e-82-0-goal-e-zhegrova",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "E. Zhegrova",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-goal-k-bowie",
+      "anchor": "e-89-0-goal-k-bowie",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "K. Bowie",
+      "assist": "D. Bakola",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-e-zhegrova",
+      "anchor": "e-90-1-goal-e-zhegrova",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "E. Zhegrova",
+      "assist": "R. Kolo Muani",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-4-goal-v-adzic",
+      "anchor": "e-90-4-goal-v-adzic",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "V. Adzic",
+      "assist": "A. Lauriente",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-yellow_card-j-lucumi",
+      "anchor": "e-20-0-yellow-card-j-lucumi",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "J. Lucumi"
+    },
+    {
+      "id": "46-0-substitution-j-lucumi",
+      "anchor": "e-46-0-substitution-j-lucumi",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "J. Lucumi",
+      "detail": "On: L. Kelly"
+    },
+    {
+      "id": "48-0-yellow_card-l-lipani",
+      "anchor": "e-48-0-yellow-card-l-lipani",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "L. Lipani"
+    },
+    {
+      "id": "55-0-substitution-l-lipani",
+      "anchor": "e-55-0-substitution-l-lipani",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "L. Lipani",
+      "detail": "On: D. Bakola"
+    },
+    {
+      "id": "60-0-substitution-f-conceicao",
+      "anchor": "e-60-0-substitution-f-conceicao",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "F. Conceicao",
+      "detail": "On: E. Zhegrova"
+    },
+    {
+      "id": "60-0-substitution-n-gonzalez",
+      "anchor": "e-60-0-substitution-n-gonzalez",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "N. Gonzalez",
+      "detail": "On: N. Woltemade"
+    },
+    {
+      "id": "65-0-goal-s-esposito",
+      "anchor": "e-65-0-goal-s-esposito",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "S. Esposito",
+      "assist": "N. Matic",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-s-esposito",
+      "anchor": "e-71-0-substitution-s-esposito",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "S. Esposito",
+      "detail": "On: B. Dominguez"
+    },
+    {
+      "id": "71-0-substitution-d-berardi",
+      "anchor": "e-71-0-substitution-d-berardi",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "D. Berardi",
+      "detail": "On: K. Bowie"
+    },
+    {
+      "id": "71-0-substitution-k-thorstvedt",
+      "anchor": "e-71-0-substitution-k-thorstvedt",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "K. Thorstvedt",
+      "detail": "On: V. Adzic"
+    },
+    {
+      "id": "71-0-substitution-t-koopmeiners",
+      "anchor": "e-71-0-substitution-t-koopmeiners",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "T. Koopmeiners",
+      "detail": "On: P. M. Sarr"
+    },
+    {
+      "id": "76-0-yellow_card-douglas-luiz",
+      "anchor": "e-76-0-yellow-card-douglas-luiz",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Douglas Luiz"
+    },
+    {
+      "id": "81-0-substitution-j-idzes",
+      "anchor": "e-81-0-substitution-j-idzes",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "J. Idzes",
+      "detail": "On: D. Caleta-Car"
+    },
+    {
+      "id": "82-0-goal-e-zhegrova",
+      "anchor": "e-82-0-goal-e-zhegrova",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "E. Zhegrova",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-substitution-k-alajbegovic",
+      "anchor": "e-87-0-substitution-k-alajbegovic",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "K. Alajbegovic",
+      "detail": "On: J. Oboavwoduo"
+    },
+    {
+      "id": "89-0-goal-k-bowie",
+      "anchor": "e-89-0-goal-k-bowie",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "K. Bowie",
+      "assist": "D. Bakola",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-e-zhegrova",
+      "anchor": "e-90-1-goal-e-zhegrova",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "E. Zhegrova",
+      "assist": "R. Kolo Muani",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-yellow_card-f-leysen",
+      "anchor": "e-90-3-yellow-card-f-leysen",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "F. Leysen"
+    },
+    {
+      "id": "90-4-goal-v-adzic",
+      "anchor": "e-90-4-goal-v-adzic",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sassuolo",
+      "player": "V. Adzic",
+      "assist": "A. Lauriente",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sassuolo",
+      "team_slug": "sassuolo",
+      "formation": "4-3-3",
+      "coach": "Alberto Aquilani",
+      "starting_xi": [
+        {
+          "number": 49,
+          "name": "Arijanet Murić",
+          "position": "GK",
+          "slug": "a-muric"
+        },
+        {
+          "number": 46,
+          "name": "Simone Cinquegrano",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jay Idzes",
+          "position": "DF",
+          "slug": "j-idzes"
+        },
+        {
+          "number": 16,
+          "name": "Fedde Leysen",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Josh Doig",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Kristian Thorstvedt",
+          "position": "MF",
+          "slug": "kristian-thorstvedt"
+        },
+        {
+          "number": 18,
+          "name": "Nemanja Matić",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Luca Lipani",
+          "position": "MF",
+          "slug": "l-lipani"
+        },
+        {
+          "number": 10,
+          "name": "Domenico Berardi",
+          "position": "FW"
+        },
+        {
+          "number": 94,
+          "name": "Sebastiano Esposito",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "Armand Laurienté",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 80,
+          "name": "Stefano Turati",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Lorenzo Nyarko",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Ignace Van der Brempt",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Cas Odenthal",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Duje Ćaleta-Car",
+          "position": "DF",
+          "slug": "duje-caleta-car"
+        },
+        {
+          "number": 17,
+          "name": "Vasilije Adžić",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Andrea Ghion",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Rafael Obrador",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Benjamín Domínguez",
+          "position": "FW"
+        },
+        {
+          "number": 55,
+          "name": "Ibrahim Sulemana",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Darryl Bakola",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Kieron Bowie",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Laurs Skjellerup",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "Nicholas Pierini",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Juventus",
+      "team_slug": "juventus",
+      "formation": "4-2-3-1",
+      "coach": "Luciano Spalletti",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "Guglielmo Vicario",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Pierre Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gleison Bremer",
+          "position": "DF",
+          "slug": "bremer"
+        },
+        {
+          "number": 26,
+          "name": "Jhon Lucumí",
+          "position": "DF",
+          "slug": "jhon-lucumi"
+        },
+        {
+          "number": 2,
+          "name": "Zeki Çelik",
+          "position": "DF",
+          "slug": "zeki-celik"
+        },
+        {
+          "number": 12,
+          "name": "Douglas Luiz",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Teun Koopmeiners",
+          "position": "MF",
+          "slug": "teun-koopmeiners"
+        },
+        {
+          "number": 7,
+          "name": "Francisco Conceição",
+          "position": "MF",
+          "slug": "francisco-conceicao"
+        },
+        {
+          "number": 31,
+          "name": "Nicolás González",
+          "position": "MF",
+          "slug": "nico-gonzalez"
+        },
+        {
+          "number": 17,
+          "name": "Kerim Alajbegović",
+          "position": "MF",
+          "slug": "kerim-sam-alajbegovic"
+        },
+        {
+          "number": 9,
+          "name": "Randal Kolo Muani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "Carlo Pinsoglio",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Kamil Grabara",
+          "position": "GK",
+          "slug": "k-grabara"
+        },
+        {
+          "number": 4,
+          "name": "Federico Gatti",
+          "position": "DF",
+          "slug": "f-gatti"
+        },
+        {
+          "number": 6,
+          "name": "Lloyd Kelly",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Daniele Rugani",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "Augusto Owusu",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "Filippo Pagnucco",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Pape Matar Sarr",
+          "position": "MF",
+          "slug": "pape-matar-sarr"
+        },
+        {
+          "number": 27,
+          "name": "Nick Woltemade",
+          "position": "FW",
+          "slug": "nick-woltemade"
+        },
+        {
+          "number": 45,
+          "name": "Justin Oboavwoduo",
+          "position": "FW",
+          "slug": "j-oboavwoduo"
+        },
+        {
+          "number": 11,
+          "name": "Edon Zhegrova",
+          "position": "FW",
+          "slug": "e-zhegrova"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.67,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 393,
+      "away": 478,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 87,
+      "away": 87,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    }
+  ]
+}

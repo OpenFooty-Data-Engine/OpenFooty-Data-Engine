@@ -1,0 +1,598 @@
+{
+  "meta": {
+    "id": "cornerflick:match:villarreal-vs-real-betis-la-liga-2026-09-14",
+    "url": "https://cornerflick.com/football/la-liga/matches/villarreal-vs-real-betis-la-liga-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:36:25+00:00",
+    "last_updated_at": "2026-09-17T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:villarreal-vs-real-betis-la-liga-2026-09-14",
+    "slug": "villarreal-vs-real-betis-la-liga-2026-09-14",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-14T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estadio de la Ceramica",
+      "city": "Villarreal"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Francisco Hernandez Maeso"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    },
+    "away": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-gerard-moreno",
+      "anchor": "e-29-0-goal-gerard-moreno",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Gerard Moreno",
+      "assist": "Renato Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-cucho-hernandez",
+      "anchor": "e-39-0-goal-cucho-hernandez",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-natan-bernardo-de-souza",
+      "anchor": "e-43-0-goal-natan-bernardo-de-souza",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Natan Bernardo de Souza",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-var-tajon-buchanan",
+      "anchor": "e-20-0-var-tajon-buchanan",
+      "minute": 20,
+      "clock": "20'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "29-0-goal-gerard-moreno",
+      "anchor": "e-29-0-goal-gerard-moreno",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Gerard Moreno",
+      "assist": "Renato Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-cucho-hernandez",
+      "anchor": "e-39-0-goal-cucho-hernandez",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-natan-bernardo-de-souza",
+      "anchor": "e-43-0-goal-natan-bernardo-de-souza",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Natan Bernardo de Souza",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-substitution-pape-gueye",
+      "anchor": "e-54-0-substitution-pape-gueye",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "detail": "On: Nathan-Dylan Saliba"
+    },
+    {
+      "id": "55-0-substitution-tajon-buchanan",
+      "anchor": "e-55-0-substitution-tajon-buchanan",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "detail": "On: Alberto Moleiro"
+    },
+    {
+      "id": "57-0-substitution-isco",
+      "anchor": "e-57-0-substitution-isco",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Isco",
+      "detail": "On: Dani Ceballos"
+    },
+    {
+      "id": "62-0-substitution-gerard-moreno",
+      "anchor": "e-62-0-substitution-gerard-moreno",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Gerard Moreno",
+      "detail": "On: Tani Oluwaseyi"
+    },
+    {
+      "id": "66-0-substitution-abde-ezzalzouli",
+      "anchor": "e-66-0-substitution-abde-ezzalzouli",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Abde Ezzalzouli",
+      "detail": "On: Antony Matheus dos Santos"
+    },
+    {
+      "id": "67-0-substitution-rodrigo-riquelme",
+      "anchor": "e-67-0-substitution-rodrigo-riquelme",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Rodrigo Riquelme",
+      "detail": "On: Nelson Deossa"
+    },
+    {
+      "id": "76-0-substitution-alvaro-santiago-mourino-gonzalez",
+      "anchor": "e-76-0-substitution-alvaro-santiago-mourino-gonzalez",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Álvaro Santiago Mouriño González",
+      "detail": "On: Alex Freeman"
+    },
+    {
+      "id": "76-0-substitution-nicolas-pepe",
+      "anchor": "e-76-0-substitution-nicolas-pepe",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Nicolas Pépé",
+      "detail": "On: Ayoze Pérez"
+    },
+    {
+      "id": "84-0-substitution-pablo-fornals",
+      "anchor": "e-84-0-substitution-pablo-fornals",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "detail": "On: Facundo Bernal"
+    },
+    {
+      "id": "84-0-substitution-cucho-hernandez",
+      "anchor": "e-84-0-substitution-cucho-hernandez",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "detail": "On: Giovani Lo Celso"
+    },
+    {
+      "id": "84-0-yellow_card-renato-veiga",
+      "anchor": "e-84-0-yellow-card-renato-veiga",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Renato Veiga"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 20,
+          "name": "Carlos Romero",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "N. Pépé",
+          "position": "MF",
+          "slug": "n-pepe"
+        },
+        {
+          "number": 14,
+          "name": "Santi Comesaña",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "P. Gueye",
+          "position": "MF",
+          "slug": "pape-gueye"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 7,
+          "name": "Gerard Moreno",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Ilias Akhomach",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 5,
+          "name": "A. Diatta",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        },
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "N. Saliba",
+          "position": "MF",
+          "slug": "nathan-dylan-saliba"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Ezzalzouli",
+          "position": "MF",
+          "slug": "abde-ezzalzouli"
+        },
+        {
+          "number": 9,
+          "name": "C. Hernández",
+          "position": "FW",
+          "slug": "cucho-hernandez"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Dani Ceballos",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 23,
+          "name": "Junior Firpo",
+          "position": "DF",
+          "slug": "junior-firpo"
+        },
+        {
+          "number": 16,
+          "name": "V. Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Manu González",
+          "position": "GK",
+          "slug": "manu-gonzalez"
+        },
+        {
+          "number": 20,
+          "name": "G. Lo Celso",
+          "position": "MF",
+          "slug": "giovani-lo-celso"
+        },
+        {
+          "number": 14,
+          "name": "Iker Losada",
+          "position": "FW",
+          "slug": "iker-losada"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "F. Bernal",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 26,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 10,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 621,
+      "away": 378,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

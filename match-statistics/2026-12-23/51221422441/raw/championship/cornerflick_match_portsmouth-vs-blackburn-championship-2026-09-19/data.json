@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "id": "cornerflick:match:portsmouth-vs-blackburn-championship-2026-09-19",
+    "url": "https://cornerflick.com/football/championship/matches/portsmouth-vs-blackburn-championship-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:12+00:00",
+    "last_updated_at": "2026-09-22T23:00:45+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:portsmouth-vs-blackburn-championship-2026-09-19",
+    "slug": "portsmouth-vs-blackburn-championship-2026-09-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Fratton Park",
+      "city": "Portsmouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "John Busby"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    },
+    "away": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-zak-swanson",
+      "anchor": "e-4-0-goal-zak-swanson",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Zak Swanson",
+      "credited_side": "home"
+    },
+    {
+      "id": "11-0-goal-oladapo-afolayan",
+      "anchor": "e-11-0-goal-oladapo-afolayan",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "assist": "Harry Pickering",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-ryoya-morishita",
+      "anchor": "e-56-0-goal-ryoya-morishita",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Ryoya Morishita",
+      "assist": "Oladapo Afolayan",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-goal-colbybishop",
+      "anchor": "e-74-0-goal-colbybishop",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Colby·Bishop",
+      "assist": "Ryan Kavuma-McQueen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-goal-zak-swanson",
+      "anchor": "e-4-0-goal-zak-swanson",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Zak Swanson",
+      "credited_side": "home"
+    },
+    {
+      "id": "11-0-goal-oladapo-afolayan",
+      "anchor": "e-11-0-goal-oladapo-afolayan",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "assist": "Harry Pickering",
+      "credited_side": "away"
+    },
+    {
+      "id": "40-0-yellow_card-marlon-pack",
+      "anchor": "e-40-0-yellow-card-marlon-pack",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Marlon Pack"
+    },
+    {
+      "id": "45-0-substitution-rocco-robert-shein",
+      "anchor": "e-45-0-substitution-rocco-robert-shein",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Rocco Robert Shein",
+      "detail": "On: Ebou Adams"
+    },
+    {
+      "id": "47-0-yellow_card-tom-atcheson",
+      "anchor": "e-47-0-yellow-card-tom-atcheson",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Tom Atcheson"
+    },
+    {
+      "id": "56-0-goal-ryoya-morishita",
+      "anchor": "e-56-0-goal-ryoya-morishita",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Ryoya Morishita",
+      "assist": "Oladapo Afolayan",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-substitution-marlon-pack",
+      "anchor": "e-63-0-substitution-marlon-pack",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Marlon Pack",
+      "detail": "On: Odin Bailey"
+    },
+    {
+      "id": "63-0-substitution-conor-shaughnessy",
+      "anchor": "e-63-0-substitution-conor-shaughnessy",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Conor Shaughnessy",
+      "detail": "On: Regan Poole"
+    },
+    {
+      "id": "68-0-substitution-oladapo-afolayan",
+      "anchor": "e-68-0-substitution-oladapo-afolayan",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "detail": "On: Andri Guðjohnsen"
+    },
+    {
+      "id": "69-0-substitution-tom-atcheson",
+      "anchor": "e-69-0-substitution-tom-atcheson",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Tom Atcheson",
+      "detail": "On: Moussa·Baradji"
+    },
+    {
+      "id": "71-0-substitution-adrian-segecic",
+      "anchor": "e-71-0-substitution-adrian-segecic",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Adrian Segecic",
+      "detail": "On: Colby·Bishop"
+    },
+    {
+      "id": "74-0-goal-colbybishop",
+      "anchor": "e-74-0-goal-colbybishop",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Colby·Bishop",
+      "assist": "Ryan Kavuma-McQueen",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-substitution-todd-cantwell",
+      "anchor": "e-83-0-substitution-todd-cantwell",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "detail": "On: J. Fevrier"
+    },
+    {
+      "id": "87-0-substitution-ryan-kavuma-mcqueen",
+      "anchor": "e-87-0-substitution-ryan-kavuma-mcqueen",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Ryan Kavuma-McQueen",
+      "detail": "On: Iyad Mohamed"
+    },
+    {
+      "id": "89-0-yellow_card-zak-swanson",
+      "anchor": "e-89-0-yellow-card-zak-swanson",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Zak Swanson"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Portsmouth",
+      "team_slug": "portsmouth",
+      "formation": "4-2-3-1",
+      "coach": "John Mousinho",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "D. Bielica",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Z. Swanson",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "M. Dia",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Shaughnessy",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "J. Meghoma",
+          "position": "DF",
+          "slug": "j-meghoma"
+        },
+        {
+          "number": 7,
+          "name": "M. Pack",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Shein",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Segecic",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Kavuma McQueen",
+          "position": "MF",
+          "slug": "r-kavuma-mcqueen"
+        },
+        {
+          "number": 17,
+          "name": "T. Shade",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "E. Adams",
+          "position": "MF",
+          "slug": "e-adams"
+        },
+        {
+          "number": 27,
+          "name": "O. Bailey",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Bishop",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "T. Devlin",
+          "position": "MF",
+          "slug": "t-devlin"
+        },
+        {
+          "number": 32,
+          "name": "E. Kenny",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "I. Mohamed",
+          "position": "MF",
+          "slug": "i-mohamed"
+        },
+        {
+          "number": 5,
+          "name": "R. Poole",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "N. Schmid",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "J. Swift",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "5-4-1",
+      "coach": "Tony Mowbray",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Tóth",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "R. Alebiosu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF",
+          "slug": "tom-atcheson"
+        },
+        {
+          "number": 17,
+          "name": "H. Carter",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Sam Morsy",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. De Neve",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        },
+        {
+          "number": 42,
+          "name": "Harry Lister",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "H. Pates",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 321,
+      "away": 314,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

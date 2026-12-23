@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "id": "cornerflick:match:alaves-vs-valencia-la-liga-2026-09-15",
+    "url": "https://cornerflick.com/football/la-liga/matches/alaves-vs-valencia-la-liga-2026-09-15",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:41+00:00",
+    "last_updated_at": "2026-09-18T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:alaves-vs-valencia-la-liga-2026-09-15",
+    "slug": "alaves-vs-valencia-la-liga-2026-09-15",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-15T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de Mendizorroza",
+      "city": "Vitoria-Gasteiz"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Miguel Sesma Espinosa"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Alaves",
+      "slug": "alaves",
+      "code": "ALA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/alaves"
+    },
+    "away": {
+      "name": "Valencia",
+      "slug": "valencia",
+      "code": "VAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/valencia"
+    }
+  },
+  "goals": [
+    {
+      "id": "78-0-goal-luis-rioja",
+      "anchor": "e-78-0-goal-luis-rioja",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Luis Rioja",
+      "assist": "Javi Guerra",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-var-arnaut-danjuma",
+      "anchor": "e-18-0-var-arnaut-danjuma",
+      "minute": 18,
+      "clock": "18'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Arnaut Danjuma",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "21-0-yellow_card-javi-guerra",
+      "anchor": "e-21-0-yellow-card-javi-guerra",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Javi Guerra"
+    },
+    {
+      "id": "21-0-yellow_card-antonio-blanco",
+      "anchor": "e-21-0-yellow-card-antonio-blanco",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Antonio Blanco"
+    },
+    {
+      "id": "45-2-yellow_card-jose-luis-garcia-vaya",
+      "anchor": "e-45-2-yellow-card-jose-luis-garcia-vaya",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "José Luis García Vayá"
+    },
+    {
+      "id": "52-0-yellow_card-aaron-mayol",
+      "anchor": "e-52-0-yellow-card-aaron-mayol",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Aaron Mayol"
+    },
+    {
+      "id": "61-0-yellow_card-guido-rodriguez",
+      "anchor": "e-61-0-yellow-card-guido-rodriguez",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Guido Rodríguez"
+    },
+    {
+      "id": "63-0-substitution-hugo-duro",
+      "anchor": "e-63-0-substitution-hugo-duro",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Hugo Duro",
+      "detail": "On: Luis Rioja"
+    },
+    {
+      "id": "67-0-substitution-toni-martinez",
+      "anchor": "e-67-0-substitution-toni-martinez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Toni Martínez",
+      "detail": "On: Mariano Díaz"
+    },
+    {
+      "id": "67-0-substitution-denis-suarez",
+      "anchor": "e-67-0-substitution-denis-suarez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Denis Suárez",
+      "detail": "On: Youssef Enriquez"
+    },
+    {
+      "id": "70-0-substitution-guido-rodriguez",
+      "anchor": "e-70-0-substitution-guido-rodriguez",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Guido Rodríguez",
+      "detail": "On: David Otorbi Ejededawe"
+    },
+    {
+      "id": "78-0-goal-luis-rioja",
+      "anchor": "e-78-0-goal-luis-rioja",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Luis Rioja",
+      "assist": "Javi Guerra",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-luis-rioja",
+      "anchor": "e-82-0-substitution-luis-rioja",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Luis Rioja",
+      "detail": "On: Jesús Vázquez"
+    },
+    {
+      "id": "82-0-substitution-justin-de-haas",
+      "anchor": "e-82-0-substitution-justin-de-haas",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Justin De Haas",
+      "detail": "On: Iker Córdoba"
+    },
+    {
+      "id": "82-0-substitution-pablo-maffeo",
+      "anchor": "e-82-0-substitution-pablo-maffeo",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Pablo Maffeo",
+      "detail": "On: Arnau Martínez López"
+    },
+    {
+      "id": "85-0-substitution-angel-perez-hidalgo",
+      "anchor": "e-85-0-substitution-angel-perez-hidalgo",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Angel Pérez Hidalgo",
+      "detail": "On: Carles Aleñá"
+    },
+    {
+      "id": "85-0-substitution-antonio-blanco",
+      "anchor": "e-85-0-substitution-antonio-blanco",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Antonio Blanco",
+      "detail": "On: Ander Guevara"
+    },
+    {
+      "id": "85-0-substitution-abderrahmane-rebbach",
+      "anchor": "e-85-0-substitution-abderrahmane-rebbach",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Abderrahmane Rebbach",
+      "detail": "On: Miguel Rodríguez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Alaves",
+      "team_slug": "alaves",
+      "formation": "3-5-2",
+      "coach": "Quique Sánchez Flores",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Sivera",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "N. Tenaglia",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "V. Koski",
+          "position": "DF",
+          "slug": "v-koski"
+        },
+        {
+          "number": 2,
+          "name": "N. Valentini",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Angel Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Pablo Ibáñez",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Antonio Blanco",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Denis Suárez",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Rebbach",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Boyé",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Toni Martínez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "C. Benavídez",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Carles Aleñá",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Jonny",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Selu Diallo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Díaz",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Yusi",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Guevara",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Izei Hernández",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Hugo Novoa",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "X. Olaiz",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Giménez",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Miguel Rodríguez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Valencia",
+      "team_slug": "valencia",
+      "formation": "4-4-2",
+      "coach": "Óscar Sánchez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Dimitrievski",
+          "position": "GK",
+          "slug": "s-dimitrievski"
+        },
+        {
+          "number": 24,
+          "name": "Pablo Maffeo",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Pepelu",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. de Haas",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "José Gayà",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "F. Ugrinic",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Aaron Mayol",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "G. Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Danjuma",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Javi Guerra",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Hugo Duro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "Jesús Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "R. Sato",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Luis Rioja",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Dani Raba",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Alex Panach",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "David Otorbi",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Arnau Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "H. Elliott",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Dieng",
+          "position": "MF",
+          "slug": "a-dieng"
+        },
+        {
+          "number": 36,
+          "name": "Iker Córdoba",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Aimar Blázquez",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "K. van Oevelen",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 43,
+      "away": 57,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 343,
+      "away": 474,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

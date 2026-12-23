@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "id": "cornerflick:match:torino-vs-as-roma-serie-a-2026-09-14",
+    "url": "https://cornerflick.com/football/serie-a/matches/torino-vs-as-roma-serie-a-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:50+00:00",
+    "last_updated_at": "2026-09-17T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:torino-vs-as-roma-serie-a-2026-09-14",
+    "slug": "torino-vs-as-roma-serie-a-2026-09-14",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-14T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadio Olimpico Grande Torino",
+      "city": "Turin"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Fabio Maresca"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Torino",
+      "slug": "torino",
+      "code": "TOR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/torino"
+    },
+    "away": {
+      "name": "AS Roma",
+      "slug": "as-roma",
+      "code": "ASR",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/as-roma"
+    }
+  },
+  "goals": [
+    {
+      "id": "40-0-goal-d-malen",
+      "anchor": "e-40-0-goal-d-malen",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "D. Malen",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-n-pisilli",
+      "anchor": "e-90-3-goal-n-pisilli",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "N. Pisilli",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "40-0-goal-d-malen",
+      "anchor": "e-40-0-goal-d-malen",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "D. Malen",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-substitution-r-belghali",
+      "anchor": "e-46-0-substitution-r-belghali",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "R. Belghali",
+      "detail": "On: A. Cacciamani"
+    },
+    {
+      "id": "46-0-substitution-g-gineitis",
+      "anchor": "e-46-0-substitution-g-gineitis",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "G. Gineitis",
+      "detail": "On: D. Braganca"
+    },
+    {
+      "id": "57-0-substitution-m-soule",
+      "anchor": "e-57-0-substitution-m-soule",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "M. Soule",
+      "detail": "On: R. Mora"
+    },
+    {
+      "id": "57-0-substitution-d-malen",
+      "anchor": "e-57-0-substitution-d-malen",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "D. Malen",
+      "detail": "On: S. Castro"
+    },
+    {
+      "id": "59-0-substitution-k-fitz-jim",
+      "anchor": "e-59-0-substitution-k-fitz-jim",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "K. Fitz-Jim",
+      "detail": "On: E. Ilkhan"
+    },
+    {
+      "id": "61-0-yellow_card-m-hermoso",
+      "anchor": "e-61-0-yellow-card-m-hermoso",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "M. Hermoso"
+    },
+    {
+      "id": "64-0-substitution-b-cristante",
+      "anchor": "e-64-0-substitution-b-cristante",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "B. Cristante",
+      "detail": "On: M. Kone"
+    },
+    {
+      "id": "64-0-substitution-p-dybala",
+      "anchor": "e-64-0-substitution-p-dybala",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "P. Dybala",
+      "detail": "On: M. De Roon"
+    },
+    {
+      "id": "72-0-yellow_card-n-pisilli",
+      "anchor": "e-72-0-yellow-card-n-pisilli",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "N. Pisilli"
+    },
+    {
+      "id": "73-0-substitution-n-fortini",
+      "anchor": "e-73-0-substitution-n-fortini",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "N. Fortini",
+      "detail": "On: R. Rodriguez"
+    },
+    {
+      "id": "83-0-substitution-r-mandragora",
+      "anchor": "e-83-0-substitution-r-mandragora",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Torino",
+      "player": "R. Mandragora",
+      "detail": "On: D. Zapata"
+    },
+    {
+      "id": "88-0-substitution-e-lulli",
+      "anchor": "e-88-0-substitution-e-lulli",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "E. Lulli",
+      "detail": "On: D. Rensch"
+    },
+    {
+      "id": "90-3-goal-n-pisilli",
+      "anchor": "e-90-3-goal-n-pisilli",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AS Roma",
+      "player": "N. Pisilli",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Torino",
+      "team_slug": "torino",
+      "formation": "5-3-2",
+      "coach": "Ignazio Abate",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "Lucas Perri",
+          "position": "GK"
+        },
+        {
+          "number": 45,
+          "name": "Rafik Belghali",
+          "position": "DF",
+          "slug": "rafik-belghali"
+        },
+        {
+          "number": 5,
+          "name": "Eray Cömert",
+          "position": "DF",
+          "slug": "eray-comert"
+        },
+        {
+          "number": 23,
+          "name": "Saúl Coco",
+          "position": "DF",
+          "slug": "saul-coco"
+        },
+        {
+          "number": 15,
+          "name": "Pietro Comuzzo",
+          "position": "DF",
+          "slug": "p-comuzzo"
+        },
+        {
+          "number": 29,
+          "name": "Niccolò Fortini",
+          "position": "DF",
+          "slug": "n-fortini"
+        },
+        {
+          "number": 66,
+          "name": "Gvidas Gineitis",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Rolando Mandragora",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Kian Fitz-Jim",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Giovanni Simeone",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Nikola Vlašić",
+          "position": "FW",
+          "slug": "nikola-vlasic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 76,
+          "name": "Lapo Siviero",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Diego Mascardi",
+          "position": "GK",
+          "slug": "d-mascardi"
+        },
+        {
+          "number": 13,
+          "name": "Ricardo Rodríguez",
+          "position": "DF",
+          "slug": "ricardo-rodriguez"
+        },
+        {
+          "number": 2,
+          "name": "Nathan Patterson",
+          "position": "DF",
+          "slug": "nathan-patterson"
+        },
+        {
+          "number": 44,
+          "name": "Ardian Ismajli",
+          "position": "DF",
+          "slug": "a-ismajli"
+        },
+        {
+          "number": 3,
+          "name": "Cristiano Biraghi",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Daniel Bragança",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Emirhan İlkhan",
+          "position": "MF",
+          "slug": "e-ilkhan"
+        },
+        {
+          "number": 11,
+          "name": "Gaetano Oristanio",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Alessio Cacciamani",
+          "position": "MF",
+          "slug": "a-cacciamani"
+        },
+        {
+          "number": 7,
+          "name": "Zakaria Aboukhlal",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Sandro Kulenović",
+          "position": "FW"
+        },
+        {
+          "number": 91,
+          "name": "Duván Zapata",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "AS Roma",
+      "team_slug": "as-roma",
+      "formation": "3-4-2-1",
+      "coach": "Piero Gasperini Gian",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "Mile Svilar",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Gianluca Mancini",
+          "position": "DF",
+          "slug": "g-mancini"
+        },
+        {
+          "number": 26,
+          "name": "Leonardo Balerdi",
+          "position": "DF",
+          "slug": "l-balerdi"
+        },
+        {
+          "number": 22,
+          "name": "Mario Hermoso",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Nahuel Molina",
+          "position": "MF",
+          "slug": "nahuel-molina"
+        },
+        {
+          "number": 61,
+          "name": "Niccolò Pisilli",
+          "position": "MF",
+          "slug": "n-pisilli"
+        },
+        {
+          "number": 4,
+          "name": "Bryan Cristante",
+          "position": "MF",
+          "slug": "b-cristante"
+        },
+        {
+          "number": 77,
+          "name": "Emanuele Lulli",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Paulo Dybala",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Matías Soulé",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Donyell Malen",
+          "position": "FW",
+          "slug": "donyell-malen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 95,
+          "name": "Pierluigi Gollini",
+          "position": "GK"
+        },
+        {
+          "number": 70,
+          "name": "Giorgio De Marzi",
+          "position": "GK"
+        },
+        {
+          "number": 87,
+          "name": "Daniele Ghilardi",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Konstantinos Koulierakis",
+          "position": "DF",
+          "slug": "k-koulierakis"
+        },
+        {
+          "number": 2,
+          "name": "Devyne Rensch",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Manu Koné",
+          "position": "MF",
+          "slug": "manu-kone"
+        },
+        {
+          "number": 15,
+          "name": "Marten de Roon",
+          "position": "MF",
+          "slug": "marten-de-roon"
+        },
+        {
+          "number": 43,
+          "name": "Wesley",
+          "position": "DF",
+          "slug": "wesley"
+        },
+        {
+          "number": 86,
+          "name": "Rodrigo Mora",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Lorenzo Pellegrini",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Santiago Castro",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.74,
+      "away": 2.15,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 496,
+      "away": 434,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 82,
+      "away": 83,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    }
+  ]
+}

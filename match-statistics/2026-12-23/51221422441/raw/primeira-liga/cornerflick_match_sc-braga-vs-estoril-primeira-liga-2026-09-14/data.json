@@ -1,0 +1,555 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-braga-vs-estoril-primeira-liga-2026-09-14",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/sc-braga-vs-estoril-primeira-liga-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:43+00:00",
+    "last_updated_at": "2026-09-17T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-braga-vs-estoril-primeira-liga-2026-09-14",
+    "slug": "sc-braga-vs-estoril-primeira-liga-2026-09-14",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-14T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Estádio Municipal de Braga",
+      "city": "Braga"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "David Rafael Oliveira da Silva"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Braga",
+      "slug": "sc-braga",
+      "code": "SCB",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sc-braga"
+    },
+    "away": {
+      "name": "Estoril",
+      "slug": "estoril",
+      "code": "EST",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/estoril"
+    }
+  },
+  "goals": [
+    {
+      "id": "83-0-goal-jonas-wind",
+      "anchor": "e-83-0-goal-jonas-wind",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Jonas Wind",
+      "assist": "Jean-Baptiste Gorby",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-substitution-fabricio-garcia",
+      "anchor": "e-10-0-substitution-fabricio-garcia",
+      "minute": 10,
+      "clock": "10'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Fabrício Garcia",
+      "detail": "On: André Tiago Ramos das Neves"
+    },
+    {
+      "id": "34-0-yellow_card-francisco-reis-ferreira",
+      "anchor": "e-34-0-yellow-card-francisco-reis-ferreira",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Francisco Reis Ferreira"
+    },
+    {
+      "id": "45-0-substitution-bright-arrey-mbi",
+      "anchor": "e-45-0-substitution-bright-arrey-mbi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Bright Arrey Mbi",
+      "detail": "On: Adrian Bajrami"
+    },
+    {
+      "id": "58-0-substitution-gabriel-silva",
+      "anchor": "e-58-0-substitution-gabriel-silva",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Gabriel Silva",
+      "detail": "On: Ricardo Horta"
+    },
+    {
+      "id": "58-0-substitution-adrian-barisic",
+      "anchor": "e-58-0-substitution-adrian-barisic",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Adrian Barisic",
+      "detail": "On: Vitor Carvalho"
+    },
+    {
+      "id": "63-0-red_card-francisco-reis-ferreira",
+      "anchor": "e-63-0-red-card-francisco-reis-ferreira",
+      "minute": 63,
+      "clock": "63'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Francisco Reis Ferreira"
+    },
+    {
+      "id": "64-0-substitution-demir-ege-tiknaz",
+      "anchor": "e-64-0-substitution-demir-ege-tiknaz",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Demir Ege Tıknaz",
+      "detail": "On: Jean-Baptiste Gorby"
+    },
+    {
+      "id": "65-0-substitution-andre-tiago-ramos-das-neves",
+      "anchor": "e-65-0-substitution-andre-tiago-ramos-das-neves",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "André Tiago Ramos das Neves",
+      "detail": "On: Samuel Amissah"
+    },
+    {
+      "id": "77-0-substitution-ricard-sanchez-sendra",
+      "anchor": "e-77-0-substitution-ricard-sanchez-sendra",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Ricard Sanchez Sendra",
+      "detail": "On: Pedro Carvalho"
+    },
+    {
+      "id": "77-0-substitution-jordan-holsgrove",
+      "anchor": "e-77-0-substitution-jordan-holsgrove",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Jordan Holsgrove",
+      "detail": "On: Jordan Arnolin"
+    },
+    {
+      "id": "77-0-substitution-nail-omerovic",
+      "anchor": "e-77-0-substitution-nail-omerovic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Nail Omerovic",
+      "detail": "On: André Lacximicant"
+    },
+    {
+      "id": "81-0-substitution-gustaf-lagerbielke",
+      "anchor": "e-81-0-substitution-gustaf-lagerbielke",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Gustaf Lagerbielke",
+      "detail": "On: Jonas Wind"
+    },
+    {
+      "id": "83-0-goal-jonas-wind",
+      "anchor": "e-83-0-goal-jonas-wind",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Braga",
+      "player": "Jonas Wind",
+      "assist": "Jean-Baptiste Gorby",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-yellow_card-joao-carvalho",
+      "anchor": "e-85-0-yellow-card-joao-carvalho",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "João Carvalho"
+    },
+    {
+      "id": "88-0-yellow_card-pedro-carvalho",
+      "anchor": "e-88-0-yellow-card-pedro-carvalho",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Pedro Carvalho"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Braga",
+      "team_slug": "sc-braga",
+      "formation": "3-4-3",
+      "coach": "Carlos Vicens",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Bernardo Fontes",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "A. Barišić",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "G. Lagerbielke",
+          "position": "DF",
+          "slug": "gustaf-lagerbielke"
+        },
+        {
+          "number": 26,
+          "name": "B. Arrey-Mbi",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Víctor Gómez",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "João Moutinho",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "E. Tıknaz",
+          "position": "MF",
+          "slug": "e-tiknaz"
+        },
+        {
+          "number": 77,
+          "name": "Gabri Martínez",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Pau Victor",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "J. Milošević",
+          "position": "FW",
+          "slug": "j-milosevic"
+        },
+        {
+          "number": 11,
+          "name": "Gabriel Silva",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Tomás Marqués",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Vitor Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "A. Bajrami",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Diogo Travassos",
+          "position": "DF",
+          "slug": "diogo-travassos"
+        },
+        {
+          "number": 21,
+          "name": "Ricardo Horta",
+          "position": "FW"
+        },
+        {
+          "number": 50,
+          "name": "Diego Rodrigues",
+          "position": "MF",
+          "slug": "diego-rodrigues"
+        },
+        {
+          "number": 9,
+          "name": "Fran Navarro",
+          "position": "FW"
+        },
+        {
+          "number": 78,
+          "name": "João Carvalho",
+          "position": "GK",
+          "slug": "joao-carvalho"
+        },
+        {
+          "number": 20,
+          "name": "M. Dorgeles",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Gorby",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Wind",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Sergio Barcia",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estoril",
+      "team_slug": "estoril",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Matos",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Joel Robles",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Ricard Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Isma Sierra",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Ferro",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "R. Jurišić",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "J. Holsgrove",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "M. Robin",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N. Omerović",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "João Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 98,
+          "name": "Fabrício Garcia",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Begraoui",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "M. Turk",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "A. Tsoungui",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "fletcher lowe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Peixinho",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "André Lacximicant",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "R. Guitane",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Carvalho",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "A. Camblan",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "S. Amissah",
+          "position": "DF",
+          "slug": "s-amissah"
+        },
+        {
+          "number": 3,
+          "name": "Fernando Medrano",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "J. Arnolin",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 610,
+      "away": 456,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

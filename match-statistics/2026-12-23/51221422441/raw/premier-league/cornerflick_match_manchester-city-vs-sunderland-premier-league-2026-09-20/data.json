@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-city-vs-sunderland-premier-league-2026-09-20",
+    "url": "https://cornerflick.com/football/premier-league/matches/manchester-city-vs-sunderland-premier-league-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:38+00:00",
+    "last_updated_at": "2026-09-23T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-city-vs-sunderland-premier-league-2026-09-20",
+    "slug": "manchester-city-vs-sunderland-premier-league-2026-09-20",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 3
+    },
+    "venue": {
+      "name": "Etihad Stadium",
+      "city": "Manchester"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robert Jones"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester City",
+      "slug": "manchester-city",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/manchester-city"
+    },
+    "away": {
+      "name": "Sunderland",
+      "slug": "sunderland",
+      "code": "SUN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/sunderland"
+    }
+  },
+  "goals": [
+    {
+      "id": "9-0-goal-enzo-fernandez",
+      "anchor": "e-9-0-goal-enzo-fernandez",
+      "minute": 9,
+      "clock": "9'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Enzo Fernández",
+      "credited_side": "home"
+    },
+    {
+      "id": "12-0-goal-brian-brobbey",
+      "anchor": "e-12-0-goal-brian-brobbey",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Brian Brobbey",
+      "assist": "Enzo Le Fée",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-rayan-cherki",
+      "anchor": "e-29-0-goal-rayan-cherki",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Rayan Cherki",
+      "assist": "Antoine Semenyo",
+      "credited_side": "home"
+    },
+    {
+      "id": "33-0-goal-brian-brobbey",
+      "anchor": "e-33-0-goal-brian-brobbey",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Brian Brobbey",
+      "assist": "Thomas Meunier",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-antoine-semenyo",
+      "anchor": "e-43-0-goal-antoine-semenyo",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Antoine Semenyo",
+      "assist": "Marc Guehi",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-antoine-semenyo",
+      "anchor": "e-57-0-goal-antoine-semenyo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Antoine Semenyo",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-brian-brobbey",
+      "anchor": "e-59-0-goal-brian-brobbey",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Brian Brobbey",
+      "assist": "Nilson Angulo",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-goal-erling-haaland",
+      "anchor": "e-81-0-goal-erling-haaland",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "assist": "Josko Gvardiol",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-yellow_card-dayann-methalie",
+      "anchor": "e-8-0-yellow-card-dayann-methalie",
+      "minute": 8,
+      "clock": "8'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Dayann Methalie"
+    },
+    {
+      "id": "9-0-goal-enzo-fernandez",
+      "anchor": "e-9-0-goal-enzo-fernandez",
+      "minute": 9,
+      "clock": "9'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Enzo Fernández",
+      "credited_side": "home"
+    },
+    {
+      "id": "12-0-goal-brian-brobbey",
+      "anchor": "e-12-0-goal-brian-brobbey",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Brian Brobbey",
+      "assist": "Enzo Le Fée",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-rayan-cherki",
+      "anchor": "e-29-0-goal-rayan-cherki",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Rayan Cherki",
+      "assist": "Antoine Semenyo",
+      "credited_side": "home"
+    },
+    {
+      "id": "33-0-goal-brian-brobbey",
+      "anchor": "e-33-0-goal-brian-brobbey",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Brian Brobbey",
+      "assist": "Thomas Meunier",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-antoine-semenyo",
+      "anchor": "e-43-0-goal-antoine-semenyo",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Antoine Semenyo",
+      "assist": "Marc Guehi",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-antoine-semenyo",
+      "anchor": "e-57-0-goal-antoine-semenyo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Antoine Semenyo",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-brian-brobbey",
+      "anchor": "e-59-0-goal-brian-brobbey",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Brian Brobbey",
+      "assist": "Nilson Angulo",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-nilson-angulo",
+      "anchor": "e-60-0-substitution-nilson-angulo",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Nilson Angulo",
+      "detail": "On: Malick Fofana"
+    },
+    {
+      "id": "68-0-substitution-noah-sadiki",
+      "anchor": "e-68-0-substitution-noah-sadiki",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Noah Sadiki",
+      "detail": "On: Wilson Isidor"
+    },
+    {
+      "id": "75-0-substitution-iliman-ndiaye",
+      "anchor": "e-75-0-substitution-iliman-ndiaye",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Iliman Ndiaye",
+      "detail": "On: Jeremy Doku"
+    },
+    {
+      "id": "79-0-substitution-thomas-meunier",
+      "anchor": "e-79-0-substitution-thomas-meunier",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Thomas Meunier",
+      "detail": "On: Trai Hume"
+    },
+    {
+      "id": "81-0-goal-erling-haaland",
+      "anchor": "e-81-0-goal-erling-haaland",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "assist": "Josko Gvardiol",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-var-erling-haaland",
+      "anchor": "e-83-0-var-erling-haaland",
+      "minute": 83,
+      "clock": "83'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Erling Haaland",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "85-0-substitution-rayan-cherki",
+      "anchor": "e-85-0-substitution-rayan-cherki",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Rayan Cherki",
+      "detail": "On: Nico O'Reilly"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester City",
+      "team_slug": "manchester-city",
+      "formation": "4-2-3-1",
+      "coach": "E. Maresca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Donnarumma",
+          "position": "GK",
+          "slug": "g-donnarumma"
+        },
+        {
+          "number": 27,
+          "name": "Matheus Nunes",
+          "position": "DF",
+          "slug": "matheus-nunes"
+        },
+        {
+          "number": 3,
+          "name": "Rúben Dias",
+          "position": "DF",
+          "slug": "ruben-dias"
+        },
+        {
+          "number": 6,
+          "name": "M. Guéhi",
+          "position": "DF",
+          "slug": "marc-guehi"
+        },
+        {
+          "number": 24,
+          "name": "J. Gvardiol",
+          "position": "DF",
+          "slug": "josko-gvardiol"
+        },
+        {
+          "number": 17,
+          "name": "E. Fernández",
+          "position": "MF",
+          "slug": "enzo-fernandez"
+        },
+        {
+          "number": 5,
+          "name": "E. Anderson",
+          "position": "MF",
+          "slug": "elliot-anderson"
+        },
+        {
+          "number": 42,
+          "name": "A. Semenyo",
+          "position": "MF",
+          "slug": "antoine-semenyo"
+        },
+        {
+          "number": 10,
+          "name": "R. Cherki",
+          "position": "MF",
+          "slug": "rayan-cherki"
+        },
+        {
+          "number": 7,
+          "name": "I. Ndiaye",
+          "position": "MF",
+          "slug": "iliman-ndiaye"
+        },
+        {
+          "number": 9,
+          "name": "E. Haaland",
+          "position": "FW",
+          "slug": "erling-haaland"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "M. Kovačić",
+          "position": "MF",
+          "slug": "mateo-kovacic"
+        },
+        {
+          "number": 11,
+          "name": "J. Doku",
+          "position": "FW",
+          "slug": "jeremy-doku"
+        },
+        {
+          "number": 32,
+          "name": "A. Bouaddi",
+          "position": "MF",
+          "slug": "ayyoub-bouaddi"
+        },
+        {
+          "number": 37,
+          "name": "Allan",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "G. Rulli",
+          "position": "GK",
+          "slug": "geronimo-rulli"
+        },
+        {
+          "number": 21,
+          "name": "R. Aït-Nouri",
+          "position": "DF",
+          "slug": "rayan-ait-nouri"
+        },
+        {
+          "number": 33,
+          "name": "N. O&apos;Reilly",
+          "position": "DF",
+          "slug": "nico-oreilly"
+        },
+        {
+          "number": 45,
+          "name": "A. Khusanov",
+          "position": "DF",
+          "slug": "abdukodir-khusanov"
+        },
+        {
+          "number": 82,
+          "name": "R. Lewis",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sunderland",
+      "team_slug": "sunderland",
+      "formation": "4-2-3-1",
+      "coach": "R. Le Bris",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "R. Roefs",
+          "position": "GK",
+          "slug": "robin-roefs"
+        },
+        {
+          "number": 20,
+          "name": "N. Mukiele",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Danso",
+          "position": "DF",
+          "slug": "kevin-danso"
+        },
+        {
+          "number": 5,
+          "name": "D. Ballard",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "D. Methalie",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "G. Xhaka",
+          "position": "MF",
+          "slug": "granit-xhaka"
+        },
+        {
+          "number": 27,
+          "name": "N. Sadiki",
+          "position": "MF",
+          "slug": "noah-sadiki"
+        },
+        {
+          "number": 12,
+          "name": "T. Meunier",
+          "position": "MF",
+          "slug": "thomas-meunier"
+        },
+        {
+          "number": 28,
+          "name": "E. Le Fée",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Angulo",
+          "position": "MF",
+          "slug": "nilson-angulo"
+        },
+        {
+          "number": 9,
+          "name": "B. Brobbey",
+          "position": "FW",
+          "slug": "brian-brobbey"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "T. Hume",
+          "position": "DF",
+          "slug": "t-hume"
+        },
+        {
+          "number": 13,
+          "name": "L. O&apos;Nien",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "O. Alderete",
+          "position": "DF",
+          "slug": "o-alderete"
+        },
+        {
+          "number": 29,
+          "name": "Jules Ahoka",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "C. Rigg",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Talbi",
+          "position": "FW",
+          "slug": "chemsdine-talbi"
+        },
+        {
+          "number": 39,
+          "name": "M. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "M. Ellborg",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "W. Isidor",
+          "position": "FW",
+          "slug": "wilson-isidor"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 468,
+      "away": 378,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

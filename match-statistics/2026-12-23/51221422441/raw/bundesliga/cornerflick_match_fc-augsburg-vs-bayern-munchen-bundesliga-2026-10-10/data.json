@@ -1,0 +1,955 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fc-augsburg-vs-bayern-munchen-bundesliga-2026-10-10",
+    "url": "https://cornerflick.com/football/bundesliga/matches/fc-augsburg-vs-bayern-munchen-bundesliga-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:06+00:00",
+    "last_updated_at": "2026-10-13T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fc-augsburg-vs-bayern-munchen-bundesliga-2026-10-10",
+    "slug": "fc-augsburg-vs-bayern-munchen-bundesliga-2026-10-10",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-10-10T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "WWK Arena",
+      "city": "Augsburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sven Jablonski"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    },
+    "away": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    }
+  },
+  "goals": [
+    {
+      "id": "1-0-goal-robin-fellhauer",
+      "anchor": "e-1-0-goal-robin-fellhauer",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-ismael-saibari",
+      "anchor": "e-55-0-goal-ismael-saibari",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Ismael Saibari",
+      "assist": "Harry Kane",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-goal-rodrigo-ribeiro",
+      "anchor": "e-64-0-goal-rodrigo-ribeiro",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-goal-nathaniel-brown",
+      "anchor": "e-80-0-goal-nathaniel-brown",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "assist": "Harry Kane",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-goal-robin-fellhauer",
+      "anchor": "e-1-0-goal-robin-fellhauer",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-yellow_card-chrislain-matsima",
+      "anchor": "e-42-0-yellow-card-chrislain-matsima",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Chrislain Matsima"
+    },
+    {
+      "id": "43-0-yellow_card-rodrigo-ribeiro",
+      "anchor": "e-43-0-yellow-card-rodrigo-ribeiro",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro"
+    },
+    {
+      "id": "51-0-var-luis-diaz",
+      "anchor": "e-51-0-var-luis-diaz",
+      "minute": 51,
+      "clock": "51'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Luis Díaz",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "55-0-goal-ismael-saibari",
+      "anchor": "e-55-0-goal-ismael-saibari",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Ismael Saibari",
+      "assist": "Harry Kane",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-yellow_card-hennes-behrens",
+      "anchor": "e-62-0-yellow-card-hennes-behrens",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Hennes Behrens"
+    },
+    {
+      "id": "62-0-substitution-seol-young-woo",
+      "anchor": "e-62-0-substitution-seol-young-woo",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Seol Young-woo",
+      "detail": "On: Anton Kade"
+    },
+    {
+      "id": "64-0-goal-rodrigo-ribeiro",
+      "anchor": "e-64-0-goal-rodrigo-ribeiro",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-josip-stanisic",
+      "anchor": "e-67-0-substitution-josip-stanisic",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Josip Stanišić",
+      "detail": "On: Nathaniel Brown"
+    },
+    {
+      "id": "67-0-substitution-ismael-saibari",
+      "anchor": "e-67-0-substitution-ismael-saibari",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Ismael Saibari",
+      "detail": "On: Serge Gnabry"
+    },
+    {
+      "id": "75-0-substitution-rodrigo-ribeiro",
+      "anchor": "e-75-0-substitution-rodrigo-ribeiro",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro",
+      "detail": "On: Mert Kömür"
+    },
+    {
+      "id": "80-0-goal-nathaniel-brown",
+      "anchor": "e-80-0-goal-nathaniel-brown",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "assist": "Harry Kane",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-arijon-ibrahimovic",
+      "anchor": "e-82-0-substitution-arijon-ibrahimovic",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Arijon Ibrahimovic",
+      "detail": "On: Michael Gregoritsch"
+    },
+    {
+      "id": "82-0-substitution-juma-bah",
+      "anchor": "e-82-0-substitution-juma-bah",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Juma Bah",
+      "detail": "On: Jeffrey Gouweleeuw"
+    },
+    {
+      "id": "87-0-substitution-aleksandar-pavlovic",
+      "anchor": "e-87-0-substitution-aleksandar-pavlovic",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Aleksandar Pavlović",
+      "detail": "On: Tom Bischof"
+    },
+    {
+      "id": "87-0-substitution-luis-diaz",
+      "anchor": "e-87-0-substitution-luis-diaz",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Luis Díaz",
+      "detail": "On: Lennart Karl"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK",
+          "slug": "f-dahmen"
+        },
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF",
+          "slug": "abdulay-bah"
+        },
+        {
+          "number": 5,
+          "name": "C. Matsima",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "MF",
+          "slug": "seol-young-woo"
+        },
+        {
+          "number": 4,
+          "name": "H. Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF",
+          "slug": "fabian-rieder"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF",
+          "slug": "h-behrens"
+        },
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW",
+          "slug": "rodrigo-ribeiro"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "T. Schnitzer",
+          "position": "MF",
+          "slug": "t-schnitzer"
+        },
+        {
+          "number": 8,
+          "name": "K. Suso",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Gouweleeuw",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW",
+          "slug": "michael-gregoritsch"
+        },
+        {
+          "number": 30,
+          "name": "A. Kade",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Neuer",
+          "position": "GK",
+          "slug": "manuel-neuer"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 2,
+          "name": "D. Upamecano",
+          "position": "DF",
+          "slug": "dayot-upamecano"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        },
+        {
+          "number": 19,
+          "name": "A. Davies",
+          "position": "DF",
+          "slug": "alphonso-davies"
+        },
+        {
+          "number": 6,
+          "name": "J. Kimmich",
+          "position": "MF",
+          "slug": "joshua-kimmich"
+        },
+        {
+          "number": 45,
+          "name": "A. Pavlović",
+          "position": "MF",
+          "slug": "aleksandar-pavlovic"
+        },
+        {
+          "number": 17,
+          "name": "M. Olise",
+          "position": "MF",
+          "slug": "michael-olise"
+        },
+        {
+          "number": 34,
+          "name": "I. Saibari",
+          "position": "MF",
+          "slug": "ismael-saibari"
+        },
+        {
+          "number": 14,
+          "name": "L. Díaz",
+          "position": "MF",
+          "slug": "luis-diaz"
+        },
+        {
+          "number": 9,
+          "name": "H. Kane",
+          "position": "FW",
+          "slug": "harry-kane"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "S. Boey",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "DF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 7,
+          "name": "S. Gnabry",
+          "position": "FW",
+          "slug": "s-gnabry"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "MF",
+          "slug": "l-karl"
+        },
+        {
+          "number": 3,
+          "name": "Kim Min-Jae",
+          "position": "DF",
+          "slug": "kim-min-jae"
+        },
+        {
+          "number": 39,
+          "name": "Bara Ndiaye",
+          "position": "MF",
+          "slug": "bara-ndiaye"
+        },
+        {
+          "number": 40,
+          "name": "J. Urbig",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 30,
+      "away": 70,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 29,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.45,
+      "away": 5.08,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 286,
+      "away": 648,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "H. Kane",
+      "slug": "harry-kane",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "assists": 2
+    },
+    {
+      "team_side": "away",
+      "name": "N. Brown",
+      "slug": "nathaniel-brown",
+      "number": 11,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 23,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Ribeiro",
+      "slug": "rodrigo-ribeiro",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 75,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "I. Saibari",
+      "slug": "ismael-saibari",
+      "number": 34,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 67,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Dahmen",
+      "slug": "f-dahmen",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Fellhauer",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pavlović",
+      "slug": "aleksandar-pavlovic",
+      "number": 45,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "M. Olise",
+      "slug": "michael-olise",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Kimmich",
+      "slug": "joshua-kimmich",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Matsima",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Upamecano",
+      "slug": "dayot-upamecano",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Díaz",
+      "slug": "luis-diaz",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "A. Davies",
+      "slug": "alphonso-davies",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Brackelmann",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Massengo",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Gnabry",
+      "slug": "s-gnabry",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "Abdulay Bah",
+      "slug": "abdulay-bah",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gregoritsch",
+      "slug": "michael-gregoritsch",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "M. Neuer",
+      "slug": "manuel-neuer",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ibrahimović",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stanišić",
+      "slug": "josip-stanisic",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kömür",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kade",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bischof",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tah",
+      "slug": "jonathan-tah",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Hennes Behrens",
+      "slug": "h-behrens",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Seol Young-Woo",
+      "slug": "seol-young-woo",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "L. Karl",
+      "slug": "l-karl",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rieder",
+      "slug": "fabian-rieder",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gouweleeuw",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "K. Suso",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Schnitzer",
+      "slug": "t-schnitzer",
+      "number": 37,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "U. Ogundu",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Labrović",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Keitel",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Boey",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ito",
+      "slug": "hiroki-ito",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kim Min-Jae",
+      "slug": "kim-min-jae",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Bara Ndiaye",
+      "slug": "bara-ndiaye",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Urbig",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

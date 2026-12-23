@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sevilla-vs-barcelona-la-liga-2026-09-19",
+    "url": "https://cornerflick.com/football/la-liga/matches/sevilla-vs-barcelona-la-liga-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:50+00:00",
+    "last_updated_at": "2026-09-22T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sevilla-vs-barcelona-la-liga-2026-09-19",
+    "slug": "sevilla-vs-barcelona-la-liga-2026-09-19",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-19T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Estadio Ramón Sánchez-Pizjuán",
+      "city": "Sevilla"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "J. Martinez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sevilla",
+      "slug": "sevilla",
+      "code": "SEV",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sevilla"
+    },
+    "away": {
+      "name": "Barcelona",
+      "slug": "barcelona",
+      "code": "BAR",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/barcelona"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-youssouf-fofana",
+      "anchor": "e-19-0-goal-youssouf-fofana",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Youssouf Fofana",
+      "assist": "Felix Correia",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-goal-raphael-dias-belloli",
+      "anchor": "e-22-0-goal-raphael-dias-belloli",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Andreas Christensen",
+      "credited_side": "away"
+    },
+    {
+      "id": "52-0-goal-raphael-dias-belloli",
+      "anchor": "e-52-0-goal-raphael-dias-belloli",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Lamine Yamal",
+      "credited_side": "away"
+    },
+    {
+      "id": "69-0-goal-raphael-dias-belloli",
+      "anchor": "e-69-0-goal-raphael-dias-belloli",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Lamine Yamal",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-youssouf-fofana",
+      "anchor": "e-19-0-goal-youssouf-fofana",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Youssouf Fofana",
+      "assist": "Felix Correia",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-goal-raphael-dias-belloli",
+      "anchor": "e-22-0-goal-raphael-dias-belloli",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Andreas Christensen",
+      "credited_side": "away"
+    },
+    {
+      "id": "52-0-goal-raphael-dias-belloli",
+      "anchor": "e-52-0-goal-raphael-dias-belloli",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Lamine Yamal",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-substitution-felix-correia",
+      "anchor": "e-59-0-substitution-felix-correia",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Felix Correia",
+      "detail": "On: Chidera Ejuke"
+    },
+    {
+      "id": "59-0-substitution-andreas-christensen",
+      "anchor": "e-59-0-substitution-andreas-christensen",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Andreas Christensen",
+      "detail": "On: Gerard Martín"
+    },
+    {
+      "id": "68-0-substitution-arouna-sangante",
+      "anchor": "e-68-0-substitution-arouna-sangante",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Arouna Sangante",
+      "detail": "On: José Ángel Carmona"
+    },
+    {
+      "id": "68-0-substitution-giorgi-kochorashvili",
+      "anchor": "e-68-0-substitution-giorgi-kochorashvili",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Giorgi Kochorashvili",
+      "detail": "On: Isaac Romero"
+    },
+    {
+      "id": "69-0-goal-raphael-dias-belloli",
+      "anchor": "e-69-0-goal-raphael-dias-belloli",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Lamine Yamal",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-substitution-fermin-lopez",
+      "anchor": "e-76-0-substitution-fermin-lopez",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Fermín López",
+      "detail": "On: Daniel Olmo Carvajal"
+    },
+    {
+      "id": "77-0-substitution-raphael-dias-belloli",
+      "anchor": "e-77-0-substitution-raphael-dias-belloli",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "detail": "On: Karim Adeyemi"
+    },
+    {
+      "id": "78-0-substitution-miguel-sierra",
+      "anchor": "e-78-0-substitution-miguel-sierra",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Miguel Sierra",
+      "detail": "On: Jon Guridi"
+    },
+    {
+      "id": "79-0-substitution-youssouf-fofana",
+      "anchor": "e-79-0-substitution-youssouf-fofana",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Youssouf Fofana",
+      "detail": "On: Alfonso González Martínez"
+    },
+    {
+      "id": "80-0-yellow_card-lucien-agoume",
+      "anchor": "e-80-0-yellow-card-lucien-agoume",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Lucien Agoumé"
+    },
+    {
+      "id": "86-0-substitution-pedri",
+      "anchor": "e-86-0-substitution-pedri",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Pedri",
+      "detail": "On: Marc Bernal"
+    },
+    {
+      "id": "86-0-substitution-anthony-gordon",
+      "anchor": "e-86-0-substitution-anthony-gordon",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Anthony Gordon",
+      "detail": "On: Gabriel Jesus"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sevilla",
+      "team_slug": "sevilla",
+      "formation": "4-2-3-1",
+      "coach": "Luis García",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Vlachodimos",
+          "position": "GK",
+          "slug": "o-vlachodimos"
+        },
+        {
+          "number": 2,
+          "name": "Juan Iglesias",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "A. Sangante",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Andrés Castrín",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "G. Suazo",
+          "position": "DF",
+          "slug": "g-suazo"
+        },
+        {
+          "number": 6,
+          "name": "L. Agoumé",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "G. Kochorashvili",
+          "position": "MF",
+          "slug": "g-kochorashvili"
+        },
+        {
+          "number": 30,
+          "name": "M. Sierra",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Y. Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Félix Correia",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "R. Ure",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "José Ángel Carmona",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Manu Bueno",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Julio Díaz del Romo",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "C. Ejuke",
+          "position": "FW",
+          "slug": "c-ejuke"
+        },
+        {
+          "number": 13,
+          "name": "Fran González",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "Alfon González",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Jon Guridi",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Marcão",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Iker Ortín Muñoz",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Peque Fernández",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Isaac",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "N. Guillen",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Barcelona",
+      "team_slug": "barcelona",
+      "formation": "4-3-3",
+      "coach": "H. Flick",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "D. Livaković",
+          "position": "GK",
+          "slug": "dominik-livakovic"
+        },
+        {
+          "number": 24,
+          "name": "Eric García",
+          "position": "DF",
+          "slug": "eric-garcia"
+        },
+        {
+          "number": 5,
+          "name": "Pau Cubarsí Paredes",
+          "position": "DF",
+          "slug": "pau-cubarsi"
+        },
+        {
+          "number": 15,
+          "name": "A. Christensen",
+          "position": "DF",
+          "slug": "a-christensen"
+        },
+        {
+          "number": 2,
+          "name": "João Cancelo",
+          "position": "DF",
+          "slug": "joao-cancelo"
+        },
+        {
+          "number": 7,
+          "name": "Fermín",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Rodri",
+          "position": "MF",
+          "slug": "rodri"
+        },
+        {
+          "number": 8,
+          "name": "Pedri",
+          "position": "MF",
+          "slug": "pedri"
+        },
+        {
+          "number": 10,
+          "name": "Lamine Yamal",
+          "position": "FW",
+          "slug": "lamine-yamal"
+        },
+        {
+          "number": 11,
+          "name": "Raphinha",
+          "position": "FW",
+          "slug": "raphinha"
+        },
+        {
+          "number": 17,
+          "name": "A. Gordon",
+          "position": "FW",
+          "slug": "anthony-gordon"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "K. Adeyemi",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Alejandro Balde",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Marc Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "X. Espart",
+          "position": "DF",
+          "slug": "x-espart"
+        },
+        {
+          "number": 9,
+          "name": "Gabriel Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Gavi",
+          "position": "MF",
+          "slug": "gavi"
+        },
+        {
+          "number": 23,
+          "name": "J. Koundé",
+          "position": "DF",
+          "slug": "jules-kounde"
+        },
+        {
+          "number": 18,
+          "name": "Gerard Martín",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Dani Olmo",
+          "position": "MF",
+          "slug": "dani-olmo"
+        },
+        {
+          "number": 35,
+          "name": "I. Rodriguez",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "W. Szczęsny",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "H. Abdelkarim",
+          "position": "FW",
+          "slug": "hamza-abdelkarim"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 31,
+      "away": 69,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 24,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 278,
+      "away": 643,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

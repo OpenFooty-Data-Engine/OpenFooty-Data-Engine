@@ -1,0 +1,663 @@
+{
+  "meta": {
+    "id": "cornerflick:match:malaga-vs-villarreal-la-liga-2026-09-17",
+    "url": "https://cornerflick.com/football/la-liga/matches/malaga-vs-villarreal-la-liga-2026-09-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:33+00:00",
+    "last_updated_at": "2026-09-20T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:malaga-vs-villarreal-la-liga-2026-09-17",
+    "slug": "malaga-vs-villarreal-la-liga-2026-09-17",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-17T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "La Rosaleda",
+      "city": "Malaga"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Miguel Angel Ortiz Arias"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Malaga",
+      "slug": "malaga",
+      "code": "MAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/malaga"
+    },
+    "away": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    }
+  },
+  "goals": [
+    {
+      "id": "12-0-goal-carlos-dotor",
+      "anchor": "e-12-0-goal-carlos-dotor",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Carlos Dotor",
+      "assist": "Juan Cruz",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-alberto-moleiro",
+      "anchor": "e-40-0-goal-alberto-moleiro",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "assist": "Ilias Akhomach Chakkour",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-2-goal-pape-gueye",
+      "anchor": "e-45-2-goal-pape-gueye",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "assist": "Ayoze Pérez",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-penalty-pape-gueye",
+      "anchor": "e-86-0-penalty-pape-gueye",
+      "minute": 86,
+      "clock": "86'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-goal-carlos-dotor",
+      "anchor": "e-12-0-goal-carlos-dotor",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Carlos Dotor",
+      "assist": "Juan Cruz",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-yellow_card-jose-salinas",
+      "anchor": "e-34-0-yellow-card-jose-salinas",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "José Salinas"
+    },
+    {
+      "id": "37-0-substitution-santi-comesana",
+      "anchor": "e-37-0-substitution-santi-comesana",
+      "minute": 37,
+      "clock": "37'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Santi Comesaña",
+      "detail": "On: Pape Gueye"
+    },
+    {
+      "id": "40-0-goal-alberto-moleiro",
+      "anchor": "e-40-0-goal-alberto-moleiro",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "assist": "Ilias Akhomach Chakkour",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-yellow_card-ilias-akhomach-chakkour",
+      "anchor": "e-42-0-yellow-card-ilias-akhomach-chakkour",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ilias Akhomach Chakkour"
+    },
+    {
+      "id": "45-2-goal-pape-gueye",
+      "anchor": "e-45-2-goal-pape-gueye",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "assist": "Ayoze Pérez",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-juan-cruz",
+      "anchor": "e-45-0-substitution-juan-cruz",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Juan Cruz",
+      "detail": "On: Dani Lorenzo"
+    },
+    {
+      "id": "45-0-substitution-jose-salinas",
+      "anchor": "e-45-0-substitution-jose-salinas",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "José Salinas",
+      "detail": "On: Rafael Garrido Hierro"
+    },
+    {
+      "id": "61-0-substitution-izan-merino",
+      "anchor": "e-61-0-substitution-izan-merino",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Izan Merino",
+      "detail": "On: Joaquín Muñoz"
+    },
+    {
+      "id": "61-0-substitution-carlos-dotor",
+      "anchor": "e-61-0-substitution-carlos-dotor",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Carlos Dotor",
+      "detail": "On: Adrian Nino"
+    },
+    {
+      "id": "63-0-substitution-ayoze-perez",
+      "anchor": "e-63-0-substitution-ayoze-perez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez",
+      "detail": "On: Georges Mikautadze"
+    },
+    {
+      "id": "63-0-substitution-ilias-akhomach-chakkour",
+      "anchor": "e-63-0-substitution-ilias-akhomach-chakkour",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ilias Akhomach Chakkour",
+      "detail": "On: Carlos Romero"
+    },
+    {
+      "id": "68-0-yellow_card-david-larrubia",
+      "anchor": "e-68-0-yellow-card-david-larrubia",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "David Larrubia"
+    },
+    {
+      "id": "70-0-yellow_card-einar-galilea",
+      "anchor": "e-70-0-yellow-card-einar-galilea",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Einar Galilea"
+    },
+    {
+      "id": "75-0-substitution-carlos-puga",
+      "anchor": "e-75-0-substitution-carlos-puga",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Carlos Puga",
+      "detail": "On: Ramón Enríquez"
+    },
+    {
+      "id": "79-0-yellow_card-ramon-enriquez",
+      "anchor": "e-79-0-yellow-card-ramon-enriquez",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Ramón Enríquez"
+    },
+    {
+      "id": "80-0-substitution-alberto-moleiro",
+      "anchor": "e-80-0-substitution-alberto-moleiro",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "detail": "On: Álvaro Santiago Mouriño González"
+    },
+    {
+      "id": "80-0-substitution-nathan-dylan-saliba",
+      "anchor": "e-80-0-substitution-nathan-dylan-saliba",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Nathan-Dylan Saliba",
+      "detail": "On: Carlos Macià"
+    },
+    {
+      "id": "82-0-var-carlos-romero",
+      "anchor": "e-82-0-var-carlos-romero",
+      "minute": 82,
+      "clock": "82'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Carlos Romero",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "85-0-yellow_card-alfonso-herrero",
+      "anchor": "e-85-0-yellow-card-alfonso-herrero",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Malaga",
+      "player": "Alfonso Herrero"
+    },
+    {
+      "id": "86-0-penalty-pape-gueye",
+      "anchor": "e-86-0-penalty-pape-gueye",
+      "minute": 86,
+      "clock": "86'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Malaga",
+      "team_slug": "malaga",
+      "formation": "4-1-4-1",
+      "coach": "Funes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alfonso Herrero",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Puga",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Ángel Recio",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Einar Galilea",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "José Salinas",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Izan Merino",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "David Larrubia",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Carlos Dotor",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Pablo Martínez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Juan Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Chupe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Juan Berrocal",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "J. Fernandez",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "Rafita",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Eneko Jauregi",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Dani Lorenzo",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Carlos López",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "Joaquín Muñoz",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Adrián Niño Heredia",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Álex Pastor",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Rafa Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Ramón Enríquez",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 14,
+          "name": "Santi Comesaña",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "N. Saliba",
+          "position": "MF",
+          "slug": "nathan-dylan-saliba"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Ilias Akhomach",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "P. Gueye",
+          "position": "MF",
+          "slug": "pape-gueye"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        },
+        {
+          "number": 7,
+          "name": "Gerard Moreno",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        },
+        {
+          "number": 19,
+          "name": "N. Pépé",
+          "position": "FW",
+          "slug": "n-pepe"
+        },
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Carlos Romero",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Diatta",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 5,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 346,
+      "away": 594,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

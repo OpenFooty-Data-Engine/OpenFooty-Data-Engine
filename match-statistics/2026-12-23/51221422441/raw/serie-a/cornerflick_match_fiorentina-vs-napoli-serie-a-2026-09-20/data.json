@@ -1,0 +1,561 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fiorentina-vs-napoli-serie-a-2026-09-20",
+    "url": "https://cornerflick.com/football/serie-a/matches/fiorentina-vs-napoli-serie-a-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:48+00:00",
+    "last_updated_at": "2026-09-23T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fiorentina-vs-napoli-serie-a-2026-09-20",
+    "slug": "fiorentina-vs-napoli-serie-a-2026-09-20",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T10:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadio Artemio Franchi",
+      "city": "Florence"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniele Doveri"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Fiorentina",
+      "slug": "fiorentina",
+      "code": "FIO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fiorentina"
+    },
+    "away": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-b-gilmour",
+      "anchor": "e-23-0-goal-b-gilmour",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "B. Gilmour",
+      "assist": "M. Politano",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-a-jimenez",
+      "anchor": "e-51-0-goal-a-jimenez",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "A. Jimenez",
+      "assist": "C. Ndour",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-goal-b-gilmour",
+      "anchor": "e-23-0-goal-b-gilmour",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "B. Gilmour",
+      "assist": "M. Politano",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-yellow_card-f-mastantuono",
+      "anchor": "e-42-0-yellow-card-f-mastantuono",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "F. Mastantuono"
+    },
+    {
+      "id": "46-0-substitution-viery",
+      "anchor": "e-46-0-substitution-viery",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "Viery",
+      "detail": "On: V. Valdepenas"
+    },
+    {
+      "id": "51-0-goal-a-jimenez",
+      "anchor": "e-51-0-goal-a-jimenez",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "A. Jimenez",
+      "assist": "C. Ndour",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-r-hojlund",
+      "anchor": "e-58-0-substitution-r-hojlund",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "R. Hojlund",
+      "detail": "On: L. Lucca"
+    },
+    {
+      "id": "58-0-substitution-n-lang",
+      "anchor": "e-58-0-substitution-n-lang",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "N. Lang",
+      "detail": "On: David Neres"
+    },
+    {
+      "id": "62-0-yellow_card-l-ranieri",
+      "anchor": "e-62-0-yellow-card-l-ranieri",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "L. Ranieri"
+    },
+    {
+      "id": "66-0-substitution-a-atta",
+      "anchor": "e-66-0-substitution-a-atta",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "A. Atta",
+      "detail": "On: Pote"
+    },
+    {
+      "id": "66-0-substitution-m-pellegrino",
+      "anchor": "e-66-0-substitution-m-pellegrino",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "M. Pellegrino",
+      "detail": "On: Beto"
+    },
+    {
+      "id": "73-0-substitution-m-politano",
+      "anchor": "e-73-0-substitution-m-politano",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "M. Politano",
+      "detail": "On: C. Favasuli"
+    },
+    {
+      "id": "80-0-substitution-a-njie",
+      "anchor": "e-80-0-substitution-a-njie",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "A. Njie",
+      "detail": "On: W. Gnonto"
+    },
+    {
+      "id": "83-0-yellow_card-d-de-gea",
+      "anchor": "e-83-0-yellow-card-d-de-gea",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "D. de Gea"
+    },
+    {
+      "id": "85-0-substitution-l-ranieri",
+      "anchor": "e-85-0-substitution-l-ranieri",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fiorentina",
+      "player": "L. Ranieri",
+      "detail": "On: M. Pongracic"
+    },
+    {
+      "id": "90-0-substitution-s-lobotka",
+      "anchor": "e-90-0-substitution-s-lobotka",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "S. Lobotka",
+      "detail": "On: F. Anguissa"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Fiorentina",
+      "team_slug": "fiorentina",
+      "formation": "4-2-3-1",
+      "coach": "Paolo Vanoli",
+      "starting_xi": [
+        {
+          "number": 43,
+          "name": "David De Gea",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Álex Jiménez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Radu Drăguşin",
+          "position": "DF",
+          "slug": "r-dragusin"
+        },
+        {
+          "number": 6,
+          "name": "Luca Ranieri",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Viery",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Arthur Atta",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Nicolò Fagioli",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Cher Ndour",
+          "position": "MF",
+          "slug": "c-ndour"
+        },
+        {
+          "number": 30,
+          "name": "Franco Mastantuono",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Alieu Njie",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Mateo Pellegrino",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 53,
+          "name": "Oliver Christensen",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "Luca Lezzerini",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Víctor Valdepeñas",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "João Mário",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marin Pongračić",
+          "position": "DF",
+          "slug": "marin-pongracic"
+        },
+        {
+          "number": 2,
+          "name": "Dodô",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Brando Mazzeo",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Christ Inao Oulaï",
+          "position": "MF",
+          "slug": "c-inao-oulaa"
+        },
+        {
+          "number": 4,
+          "name": "Marco Brescianini",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Pedro Gonçalves",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Wilfried Gnonto",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Beto",
+          "position": "FW",
+          "slug": "beto"
+        }
+      ]
+    },
+    "away": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "4-2-3-1",
+      "coach": "Massimiliano Allegri",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "Vanja Milinković-Savić",
+          "position": "GK",
+          "slug": "v-milinkovic-savic"
+        },
+        {
+          "number": 22,
+          "name": "Giovanni Di Lorenzo",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Amir Rrahmani",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Rafa Marín",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Mathías Olivera",
+          "position": "DF",
+          "slug": "mathias-olivera"
+        },
+        {
+          "number": 6,
+          "name": "Billy Gilmour",
+          "position": "MF"
+        },
+        {
+          "number": 68,
+          "name": "Stanislav Lobotka",
+          "position": "MF",
+          "slug": "s-lobotka"
+        },
+        {
+          "number": 21,
+          "name": "Matteo Politano",
+          "position": "MF",
+          "slug": "m-politano"
+        },
+        {
+          "number": 11,
+          "name": "Kevin De Bruyne",
+          "position": "MF",
+          "slug": "kevin-de-bruyne"
+        },
+        {
+          "number": 70,
+          "name": "Noa Lang",
+          "position": "MF",
+          "slug": "noa-lang"
+        },
+        {
+          "number": 19,
+          "name": "Rasmus Højlund",
+          "position": "FW",
+          "slug": "r-hojlund"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "Claudio Pugliese",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Nikita Contini",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Sam Beukema",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Benoît Badiashile",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Costantino Favasuli",
+          "position": "DF",
+          "slug": "c-favasuli"
+        },
+        {
+          "number": 99,
+          "name": "Frank Anguissa",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Lorenzo Lucca",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "David Neres",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Antonio Vergara",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.94,
+      "away": 1.4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 389,
+      "away": 544,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 84,
+      "away": 89,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

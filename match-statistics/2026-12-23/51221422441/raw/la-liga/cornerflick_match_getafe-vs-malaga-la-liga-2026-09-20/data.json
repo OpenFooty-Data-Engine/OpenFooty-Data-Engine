@@ -1,0 +1,548 @@
+{
+  "meta": {
+    "id": "cornerflick:match:getafe-vs-malaga-la-liga-2026-09-20",
+    "url": "https://cornerflick.com/football/la-liga/matches/getafe-vs-malaga-la-liga-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:46+00:00",
+    "last_updated_at": "2026-09-23T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:getafe-vs-malaga-la-liga-2026-09-20",
+    "slug": "getafe-vs-malaga-la-liga-2026-09-20",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-20T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Coliseum Alfonso Pérez",
+      "city": "Getafe"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Javier Alberola Rojas"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Getafe",
+      "slug": "getafe",
+      "code": "GET",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/getafe"
+    },
+    "away": {
+      "name": "Malaga",
+      "slug": "malaga",
+      "code": "MAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/malaga"
+    }
+  },
+  "goals": [
+    {
+      "id": "85-0-goal-ivan-azon",
+      "anchor": "e-85-0-goal-ivan-azon",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Iván Azón",
+      "assist": "Martin Satriano",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-yellow_card-johan-mojica",
+      "anchor": "e-21-0-yellow-card-johan-mojica",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Johan Mojica"
+    },
+    {
+      "id": "39-0-yellow_card-eneko-jauregi",
+      "anchor": "e-39-0-yellow-card-eneko-jauregi",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Eneko Jauregi"
+    },
+    {
+      "id": "45-5-yellow_card-david-larrubia",
+      "anchor": "e-45-5-yellow-card-david-larrubia",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "David Larrubia"
+    },
+    {
+      "id": "45-0-substitution-eneko-jauregi",
+      "anchor": "e-45-0-substitution-eneko-jauregi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Eneko Jauregi",
+      "detail": "On: Adrian Nino"
+    },
+    {
+      "id": "54-0-yellow_card-nemanja-gudelj",
+      "anchor": "e-54-0-yellow-card-nemanja-gudelj",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Nemanja Gudelj"
+    },
+    {
+      "id": "58-0-yellow_card-francho-serrano-gracia",
+      "anchor": "e-58-0-yellow-card-francho-serrano-gracia",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Francho Serrano Gracia"
+    },
+    {
+      "id": "65-0-substitution-dakonam-ortega-djene",
+      "anchor": "e-65-0-substitution-dakonam-ortega-djene",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Dakonam Ortega Djené",
+      "detail": "On: Orel Mangala"
+    },
+    {
+      "id": "67-0-substitution-dani-lorenzo",
+      "anchor": "e-67-0-substitution-dani-lorenzo",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Dani Lorenzo",
+      "detail": "On: Pablo Martínez Andrés"
+    },
+    {
+      "id": "67-0-substitution-joaquin-munoz",
+      "anchor": "e-67-0-substitution-joaquin-munoz",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Joaquín Muñoz",
+      "detail": "On: Carlos Ruiz Rubio"
+    },
+    {
+      "id": "68-0-yellow_card-ramon-terrats",
+      "anchor": "e-68-0-yellow-card-ramon-terrats",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats"
+    },
+    {
+      "id": "74-0-substitution-rafael-rodriguez-ruiz",
+      "anchor": "e-74-0-substitution-rafael-rodriguez-ruiz",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Rafael Rodríguez Ruiz",
+      "detail": "On: Ramón Enríquez"
+    },
+    {
+      "id": "85-0-goal-ivan-azon",
+      "anchor": "e-85-0-goal-ivan-azon",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Iván Azón",
+      "assist": "Martin Satriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-substitution-juan-berrocal",
+      "anchor": "e-89-0-substitution-juan-berrocal",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Juan Berrocal",
+      "detail": "On: Juan Cruz"
+    },
+    {
+      "id": "89-0-substitution-ivan-azon",
+      "anchor": "e-89-0-substitution-ivan-azon",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Iván Azón",
+      "detail": "On: Saba Sazonov"
+    },
+    {
+      "id": "90-4-substitution-martin-satriano",
+      "anchor": "e-90-4-substitution-martin-satriano",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "detail": "On: David Cordón Mancha"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Getafe",
+      "team_slug": "getafe",
+      "formation": "4-4-2",
+      "coach": "Pepe Bordalás",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "David Soria",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Andrés García",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "D. Dakonam",
+          "position": "DF",
+          "slug": "d-dakonam"
+        },
+        {
+          "number": 24,
+          "name": "Z. Romero",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Mojica",
+          "position": "DF",
+          "slug": "johan-mojica"
+        },
+        {
+          "number": 11,
+          "name": "Ramón Terrats",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Gudelj",
+          "position": "MF",
+          "slug": "n-gudelj"
+        },
+        {
+          "number": 16,
+          "name": "Francho Serrano",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Satriano",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Ünal",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Iván Azón",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "J. Valou",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Sazonov",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Borja Mayoral",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "O. Mangala",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "J. Letáček",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "M. Hamdoune",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Diego Ferrer",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Davinchi",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Boselli",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Alberto Risco",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Malaga",
+      "team_slug": "malaga",
+      "formation": "4-4-2",
+      "coach": "Funes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alfonso Herrero",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Rafita",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Juan Berrocal",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Diarra",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "José Salinas",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "David Larrubia",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Rafa Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Dani Lorenzo",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Joaquín Muñoz",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Carlos Dotor",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Eneko Jauregi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "J. Fernandez",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Puga",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Álex Pastor",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Adrián Niño Heredia",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Izan Merino",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Pablo Martínez",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Carlos López",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Einar Galilea",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Ramón Enríquez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Juan Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Chupe",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Andrés Céspedes",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 327,
+      "away": 415,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

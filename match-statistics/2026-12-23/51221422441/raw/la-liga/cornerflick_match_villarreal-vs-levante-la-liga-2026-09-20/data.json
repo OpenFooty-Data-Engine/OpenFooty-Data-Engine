@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "id": "cornerflick:match:villarreal-vs-levante-la-liga-2026-09-20",
+    "url": "https://cornerflick.com/football/la-liga/matches/villarreal-vs-levante-la-liga-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:28+00:00",
+    "last_updated_at": "2026-09-23T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:villarreal-vs-levante-la-liga-2026-09-20",
+    "slug": "villarreal-vs-levante-la-liga-2026-09-20",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-20T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de la Cerámica",
+      "city": "Villarreal"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Mateo Busquets Ferrer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    },
+    "away": {
+      "name": "Levante",
+      "slug": "levante",
+      "code": "LEV",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/levante"
+    }
+  },
+  "goals": [
+    {
+      "id": "41-0-goal-ayoze-perez",
+      "anchor": "e-41-0-goal-ayoze-perez",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez",
+      "assist": "Alberto Moleiro",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-ivan-romero",
+      "anchor": "e-42-0-goal-ivan-romero",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Iván Romero",
+      "assist": "Jeremy Toljan",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-goal-alberto-moleiro",
+      "anchor": "e-54-0-goal-alberto-moleiro",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "assist": "Ilias Akhomach Chakkour",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-georges-mikautadze",
+      "anchor": "e-86-0-goal-georges-mikautadze",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Georges Mikautadze",
+      "assist": "Alberto Moleiro",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-aissa-mandi",
+      "anchor": "e-13-0-yellow-card-aissa-mandi",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Aïssa Mandi"
+    },
+    {
+      "id": "41-0-goal-ayoze-perez",
+      "anchor": "e-41-0-goal-ayoze-perez",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez",
+      "assist": "Alberto Moleiro",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-ivan-romero",
+      "anchor": "e-42-0-goal-ivan-romero",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Iván Romero",
+      "assist": "Jeremy Toljan",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-yellow_card-luis-manuel-ferreira-de-castro",
+      "anchor": "e-45-3-yellow-card-luis-manuel-ferreira-de-castro",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Luís Manuel Ferreira de Castro"
+    },
+    {
+      "id": "54-0-goal-alberto-moleiro",
+      "anchor": "e-54-0-goal-alberto-moleiro",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "assist": "Ilias Akhomach Chakkour",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-ivan-romero",
+      "anchor": "e-63-0-substitution-ivan-romero",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Iván Romero",
+      "detail": "On: Yanis Musuayi"
+    },
+    {
+      "id": "63-0-substitution-thiago-cruz-fernandez",
+      "anchor": "e-63-0-substitution-thiago-cruz-fernandez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Thiago Cruz Fernandez",
+      "detail": "On: Víctor García"
+    },
+    {
+      "id": "63-0-substitution-aissa-mandi",
+      "anchor": "e-63-0-substitution-aissa-mandi",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Aïssa Mandi",
+      "detail": "On: Ifeanyi Ndukwe"
+    },
+    {
+      "id": "67-0-substitution-ilias-akhomach-chakkour",
+      "anchor": "e-67-0-substitution-ilias-akhomach-chakkour",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Ilias Akhomach Chakkour",
+      "detail": "On: Gerard Moreno"
+    },
+    {
+      "id": "67-0-substitution-ayoze-perez",
+      "anchor": "e-67-0-substitution-ayoze-perez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez",
+      "detail": "On: Georges Mikautadze"
+    },
+    {
+      "id": "72-0-substitution-enzo-bardeli",
+      "anchor": "e-72-0-substitution-enzo-bardeli",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Enzo Bardeli",
+      "detail": "On: Daniel Requena Sánchez"
+    },
+    {
+      "id": "79-0-yellow_card-tajon-buchanan",
+      "anchor": "e-79-0-yellow-card-tajon-buchanan",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan"
+    },
+    {
+      "id": "79-0-substitution-tajon-buchanan",
+      "anchor": "e-79-0-substitution-tajon-buchanan",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "detail": "On: Nicolas Pépé"
+    },
+    {
+      "id": "79-0-substitution-pau-navarro",
+      "anchor": "e-79-0-substitution-pau-navarro",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Pau Navarro",
+      "detail": "On: Álvaro Santiago Mouriño González"
+    },
+    {
+      "id": "84-0-substitution-oriol-rey",
+      "anchor": "e-84-0-substitution-oriol-rey",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Oriol Rey",
+      "detail": "On: Petar Ratkov"
+    },
+    {
+      "id": "86-0-goal-georges-mikautadze",
+      "anchor": "e-86-0-goal-georges-mikautadze",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Georges Mikautadze",
+      "assist": "Alberto Moleiro",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-substitution-pape-gueye",
+      "anchor": "e-87-0-substitution-pape-gueye",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Villarreal",
+      "player": "Pape Gueye",
+      "detail": "On: Carlos Macià"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 24,
+          "name": "N. Saliba",
+          "position": "MF",
+          "slug": "nathan-dylan-saliba"
+        },
+        {
+          "number": 18,
+          "name": "P. Gueye",
+          "position": "MF",
+          "slug": "pape-gueye"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Ilias Akhomach",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        },
+        {
+          "number": 7,
+          "name": "Gerard Moreno",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        },
+        {
+          "number": 19,
+          "name": "N. Pépé",
+          "position": "FW",
+          "slug": "n-pepe"
+        },
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Carlos Romero",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Foyth",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Diatta",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Levante",
+      "team_slug": "levante",
+      "formation": "4-3-3",
+      "coach": "Luís Castro",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "M. Ryan",
+          "position": "GK",
+          "slug": "mathew-ryan"
+        },
+        {
+          "number": 22,
+          "name": "J. Toljan",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Dela",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "A. Mandi",
+          "position": "DF",
+          "slug": "aissa-mandi"
+        },
+        {
+          "number": 23,
+          "name": "Manu Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Jon Ander Olasagasti",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Oriol Rey",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Bardeli",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Brugui",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Iván Romero",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "T. Fernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Víctor García",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Jorge Cabello",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Paco Cortés",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "Pablo Cuñat",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "Yanis Musuayi",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "IfeanyiIfeanyi Ndukwe",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Nacho Pérez",
+          "position": "DF",
+          "slug": "nacho-perez"
+        },
+        {
+          "number": 10,
+          "name": "P. Ratkov",
+          "position": "FW",
+          "slug": "p-ratkov"
+        },
+        {
+          "number": 6,
+          "name": "Reque",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Santos",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Tape",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "M. Usedo Domingo",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 613,
+      "away": 364,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "id": "cornerflick:match:brighton-vs-arsenal-premier-league-2026-09-19",
+    "url": "https://cornerflick.com/football/premier-league/matches/brighton-vs-arsenal-premier-league-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:08+00:00",
+    "last_updated_at": "2026-09-22T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:brighton-vs-arsenal-premier-league-2026-09-19",
+    "slug": "brighton-vs-arsenal-premier-league-2026-09-19",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "American Express Stadium",
+      "city": "Falmer"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Darren England"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Brighton",
+      "slug": "brighton",
+      "code": "BRI",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/brighton"
+    },
+    "away": {
+      "name": "Arsenal",
+      "slug": "arsenal",
+      "code": "ARS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/arsenal"
+    }
+  },
+  "goals": [
+    {
+      "id": "31-0-goal-pascal-gross",
+      "anchor": "e-31-0-goal-pascal-gross",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Pascal Groß",
+      "assist": "Charalampos Kostoulas",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-goal-charalampos-kostoulas",
+      "anchor": "e-45-0-goal-charalampos-kostoulas",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Charalampos Kostoulas",
+      "assist": "Diego Gomez",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-chema-andres",
+      "anchor": "e-57-0-goal-chema-andres",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Chema Andrés",
+      "assist": "Pascal Groß",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "31-0-goal-pascal-gross",
+      "anchor": "e-31-0-goal-pascal-gross",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Pascal Groß",
+      "assist": "Charalampos Kostoulas",
+      "credited_side": "home"
+    },
+    {
+      "id": "33-0-yellow_card-charalampos-kostoulas",
+      "anchor": "e-33-0-yellow-card-charalampos-kostoulas",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Charalampos Kostoulas"
+    },
+    {
+      "id": "45-0-goal-charalampos-kostoulas",
+      "anchor": "e-45-0-goal-charalampos-kostoulas",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Charalampos Kostoulas",
+      "assist": "Diego Gomez",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-yellow_card-ferdi-kadioglu",
+      "anchor": "e-45-1-yellow-card-ferdi-kadioglu",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Ferdi Kadıoğlu"
+    },
+    {
+      "id": "57-0-goal-chema-andres",
+      "anchor": "e-57-0-goal-chema-andres",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Chema Andrés",
+      "assist": "Pascal Groß",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-jurrien-timber",
+      "anchor": "e-60-0-substitution-jurrien-timber",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Jurriën Timber",
+      "detail": "On: Martín Zubimendi"
+    },
+    {
+      "id": "60-0-substitution-bruno-guimaraes",
+      "anchor": "e-60-0-substitution-bruno-guimaraes",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bruno Guimarães",
+      "detail": "On: Mikel Merino"
+    },
+    {
+      "id": "71-0-yellow_card-pascal-struijk",
+      "anchor": "e-71-0-yellow-card-pascal-struijk",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Pascal Struijk"
+    },
+    {
+      "id": "73-0-substitution-martin-odegaard",
+      "anchor": "e-73-0-substitution-martin-odegaard",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "detail": "On: Viktor Gyökeres"
+    },
+    {
+      "id": "73-0-substitution-christos-tzolis",
+      "anchor": "e-73-0-substitution-christos-tzolis",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Christos Tzolis",
+      "detail": "On: Eberechi Eze"
+    },
+    {
+      "id": "76-0-substitution-ferdi-kadioglu",
+      "anchor": "e-76-0-substitution-ferdi-kadioglu",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Ferdi Kadıoğlu",
+      "detail": "On: Costinha"
+    },
+    {
+      "id": "76-0-substitution-charalampos-kostoulas",
+      "anchor": "e-76-0-substitution-charalampos-kostoulas",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Charalampos Kostoulas",
+      "detail": "On: Georginio Rutter"
+    },
+    {
+      "id": "81-0-substitution-bukayo-saka",
+      "anchor": "e-81-0-substitution-bukayo-saka",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bukayo Saka",
+      "detail": "On: Max Dowman"
+    },
+    {
+      "id": "85-0-substitution-chema-andres",
+      "anchor": "e-85-0-substitution-chema-andres",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Chema Andrés",
+      "detail": "On: Malick Yalcouyé"
+    },
+    {
+      "id": "86-0-substitution-diego-gomez",
+      "anchor": "e-86-0-substitution-diego-gomez",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Diego Gomez",
+      "detail": "On: Matt O'Riley"
+    },
+    {
+      "id": "86-0-substitution-pascal-struijk",
+      "anchor": "e-86-0-substitution-pascal-struijk",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Pascal Struijk",
+      "detail": "On: Michael Svoboda"
+    },
+    {
+      "id": "90-1-yellow_card-maxim-de-cuyper",
+      "anchor": "e-90-1-yellow-card-maxim-de-cuyper",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Brighton",
+      "player": "Maxim De Cuyper"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Brighton",
+      "team_slug": "brighton",
+      "formation": "4-2-3-1",
+      "coach": "F. Hürzeler",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Verbruggen",
+          "position": "GK",
+          "slug": "bart-verbruggen"
+        },
+        {
+          "number": 24,
+          "name": "F. Kadıoğlu",
+          "position": "DF",
+          "slug": "ferdi-kadioglu"
+        },
+        {
+          "number": 44,
+          "name": "L. Vušković",
+          "position": "DF",
+          "slug": "luka-vuskovic"
+        },
+        {
+          "number": 4,
+          "name": "P. Struijk",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "O. Boscagli",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "José María Andrés Baixauli",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Ayari",
+          "position": "MF",
+          "slug": "yasin-ayari"
+        },
+        {
+          "number": 25,
+          "name": "D. Gómez",
+          "position": "MF",
+          "slug": "d-gomez"
+        },
+        {
+          "number": 13,
+          "name": "P. Groß",
+          "position": "MF",
+          "slug": "pascal-gross"
+        },
+        {
+          "number": 29,
+          "name": "M. De Cuyper",
+          "position": "MF",
+          "slug": "maxim-de-cuyper"
+        },
+        {
+          "number": 19,
+          "name": "C. Kostoulas",
+          "position": "FW",
+          "slug": "c-kostoulas"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "P. David",
+          "position": "FW",
+          "slug": "promise-david"
+        },
+        {
+          "number": 35,
+          "name": "M. Yalcouyé",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. O&apos;Riley",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "I. Osman",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "G. Rutter",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "M. Svoboda",
+          "position": "DF",
+          "slug": "michael-svoboda"
+        },
+        {
+          "number": 20,
+          "name": "Costinha",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Hadjam",
+          "position": "DF",
+          "slug": "jaouen-hadjam"
+        },
+        {
+          "number": 23,
+          "name": "J. Steele",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Arsenal",
+      "team_slug": "arsenal",
+      "formation": "4-2-3-1",
+      "coach": "Mikel Arteta",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "David Raya",
+          "position": "GK",
+          "slug": "david-raya"
+        },
+        {
+          "number": 12,
+          "name": "J. Timber",
+          "position": "DF",
+          "slug": "jurrien-timber"
+        },
+        {
+          "number": 15,
+          "name": "E. Konsa",
+          "position": "DF",
+          "slug": "ezri-konsa"
+        },
+        {
+          "number": 6,
+          "name": "Gabriel Magalhães",
+          "position": "DF",
+          "slug": "gabriel-magalhaes"
+        },
+        {
+          "number": 33,
+          "name": "R. Calafiori",
+          "position": "DF",
+          "slug": "r-calafiori"
+        },
+        {
+          "number": 41,
+          "name": "D. Rice",
+          "position": "MF",
+          "slug": "declan-rice"
+        },
+        {
+          "number": 39,
+          "name": "Bruno Guimarães",
+          "position": "MF",
+          "slug": "bruno-guimaraes"
+        },
+        {
+          "number": 7,
+          "name": "B. Saka",
+          "position": "MF",
+          "slug": "bukayo-saka"
+        },
+        {
+          "number": 8,
+          "name": "M. Ødegaard",
+          "position": "MF",
+          "slug": "martin-odegaard"
+        },
+        {
+          "number": 17,
+          "name": "C. Tzolis",
+          "position": "MF",
+          "slug": "c-tzolis"
+        },
+        {
+          "number": 29,
+          "name": "K. Havertz",
+          "position": "FW",
+          "slug": "kai-havertz"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Kepa",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "P. Hincapié",
+          "position": "DF",
+          "slug": "piero-hincapie"
+        },
+        {
+          "number": 49,
+          "name": "M. Lewis-Skelly",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "E. Eze",
+          "position": "MF",
+          "slug": "eberechi-eze"
+        },
+        {
+          "number": 23,
+          "name": "Mikel Merino",
+          "position": "MF",
+          "slug": "mikel-merino"
+        },
+        {
+          "number": 36,
+          "name": "Martín Zubimendi",
+          "position": "MF",
+          "slug": "martin-zubimendi"
+        },
+        {
+          "number": 56,
+          "name": "M. Dowman",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "V. Gyökeres",
+          "position": "FW",
+          "slug": "viktor-gyokeres"
+        },
+        {
+          "number": 20,
+          "name": "N. Madueke",
+          "position": "FW",
+          "slug": "noni-madueke"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 336,
+      "away": 493,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

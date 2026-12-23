@@ -1,0 +1,631 @@
+{
+  "meta": {
+    "id": "cornerflick:match:werder-bremen-vs-fc-augsburg-bundesliga-2026-09-19",
+    "url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-fc-augsburg-bundesliga-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:19+00:00",
+    "last_updated_at": "2026-09-22T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:werder-bremen-vs-fc-augsburg-bundesliga-2026-09-19",
+    "slug": "werder-bremen-vs-fc-augsburg-bundesliga-2026-09-19",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-19T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Weser-Stadion",
+      "city": "Bremen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bastian Dankert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Werder Bremen",
+      "slug": "werder-bremen",
+      "code": "WER",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/werder-bremen"
+    },
+    "away": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-robin-fellhauer",
+      "anchor": "e-18-0-goal-robin-fellhauer",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "assist": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-goal-calvin-marc-brackelmann",
+      "anchor": "e-58-0-goal-calvin-marc-brackelmann",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann",
+      "assist": "Alexis Claude-Maurice",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-marco-grull",
+      "anchor": "e-66-0-goal-marco-grull",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Grüll",
+      "assist": "Iván San José Cantalejo",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-niclas-fullkrug",
+      "anchor": "e-86-0-goal-niclas-fullkrug",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-mitchell-weiser",
+      "anchor": "e-90-3-goal-mitchell-weiser",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Mitchell Weiser",
+      "assist": "Marco Grüll",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-yellow_card-han-noah-massengo",
+      "anchor": "e-5-0-yellow-card-han-noah-massengo",
+      "minute": 5,
+      "clock": "5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Han-Noah Massengo"
+    },
+    {
+      "id": "18-0-goal-robin-fellhauer",
+      "anchor": "e-18-0-goal-robin-fellhauer",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "assist": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "27-0-yellow_card-arthur-augusto-de-matos-soares",
+      "anchor": "e-27-0-yellow-card-arthur-augusto-de-matos-soares",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Arthur Augusto De Matos Soares"
+    },
+    {
+      "id": "52-0-substitution-han-noah-massengo",
+      "anchor": "e-52-0-substitution-han-noah-massengo",
+      "minute": 52,
+      "clock": "52'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Han-Noah Massengo",
+      "detail": "On: Yannik Keitel"
+    },
+    {
+      "id": "53-0-substitution-michael-gregoritsch",
+      "anchor": "e-53-0-substitution-michael-gregoritsch",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "detail": "On: Rodrigo Ribeiro"
+    },
+    {
+      "id": "53-0-substitution-mert-komur",
+      "anchor": "e-53-0-substitution-mert-komur",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Mert Kömür",
+      "detail": "On: Alexis Claude-Maurice"
+    },
+    {
+      "id": "58-0-goal-calvin-marc-brackelmann",
+      "anchor": "e-58-0-goal-calvin-marc-brackelmann",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann",
+      "assist": "Alexis Claude-Maurice",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-yellow_card-marco-grull",
+      "anchor": "e-60-0-yellow-card-marco-grull",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Grüll"
+    },
+    {
+      "id": "66-0-goal-marco-grull",
+      "anchor": "e-66-0-goal-marco-grull",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Grüll",
+      "assist": "Iván San José Cantalejo",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-substitution-eren-dinkci",
+      "anchor": "e-68-0-substitution-eren-dinkci",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "detail": "On: Mitchell Weiser"
+    },
+    {
+      "id": "73-0-yellow_card-m-baum",
+      "anchor": "e-73-0-yellow-card-m-baum",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "M. Baum"
+    },
+    {
+      "id": "74-0-substitution-marius-wolf",
+      "anchor": "e-74-0-substitution-marius-wolf",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "detail": "On: Seol Young-woo"
+    },
+    {
+      "id": "77-0-yellow_card-hennes-behrens",
+      "anchor": "e-77-0-yellow-card-hennes-behrens",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Hennes Behrens"
+    },
+    {
+      "id": "78-0-substitution-ludovit-reis",
+      "anchor": "e-78-0-substitution-ludovit-reis",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Ludovit Reis",
+      "detail": "On: Salim Amani Musah"
+    },
+    {
+      "id": "79-0-substitution-amos-pieper",
+      "anchor": "e-79-0-substitution-amos-pieper",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Amos Pieper",
+      "detail": "On: Oskar Wójcik"
+    },
+    {
+      "id": "83-0-substitution-calvin-marc-brackelmann",
+      "anchor": "e-83-0-substitution-calvin-marc-brackelmann",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann",
+      "detail": "On: Jeffrey Gouweleeuw"
+    },
+    {
+      "id": "86-0-goal-niclas-fullkrug",
+      "anchor": "e-86-0-goal-niclas-fullkrug",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-mitchell-weiser",
+      "anchor": "e-90-3-goal-mitchell-weiser",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Mitchell Weiser",
+      "assist": "Marco Grüll",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-substitution-arthur-augusto-de-matos-soares",
+      "anchor": "e-90-4-substitution-arthur-augusto-de-matos-soares",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Arthur Augusto De Matos Soares",
+      "detail": "On: Mick Schmetgens"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Werder Bremen",
+      "team_slug": "werder-bremen",
+      "formation": "4-2-3-1",
+      "coach": "D. Thioune",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Hein",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Arthur",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Pieper",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Friedl",
+          "position": "DF",
+          "slug": "marco-friedl"
+        },
+        {
+          "number": 2,
+          "name": "O. Deman",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Y. Regeer",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Reis",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Dinkçi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Chuky San José",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Grüll",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Füllkrug",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "P. Erevbenagie",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "C. Itten",
+          "position": "FW",
+          "slug": "cedric-itten"
+        },
+        {
+          "number": 29,
+          "name": "Salim Amani Musah",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "A. Schlager",
+          "position": "GK",
+          "slug": "alexander-schlager"
+        },
+        {
+          "number": 23,
+          "name": "Dariusz Stalmach",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "N. Stark",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Weiser",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "O. Wójcik",
+          "position": "DF",
+          "slug": "o-wojcik"
+        },
+        {
+          "number": 33,
+          "name": "Mick Schmetgens",
+          "position": "DF",
+          "slug": "mick-schmetgens"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Noahkai Kai Daniel Banks",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "C. Matsima",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "H. Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF",
+          "slug": "fabian-rieder"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW",
+          "slug": "michael-gregoritsch"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "J. Gouweleeuw",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW",
+          "slug": "rodrigo-ribeiro"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "DF",
+          "slug": "seol-young-woo"
+        },
+        {
+          "number": 20,
+          "name": "A. Claude-Maurice",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF",
+          "slug": "abdulay-bah"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 11,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 682,
+      "away": 356,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

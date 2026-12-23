@@ -1,0 +1,628 @@
+{
+  "meta": {
+    "id": "cornerflick:match:atletico-madrid-vs-osasuna-la-liga-2026-09-16",
+    "url": "https://cornerflick.com/football/la-liga/matches/atletico-madrid-vs-osasuna-la-liga-2026-09-16",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:06:25+00:00",
+    "last_updated_at": "2026-09-19T22:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:atletico-madrid-vs-osasuna-la-liga-2026-09-16",
+    "slug": "atletico-madrid-vs-osasuna-la-liga-2026-09-16",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-16T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Riyadh Air Metropolitano",
+      "city": "Madrid"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Francisco Hernandez Maeso"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    },
+    "away": {
+      "name": "Osasuna",
+      "slug": "osasuna",
+      "code": "OSA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/osasuna"
+    }
+  },
+  "goals": [
+    {
+      "id": "24-0-goal-jonathan-david",
+      "anchor": "e-24-0-goal-jonathan-david",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-lee-kang-in",
+      "anchor": "e-54-0-goal-lee-kang-in",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "assist": "Jonathan David",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-goal-robin-le-normand",
+      "anchor": "e-63-0-goal-robin-le-normand",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Robin Le Normand",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-alejandro-baena-rodriguez",
+      "anchor": "e-82-0-goal-alejandro-baena-rodriguez",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Baena Rodríguez",
+      "assist": "Johnny Cardoso",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-goal-jonathan-david",
+      "anchor": "e-24-0-goal-jonathan-david",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-yellow_card-ademola-lookman",
+      "anchor": "e-50-0-yellow-card-ademola-lookman",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Ademola Lookman"
+    },
+    {
+      "id": "54-0-goal-lee-kang-in",
+      "anchor": "e-54-0-goal-lee-kang-in",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "assist": "Jonathan David",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-jonathan-dubasin",
+      "anchor": "e-59-0-substitution-jonathan-dubasin",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Jonathan Dubasin",
+      "detail": "On: Enrique Barja Alfonso"
+    },
+    {
+      "id": "59-0-substitution-raul-moro",
+      "anchor": "e-59-0-substitution-raul-moro",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Raul Moro",
+      "detail": "On: Rubén García"
+    },
+    {
+      "id": "60-0-substitution-raul-garcia",
+      "anchor": "e-60-0-substitution-raul-garcia",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Raul García",
+      "detail": "On: Ante Budimir"
+    },
+    {
+      "id": "63-0-goal-robin-le-normand",
+      "anchor": "e-63-0-goal-robin-le-normand",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Robin Le Normand",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-substitution-cristian-romero",
+      "anchor": "e-68-0-substitution-cristian-romero",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Cristian Romero",
+      "detail": "On: Marc Pubill"
+    },
+    {
+      "id": "68-0-substitution-jonathan-david",
+      "anchor": "e-68-0-substitution-jonathan-david",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "detail": "On: Giuliano Simeone Baldini"
+    },
+    {
+      "id": "68-0-substitution-ademola-lookman",
+      "anchor": "e-68-0-substitution-ademola-lookman",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Ademola Lookman",
+      "detail": "On: Arnau Ortiz"
+    },
+    {
+      "id": "71-0-substitution-inigo-arguibide",
+      "anchor": "e-71-0-substitution-inigo-arguibide",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Íñigo Arguibide",
+      "detail": "On: Jon Moncayola"
+    },
+    {
+      "id": "74-0-substitution-asier-osambela",
+      "anchor": "e-74-0-substitution-asier-osambela",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Asier Osambela",
+      "detail": "On: Romain Del Castillo"
+    },
+    {
+      "id": "82-0-goal-alejandro-baena-rodriguez",
+      "anchor": "e-82-0-goal-alejandro-baena-rodriguez",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Baena Rodríguez",
+      "assist": "Johnny Cardoso",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-substitution-johnny-cardoso",
+      "anchor": "e-85-0-substitution-johnny-cardoso",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Johnny Cardoso",
+      "detail": "On: Morten Hjulmand"
+    },
+    {
+      "id": "85-0-substitution-alejandro-grimaldo",
+      "anchor": "e-85-0-substitution-alejandro-grimaldo",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "detail": "On: Dávid Hancko"
+    },
+    {
+      "id": "86-0-yellow_card-ruben-garcia",
+      "anchor": "e-86-0-yellow-card-ruben-garcia",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Rubén García"
+    },
+    {
+      "id": "90-3-yellow_card-abel-bretones",
+      "anchor": "e-90-3-yellow-card-abel-bretones",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Osasuna",
+      "player": "Abel Bretones"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "D. Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF",
+          "slug": "marcos-llorente"
+        },
+        {
+          "number": 21,
+          "name": "C. Romero",
+          "position": "DF",
+          "slug": "cristian-romero"
+        },
+        {
+          "number": 24,
+          "name": "Robin Le Normand",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "DF",
+          "slug": "alex-grimaldo"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "MF",
+          "slug": "lee-kang-in"
+        },
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Lookman",
+          "position": "MF",
+          "slug": "a-lookman"
+        },
+        {
+          "number": 15,
+          "name": "J. David",
+          "position": "FW",
+          "slug": "jonathan-david"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "FW",
+          "slug": "alex-baena"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Salvador Esquivel",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK",
+          "slug": "juan-musso"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF",
+          "slug": "marc-pubill"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF",
+          "slug": "d-hancko"
+        },
+        {
+          "number": 27,
+          "name": "J. Dominguez",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "FW",
+          "slug": "giuliano-simeone"
+        },
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF",
+          "slug": "m-hjulmand"
+        },
+        {
+          "number": 3,
+          "name": "O. Vargas",
+          "position": "MF",
+          "slug": "obed-vargas"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Rodrigo Mendoza",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "J. Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Osasuna",
+      "team_slug": "osasuna",
+      "formation": "5-4-1",
+      "coach": "Luis Miguel Ramis",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Aitor Fernández",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Íñigo Arguibide",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "R. Yeboah",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "F. Boyomo",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "U. Santos",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Abel Bretones",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jonathan Dubasin",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Asier Osambela",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Lucas Torró",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Raul Moro",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Raúl García",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Kike Barja",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Rubén García",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Del Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Iker Muñoz",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Mauro Echegoyen",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Budimir",
+          "position": "FW",
+          "slug": "ante-budimir"
+        },
+        {
+          "number": 7,
+          "name": "Moncayola",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Diego Rico",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Catena",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "Sergio Herrera",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Asier Bonel",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "Rafa Fernández",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 68,
+      "away": 32,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 27,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 11,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 656,
+      "away": 314,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

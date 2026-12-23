@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fulham-vs-manchester-united-premier-league-2026-09-20",
+    "url": "https://cornerflick.com/football/premier-league/matches/fulham-vs-manchester-united-premier-league-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:06:27+00:00",
+    "last_updated_at": "2026-09-23T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fulham-vs-manchester-united-premier-league-2026-09-20",
+    "slug": "fulham-vs-manchester-united-premier-league-2026-09-20",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Craven Cottage",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Peter Bankes"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Fulham",
+      "slug": "fulham",
+      "code": "FUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fulham"
+    },
+    "away": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    }
+  },
+  "goals": [
+    {
+      "id": "63-0-own_goal-lisandro-martinez",
+      "anchor": "e-63-0-own-goal-lisandro-martinez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Lisandro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-goal-matheus-cunha",
+      "anchor": "e-89-0-goal-matheus-cunha",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Patrick Dorgu",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-0-yellow_card-josh-king",
+      "anchor": "e-45-0-yellow-card-josh-king",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Josh King"
+    },
+    {
+      "id": "50-0-yellow_card-timothy-castagne",
+      "anchor": "e-50-0-yellow-card-timothy-castagne",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Timothy Castagne"
+    },
+    {
+      "id": "63-0-own_goal-lisandro-martinez",
+      "anchor": "e-63-0-own-goal-lisandro-martinez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Lisandro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-oscar-bobb",
+      "anchor": "e-71-0-substitution-oscar-bobb",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Oscar Bobb",
+      "detail": "On: Kevin Santos Lopes de Macedo"
+    },
+    {
+      "id": "71-0-substitution-alex-iwobi",
+      "anchor": "e-71-0-substitution-alex-iwobi",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Alex Iwobi",
+      "detail": "On: Cesar Palacios Perez"
+    },
+    {
+      "id": "77-0-substitution-sander-berge",
+      "anchor": "e-77-0-substitution-sander-berge",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Sander Berge",
+      "detail": "On: Hugo Larsson"
+    },
+    {
+      "id": "77-0-substitution-marcus-rashford",
+      "anchor": "e-77-0-substitution-marcus-rashford",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Marcus Rashford",
+      "detail": "On: Joshua Zirkzee"
+    },
+    {
+      "id": "80-0-substitution-gonzalo-garcia",
+      "anchor": "e-80-0-substitution-gonzalo-garcia",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Gonzalo García",
+      "detail": "On: Rodrigo Muniz"
+    },
+    {
+      "id": "80-0-substitution-josh-king",
+      "anchor": "e-80-0-substitution-josh-king",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Josh King",
+      "detail": "On: Joachim Andersen"
+    },
+    {
+      "id": "80-0-substitution-kobbie-mainoo",
+      "anchor": "e-80-0-substitution-kobbie-mainoo",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Kobbie Mainoo",
+      "detail": "On: Mason Mount"
+    },
+    {
+      "id": "84-0-substitution-luke-shaw",
+      "anchor": "e-84-0-substitution-luke-shaw",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Luke Shaw",
+      "detail": "On: Patrick Dorgu"
+    },
+    {
+      "id": "85-0-yellow_card-rodrigo-muniz",
+      "anchor": "e-85-0-yellow-card-rodrigo-muniz",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Fulham",
+      "player": "Rodrigo Muniz"
+    },
+    {
+      "id": "89-0-goal-matheus-cunha",
+      "anchor": "e-89-0-goal-matheus-cunha",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Patrick Dorgu",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Fulham",
+      "team_slug": "fulham",
+      "formation": "4-2-3-1",
+      "coach": "Álvaro Arbeloa",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Leno",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "T. Castagne",
+          "position": "DF",
+          "slug": "timothy-castagne"
+        },
+        {
+          "number": 22,
+          "name": "D. Affengruber",
+          "position": "DF",
+          "slug": "david-affengruber"
+        },
+        {
+          "number": 3,
+          "name": "C. Bassey",
+          "position": "DF",
+          "slug": "c-bassey"
+        },
+        {
+          "number": 33,
+          "name": "A. Robinson",
+          "position": "DF",
+          "slug": "antonee-robinson"
+        },
+        {
+          "number": 16,
+          "name": "S. Berge",
+          "position": "MF",
+          "slug": "sander-berge"
+        },
+        {
+          "number": 19,
+          "name": "S. Charles",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Oscar Bobb",
+          "position": "MF",
+          "slug": "oscar-bobb"
+        },
+        {
+          "number": 24,
+          "name": "Joshua King",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Iwobi",
+          "position": "MF",
+          "slug": "a-iwobi"
+        },
+        {
+          "number": 7,
+          "name": "Gonzalo García",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "E. Smith Rowe",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "R. Sessegnon",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Kevin",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "César Palacios",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Muniz",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Manuel Ángel",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "B. Lecomte",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "H. Larsson",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Andersen",
+          "position": "DF",
+          "slug": "j-andersen"
+        }
+      ]
+    },
+    "away": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Carrick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Lisandro Martínez",
+          "position": "DF",
+          "slug": "lisandro-martinez"
+        },
+        {
+          "number": 23,
+          "name": "L. Shaw",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF",
+          "slug": "youri-tielemans"
+        },
+        {
+          "number": 37,
+          "name": "K. Mainoo",
+          "position": "MF",
+          "slug": "kobbie-mainoo"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 9,
+          "name": "M. Rashford",
+          "position": "MF",
+          "slug": "marcus-rashford"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "FW",
+          "slug": "estevao"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "C. Baleba",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF",
+          "slug": "p-dorgu"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Yoro",
+          "position": "DF",
+          "slug": "l-yoro"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 43,
+      "away": 57,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 29,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 448,
+      "away": 588,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

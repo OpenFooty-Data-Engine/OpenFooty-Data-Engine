@@ -1,0 +1,914 @@
+{
+  "meta": {
+    "id": "cornerflick:match:burnley-vs-wolves-championship-2026-10-16",
+    "url": "https://cornerflick.com/football/championship/matches/burnley-vs-wolves-championship-2026-10-16",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:28+00:00",
+    "last_updated_at": "2026-10-19T23:01:29+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:burnley-vs-wolves-championship-2026-10-16",
+    "slug": "burnley-vs-wolves-championship-2026-10-16",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-16T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Turf Moor",
+      "city": "Burnley"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Lewis Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    },
+    "away": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-jamie-vardy",
+      "anchor": "e-20-0-goal-jamie-vardy",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jamie Vardy",
+      "assist": "Jacob Bruun Larsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-fer-lopez",
+      "anchor": "e-39-0-goal-fer-lopez",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Fer López",
+      "assist": "Sean Neave",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-tawanda-chirewa",
+      "anchor": "e-72-0-goal-tawanda-chirewa",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Tawanda Chirewa",
+      "assist": "Mateus Mane",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-goal-jamie-vardy",
+      "anchor": "e-20-0-goal-jamie-vardy",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jamie Vardy",
+      "assist": "Jacob Bruun Larsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-fer-lopez",
+      "anchor": "e-39-0-goal-fer-lopez",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Fer López",
+      "assist": "Sean Neave",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-jamie-vardy",
+      "anchor": "e-61-0-substitution-jamie-vardy",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jamie Vardy",
+      "detail": "On: Armando Broja"
+    },
+    {
+      "id": "61-0-substitution-jacob-bruun-larsen",
+      "anchor": "e-61-0-substitution-jacob-bruun-larsen",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jacob Bruun Larsen",
+      "detail": "On: Dastan Satpaev"
+    },
+    {
+      "id": "61-0-substitution-jean-ricner-bellegarde",
+      "anchor": "e-61-0-substitution-jean-ricner-bellegarde",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Jean-Ricner Bellegarde",
+      "detail": "On: Mateus Mane"
+    },
+    {
+      "id": "63-0-yellow_card-reo-hatate",
+      "anchor": "e-63-0-yellow-card-reo-hatate",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate"
+    },
+    {
+      "id": "70-0-yellow_card-sean-neave",
+      "anchor": "e-70-0-yellow-card-sean-neave",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Sean Neave"
+    },
+    {
+      "id": "71-0-substitution-fer-lopez",
+      "anchor": "e-71-0-substitution-fer-lopez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Fer López",
+      "detail": "On: Thomas Doyle"
+    },
+    {
+      "id": "72-0-goal-tawanda-chirewa",
+      "anchor": "e-72-0-goal-tawanda-chirewa",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Tawanda Chirewa",
+      "assist": "Mateus Mane",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-substitution-sean-neave",
+      "anchor": "e-72-0-substitution-sean-neave",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Sean Neave",
+      "detail": "On: Tawanda Chirewa"
+    },
+    {
+      "id": "75-0-substitution-reo-hatate",
+      "anchor": "e-75-0-substitution-reo-hatate",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "detail": "On: Marcus Edwards"
+    },
+    {
+      "id": "87-0-substitution-max-alleyne",
+      "anchor": "e-87-0-substitution-max-alleyne",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Max Alleyne",
+      "detail": "On: Ugo Raghouber"
+    },
+    {
+      "id": "87-0-substitution-rafiki-said-ahamada",
+      "anchor": "e-87-0-substitution-rafiki-said-ahamada",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rafiki Said Ahamada",
+      "detail": "On: Hugo Bueno"
+    },
+    {
+      "id": "87-0-substitution-ghislain-konan",
+      "anchor": "e-87-0-substitution-ghislain-konan",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Ghislain Konan",
+      "detail": "On: Ladislav Krejčí"
+    },
+    {
+      "id": "90-0-yellow_card-kyle-walker",
+      "anchor": "e-90-0-yellow-card-kyle-walker",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Kyle Walker"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "N. Hayen",
+      "starting_xi": [
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Pires",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "MF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Bruun Larsen",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Vardy",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "A. Broja",
+          "position": "FW",
+          "slug": "a-broja"
+        },
+        {
+          "number": 30,
+          "name": "L. Castell",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Edwards",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "U. Raghouber",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "C. Roberts",
+          "position": "DF",
+          "slug": "c-roberts"
+        },
+        {
+          "number": 12,
+          "name": "D. Satpaev",
+          "position": "FW",
+          "slug": "d-satpaev"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "DF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "N. Djiga",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Toti Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "G. Konan",
+          "position": "DF",
+          "slug": "g-konan"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "J. Bellegarde",
+          "position": "MF",
+          "slug": "jean-ricner-bellegarde"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Saïd",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "K. Trippier",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Y. Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "FW",
+          "slug": "m-mane"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 8,
+          "name": "J. James",
+          "position": "MF",
+          "slug": "j-james"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Chirewa",
+          "position": "FW",
+          "slug": "t-chirewa"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.04,
+      "away": 1.76,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 7,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 413,
+      "away": 477,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Fer López",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bruun Larsen",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 61,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vardy",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 61,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Chirewa",
+      "slug": "t-chirewa",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 18,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mane",
+      "slug": "m-mane",
+      "number": 36,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 29,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Neave",
+      "slug": "s-neave",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 72,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Doyle",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tchatchoua",
+      "number": 38,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Satpaev",
+      "slug": "d-satpaev",
+      "number": 12,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "G. Konan",
+      "slug": "g-konan",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "G. Coudert",
+      "number": 37,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Toti Gomes",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Laurent",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Djiga",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Munetsi",
+      "slug": "m-munetsi",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Igor",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Saïd",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Pires",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ramazani",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "André",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "José Sá",
+      "slug": "jose-sa",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Walker",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hatate",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bellegarde",
+      "slug": "jean-ricner-bellegarde",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "A. Broja",
+      "slug": "a-broja",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "Hugo Bueno",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "M. Edwards",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Max Alleyne",
+      "slug": "max-alleyne",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "H. Ekdal",
+      "slug": "hjalmar-ekdal",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Krejčí",
+      "slug": "l-krejci",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "U. Raghouber",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "L. Castell",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hountondji",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Roberts",
+      "slug": "c-roberts",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Sonne",
+      "slug": "o-sonne",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Weiß",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. James",
+      "slug": "j-james",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Mosquera",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Trippier",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "João Virgínia",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

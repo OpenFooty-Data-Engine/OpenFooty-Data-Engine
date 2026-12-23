@@ -1,0 +1,932 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-freiburg-vs-fc-schalke-04-bundesliga-2026-10-11",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-fc-schalke-04-bundesliga-2026-10-11",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:06:28+00:00",
+    "last_updated_at": "2026-10-14T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-freiburg-vs-fc-schalke-04-bundesliga-2026-10-11",
+    "slug": "sc-freiburg-vs-fc-schalke-04-bundesliga-2026-10-11",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-10-11T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Europa-Park-Stadion",
+      "city": "Freiburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Martin Petersen"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    },
+    "away": {
+      "name": "FC Schalke 04",
+      "slug": "fc-schalke-04",
+      "code": "FCS",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fc-schalke-04"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-maximilian-eggestein",
+      "anchor": "e-10-0-goal-maximilian-eggestein",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-kenan-karaman",
+      "anchor": "e-30-0-goal-kenan-karaman",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Kenan Karaman",
+      "assist": "Adrian Tobias Gantenbein",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-goal-keisuke-goto",
+      "anchor": "e-85-0-goal-keisuke-goto",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Keisuke Goto",
+      "assist": "Vincenzo Grifo",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-goal-maximilian-eggestein",
+      "anchor": "e-10-0-goal-maximilian-eggestein",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-kenan-karaman",
+      "anchor": "e-30-0-goal-kenan-karaman",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Kenan Karaman",
+      "assist": "Adrian Tobias Gantenbein",
+      "credited_side": "away"
+    },
+    {
+      "id": "49-0-yellow_card-yuito-suzuki",
+      "anchor": "e-49-0-yellow-card-yuito-suzuki",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki"
+    },
+    {
+      "id": "57-0-yellow_card-matthias-ginter",
+      "anchor": "e-57-0-yellow-card-matthias-ginter",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Matthias Ginter"
+    },
+    {
+      "id": "64-0-red_card-yuito-suzuki",
+      "anchor": "e-64-0-red-card-yuito-suzuki",
+      "minute": 64,
+      "clock": "64'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki"
+    },
+    {
+      "id": "65-0-substitution-igor-matanovic",
+      "anchor": "e-65-0-substitution-igor-matanovic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "detail": "On: Lucas Höler"
+    },
+    {
+      "id": "69-0-substitution-jan-niklas-beste",
+      "anchor": "e-69-0-substitution-jan-niklas-beste",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Cyriaque Irié"
+    },
+    {
+      "id": "69-0-substitution-yannick-engelhardt",
+      "anchor": "e-69-0-substitution-yannick-engelhardt",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yannick Engelhardt",
+      "detail": "On: Keisuke Goto"
+    },
+    {
+      "id": "69-0-substitution-satoshi-tanaka",
+      "anchor": "e-69-0-substitution-satoshi-tanaka",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Satoshi Tanaka",
+      "detail": "On: Ron Schallenberg"
+    },
+    {
+      "id": "69-0-substitution-junior-chukwubuike-adamu",
+      "anchor": "e-69-0-substitution-junior-chukwubuike-adamu",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Junior Chukwubuike Adamu",
+      "detail": "On: Edin Džeko"
+    },
+    {
+      "id": "79-0-substitution-adrian-tobias-gantenbein",
+      "anchor": "e-79-0-substitution-adrian-tobias-gantenbein",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Adrian Tobias Gantenbein",
+      "detail": "On: Adil Aouchiche"
+    },
+    {
+      "id": "79-0-substitution-maximilian-wober",
+      "anchor": "e-79-0-substitution-maximilian-wober",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Maximilian Wöber",
+      "detail": "On: Timo Becker"
+    },
+    {
+      "id": "79-0-substitution-moussa-sylla",
+      "anchor": "e-79-0-substitution-moussa-sylla",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Moussa Sylla",
+      "detail": "On: Hwang Hee-Chan"
+    },
+    {
+      "id": "83-0-substitution-philipp-treu",
+      "anchor": "e-83-0-substitution-philipp-treu",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Philipp Treu",
+      "detail": "On: Lukas Kübler"
+    },
+    {
+      "id": "83-0-substitution-derry-lionel-scherhant",
+      "anchor": "e-83-0-substitution-derry-lionel-scherhant",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "detail": "On: Vincenzo Grifo"
+    },
+    {
+      "id": "85-0-goal-keisuke-goto",
+      "anchor": "e-85-0-goal-keisuke-goto",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Keisuke Goto",
+      "assist": "Vincenzo Grifo",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-yellow_card-hwang-hee-chan",
+      "anchor": "e-87-0-yellow-card-hwang-hee-chan",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Hwang Hee-Chan"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF",
+          "slug": "p-treu"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 33,
+          "name": "J. Makengo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Y. Engelhardt",
+          "position": "MF",
+          "slug": "y-engelhardt"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Suzuki",
+          "position": "MF",
+          "slug": "yuito-suzuki"
+        },
+        {
+          "number": 7,
+          "name": "D. Scherhant",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "FW",
+          "slug": "keisuke-goto"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "J. Huth",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "P. Osterhage",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF",
+          "slug": "m-rosenfelder"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Schalke 04",
+      "team_slug": "fc-schalke-04",
+      "formation": "3-4-2-1",
+      "coach": "M. Muslić",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Karius",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "M. Wöber",
+          "position": "DF",
+          "slug": "maximilian-wober"
+        },
+        {
+          "number": 25,
+          "name": "N. Katić",
+          "position": "DF",
+          "slug": "nikola-katic"
+        },
+        {
+          "number": 4,
+          "name": "H. Kuruçay",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Gantenbein",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. El-Faouzi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "S. Tanaka",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "R. Gosens",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Karaman",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "J. Adamu",
+          "position": "MF",
+          "slug": "j-adamu"
+        },
+        {
+          "number": 9,
+          "name": "M. Sylla",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "J. Dina Ebimbe",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "E. Džeko",
+          "position": "FW",
+          "slug": "edin-dzeko"
+        },
+        {
+          "number": 7,
+          "name": "Hwang Hee-Chan",
+          "position": "FW",
+          "slug": "hwang-hee-chan"
+        },
+        {
+          "number": 22,
+          "name": "K. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "R. Schallenberg",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "T. Becker",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Vitalie  Becker",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "M. Ayhan",
+          "position": "DF",
+          "slug": "m-ayhan"
+        },
+        {
+          "number": 24,
+          "name": "A. Aouchiche",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.07,
+      "away": 0.32,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 427,
+      "away": 417,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Eggestein",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Goto",
+      "slug": "keisuke-goto",
+      "number": 42,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 21,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "H. Kuruçay",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ginter",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Wöber",
+      "slug": "maximilian-wober",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "L. Höler",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "A. Gantenbein",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 79,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "P. Treu",
+      "slug": "p-treu",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "J. Makengo",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Grifo",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 7,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Cyriaque Kalou Irié",
+      "slug": "cyriaque-kalou-irie",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "K. Karaman",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Katić",
+      "slug": "nikola-katic",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Beste",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "L. Karius",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Matanović",
+      "slug": "igor-matanovic",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tanaka",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "E. Džeko",
+      "slug": "edin-dzeko",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "D. Scherhant",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "L. Kübler",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Engelhardt",
+      "slug": "y-engelhardt",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "P. Lienhart",
+      "slug": "philipp-lienhart",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Becker",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "J. Adamu",
+      "slug": "j-adamu",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "S. El-Faouzi",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sylla",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Suzuki",
+      "slug": "yuito-suzuki",
+      "number": 14,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "A. Aouchiche",
+      "number": 24,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Hwang Hee-Chan",
+      "slug": "hwang-hee-chan",
+      "number": 7,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "M. Backhaus",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Gosens",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Schallenberg",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "C. Günter",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Huth",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Osterhage",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rosenfelder",
+      "slug": "m-rosenfelder",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ayhan",
+      "slug": "m-ayhan",
+      "number": 43,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Vitalie  Becker",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dina Ebimbe",
+      "number": 29,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Müller",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

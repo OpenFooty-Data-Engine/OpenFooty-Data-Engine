@@ -1,0 +1,953 @@
+{
+  "meta": {
+    "id": "cornerflick:match:monaco-vs-toulouse-ligue-1-2026-10-10",
+    "url": "https://cornerflick.com/football/ligue-1/matches/monaco-vs-toulouse-ligue-1-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:41+00:00",
+    "last_updated_at": "2026-10-13T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:monaco-vs-toulouse-ligue-1-2026-10-10",
+    "slug": "monaco-vs-toulouse-ligue-1-2026-10-10",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-10T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stade Louis II",
+      "city": "Monaco"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Ruddy Buquet"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Monaco",
+      "slug": "monaco",
+      "code": "MON",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/monaco"
+    },
+    "away": {
+      "name": "Toulouse",
+      "slug": "toulouse",
+      "code": "TOU",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/toulouse"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-edan-diop",
+      "anchor": "e-29-0-goal-edan-diop",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Edan Diop",
+      "assist": "Aleksandr Golovin",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-matthis-abline",
+      "anchor": "e-38-0-goal-matthis-abline",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Matthis Abline",
+      "assist": "Edan Diop",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-penalty-casper-tengstedt",
+      "anchor": "e-48-0-penalty-casper-tengstedt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-goal-sion-oppong",
+      "anchor": "e-59-0-goal-sion-oppong",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Sion Oppong",
+      "assist": "Casper Tengstedt",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "29-0-goal-edan-diop",
+      "anchor": "e-29-0-goal-edan-diop",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Edan Diop",
+      "assist": "Aleksandr Golovin",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-matthis-abline",
+      "anchor": "e-38-0-goal-matthis-abline",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Matthis Abline",
+      "assist": "Edan Diop",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-jacen-russell-rowe",
+      "anchor": "e-45-0-substitution-jacen-russell-rowe",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Jacen Russell-Rowe",
+      "detail": "On: Sion Oppong"
+    },
+    {
+      "id": "47-0-yellow_card-flavio-nazinho",
+      "anchor": "e-47-0-yellow-card-flavio-nazinho",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Flavio Nazinho"
+    },
+    {
+      "id": "48-0-penalty-casper-tengstedt",
+      "anchor": "e-48-0-penalty-casper-tengstedt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-substitution-denis-zakaria",
+      "anchor": "e-51-0-substitution-denis-zakaria",
+      "minute": 51,
+      "clock": "51'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Denis Zakaria",
+      "detail": "On: Safouane Benzahra"
+    },
+    {
+      "id": "54-0-yellow_card-aleksandr-golovin",
+      "anchor": "e-54-0-yellow-card-aleksandr-golovin",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Aleksandr Golovin"
+    },
+    {
+      "id": "58-0-substitution-mathys-detourbet",
+      "anchor": "e-58-0-substitution-mathys-detourbet",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Mathys Detourbet",
+      "detail": "On: Folarin Balogun"
+    },
+    {
+      "id": "58-0-substitution-edan-diop",
+      "anchor": "e-58-0-substitution-edan-diop",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Edan Diop",
+      "detail": "On: Stanis Idumbo"
+    },
+    {
+      "id": "59-0-goal-sion-oppong",
+      "anchor": "e-59-0-goal-sion-oppong",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Sion Oppong",
+      "assist": "Casper Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-yellow_card-cristian-casseres",
+      "anchor": "e-70-0-yellow-card-cristian-casseres",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Cristian Casseres"
+    },
+    {
+      "id": "71-0-substitution-ilyas-azizi",
+      "anchor": "e-71-0-substitution-ilyas-azizi",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Ilyas Azizi",
+      "detail": "On: Niko Sigur"
+    },
+    {
+      "id": "75-0-substitution-vanderson",
+      "anchor": "e-75-0-substitution-vanderson",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Vanderson",
+      "detail": "On: Jordan Teze"
+    },
+    {
+      "id": "75-0-substitution-matthis-abline",
+      "anchor": "e-75-0-substitution-matthis-abline",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Matthis Abline",
+      "detail": "On: Ansu Fati"
+    },
+    {
+      "id": "77-0-substitution-rafik-messali",
+      "anchor": "e-77-0-substitution-rafik-messali",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Rafik Messali",
+      "detail": "On: Ismaïl Diallo"
+    },
+    {
+      "id": "84-0-substitution-casper-tengstedt",
+      "anchor": "e-84-0-substitution-casper-tengstedt",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "detail": "On: Santiago Hidalgo"
+    },
+    {
+      "id": "84-0-substitution-alexis-vossah",
+      "anchor": "e-84-0-substitution-alexis-vossah",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Alexis Vossah",
+      "detail": "On: Aron Dønnum"
+    },
+    {
+      "id": "90-3-yellow_card-sion-oppong",
+      "anchor": "e-90-3-yellow-card-sion-oppong",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Sion Oppong"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Monaco",
+      "team_slug": "monaco",
+      "formation": "4-2-3-1",
+      "coach": "Filipe Luís",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Hrádecký",
+          "position": "GK",
+          "slug": "l-hradecky"
+        },
+        {
+          "number": 2,
+          "name": "Vanderson",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Sadibou Sané",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Dier",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Flávio Nazinho",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "L. Camara",
+          "position": "MF",
+          "slug": "lamine-camara"
+        },
+        {
+          "number": 6,
+          "name": "D. Zakaria",
+          "position": "MF",
+          "slug": "denis-zakaria"
+        },
+        {
+          "number": 37,
+          "name": "E. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Golovin",
+          "position": "MF",
+          "slug": "a-golovin"
+        },
+        {
+          "number": 7,
+          "name": "M. Detourbet",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Abline",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 46,
+          "name": "A. Soubeir",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "J. Teze",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "F. Balogun",
+          "position": "FW",
+          "slug": "folarin-balogun"
+        },
+        {
+          "number": 47,
+          "name": "S. Benzahra",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Ansu Fati",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "S. Idumbo-Muzambo",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "P. Köhn",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "C. Mawissa Elebi",
+          "position": "DF",
+          "slug": "c-mawissa-elebi"
+        },
+        {
+          "number": 22,
+          "name": "M. Salisu",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Toulouse",
+      "team_slug": "toulouse",
+      "formation": "4-2-3-1",
+      "coach": "Jens Berthel Askou",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "G. Restes",
+          "position": "GK",
+          "slug": "g-restes"
+        },
+        {
+          "number": 22,
+          "name": "R. Messali",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "S. Koumbassa",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. McKenzie",
+          "position": "DF",
+          "slug": "mark-mckenzie"
+        },
+        {
+          "number": 12,
+          "name": "C. Tapé",
+          "position": "DF",
+          "slug": "c-tape"
+        },
+        {
+          "number": 23,
+          "name": "C. Cásseres",
+          "position": "MF",
+          "slug": "c-casseres"
+        },
+        {
+          "number": 6,
+          "name": "A. Vossah",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "C. Tengstedt",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Jørgensen",
+          "position": "MF",
+          "slug": "t-jorgensen"
+        },
+        {
+          "number": 37,
+          "name": "Y. Azizi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "J. Russell-Rowe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 94,
+          "name": "I. Diallo",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Dønnum",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "S. Hidalgo",
+          "position": "FW"
+        },
+        {
+          "number": 60,
+          "name": "M. Niflore",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "D. Odogu",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "S. Oppong",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "N. Schmidt",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "N. Sigur",
+          "position": "MF",
+          "slug": "niko-sigur"
+        },
+        {
+          "number": 18,
+          "name": "M. Amougou",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.14,
+      "away": 1.42,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 642,
+      "away": 453,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "E. Diop",
+      "number": 37,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 58,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Oppong",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Abline",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 75,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Camara",
+      "slug": "lamine-camara",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tengstedt",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 84,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Vanderson",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "E. Dier",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Idumbo-Muzambo",
+      "number": 17,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "Ansu Fati",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Sadibou Sané",
+      "number": 72,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Azizi",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "A. Golovin",
+      "slug": "a-golovin",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Restes",
+      "slug": "g-restes",
+      "number": 16,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Koumbassa",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Detourbet",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "D. Zakaria",
+      "slug": "denis-zakaria",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 51
+    },
+    {
+      "team_side": "away",
+      "name": "J. Russell-Rowe",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "S. Hidalgo",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "J. Teze",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "S. Benzahra",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 39
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tapé",
+      "slug": "c-tape",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. McKenzie",
+      "slug": "mark-mckenzie",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Messali",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "L. Hrádecký",
+      "slug": "l-hradecky",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Flávio Nazinho",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Jørgensen",
+      "slug": "t-jorgensen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Vossah",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "I. Diallo",
+      "number": 94,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "A. Dønnum",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "N. Sigur",
+      "slug": "niko-sigur",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "F. Balogun",
+      "slug": "folarin-balogun",
+      "number": 9,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "C. Cásseres",
+      "slug": "c-casseres",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Soubeir",
+      "number": 46,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Salisu",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Mawissa Elebi",
+      "slug": "c-mawissa-elebi",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Köhn",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Amougou",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Niflore",
+      "number": 60,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Odogu",
+      "number": 19,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Schmidt",
+      "number": 31,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

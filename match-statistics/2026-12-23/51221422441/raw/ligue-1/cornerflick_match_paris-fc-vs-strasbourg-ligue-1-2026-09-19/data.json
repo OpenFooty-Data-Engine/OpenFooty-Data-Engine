@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "id": "cornerflick:match:paris-fc-vs-strasbourg-ligue-1-2026-09-19",
+    "url": "https://cornerflick.com/football/ligue-1/matches/paris-fc-vs-strasbourg-ligue-1-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:03+00:00",
+    "last_updated_at": "2026-09-22T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:paris-fc-vs-strasbourg-ligue-1-2026-09-19",
+    "slug": "paris-fc-vs-strasbourg-ligue-1-2026-09-19",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade Jean Bouin",
+      "city": "Isilemulino"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeremy Stinat"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Paris FC",
+      "slug": "paris-fc",
+      "code": "PAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/paris-fc"
+    },
+    "away": {
+      "name": "Strasbourg",
+      "slug": "strasbourg",
+      "code": "STR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/strasbourg"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-ilan-kebbal",
+      "anchor": "e-18-0-goal-ilan-kebbal",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Ilan Kebbal",
+      "assist": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-pablo-pagis",
+      "anchor": "e-57-0-goal-pablo-pagis",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Pablo Pagis",
+      "assist": "Maxime López",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-own_goal-moustapha-mbow",
+      "anchor": "e-88-0-own-goal-moustapha-mbow",
+      "minute": 88,
+      "clock": "88'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Moustapha Mbow",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-goal-ilan-kebbal",
+      "anchor": "e-18-0-goal-ilan-kebbal",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Ilan Kebbal",
+      "assist": "Lassine Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-maxime-lopez",
+      "anchor": "e-40-0-yellow-card-maxime-lopez",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Maxime López"
+    },
+    {
+      "id": "54-0-substitution-hamari-traore",
+      "anchor": "e-54-0-substitution-hamari-traore",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Hamari Traore",
+      "detail": "On: Thibault De Smet"
+    },
+    {
+      "id": "57-0-goal-pablo-pagis",
+      "anchor": "e-57-0-goal-pablo-pagis",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Pablo Pagis",
+      "assist": "Maxime López",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-jacobo-ortega",
+      "anchor": "e-58-0-substitution-jacobo-ortega",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Jacobo Ortega",
+      "detail": "On: Conrad Harder"
+    },
+    {
+      "id": "63-0-yellow_card-diogo-sousa",
+      "anchor": "e-63-0-yellow-card-diogo-sousa",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Diogo Sousa"
+    },
+    {
+      "id": "67-0-yellow_card-gessime-yassine",
+      "anchor": "e-67-0-yellow-card-gessime-yassine",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine"
+    },
+    {
+      "id": "67-0-substitution-giovanni-reyna",
+      "anchor": "e-67-0-substitution-giovanni-reyna",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Giovanni Reyna",
+      "detail": "On: Dario Essugo"
+    },
+    {
+      "id": "67-0-substitution-samir-el-mourabet",
+      "anchor": "e-67-0-substitution-samir-el-mourabet",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Samir El-Mourabet",
+      "detail": "On: Pape Demba Diop"
+    },
+    {
+      "id": "67-0-substitution-sebastian-nanasi",
+      "anchor": "e-67-0-substitution-sebastian-nanasi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Sebastian Nanasi",
+      "detail": "On: Samuel Amo-Ameyaw"
+    },
+    {
+      "id": "68-0-substitution-pablo-pagis",
+      "anchor": "e-68-0-substitution-pablo-pagis",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Pablo Pagis",
+      "detail": "On: Jonathan Ikoné"
+    },
+    {
+      "id": "68-0-substitution-ilan-kebbal",
+      "anchor": "e-68-0-substitution-ilan-kebbal",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Ilan Kebbal",
+      "detail": "On: Rudy Matondo"
+    },
+    {
+      "id": "86-0-substitution-maxime-lopez",
+      "anchor": "e-86-0-substitution-maxime-lopez",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Maxime López",
+      "detail": "On: Vincent Marchetti"
+    },
+    {
+      "id": "87-0-substitution-lassine-sinayoko",
+      "anchor": "e-87-0-substitution-lassine-sinayoko",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "detail": "On: Patrick Zabi"
+    },
+    {
+      "id": "87-0-substitution-gessime-yassine",
+      "anchor": "e-87-0-substitution-gessime-yassine",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "detail": "On: Yaya Dieme"
+    },
+    {
+      "id": "88-0-own_goal-moustapha-mbow",
+      "anchor": "e-88-0-own-goal-moustapha-mbow",
+      "minute": 88,
+      "clock": "88'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Moustapha Mbow",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-yellow_card-thibault-de-smet",
+      "anchor": "e-90-0-yellow-card-thibault-de-smet",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Thibault De Smet"
+    },
+    {
+      "id": "90-4-yellow_card-luca-koleosho",
+      "anchor": "e-90-4-yellow-card-luca-koleosho",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Luca Koleosho"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Paris FC",
+      "team_slug": "paris-fc",
+      "formation": "4-2-3-1",
+      "coach": "L. Rosenior",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Trapp",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "H. Traoré",
+          "position": "DF",
+          "slug": "h-traore"
+        },
+        {
+          "number": 42,
+          "name": "D. Coppola",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Mbow",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "P. Lees-Melou",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Lopez",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "I. Kebbal",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Pagis",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Koleosho",
+          "position": "MF",
+          "slug": "l-koleosho"
+        },
+        {
+          "number": 9,
+          "name": "L. Sinayoko",
+          "position": "FW",
+          "slug": "l-sinayoko"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "E. Zabi",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "T. De Smet",
+          "position": "DF"
+        },
+        {
+          "number": 93,
+          "name": "J. Ikoné",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "J. Krasso",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "V. Marchetti",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "O. Nkambadio",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "R. Matondo",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. Simon",
+          "position": "FW",
+          "slug": "m-simon"
+        },
+        {
+          "number": 25,
+          "name": "Y. Koré",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Strasbourg",
+      "team_slug": "strasbourg",
+      "formation": "4-2-3-1",
+      "coach": "Hugo Oliveira",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Jörgensen",
+          "position": "GK",
+          "slug": "f-jorgensen"
+        },
+        {
+          "number": 16,
+          "name": "G. Antwi",
+          "position": "DF",
+          "slug": "g-antwi"
+        },
+        {
+          "number": 4,
+          "name": "J. Mitchell",
+          "position": "DF",
+          "slug": "j-mitchell"
+        },
+        {
+          "number": 6,
+          "name": "I. Doukouré",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "Oso",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "S. El Mourabet",
+          "position": "MF",
+          "slug": "samir-el-mourabet"
+        },
+        {
+          "number": 23,
+          "name": "Diogo Sousa",
+          "position": "MF",
+          "slug": "diogo-sousa"
+        },
+        {
+          "number": 80,
+          "name": "Gessime Yassine",
+          "position": "MF",
+          "slug": "gessime-yassine"
+        },
+        {
+          "number": 11,
+          "name": "S. Nanasi",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "G. Reyna",
+          "position": "MF",
+          "slug": "giovanni-reyna"
+        },
+        {
+          "number": 30,
+          "name": "J. Ortega",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "M. Piekutowski",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Tyrese Noubissie",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "L. Høgsberg",
+          "position": "DF",
+          "slug": "l-hogsberg"
+        },
+        {
+          "number": 40,
+          "name": "C. Harder",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Yaya Dieme",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "P. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Abdoul Karim Coulibaly",
+          "position": "DF",
+          "slug": "abdoul-karim-coulibaly"
+        },
+        {
+          "number": 14,
+          "name": "Dário Essugo",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "S. Amo-Ameyaw",
+          "position": "FW",
+          "slug": "s-amo-ameyaw"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 560,
+      "away": 529,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

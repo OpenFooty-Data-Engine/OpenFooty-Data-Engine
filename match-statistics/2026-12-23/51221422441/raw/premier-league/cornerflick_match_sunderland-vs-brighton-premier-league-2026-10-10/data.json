@@ -1,0 +1,907 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sunderland-vs-brighton-premier-league-2026-10-10",
+    "url": "https://cornerflick.com/football/premier-league/matches/sunderland-vs-brighton-premier-league-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T23:51:25+00:00",
+    "last_updated_at": "2026-10-13T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sunderland-vs-brighton-premier-league-2026-10-10",
+    "slug": "sunderland-vs-brighton-premier-league-2026-10-10",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-10T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadium of Light",
+      "city": "Sunderland"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Bramall"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sunderland",
+      "slug": "sunderland",
+      "code": "SUN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sunderland"
+    },
+    "away": {
+      "name": "Brighton",
+      "slug": "brighton",
+      "code": "BRI",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/brighton"
+    }
+  },
+  "goals": [
+    {
+      "id": "53-0-goal-maxim-de-cuyper",
+      "anchor": "e-53-0-goal-maxim-de-cuyper",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Maxim De Cuyper",
+      "assist": "Pascal Groß",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-jaouen-hadjam",
+      "anchor": "e-90-3-goal-jaouen-hadjam",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Jaouen Hadjam",
+      "assist": "Georginio Rutter",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "34-0-substitution-thomas-meunier",
+      "anchor": "e-34-0-substitution-thomas-meunier",
+      "minute": 34,
+      "clock": "34'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Thomas Meunier",
+      "detail": "On: Malick Fofana"
+    },
+    {
+      "id": "36-0-yellow_card-olivier-boscagli",
+      "anchor": "e-36-0-yellow-card-olivier-boscagli",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Olivier Boscagli"
+    },
+    {
+      "id": "53-0-goal-maxim-de-cuyper",
+      "anchor": "e-53-0-goal-maxim-de-cuyper",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Maxim De Cuyper",
+      "assist": "Pascal Groß",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-var-pascal-struijk",
+      "anchor": "e-56-0-var-pascal-struijk",
+      "minute": 56,
+      "clock": "56'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Pascal Struijk",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "57-0-red_card-pascal-struijk",
+      "anchor": "e-57-0-red-card-pascal-struijk",
+      "minute": 57,
+      "clock": "57'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Pascal Struijk"
+    },
+    {
+      "id": "60-0-substitution-charalampos-kostoulas",
+      "anchor": "e-60-0-substitution-charalampos-kostoulas",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Charalampos Kostoulas",
+      "detail": "On: Lewis Dunk"
+    },
+    {
+      "id": "68-0-substitution-olivier-boscagli",
+      "anchor": "e-68-0-substitution-olivier-boscagli",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Olivier Boscagli",
+      "detail": "On: Costinha"
+    },
+    {
+      "id": "68-0-substitution-maxim-de-cuyper",
+      "anchor": "e-68-0-substitution-maxim-de-cuyper",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Maxim De Cuyper",
+      "detail": "On: Malick Yalcouyé"
+    },
+    {
+      "id": "73-0-substitution-reinildo-isnard-mandava",
+      "anchor": "e-73-0-substitution-reinildo-isnard-mandava",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Reinildo Isnard Mandava",
+      "detail": "On: Dayann Methalie"
+    },
+    {
+      "id": "73-0-substitution-nilson-angulo",
+      "anchor": "e-73-0-substitution-nilson-angulo",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Nilson Angulo",
+      "detail": "On: Djiamgone Jocelin Ta Bi"
+    },
+    {
+      "id": "81-0-substitution-enzo-le-fee",
+      "anchor": "e-81-0-substitution-enzo-le-fee",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Enzo Le Fée",
+      "detail": "On: Juan Riquelme Angulo"
+    },
+    {
+      "id": "88-0-substitution-diego-gomez",
+      "anchor": "e-88-0-substitution-diego-gomez",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Diego Gomez",
+      "detail": "On: Jaouen Hadjam"
+    },
+    {
+      "id": "88-0-substitution-yasin-ayari",
+      "anchor": "e-88-0-substitution-yasin-ayari",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Yasin Ayari",
+      "detail": "On: Georginio Rutter"
+    },
+    {
+      "id": "90-3-goal-jaouen-hadjam",
+      "anchor": "e-90-3-goal-jaouen-hadjam",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Jaouen Hadjam",
+      "assist": "Georginio Rutter",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sunderland",
+      "team_slug": "sunderland",
+      "formation": "4-2-3-1",
+      "coach": "R. Le Bris",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "R. Roefs",
+          "position": "GK",
+          "slug": "robin-roefs"
+        },
+        {
+          "number": 32,
+          "name": "T. Hume",
+          "position": "DF",
+          "slug": "t-hume"
+        },
+        {
+          "number": 20,
+          "name": "N. Mukiele",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Danso",
+          "position": "DF",
+          "slug": "kevin-danso"
+        },
+        {
+          "number": 17,
+          "name": "Reinildo",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "G. Xhaka",
+          "position": "MF",
+          "slug": "granit-xhaka"
+        },
+        {
+          "number": 27,
+          "name": "N. Sadiki",
+          "position": "MF",
+          "slug": "noah-sadiki"
+        },
+        {
+          "number": 12,
+          "name": "T. Meunier",
+          "position": "MF",
+          "slug": "thomas-meunier"
+        },
+        {
+          "number": 28,
+          "name": "E. Le Fée",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Angulo",
+          "position": "MF",
+          "slug": "nilson-angulo"
+        },
+        {
+          "number": 18,
+          "name": "W. Isidor",
+          "position": "FW",
+          "slug": "wilson-isidor"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "O. Alderete",
+          "position": "DF",
+          "slug": "o-alderete"
+        },
+        {
+          "number": 50,
+          "name": "J. Angulo",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "J. Bi",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "M. Ellborg",
+          "position": "GK",
+          "slug": "m-ellborg"
+        },
+        {
+          "number": 39,
+          "name": "M. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "D. Methalie",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "L. O&apos;Nien",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "C. Rigg",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Talbi",
+          "position": "FW",
+          "slug": "chemsdine-talbi"
+        }
+      ]
+    },
+    "away": {
+      "team": "Brighton",
+      "team_slug": "brighton",
+      "formation": "4-2-3-1",
+      "coach": "F. Hürzeler",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Verbruggen",
+          "position": "GK",
+          "slug": "bart-verbruggen"
+        },
+        {
+          "number": 24,
+          "name": "F. Kadıoğlu",
+          "position": "DF",
+          "slug": "ferdi-kadioglu"
+        },
+        {
+          "number": 44,
+          "name": "L. Vušković",
+          "position": "DF",
+          "slug": "luka-vuskovic"
+        },
+        {
+          "number": 4,
+          "name": "P. Struijk",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "O. Boscagli",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "José María Andrés Baixauli",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "P. Groß",
+          "position": "MF",
+          "slug": "pascal-gross"
+        },
+        {
+          "number": 25,
+          "name": "D. Gómez",
+          "position": "MF",
+          "slug": "d-gomez"
+        },
+        {
+          "number": 26,
+          "name": "Y. Ayari",
+          "position": "MF",
+          "slug": "yasin-ayari"
+        },
+        {
+          "number": 29,
+          "name": "M. De Cuyper",
+          "position": "MF",
+          "slug": "maxim-de-cuyper"
+        },
+        {
+          "number": 19,
+          "name": "C. Kostoulas",
+          "position": "FW",
+          "slug": "c-kostoulas"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "J. Steele",
+          "position": "GK",
+          "slug": "jason-steele"
+        },
+        {
+          "number": 10,
+          "name": "G. Rutter",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "I. Osman",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "M. O&apos;Riley",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Costinha",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Hadjam",
+          "position": "DF",
+          "slug": "jaouen-hadjam"
+        },
+        {
+          "number": 5,
+          "name": "L. Dunk",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "P. David",
+          "position": "FW",
+          "slug": "promise-david"
+        },
+        {
+          "number": 35,
+          "name": "M. Yalcouyé",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.68,
+      "away": 1.14,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 495,
+      "away": 304,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. De Cuyper",
+      "slug": "maxim-de-cuyper",
+      "number": 29,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 68,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Hadjam",
+      "slug": "jaouen-hadjam",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 2,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Groß",
+      "slug": "pascal-gross",
+      "number": 13,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mukiele",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kadıoğlu",
+      "slug": "ferdi-kadioglu",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dunk",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "Costinha",
+      "number": 20,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 22
+    },
+    {
+      "team_side": "away",
+      "name": "L. Vušković",
+      "slug": "luka-vuskovic",
+      "number": 44,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Le Fée",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "O. Boscagli",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "M. Yalcouyé",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 22
+    },
+    {
+      "team_side": "away",
+      "name": "G. Rutter",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 2,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Danso",
+      "slug": "kevin-danso",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Verbruggen",
+      "slug": "bart-verbruggen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Kostoulas",
+      "slug": "c-kostoulas",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "M. Fofana",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "G. Xhaka",
+      "slug": "granit-xhaka",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Sadiki",
+      "slug": "noah-sadiki",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Reinildo",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Ayari",
+      "slug": "yasin-ayari",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "D. Methalie",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "D. Gómez",
+      "slug": "d-gomez",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bi",
+      "number": 37,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "T. Hume",
+      "slug": "t-hume",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "José María Andrés Baixauli",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Angulo",
+      "number": 50,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "N. Angulo",
+      "slug": "nilson-angulo",
+      "number": 10,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "W. Isidor",
+      "slug": "wilson-isidor",
+      "number": 18,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Struijk",
+      "number": 4,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "R. Roefs",
+      "slug": "robin-roefs",
+      "number": 22,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Meunier",
+      "slug": "thomas-meunier",
+      "number": 12,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 34
+    },
+    {
+      "team_side": "home",
+      "name": "C. Talbi",
+      "slug": "chemsdine-talbi",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Rigg",
+      "number": 11,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. O&apos;Nien",
+      "number": 13,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ellborg",
+      "slug": "m-ellborg",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Alderete",
+      "slug": "o-alderete",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. David",
+      "slug": "promise-david",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. O&apos;Riley",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Osman",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Steele",
+      "slug": "jason-steele",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

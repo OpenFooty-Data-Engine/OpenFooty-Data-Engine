@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "id": "cornerflick:match:psv-eindhoven-vs-sparta-rotterdam-eredivisie-2026-09-13",
+    "url": "https://cornerflick.com/football/eredivisie/matches/psv-eindhoven-vs-sparta-rotterdam-eredivisie-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:55+00:00",
+    "last_updated_at": "2026-09-16T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:psv-eindhoven-vs-sparta-rotterdam-eredivisie-2026-09-13",
+    "slug": "psv-eindhoven-vs-sparta-rotterdam-eredivisie-2026-09-13",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-13T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Philips Stadion",
+      "city": "Eindhoven"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Danny Makkelie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    },
+    "away": {
+      "name": "Sparta Rotterdam",
+      "slug": "sparta-rotterdam",
+      "code": "SPA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sparta-rotterdam"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-goal-milan-zonneveld",
+      "anchor": "e-15-0-goal-milan-zonneveld",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Milan Zonneveld",
+      "assist": "Bas Kuipers",
+      "credited_side": "away"
+    },
+    {
+      "id": "23-0-goal-sven-mijnans",
+      "anchor": "e-23-0-goal-sven-mijnans",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "assist": "Esmir Bajraktarević",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-kodai-sano",
+      "anchor": "e-39-0-goal-kodai-sano",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Kodai Sano",
+      "assist": "Esmir Bajraktarević",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-sven-mijnans",
+      "anchor": "e-74-0-goal-sven-mijnans",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-sven-mijnans",
+      "anchor": "e-88-0-goal-sven-mijnans",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "assist": "Lutsharel Geertruida",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-goal-milan-zonneveld",
+      "anchor": "e-15-0-goal-milan-zonneveld",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Milan Zonneveld",
+      "assist": "Bas Kuipers",
+      "credited_side": "away"
+    },
+    {
+      "id": "23-0-goal-sven-mijnans",
+      "anchor": "e-23-0-goal-sven-mijnans",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "assist": "Esmir Bajraktarević",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-yellow_card-bruno-martins-indi",
+      "anchor": "e-30-0-yellow-card-bruno-martins-indi",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Bruno Martins Indi"
+    },
+    {
+      "id": "39-0-goal-kodai-sano",
+      "anchor": "e-39-0-goal-kodai-sano",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Kodai Sano",
+      "assist": "Esmir Bajraktarević",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-esmir-bajraktarevic",
+      "anchor": "e-60-0-substitution-esmir-bajraktarevic",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Esmir Bajraktarević",
+      "detail": "On: Ivan Perišić"
+    },
+    {
+      "id": "60-0-substitution-guus-til",
+      "anchor": "e-60-0-substitution-guus-til",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Guus Til",
+      "detail": "On: Ricardo Pepi"
+    },
+    {
+      "id": "60-0-substitution-amir-bouhamdi",
+      "anchor": "e-60-0-substitution-amir-bouhamdi",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Amir Bouhamdi",
+      "detail": "On: Ruben van Bommel"
+    },
+    {
+      "id": "63-0-substitution-casper-terho",
+      "anchor": "e-63-0-substitution-casper-terho",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Casper Terho",
+      "detail": "On: Teo Quintero León"
+    },
+    {
+      "id": "63-0-substitution-julian-baas",
+      "anchor": "e-63-0-substitution-julian-baas",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Julian Baas",
+      "detail": "On: Isaac Achmed Koroma Junior Babadi"
+    },
+    {
+      "id": "74-0-goal-sven-mijnans",
+      "anchor": "e-74-0-goal-sven-mijnans",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-yellow_card-armando-obispo",
+      "anchor": "e-75-0-yellow-card-armando-obispo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Armando Obispo"
+    },
+    {
+      "id": "77-0-substitution-paul-wanner",
+      "anchor": "e-77-0-substitution-paul-wanner",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Paul Wanner",
+      "detail": "On: Noah Fernandez"
+    },
+    {
+      "id": "77-0-substitution-milan-zonneveld",
+      "anchor": "e-77-0-substitution-milan-zonneveld",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Milan Zonneveld",
+      "detail": "On: Andrej Kostić"
+    },
+    {
+      "id": "77-0-substitution-mitchell-van-bergen",
+      "anchor": "e-77-0-substitution-mitchell-van-bergen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Mitchell Van Bergen",
+      "detail": "On: Robin van Cruijsen"
+    },
+    {
+      "id": "82-0-substitution-bruno-martins-indi",
+      "anchor": "e-82-0-substitution-bruno-martins-indi",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sparta Rotterdam",
+      "player": "Bruno Martins Indi",
+      "detail": "On: Joel Ideho"
+    },
+    {
+      "id": "88-0-goal-sven-mijnans",
+      "anchor": "e-88-0-goal-sven-mijnans",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "assist": "Lutsharel Geertruida",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-substitution-sven-mijnans",
+      "anchor": "e-90-0-substitution-sven-mijnans",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "detail": "On: Ayoni Santos"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-3-3",
+      "coach": "P. Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "M. Kovář",
+          "position": "GK",
+          "slug": "m-kovar"
+        },
+        {
+          "number": 8,
+          "name": "S. Dest",
+          "position": "DF",
+          "slug": "sergino-dest"
+        },
+        {
+          "number": 2,
+          "name": "L. Geertruida",
+          "position": "DF",
+          "slug": "l-geertruida"
+        },
+        {
+          "number": 4,
+          "name": "A. Obispo",
+          "position": "DF",
+          "slug": "armando-obispo"
+        },
+        {
+          "number": 17,
+          "name": "Mauro Júnior",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "P. Wanner",
+          "position": "MF",
+          "slug": "paul-wanner"
+        },
+        {
+          "number": 20,
+          "name": "G. Til",
+          "position": "MF",
+          "slug": "guus-til"
+        },
+        {
+          "number": 24,
+          "name": "K. Sano",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Bajraktarevic",
+          "position": "FW",
+          "slug": "esmir-bajraktarevic"
+        },
+        {
+          "number": 21,
+          "name": "S. Mijnans",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "A. Bouhamdi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "R. Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "N. Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "N. Olij",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "R. Pepi",
+          "position": "FW",
+          "slug": "ricardo-pepi"
+        },
+        {
+          "number": 5,
+          "name": "I. Perišić",
+          "position": "FW",
+          "slug": "ivan-perisic"
+        },
+        {
+          "number": 38,
+          "name": "F. Merién",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Man",
+          "position": "FW",
+          "slug": "d-man"
+        },
+        {
+          "number": 35,
+          "name": "A. Santos",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "F. Kostić",
+          "position": "MF",
+          "slug": "f-kostic"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 51,
+          "name": "T. Smolenaars",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "R. van Bommel",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sparta Rotterdam",
+      "team_slug": "sparta-rotterdam",
+      "formation": "3-4-3",
+      "coach": "R. Meijer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Brouwer",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "M. Young",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "N. Verschuren",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. Martins Indi",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "L. Martes",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Baas",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Cedric Hatenboer",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "B. Kuipers",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Terho",
+          "position": "FW",
+          "slug": "c-terho"
+        },
+        {
+          "number": 9,
+          "name": "M. Zonneveld",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "M. van Bergen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "G. Vianello",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Robin van Cruijsen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Toornstra",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "A. Roaldsøy",
+          "position": "MF",
+          "slug": "a-roaldsoy"
+        },
+        {
+          "number": 12,
+          "name": "B. Reith",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Teo Quintero",
+          "position": "DF",
+          "slug": "teo-quintero"
+        },
+        {
+          "number": 19,
+          "name": "Andrej Kostić",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Joel Ideho",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "F. Bednarek",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "I. Babadi",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "P. Kuiper",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 76,
+      "away": 24,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 27,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 770,
+      "away": 235,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

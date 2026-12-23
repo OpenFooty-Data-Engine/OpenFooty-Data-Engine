@@ -1,0 +1,946 @@
+{
+  "meta": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-levante-la-liga-2026-10-16",
+    "url": "https://cornerflick.com/football/la-liga/matches/deportivo-la-coruna-vs-levante-la-liga-2026-10-16",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T23:51:26+00:00",
+    "last_updated_at": "2026-10-19T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-levante-la-liga-2026-10-16",
+    "slug": "deportivo-la-coruna-vs-levante-la-liga-2026-10-16",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-16T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de Riazor",
+      "city": "La Coruna"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Manuel Jesus Orellana Cid"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Deportivo La Coruna",
+      "slug": "deportivo-la-coruna",
+      "code": "DEP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/deportivo-la-coruna"
+    },
+    "away": {
+      "name": "Levante",
+      "slug": "levante",
+      "code": "LEV",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/levante"
+    }
+  },
+  "goals": [
+    {
+      "id": "63-0-goal-bil-nsongo",
+      "anchor": "e-63-0-goal-bil-nsongo",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Bil Nsongo",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-daniel-requena-sanchez",
+      "anchor": "e-82-0-goal-daniel-requena-sanchez",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Daniel Requena Sánchez",
+      "assist": "Petar Ratkov",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "33-0-yellow_card-ivan-romero",
+      "anchor": "e-33-0-yellow-card-ivan-romero",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Iván Romero"
+    },
+    {
+      "id": "42-0-yellow_card-luismi-cruz",
+      "anchor": "e-42-0-yellow-card-luismi-cruz",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Luismi Cruz"
+    },
+    {
+      "id": "62-0-substitution-luismi-cruz",
+      "anchor": "e-62-0-substitution-luismi-cruz",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Luismi Cruz",
+      "detail": "On: Adama Traoré"
+    },
+    {
+      "id": "62-0-substitution-ximo-navarro",
+      "anchor": "e-62-0-substitution-ximo-navarro",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Ximo Navarro",
+      "detail": "On: Adria Altimira"
+    },
+    {
+      "id": "63-0-goal-bil-nsongo",
+      "anchor": "e-63-0-goal-bil-nsongo",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Bil Nsongo",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-oriol-rey",
+      "anchor": "e-69-0-substitution-oriol-rey",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Oriol Rey",
+      "detail": "On: Petar Ratkov"
+    },
+    {
+      "id": "69-0-substitution-enzo-bardeli",
+      "anchor": "e-69-0-substitution-enzo-bardeli",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Enzo Bardeli",
+      "detail": "On: Jon Ander Olasagasti"
+    },
+    {
+      "id": "76-0-substitution-nacho-perez-gomez",
+      "anchor": "e-76-0-substitution-nacho-perez-gomez",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Nacho Pérez Gómez",
+      "detail": "On: Jeremy Toljan"
+    },
+    {
+      "id": "80-0-substitution-yeremay-hernandez",
+      "anchor": "e-80-0-substitution-yeremay-hernandez",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Yeremay Hernández",
+      "detail": "On: Jonathan Asp Jensen"
+    },
+    {
+      "id": "80-0-substitution-riki-rodriguez",
+      "anchor": "e-80-0-substitution-riki-rodriguez",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Riki Rodríguez",
+      "detail": "On: Angeliño"
+    },
+    {
+      "id": "82-0-goal-daniel-requena-sanchez",
+      "anchor": "e-82-0-goal-daniel-requena-sanchez",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Daniel Requena Sánchez",
+      "assist": "Petar Ratkov",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-bright-ede",
+      "anchor": "e-85-0-substitution-bright-ede",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Bright Ede",
+      "detail": "On: Miguel Loureiro"
+    },
+    {
+      "id": "89-0-yellow_card-adrian-de-la-fuente-barquilla",
+      "anchor": "e-89-0-yellow-card-adrian-de-la-fuente-barquilla",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Adrián de la Fuente Barquilla"
+    },
+    {
+      "id": "90-3-substitution-thiago-cruz-fernandez",
+      "anchor": "e-90-3-substitution-thiago-cruz-fernandez",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Levante",
+      "player": "Thiago Cruz Fernandez",
+      "detail": "On: Víctor García"
+    },
+    {
+      "id": "90-6-yellow_card-adria-altimira",
+      "anchor": "e-90-6-yellow-card-adria-altimira",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Adria Altimira"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Deportivo La Coruna",
+      "team_slug": "deportivo-la-coruna",
+      "formation": "4-4-2",
+      "coach": "Antonio Hidalgo",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Leo Román",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Ximo Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Giménez",
+          "position": "DF",
+          "slug": "jose-maria-gimenez"
+        },
+        {
+          "number": 22,
+          "name": "B. Ede",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "G. Quagliata",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Luismi Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Mario Soriano",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Diego Villares",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Riki Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Peke",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "B. Nsongo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "Adrià Alti",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Noé",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Angeliño",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Álvaro Fernández",
+          "position": "GK"
+        },
+        {
+          "number": 36,
+          "name": "Yayo",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Jonathan Asp Jensen",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Miguel Loureiro",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "David Mella",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "L. Noubi",
+          "position": "DF",
+          "slug": "l-noubi"
+        },
+        {
+          "number": 31,
+          "name": "Martín Ochoa",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Kevin Sánchez",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Adama Traoré",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Levante",
+      "team_slug": "levante",
+      "formation": "4-3-3",
+      "coach": "Luís Castro",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "M. Ryan",
+          "position": "GK",
+          "slug": "mathew-ryan"
+        },
+        {
+          "number": 29,
+          "name": "Nacho Pérez",
+          "position": "DF",
+          "slug": "nacho-perez"
+        },
+        {
+          "number": 4,
+          "name": "Dela",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Ifeanyi Ndukwe",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Manu Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "E. Bardeli",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Oriol Rey",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Reque",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Brugui",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Iván Romero",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "T. Fernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Víctor García",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "Pablo Cuñat",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Paco Cortés",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Jorge Cabello",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "I. Galdin",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "A. Mandi",
+          "position": "DF",
+          "slug": "aissa-mandi"
+        },
+        {
+          "number": 11,
+          "name": "Yanis Musuayi",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Jon Ander Olasagasti",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "P. Ratkov",
+          "position": "FW",
+          "slug": "p-ratkov"
+        },
+        {
+          "number": 16,
+          "name": "A. Tape",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Toljan",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.01,
+      "away": 0.82,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 374,
+      "away": 422,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Reque",
+      "number": 6,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Nsongo",
+      "number": 32,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Dela",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Giménez",
+      "slug": "jose-maria-gimenez",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Ede",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Villares",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ryan",
+      "slug": "mathew-ryan",
+      "number": 13,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Ratkov",
+      "slug": "p-ratkov",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 21,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Ximo Navarro",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "Peke",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "Ifeanyi Ndukwe",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Manu Sánchez",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Adama Traoré",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Angeliño",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Iván Romero",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Miguel Loureiro",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "G. Quagliata",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Nacho Pérez",
+      "slug": "nacho-perez",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "Jon Ander Olasagasti",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "Riki Rodríguez",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Mario Soriano",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Toljan",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "Leo Román",
+      "number": 13,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Fernández",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 93
+    },
+    {
+      "team_side": "home",
+      "name": "Adrià Alti",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Jonathan Asp Jensen",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Oriol Rey",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Brugui",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Luismi Cruz",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "E. Bardeli",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "Kevin Sánchez",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Martín Ochoa",
+      "number": 31,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Noubi",
+      "slug": "l-noubi",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "David Mella",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Yayo",
+      "number": 36,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Fernández",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Noé",
+      "number": 37,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Víctor García",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Pablo Cuñat",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Paco Cortés",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jorge Cabello",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Galdin",
+      "number": 36,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Mandi",
+      "slug": "aissa-mandi",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Yanis Musuayi",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Tape",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

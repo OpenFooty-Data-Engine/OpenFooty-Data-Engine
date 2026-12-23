@@ -1,0 +1,588 @@
+{
+  "meta": {
+    "id": "cornerflick:match:newcastle-vs-hull-city-premier-league-2026-09-19",
+    "url": "https://cornerflick.com/football/premier-league/matches/newcastle-vs-hull-city-premier-league-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:10+00:00",
+    "last_updated_at": "2026-09-22T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:newcastle-vs-hull-city-premier-league-2026-09-19",
+    "slug": "newcastle-vs-hull-city-premier-league-2026-09-19",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "St James' Park",
+      "city": "Newcastle upon Tyne"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tony Harrington"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Newcastle",
+      "slug": "newcastle",
+      "code": "NEW",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/newcastle"
+    },
+    "away": {
+      "name": "Hull City",
+      "slug": "hull-city",
+      "code": "HUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/hull-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-joe-willock",
+      "anchor": "e-3-0-goal-joe-willock",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Joe Willock",
+      "assist": "Harvey Barnes",
+      "credited_side": "home"
+    },
+    {
+      "id": "7-0-goal-lewis-hall",
+      "anchor": "e-7-0-goal-lewis-hall",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Lewis Hall",
+      "assist": "Harvey Barnes",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-goal-mohamed-ali-cho",
+      "anchor": "e-67-0-goal-mohamed-ali-cho",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Ali Cho",
+      "assist": "Mohamed Belloumi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-joe-willock",
+      "anchor": "e-3-0-goal-joe-willock",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Joe Willock",
+      "assist": "Harvey Barnes",
+      "credited_side": "home"
+    },
+    {
+      "id": "7-0-goal-lewis-hall",
+      "anchor": "e-7-0-goal-lewis-hall",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Lewis Hall",
+      "assist": "Harvey Barnes",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-yellow_card-matt-crooks",
+      "anchor": "e-29-0-yellow-card-matt-crooks",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Matt Crooks"
+    },
+    {
+      "id": "39-0-yellow_card-mohamed-belloumi",
+      "anchor": "e-39-0-yellow-card-mohamed-belloumi",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi"
+    },
+    {
+      "id": "45-2-yellow_card-konstantinos-tzolakis",
+      "anchor": "e-45-2-yellow-card-konstantinos-tzolakis",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Konstantinos Tzolakis"
+    },
+    {
+      "id": "45-2-missed_penalty-yoane-wissa",
+      "anchor": "e-45-2-missed-penalty-yoane-wissa",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Yoane Wissa"
+    },
+    {
+      "id": "45-3-yellow_card-jacob-murphy",
+      "anchor": "e-45-3-yellow-card-jacob-murphy",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Jacob Murphy"
+    },
+    {
+      "id": "45-0-substitution-matt-crooks",
+      "anchor": "e-45-0-substitution-matt-crooks",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Matt Crooks",
+      "detail": "On: Tim Iroegbunam"
+    },
+    {
+      "id": "49-0-yellow_card-ryan-giles",
+      "anchor": "e-49-0-yellow-card-ryan-giles",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Ryan Giles"
+    },
+    {
+      "id": "63-0-substitution-sorba-thomas",
+      "anchor": "e-63-0-substitution-sorba-thomas",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Sorba Thomas",
+      "detail": "On: Mohamed Ali Cho"
+    },
+    {
+      "id": "66-0-substitution-sean-steur",
+      "anchor": "e-66-0-substitution-sean-steur",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Sean Steur",
+      "detail": "On: Fabian Schär"
+    },
+    {
+      "id": "67-0-goal-mohamed-ali-cho",
+      "anchor": "e-67-0-goal-mohamed-ali-cho",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Ali Cho",
+      "assist": "Mohamed Belloumi",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-substitution-matias-fernandez-pardo",
+      "anchor": "e-74-0-substitution-matias-fernandez-pardo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Matias Fernandez-Pardo",
+      "detail": "On: Bazoumana Touré"
+    },
+    {
+      "id": "78-0-substitution-regan-slater",
+      "anchor": "e-78-0-substitution-regan-slater",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Regan Slater",
+      "detail": "On: Lucas Gourna-Douath"
+    },
+    {
+      "id": "78-0-substitution-john-egan",
+      "anchor": "e-78-0-substitution-john-egan",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "John Egan",
+      "detail": "On: Robinio Vaz"
+    },
+    {
+      "id": "83-0-substitution-mohamed-belloumi",
+      "anchor": "e-83-0-substitution-mohamed-belloumi",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "detail": "On: Joe Gelhardt"
+    },
+    {
+      "id": "87-0-substitution-joe-willock",
+      "anchor": "e-87-0-substitution-joe-willock",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Joe Willock",
+      "detail": "On: Aladji Bamba"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Newcastle",
+      "team_slug": "newcastle",
+      "formation": "4-2-3-1",
+      "coach": "Matthias Jaissle",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "L. Horníček",
+          "position": "GK",
+          "slug": "l-hornicek"
+        },
+        {
+          "number": 23,
+          "name": "J. Murphy",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "M. Thiaw",
+          "position": "DF",
+          "slug": "malick-thiaw"
+        },
+        {
+          "number": 4,
+          "name": "S. Botman",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Hall",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Sean Steur",
+          "position": "MF"
+        },
+        {
+          "number": 67,
+          "name": "L. Miley",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "H. Barnes",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Fernandez-Pardo",
+          "position": "MF",
+          "slug": "matias-fernandez-pardo"
+        },
+        {
+          "number": 9,
+          "name": "Y. Wissa",
+          "position": "FW",
+          "slug": "yoane-wissa"
+        }
+      ],
+      "bench": [
+        {
+          "number": 76,
+          "name": "M. Miley",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "B. Touré",
+          "position": "FW",
+          "slug": "b-toure"
+        },
+        {
+          "number": 8,
+          "name": "A. Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "F. Schär",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "Miodrag Pivaš",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "N. Pope",
+          "position": "GK"
+        },
+        {
+          "number": 49,
+          "name": "V. Salia",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "K. Thompson",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "M. Mills",
+          "position": "FW",
+          "slug": "m-mills"
+        }
+      ]
+    },
+    "away": {
+      "team": "Hull City",
+      "team_slug": "hull-city",
+      "formation": "5-4-1",
+      "coach": "S. Jakirović",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "K. Tzolakis",
+          "position": "GK",
+          "slug": "k-tzolakis"
+        },
+        {
+          "number": 2,
+          "name": "L. Coyle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Ajayi",
+          "position": "DF",
+          "slug": "s-ajayi"
+        },
+        {
+          "number": 15,
+          "name": "J. Egan",
+          "position": "DF",
+          "slug": "j-egan"
+        },
+        {
+          "number": 22,
+          "name": "L. Herrington",
+          "position": "DF",
+          "slug": "lucas-herrington"
+        },
+        {
+          "number": 3,
+          "name": "R. Giles",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "M. Belloumi",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Crooks",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "R. Slater",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "S. Thomas",
+          "position": "MF",
+          "slug": "s-thomas"
+        },
+        {
+          "number": 9,
+          "name": "O. McBurnie",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 50,
+          "name": "M. Cho",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "D. Phillips",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "P. McNair",
+          "position": "DF",
+          "slug": "p-mcnair"
+        },
+        {
+          "number": 11,
+          "name": "J. Gelhardt",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "J. Hjertø-Dahl",
+          "position": "MF",
+          "slug": "j-hjerto-dahl"
+        },
+        {
+          "number": 21,
+          "name": "E. Stroud",
+          "position": "MF",
+          "slug": "elliot-stroud"
+        },
+        {
+          "number": 29,
+          "name": "L. Gourna-Douath",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "T. Iroegbunam",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "R. Vaz",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 502,
+      "away": 366,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,1122 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sv-elversberg-vs-fc-augsburg-bundesliga-2026-10-17",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sv-elversberg-vs-fc-augsburg-bundesliga-2026-10-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:17+00:00",
+    "last_updated_at": "2026-10-20T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sv-elversberg-vs-fc-augsburg-bundesliga-2026-10-17",
+    "slug": "sv-elversberg-vs-fc-augsburg-bundesliga-2026-10-17",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-17T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 3
+    },
+    "venue": {
+      "name": "Ursapharm-Arena an der Kaiserlinde",
+      "city": "Spiesen-Elversberg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Florian Exner"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SV Elversberg",
+      "slug": "sv-elversberg",
+      "code": "SVE",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/sv-elversberg"
+    },
+    "away": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-lukas-petkov",
+      "anchor": "e-4-0-goal-lukas-petkov",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lukas Petkov",
+      "credited_side": "home"
+    },
+    {
+      "id": "7-0-goal-lasse-gunther",
+      "anchor": "e-7-0-goal-lasse-gunther",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lasse Günther",
+      "assist": "Maurice Krattenmacher",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-maximilian-rohr",
+      "anchor": "e-28-0-goal-maximilian-rohr",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Maximilian Rohr",
+      "assist": "Felix Keidel",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-9-penalty-fabian-rieder",
+      "anchor": "e-45-9-penalty-fabian-rieder",
+      "minute": 45,
+      "extra": 9,
+      "clock": "45+9'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-penalty-michael-gregoritsch",
+      "anchor": "e-76-0-penalty-michael-gregoritsch",
+      "minute": 76,
+      "clock": "76'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-goal-frederik-schmahl",
+      "anchor": "e-89-0-goal-frederik-schmahl",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Frederik Schmahl",
+      "assist": "Lukas Petkov",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-mert-komur",
+      "anchor": "e-90-0-goal-mert-komur",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Mert Kömür",
+      "assist": "Hennes Behrens",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-var-lasse-gunther",
+      "anchor": "e-2-0-var-lasse-gunther",
+      "minute": 2,
+      "clock": "2'",
+      "type": "var",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lasse Günther",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "4-0-missed_penalty-lukas-petkov",
+      "anchor": "e-4-0-missed-penalty-lukas-petkov",
+      "minute": 4,
+      "clock": "4'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lukas Petkov"
+    },
+    {
+      "id": "4-0-goal-lukas-petkov",
+      "anchor": "e-4-0-goal-lukas-petkov",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lukas Petkov",
+      "credited_side": "home"
+    },
+    {
+      "id": "7-0-goal-lasse-gunther",
+      "anchor": "e-7-0-goal-lasse-gunther",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lasse Günther",
+      "assist": "Maurice Krattenmacher",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-maximilian-rohr",
+      "anchor": "e-28-0-goal-maximilian-rohr",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Maximilian Rohr",
+      "assist": "Felix Keidel",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-yellow_card-han-noah-massengo",
+      "anchor": "e-30-0-yellow-card-han-noah-massengo",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Han-Noah Massengo"
+    },
+    {
+      "id": "30-0-yellow_card-rodrigo-ribeiro",
+      "anchor": "e-30-0-yellow-card-rodrigo-ribeiro",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro"
+    },
+    {
+      "id": "40-0-substitution-jan-gyamerah",
+      "anchor": "e-40-0-substitution-jan-gyamerah",
+      "minute": 40,
+      "clock": "40'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Jan Gyamerah",
+      "detail": "On: Luca Sirch"
+    },
+    {
+      "id": "40-0-substitution-noah-darvich",
+      "anchor": "e-40-0-substitution-noah-darvich",
+      "minute": 40,
+      "clock": "40'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Noah Darvich",
+      "detail": "On: Frederik Schmahl"
+    },
+    {
+      "id": "45-8-var-marius-wolf",
+      "anchor": "e-45-8-var-marius-wolf",
+      "minute": 45,
+      "extra": 8,
+      "clock": "45+8'",
+      "type": "var",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "45-9-penalty-fabian-rieder",
+      "anchor": "e-45-9-penalty-fabian-rieder",
+      "minute": 45,
+      "extra": 9,
+      "clock": "45+9'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-marius-wolf",
+      "anchor": "e-45-0-substitution-marius-wolf",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "detail": "On: Anton Kade"
+    },
+    {
+      "id": "45-0-substitution-rodrigo-ribeiro",
+      "anchor": "e-45-0-substitution-rodrigo-ribeiro",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro",
+      "detail": "On: Michael Gregoritsch"
+    },
+    {
+      "id": "45-0-substitution-juma-bah",
+      "anchor": "e-45-0-substitution-juma-bah",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Juma Bah",
+      "detail": "On: Jeffrey Gouweleeuw"
+    },
+    {
+      "id": "52-0-yellow_card-chrislain-matsima",
+      "anchor": "e-52-0-yellow-card-chrislain-matsima",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Chrislain Matsima"
+    },
+    {
+      "id": "54-0-yellow_card-felix-keidel",
+      "anchor": "e-54-0-yellow-card-felix-keidel",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Felix Keidel"
+    },
+    {
+      "id": "74-0-substitution-arijon-ibrahimovic",
+      "anchor": "e-74-0-substitution-arijon-ibrahimovic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Arijon Ibrahimovic",
+      "detail": "On: Mert Kömür"
+    },
+    {
+      "id": "74-0-substitution-robin-fellhauer",
+      "anchor": "e-74-0-substitution-robin-fellhauer",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "detail": "On: Seol Young-woo"
+    },
+    {
+      "id": "75-0-yellow_card-lukas-pinckert",
+      "anchor": "e-75-0-yellow-card-lukas-pinckert",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lukas Pinckert"
+    },
+    {
+      "id": "76-0-penalty-michael-gregoritsch",
+      "anchor": "e-76-0-penalty-michael-gregoritsch",
+      "minute": 76,
+      "clock": "76'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-substitution-david-mokwa",
+      "anchor": "e-77-0-substitution-david-mokwa",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "David Mokwa",
+      "detail": "On: Noel Futkeu"
+    },
+    {
+      "id": "78-0-substitution-maurice-krattenmacher",
+      "anchor": "e-78-0-substitution-maurice-krattenmacher",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Maurice Krattenmacher",
+      "detail": "On: Raif Adam"
+    },
+    {
+      "id": "79-0-var-raif-adam",
+      "anchor": "e-79-0-var-raif-adam",
+      "minute": 79,
+      "clock": "79'",
+      "type": "var",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Raif Adam",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "84-0-yellow_card-nicolas-kristof",
+      "anchor": "e-84-0-yellow-card-nicolas-kristof",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Nicolas Kristof"
+    },
+    {
+      "id": "87-0-var-michael-gregoritsch",
+      "anchor": "e-87-0-var-michael-gregoritsch",
+      "minute": 87,
+      "clock": "87'",
+      "type": "var",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "89-0-goal-frederik-schmahl",
+      "anchor": "e-89-0-goal-frederik-schmahl",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Frederik Schmahl",
+      "assist": "Lukas Petkov",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-mert-komur",
+      "anchor": "e-90-0-goal-mert-komur",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Mert Kömür",
+      "assist": "Hennes Behrens",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-substitution-felix-keidel",
+      "anchor": "e-90-3-substitution-felix-keidel",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Felix Keidel",
+      "detail": "On: Amara Condé"
+    },
+    {
+      "id": "90-6-yellow_card-frederik-schmahl",
+      "anchor": "e-90-6-yellow-card-frederik-schmahl",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Frederik Schmahl"
+    },
+    {
+      "id": "90-8-missed_penalty-noel-futkeu",
+      "anchor": "e-90-8-missed-penalty-noel-futkeu",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Noel Futkeu"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SV Elversberg",
+      "team_slug": "sv-elversberg",
+      "formation": "4-2-3-1",
+      "coach": "V. Wagner",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "N. Kristof",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "J. Gyamerah",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "L. Pinckert",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Rohr",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "L. Günther",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "F. Keidel",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Ł. Poręba",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "L. Petkov",
+          "position": "MF",
+          "slug": "l-petkov"
+        },
+        {
+          "number": 10,
+          "name": "Noah Darvich",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Krattenmacher",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "D. Mokwa",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "R. Adam",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "T. Boss",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "A. Condé",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "N. Futkeu",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "F. Le Joncour",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "N. Mickelson",
+          "position": "DF",
+          "slug": "n-mickelson"
+        },
+        {
+          "number": 17,
+          "name": "F. Schmahl",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "L. Schnellbacher",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "L. Sirch",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK",
+          "slug": "f-dahmen"
+        },
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF",
+          "slug": "abdulay-bah"
+        },
+        {
+          "number": 5,
+          "name": "C. Matsima",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "H. Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF",
+          "slug": "fabian-rieder"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF",
+          "slug": "h-behrens"
+        },
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW",
+          "slug": "rodrigo-ribeiro"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "A. Kade",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "T. Schnitzer",
+          "position": "MF",
+          "slug": "t-schnitzer"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "DF",
+          "slug": "seol-young-woo"
+        },
+        {
+          "number": 6,
+          "name": "J. Gouweleeuw",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW",
+          "slug": "michael-gregoritsch"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 29,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.89,
+      "away": 3.37,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 320,
+      "away": 461,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Rohr",
+      "number": 31,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Hennes Behrens",
+      "slug": "h-behrens",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Petkov",
+      "slug": "l-petkov",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Rieder",
+      "slug": "fabian-rieder",
+      "number": 32,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gregoritsch",
+      "slug": "michael-gregoritsch",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kömür",
+      "number": 10,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 16,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Dahmen",
+      "slug": "f-dahmen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Kristof",
+      "number": 20,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Adam",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "M. Krattenmacher",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 78,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Futkeu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "F. Schmahl",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 50,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Günther",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Keidel",
+      "number": 43,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 93,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Abdulay Bah",
+      "slug": "abdulay-bah",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ibrahimović",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mokwa",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "L. Pinckert",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Ribeiro",
+      "slug": "rodrigo-ribeiro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Ł. Poręba",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Brackelmann",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gyamerah",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 40
+    },
+    {
+      "team_side": "home",
+      "name": "L. Sirch",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 50
+    },
+    {
+      "team_side": "home",
+      "name": "Noah Darvich",
+      "number": 10,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 40
+    },
+    {
+      "team_side": "away",
+      "name": "H. Massengo",
+      "number": 4,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gouweleeuw",
+      "number": 6,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "R. Fellhauer",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Seol Young-Woo",
+      "slug": "seol-young-woo",
+      "number": 7,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "M. Wolf",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "C. Matsima",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kade",
+      "number": 30,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "T. Boss",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Condé",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Le Joncour",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mickelson",
+      "slug": "n-mickelson",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Schnellbacher",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Keitel",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Labrović",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "U. Ogundu",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Schnitzer",
+      "slug": "t-schnitzer",
+      "number": 37,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

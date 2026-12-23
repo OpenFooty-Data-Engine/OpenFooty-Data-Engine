@@ -1,0 +1,617 @@
+{
+  "meta": {
+    "id": "cornerflick:match:ac-milan-vs-lecce-serie-a-2026-09-20",
+    "url": "https://cornerflick.com/football/serie-a/matches/ac-milan-vs-lecce-serie-a-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:22+00:00",
+    "last_updated_at": "2026-09-23T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:ac-milan-vs-lecce-serie-a-2026-09-20",
+    "slug": "ac-milan-vs-lecce-serie-a-2026-09-20",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "San Siro/Giuseppe Meazza",
+      "city": "Milano"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Federico La Penna"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AC Milan",
+      "slug": "ac-milan",
+      "code": "ACM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/ac-milan"
+    },
+    "away": {
+      "name": "Lecce",
+      "slug": "lecce",
+      "code": "LEC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lecce"
+    }
+  },
+  "goals": [
+    {
+      "id": "14-0-goal-c-pulisic",
+      "anchor": "e-14-0-goal-c-pulisic",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "C. Pulisic",
+      "assist": "S. Pavlovic",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-a-rabiot",
+      "anchor": "e-61-0-goal-a-rabiot",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "A. Rabiot",
+      "assist": "G. Ramos",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-goal-d-moreira",
+      "anchor": "e-73-0-goal-d-moreira",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "D. Moreira",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-goal-c-pulisic",
+      "anchor": "e-14-0-goal-c-pulisic",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "C. Pulisic",
+      "assist": "S. Pavlovic",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-substitution-n-stulic",
+      "anchor": "e-46-0-substitution-n-stulic",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lecce",
+      "player": "N. Stulic",
+      "detail": "On: P. Esteban"
+    },
+    {
+      "id": "58-0-yellow_card-d-veiga",
+      "anchor": "e-58-0-yellow-card-d-veiga",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lecce",
+      "player": "D. Veiga"
+    },
+    {
+      "id": "61-0-goal-a-rabiot",
+      "anchor": "e-61-0-goal-a-rabiot",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "A. Rabiot",
+      "assist": "G. Ramos",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-a-saelemaekers",
+      "anchor": "e-70-0-substitution-a-saelemaekers",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "A. Saelemaekers",
+      "detail": "On: D. Moreira"
+    },
+    {
+      "id": "70-0-substitution-c-pulisic",
+      "anchor": "e-70-0-substitution-c-pulisic",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "C. Pulisic",
+      "detail": "On: R. Loftus-Cheek"
+    },
+    {
+      "id": "70-0-substitution-j-monteiro",
+      "anchor": "e-70-0-substitution-j-monteiro",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lecce",
+      "player": "J. Monteiro",
+      "detail": "On: A. Fatah"
+    },
+    {
+      "id": "70-0-substitution-y-maleh",
+      "anchor": "e-70-0-substitution-y-maleh",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lecce",
+      "player": "Y. Maleh",
+      "detail": "On: O. Ngom"
+    },
+    {
+      "id": "70-0-substitution-i-ilic",
+      "anchor": "e-70-0-substitution-i-ilic",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lecce",
+      "player": "I. Ilic",
+      "detail": "On: M. Kaba"
+    },
+    {
+      "id": "73-0-goal-d-moreira",
+      "anchor": "e-73-0-goal-d-moreira",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "D. Moreira",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-l-modric",
+      "anchor": "e-76-0-substitution-l-modric",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "L. Modric",
+      "detail": "On: Y. Musah"
+    },
+    {
+      "id": "76-0-substitution-p-estupinan",
+      "anchor": "e-76-0-substitution-p-estupinan",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "P. Estupinan",
+      "detail": "On: D. Bartesaghi"
+    },
+    {
+      "id": "82-0-substitution-s-pierotti",
+      "anchor": "e-82-0-substitution-s-pierotti",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lecce",
+      "player": "S. Pierotti",
+      "detail": "On: K. Ndri"
+    },
+    {
+      "id": "89-0-substitution-s-chukwueze",
+      "anchor": "e-89-0-substitution-s-chukwueze",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "S. Chukwueze",
+      "detail": "On: F. Camarda"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AC Milan",
+      "team_slug": "ac-milan",
+      "formation": "3-4-2-1",
+      "coach": "Ruben Amorim",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "Mike Maignan",
+          "position": "GK",
+          "slug": "mike-maignan"
+        },
+        {
+          "number": 34,
+          "name": "Mario Gila",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Koni De Winter",
+          "position": "DF",
+          "slug": "koni-de-winter"
+        },
+        {
+          "number": 31,
+          "name": "Strahinja Pavlović",
+          "position": "DF",
+          "slug": "s-pavlovic"
+        },
+        {
+          "number": 21,
+          "name": "Samuel Chukwueze",
+          "position": "MF",
+          "slug": "s-chukwueze"
+        },
+        {
+          "number": 14,
+          "name": "Luka Modrić",
+          "position": "MF",
+          "slug": "luka-modric"
+        },
+        {
+          "number": 12,
+          "name": "Adrien Rabiot",
+          "position": "MF",
+          "slug": "adrien-rabiot"
+        },
+        {
+          "number": 2,
+          "name": "Pervis Estupiñán",
+          "position": "MF",
+          "slug": "pervis-estupinan"
+        },
+        {
+          "number": 11,
+          "name": "Christian Pulišić",
+          "position": "FW",
+          "slug": "christian-pulisic"
+        },
+        {
+          "number": 56,
+          "name": "Alexis Saelemaekers",
+          "position": "FW",
+          "slug": "alexis-saelemaekers"
+        },
+        {
+          "number": 9,
+          "name": "Gonçalo Ramos",
+          "position": "FW",
+          "slug": "goncalo-ramos"
+        }
+      ],
+      "bench": [
+        {
+          "number": 96,
+          "name": "Lorenzo Torriani",
+          "position": "GK",
+          "slug": "l-torriani"
+        },
+        {
+          "number": 1,
+          "name": "Pietro Terracciano",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Sankhoun Diawara",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Filippo Terracciano",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "Matteo Gabbia",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Fikayo Tomori",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "Yunus Musah",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Diego Moreira",
+          "position": "FW",
+          "slug": "diego-moreira"
+        },
+        {
+          "number": 28,
+          "name": "Christian Comotto",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Davide Bartesaghi",
+          "position": "DF",
+          "slug": "d-bartesaghi"
+        },
+        {
+          "number": 30,
+          "name": "Ardon Jashari",
+          "position": "MF",
+          "slug": "ardon-jashari"
+        },
+        {
+          "number": 20,
+          "name": "Omari Hutchinson",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Ruben Loftus-Cheek",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "Francesco Camarda",
+          "position": "FW",
+          "slug": "f-camarda"
+        },
+        {
+          "number": 70,
+          "name": "Alphadjo Cissè",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lecce",
+      "team_slug": "lecce",
+      "formation": "4-3-3",
+      "coach": "Eusebio Di Francesco",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Wladimiro Falcone",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Danilo Veiga",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Kialonda Gaspar",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Jamil Siebert",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Antonino Gallo",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Lassana Coulibaly",
+          "position": "MF",
+          "slug": "l-coulibaly"
+        },
+        {
+          "number": 20,
+          "name": "Ivan Ilić",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Youssef Maleh",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Santiago Pierotti",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Nikola Štulić",
+          "position": "FW",
+          "slug": "n-stulic"
+        },
+        {
+          "number": 99,
+          "name": "Joël Monteiro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "Alexandru Borbei",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Marco Bleve",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Elijah Scott",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Gaby Jean",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Ali Dembélé",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Corrie Ndaba",
+          "position": "DF",
+          "slug": "c-ndaba"
+        },
+        {
+          "number": 79,
+          "name": "Oumar Ngom",
+          "position": "MF",
+          "slug": "o-ngom"
+        },
+        {
+          "number": 28,
+          "name": "Olaf Gorter",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Sadik Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Mohamed Kaba",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Paco Esteban",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Amar Fatah",
+          "position": "FW",
+          "slug": "a-ahmed-fatah"
+        },
+        {
+          "number": 11,
+          "name": "Konan N'Dri",
+          "position": "FW",
+          "slug": "k-ndri"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 70,
+      "away": 30,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.93,
+      "away": 0.17,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 697,
+      "away": 294,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 91,
+      "away": 82,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

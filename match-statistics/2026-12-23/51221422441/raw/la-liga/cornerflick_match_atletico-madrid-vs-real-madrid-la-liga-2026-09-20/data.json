@@ -1,0 +1,662 @@
+{
+  "meta": {
+    "id": "cornerflick:match:atletico-madrid-vs-real-madrid-la-liga-2026-09-20",
+    "url": "https://cornerflick.com/football/la-liga/matches/atletico-madrid-vs-real-madrid-la-liga-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:35+00:00",
+    "last_updated_at": "2026-09-23T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:atletico-madrid-vs-real-madrid-la-liga-2026-09-20",
+    "slug": "atletico-madrid-vs-real-madrid-la-liga-2026-09-20",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-20T14:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Riyadh Air Metropolitano",
+      "city": "Madrid"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Miguel Angel Ortiz Arias"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    },
+    "away": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "53-0-penalty-alejandro-grimaldo",
+      "anchor": "e-53-0-penalty-alejandro-grimaldo",
+      "minute": 53,
+      "clock": "53'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-jonathan-david",
+      "anchor": "e-59-0-goal-jonathan-david",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "assist": "Giuliano Simeone Baldini",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-goal-antonio-rudiger",
+      "anchor": "e-89-0-goal-antonio-rudiger",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Antonio Rüdiger",
+      "assist": "Bernardo Silva",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-yellow_card-diego-pablo-simeone",
+      "anchor": "e-6-0-yellow-card-diego-pablo-simeone",
+      "minute": 6,
+      "clock": "6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Diego Pablo Simeone"
+    },
+    {
+      "id": "35-0-yellow_card-marc-pubill",
+      "anchor": "e-35-0-yellow-card-marc-pubill",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Marc Pubill"
+    },
+    {
+      "id": "38-0-var-cristian-romero",
+      "anchor": "e-38-0-var-cristian-romero",
+      "minute": 38,
+      "clock": "38'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Cristian Romero",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "38-0-yellow_card-cristian-romero",
+      "anchor": "e-38-0-yellow-card-cristian-romero",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Cristian Romero"
+    },
+    {
+      "id": "45-0-substitution-marc-pubill",
+      "anchor": "e-45-0-substitution-marc-pubill",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Marc Pubill",
+      "detail": "On: Koke"
+    },
+    {
+      "id": "49-0-yellow_card-denzel-dumfries",
+      "anchor": "e-49-0-yellow-card-denzel-dumfries",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Denzel Dumfries"
+    },
+    {
+      "id": "51-0-var-dean-huijsen",
+      "anchor": "e-51-0-var-dean-huijsen",
+      "minute": 51,
+      "clock": "51'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Dean Huijsen",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "52-0-red_card-dean-huijsen",
+      "anchor": "e-52-0-red-card-dean-huijsen",
+      "minute": 52,
+      "clock": "52'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Dean Huijsen"
+    },
+    {
+      "id": "53-0-penalty-alejandro-grimaldo",
+      "anchor": "e-53-0-penalty-alejandro-grimaldo",
+      "minute": 53,
+      "clock": "53'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-substitution-arda-guler",
+      "anchor": "e-54-0-substitution-arda-guler",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Arda Güler",
+      "detail": "On: Antonio Rüdiger"
+    },
+    {
+      "id": "54-0-substitution-vinicius",
+      "anchor": "e-54-0-substitution-vinicius",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Vinícius",
+      "detail": "On: Yan Diomande"
+    },
+    {
+      "id": "59-0-goal-jonathan-david",
+      "anchor": "e-59-0-goal-jonathan-david",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "assist": "Giuliano Simeone Baldini",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-jonathan-david",
+      "anchor": "e-62-0-substitution-jonathan-david",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "detail": "On: Julián Álvarez"
+    },
+    {
+      "id": "67-0-substitution-alejandro-baena-rodriguez",
+      "anchor": "e-67-0-substitution-alejandro-baena-rodriguez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Baena Rodríguez",
+      "detail": "On: Ademola Lookman"
+    },
+    {
+      "id": "71-0-substitution-aurelien-tchouameni",
+      "anchor": "e-71-0-substitution-aurelien-tchouameni",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Aurelien Tchouameni",
+      "detail": "On: Eduardo Camavinga"
+    },
+    {
+      "id": "78-0-yellow_card-jude-bellingham",
+      "anchor": "e-78-0-yellow-card-jude-bellingham",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Jude Bellingham"
+    },
+    {
+      "id": "82-0-substitution-jude-bellingham",
+      "anchor": "e-82-0-substitution-jude-bellingham",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Jude Bellingham",
+      "detail": "On: Bernardo Silva"
+    },
+    {
+      "id": "89-0-substitution-cristian-romero",
+      "anchor": "e-89-0-substitution-cristian-romero",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Cristian Romero",
+      "detail": "On: Robin Le Normand"
+    },
+    {
+      "id": "89-0-substitution-lee-kang-in",
+      "anchor": "e-89-0-substitution-lee-kang-in",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "detail": "On: Morten Hjulmand"
+    },
+    {
+      "id": "89-0-goal-antonio-rudiger",
+      "anchor": "e-89-0-goal-antonio-rudiger",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Antonio Rüdiger",
+      "assist": "Bernardo Silva",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "D. Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF",
+          "slug": "marcos-llorente"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF",
+          "slug": "marc-pubill"
+        },
+        {
+          "number": 21,
+          "name": "C. Romero",
+          "position": "DF",
+          "slug": "cristian-romero"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF",
+          "slug": "d-hancko"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "MF",
+          "slug": "giuliano-simeone"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "MF",
+          "slug": "alex-baena"
+        },
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "MF",
+          "slug": "alex-grimaldo"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "FW",
+          "slug": "lee-kang-in"
+        },
+        {
+          "number": 15,
+          "name": "J. David",
+          "position": "FW",
+          "slug": "jonathan-david"
+        }
+      ],
+      "bench": [
+        {
+          "number": 46,
+          "name": "J. Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Álvarez",
+          "position": "FW",
+          "slug": "julian-alvarez"
+        },
+        {
+          "number": 27,
+          "name": "J. Dominguez",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF",
+          "slug": "m-hjulmand"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Robin Le Normand",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "A. Lookman",
+          "position": "FW",
+          "slug": "a-lookman"
+        },
+        {
+          "number": 4,
+          "name": "Rodrigo Mendoza",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK",
+          "slug": "juan-musso"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "O. Vargas",
+          "position": "MF",
+          "slug": "obed-vargas"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-2-3-1",
+      "coach": "José Mourinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Courtois",
+          "position": "GK",
+          "slug": "thibaut-courtois"
+        },
+        {
+          "number": 24,
+          "name": "D. Dumfries",
+          "position": "DF",
+          "slug": "denzel-dumfries"
+        },
+        {
+          "number": 16,
+          "name": "I. Konaté",
+          "position": "DF",
+          "slug": "ibrahima-konate"
+        },
+        {
+          "number": 4,
+          "name": "D. Huijsen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF",
+          "slug": "marc-cucurella"
+        },
+        {
+          "number": 8,
+          "name": "F. Valverde",
+          "position": "MF",
+          "slug": "federico-valverde"
+        },
+        {
+          "number": 14,
+          "name": "A. Tchouaméni",
+          "position": "MF",
+          "slug": "aurelien-tchouameni"
+        },
+        {
+          "number": 15,
+          "name": "A. Güler",
+          "position": "MF",
+          "slug": "a-guler"
+        },
+        {
+          "number": 5,
+          "name": "J. Bellingham",
+          "position": "MF",
+          "slug": "jude-bellingham"
+        },
+        {
+          "number": 7,
+          "name": "Vinícius Júnior",
+          "position": "MF",
+          "slug": "vinicius-junior"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW",
+          "slug": "kylian-mbappe"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "Raúl Asencio",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Camavinga",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "MF",
+          "slug": "brahim-diaz"
+        },
+        {
+          "number": 25,
+          "name": "Y. Diomande",
+          "position": "FW",
+          "slug": "y-diomande"
+        },
+        {
+          "number": 9,
+          "name": "Endrick",
+          "position": "FW",
+          "slug": "endrick"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "A. Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Thiago Pitarch",
+          "position": "MF",
+          "slug": "thiago-pitarch"
+        },
+        {
+          "number": 22,
+          "name": "A. Rüdiger",
+          "position": "DF",
+          "slug": "antonio-rudiger"
+        },
+        {
+          "number": 20,
+          "name": "Bernardo Silva",
+          "position": "MF",
+          "slug": "bernardo-silva"
+        },
+        {
+          "number": 12,
+          "name": "T. Alexander-Arnold",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 615,
+      "away": 393,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

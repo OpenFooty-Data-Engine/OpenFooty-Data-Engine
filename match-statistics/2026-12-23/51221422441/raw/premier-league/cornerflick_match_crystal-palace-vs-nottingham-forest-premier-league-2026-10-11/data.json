@@ -1,0 +1,948 @@
+{
+  "meta": {
+    "id": "cornerflick:match:crystal-palace-vs-nottingham-forest-premier-league-2026-10-11",
+    "url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-nottingham-forest-premier-league-2026-10-11",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:25+00:00",
+    "last_updated_at": "2026-10-14T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:crystal-palace-vs-nottingham-forest-premier-league-2026-10-11",
+    "slug": "crystal-palace-vs-nottingham-forest-premier-league-2026-10-11",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-11T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Selhurst Park",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Peter Bankes"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Crystal Palace",
+      "slug": "crystal-palace",
+      "code": "CRY",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/crystal-palace"
+    },
+    "away": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-dan-ndoye",
+      "anchor": "e-3-0-goal-dan-ndoye",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-daichi-kamada",
+      "anchor": "e-41-0-goal-daichi-kamada",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Daichi Kamada",
+      "assist": "Quinten Timber",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-4-goal-jefferson-lerma",
+      "anchor": "e-45-4-goal-jefferson-lerma",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jefferson Lerma",
+      "assist": "Adam Wharton",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-yeremy-pino",
+      "anchor": "e-59-0-goal-yeremy-pino",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-dan-ndoye",
+      "anchor": "e-3-0-goal-dan-ndoye",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-yellow_card-jefferson-lerma",
+      "anchor": "e-16-0-yellow-card-jefferson-lerma",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jefferson Lerma"
+    },
+    {
+      "id": "41-0-goal-daichi-kamada",
+      "anchor": "e-41-0-goal-daichi-kamada",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Daichi Kamada",
+      "assist": "Quinten Timber",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-4-goal-jefferson-lerma",
+      "anchor": "e-45-4-goal-jefferson-lerma",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jefferson Lerma",
+      "assist": "Adam Wharton",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-yeremy-pino",
+      "anchor": "e-59-0-goal-yeremy-pino",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-yellow_card-yeremy-pino",
+      "anchor": "e-60-0-yellow-card-yeremy-pino",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino"
+    },
+    {
+      "id": "66-0-substitution-xaver-schlager",
+      "anchor": "e-66-0-substitution-xaver-schlager",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Xaver Schlager",
+      "detail": "On: Ibrahim Sangaré"
+    },
+    {
+      "id": "72-0-substitution-jefferson-lerma",
+      "anchor": "e-72-0-substitution-jefferson-lerma",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jefferson Lerma",
+      "detail": "On: Honest Ahanor"
+    },
+    {
+      "id": "72-0-substitution-liam-delap",
+      "anchor": "e-72-0-substitution-liam-delap",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "detail": "On: Chris Wood"
+    },
+    {
+      "id": "72-0-substitution-dan-ndoye",
+      "anchor": "e-72-0-substitution-dan-ndoye",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Callum Hudson-Odoi"
+    },
+    {
+      "id": "73-0-yellow_card-ola-aina",
+      "anchor": "e-73-0-yellow-card-ola-aina",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ola Aina"
+    },
+    {
+      "id": "83-0-substitution-ola-aina",
+      "anchor": "e-83-0-substitution-ola-aina",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ola Aina",
+      "detail": "On: Arnaud Kalimuendo"
+    },
+    {
+      "id": "83-0-substitution-jorgen-strand-larsen",
+      "anchor": "e-83-0-substitution-jorgen-strand-larsen",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jörgen Strand Larsen",
+      "detail": "On: Eddie Nketiah"
+    },
+    {
+      "id": "83-0-substitution-yeremy-pino",
+      "anchor": "e-83-0-substitution-yeremy-pino",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "detail": "On: Ismaila Sarr"
+    },
+    {
+      "id": "90-5-yellow_card-murillo-santiago",
+      "anchor": "e-90-5-yellow-card-murillo-santiago",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Murillo Santiago"
+    },
+    {
+      "id": "90-0-substitution-daichi-kamada",
+      "anchor": "e-90-0-substitution-daichi-kamada",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Daichi Kamada",
+      "detail": "On: Dwight McNeil"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Crystal Palace",
+      "team_slug": "crystal-palace",
+      "formation": "3-4-2-1",
+      "coach": "P. Sage",
+      "starting_xi": [
+        {
+          "number": 44,
+          "name": "W. Benítez",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "C. Richards",
+          "position": "DF",
+          "slug": "chris-richards"
+        },
+        {
+          "number": 8,
+          "name": "J. Lerma",
+          "position": "DF",
+          "slug": "jefferson-lerma"
+        },
+        {
+          "number": 6,
+          "name": "J. Canvot",
+          "position": "DF",
+          "slug": "j-canvot"
+        },
+        {
+          "number": 25,
+          "name": "A. Khalaili",
+          "position": "MF",
+          "slug": "a-khalaili"
+        },
+        {
+          "number": 23,
+          "name": "Q. Timber",
+          "position": "MF",
+          "slug": "quinten-timber"
+        },
+        {
+          "number": 20,
+          "name": "A. Wharton",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "T. Mitchell",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "D. Kamada",
+          "position": "MF",
+          "slug": "daichi-kamada"
+        },
+        {
+          "number": 10,
+          "name": "Yeremy Pino",
+          "position": "MF",
+          "slug": "yeremy-pino"
+        },
+        {
+          "number": 22,
+          "name": "J. Strand Larsen",
+          "position": "FW",
+          "slug": "jorgen-strand-larsen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "I. Sarr",
+          "position": "FW",
+          "slug": "ismaila-sarr"
+        },
+        {
+          "number": 19,
+          "name": "W. Hughes",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Doucouré",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. McNeil",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Óscar Mingueza",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "H. Ahanor",
+          "position": "DF",
+          "slug": "h-ahanor"
+        },
+        {
+          "number": 31,
+          "name": "R. Matthews",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "E. Guessand",
+          "position": "FW",
+          "slug": "e-guessand"
+        },
+        {
+          "number": 9,
+          "name": "E. Nketiah",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "MF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF",
+          "slug": "morgan-gibbs-white"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW",
+          "slug": "chris-wood"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF",
+          "slug": "jair"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "N. Domínguez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Kalimuendo",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 43,
+      "away": 57,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 24,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.42,
+      "away": 2.95,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 384,
+      "away": 491,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Yeremy Pino",
+      "slug": "yeremy-pino",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Wharton",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kamada",
+      "slug": "daichi-kamada",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Richards",
+      "slug": "chris-richards",
+      "number": 26,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Canvot",
+      "slug": "j-canvot",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Williams",
+      "slug": "n-williams",
+      "number": 3,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Benítez",
+      "number": 44,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ndoye",
+      "slug": "dan-ndoye",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 72,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Murillo",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Lerma",
+      "slug": "jefferson-lerma",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 72,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gibbs-White",
+      "slug": "morgan-gibbs-white",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Diomande",
+      "slug": "o-diomande",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Q. Timber",
+      "slug": "quinten-timber",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "I. Sarr",
+      "slug": "ismaila-sarr",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "X. Schlager",
+      "slug": "xaver-schlager",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "H. Ahanor",
+      "slug": "h-ahanor",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "E. Nketiah",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sels",
+      "number": 26,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Mitchell",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Strand Larsen",
+      "slug": "jorgen-strand-larsen",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "C. Hudson-Odoi",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "I. Sangaré",
+      "slug": "i-sangare",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "C. Wood",
+      "slug": "chris-wood",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "A. Khalaili",
+      "slug": "a-khalaili",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Delap",
+      "number": 19,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "D. Muñoz",
+      "slug": "daniel-munoz",
+      "number": 27,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kalimuendo",
+      "number": 15,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "J. McAtee",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Aina",
+      "number": 34,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "W. Hughes",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Doucouré",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. McNeil",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Óscar Mingueza",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Matthews",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Guessand",
+      "slug": "e-guessand",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "John",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jair",
+      "slug": "jair",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Netz",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Domínguez",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Yates",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

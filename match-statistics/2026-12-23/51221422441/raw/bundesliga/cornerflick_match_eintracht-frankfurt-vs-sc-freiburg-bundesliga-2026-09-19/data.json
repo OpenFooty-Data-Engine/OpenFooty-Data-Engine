@@ -1,0 +1,596 @@
+{
+  "meta": {
+    "id": "cornerflick:match:eintracht-frankfurt-vs-sc-freiburg-bundesliga-2026-09-19",
+    "url": "https://cornerflick.com/football/bundesliga/matches/eintracht-frankfurt-vs-sc-freiburg-bundesliga-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:17+00:00",
+    "last_updated_at": "2026-09-22T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:eintracht-frankfurt-vs-sc-freiburg-bundesliga-2026-09-19",
+    "slug": "eintracht-frankfurt-vs-sc-freiburg-bundesliga-2026-09-19",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-19T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Deutsche Bank Park",
+      "city": "Frankfurt"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Soren Storks"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Eintracht Frankfurt",
+      "slug": "eintracht-frankfurt",
+      "code": "EIN",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/eintracht-frankfurt"
+    },
+    "away": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-younes-ebnoutalib",
+      "anchor": "e-10-0-goal-younes-ebnoutalib",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "assist": "Ritsu Doan",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-goal-derry-lionel-scherhant",
+      "anchor": "e-34-0-goal-derry-lionel-scherhant",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "assist": "Jordy Makengo",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-goal-jonathan-burkardt",
+      "anchor": "e-36-0-goal-jonathan-burkardt",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "assist": "Robin Koch",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-yuito-suzuki",
+      "anchor": "e-48-0-goal-yuito-suzuki",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "assist": "Derry Lionel Scherhant",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "9-0-yellow_card-raphael-onyedika-nwadike",
+      "anchor": "e-9-0-yellow-card-raphael-onyedika-nwadike",
+      "minute": 9,
+      "clock": "9'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Raphael Onyedika Nwadike"
+    },
+    {
+      "id": "10-0-goal-younes-ebnoutalib",
+      "anchor": "e-10-0-goal-younes-ebnoutalib",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "assist": "Ritsu Doan",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-goal-derry-lionel-scherhant",
+      "anchor": "e-34-0-goal-derry-lionel-scherhant",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "assist": "Jordy Makengo",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-goal-jonathan-burkardt",
+      "anchor": "e-36-0-goal-jonathan-burkardt",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "assist": "Robin Koch",
+      "credited_side": "home"
+    },
+    {
+      "id": "37-0-yellow_card-mio-backhaus",
+      "anchor": "e-37-0-yellow-card-mio-backhaus",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Mio Backhaus"
+    },
+    {
+      "id": "45-0-substitution-noel-aseko",
+      "anchor": "e-45-0-substitution-noel-aseko",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Noel Aseko",
+      "detail": "On: Oscar Winther Hojlund"
+    },
+    {
+      "id": "48-0-goal-yuito-suzuki",
+      "anchor": "e-48-0-goal-yuito-suzuki",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "assist": "Derry Lionel Scherhant",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-yellow_card-oscar-winther-hojlund",
+      "anchor": "e-56-0-yellow-card-oscar-winther-hojlund",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Oscar Winther Hojlund"
+    },
+    {
+      "id": "61-0-substitution-elias-niklas-baum",
+      "anchor": "e-61-0-substitution-elias-niklas-baum",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Elias Niklas Baum",
+      "detail": "On: Nnamdi Collins"
+    },
+    {
+      "id": "61-0-substitution-ritsu-doan",
+      "anchor": "e-61-0-substitution-ritsu-doan",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Ritsu Doan",
+      "detail": "On: Ansgar Knauff"
+    },
+    {
+      "id": "71-0-substitution-jan-niklas-beste",
+      "anchor": "e-71-0-substitution-jan-niklas-beste",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Lukas Kübler"
+    },
+    {
+      "id": "71-0-substitution-derry-lionel-scherhant",
+      "anchor": "e-71-0-substitution-derry-lionel-scherhant",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "detail": "On: Vincenzo Grifo"
+    },
+    {
+      "id": "83-0-substitution-yuito-suzuki",
+      "anchor": "e-83-0-substitution-yuito-suzuki",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "detail": "On: Lucas Höler"
+    },
+    {
+      "id": "84-0-substitution-igor-matanovic",
+      "anchor": "e-84-0-substitution-igor-matanovic",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "detail": "On: Keisuke Goto"
+    },
+    {
+      "id": "88-0-yellow_card-lucas-holer",
+      "anchor": "e-88-0-yellow-card-lucas-holer",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Freiburg",
+      "player": "Lucas Höler"
+    },
+    {
+      "id": "89-0-substitution-can-yilmaz-uzun",
+      "anchor": "e-89-0-substitution-can-yilmaz-uzun",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Can Yilmaz Uzun",
+      "detail": "On: Mario Götze"
+    },
+    {
+      "id": "89-0-substitution-jonathan-burkardt",
+      "anchor": "e-89-0-substitution-jonathan-burkardt",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "detail": "On: Ayoube Amaimouni-Echghouyab"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Eintracht Frankfurt",
+      "team_slug": "eintracht-frankfurt",
+      "formation": "3-4-2-1",
+      "coach": "A. Hütter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Atubolu",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Elias Baum",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Koch",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Brassier",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Dōan",
+          "position": "MF",
+          "slug": "ritsu-doan"
+        },
+        {
+          "number": 15,
+          "name": "N. Aséko Nkili",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Onyedika",
+          "position": "MF",
+          "slug": "r-onyedika"
+        },
+        {
+          "number": 26,
+          "name": "K. Kosugi",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Burkardt",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "C. Uzun",
+          "position": "MF",
+          "slug": "can-uzun"
+        },
+        {
+          "number": 11,
+          "name": "Y. Ebnoutalib",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "T. Chandler",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "A. Amaimouni",
+          "position": "FW",
+          "slug": "ayoube-amaimouni-echghouyab"
+        },
+        {
+          "number": 7,
+          "name": "A. Knauff",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Kauã Santos",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "M. Pimpong",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Otávio",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Götze",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "O. HÃ¸jlund",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "N. Collins",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 33,
+          "name": "J. Makengo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Y. Engelhardt",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Suzuki",
+          "position": "MF",
+          "slug": "yuito-suzuki"
+        },
+        {
+          "number": 7,
+          "name": "D. Scherhant",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "Berkay Yilmaz",
+          "position": "DF",
+          "slug": "berkay-yilmaz"
+        },
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "FW",
+          "slug": "keisuke-goto"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "F. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 329,
+      "away": 451,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

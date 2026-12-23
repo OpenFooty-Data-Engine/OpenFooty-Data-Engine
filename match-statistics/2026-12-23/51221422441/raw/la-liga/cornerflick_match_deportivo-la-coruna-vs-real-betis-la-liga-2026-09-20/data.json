@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-real-betis-la-liga-2026-09-20",
+    "url": "https://cornerflick.com/football/la-liga/matches/deportivo-la-coruna-vs-real-betis-la-liga-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:27+00:00",
+    "last_updated_at": "2026-09-23T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-real-betis-la-liga-2026-09-20",
+    "slug": "deportivo-la-coruna-vs-real-betis-la-liga-2026-09-20",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-20T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de Riazor",
+      "city": "La Coruna"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "César Soto Grado"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Deportivo La Coruna",
+      "slug": "deportivo-la-coruna",
+      "code": "DEP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/deportivo-la-coruna"
+    },
+    "away": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    }
+  },
+  "goals": [
+    {
+      "id": "43-0-goal-cucho-hernandez",
+      "anchor": "e-43-0-goal-cucho-hernandez",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "assist": "Nelson Deossa",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-diego-villares",
+      "anchor": "e-87-0-goal-diego-villares",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Diego Villares",
+      "assist": "Mario Soriano",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-yellow_card-bright-ede",
+      "anchor": "e-3-0-yellow-card-bright-ede",
+      "minute": 3,
+      "clock": "3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Bright Ede"
+    },
+    {
+      "id": "12-0-substitution-marc-bartra",
+      "anchor": "e-12-0-substitution-marc-bartra",
+      "minute": 12,
+      "clock": "12'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Marc Bartra",
+      "detail": "On: Diego Valentín Gómez"
+    },
+    {
+      "id": "34-0-substitution-marc-casado",
+      "anchor": "e-34-0-substitution-marc-casado",
+      "minute": 34,
+      "clock": "34'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Marc Casadó",
+      "detail": "On: Diego Villares"
+    },
+    {
+      "id": "43-0-goal-cucho-hernandez",
+      "anchor": "e-43-0-goal-cucho-hernandez",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "assist": "Nelson Deossa",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-var-cucho-hernandez",
+      "anchor": "e-45-3-var-cucho-hernandez",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "detail": "Card upgrade cancelled"
+    },
+    {
+      "id": "61-0-substitution-nelson-deossa",
+      "anchor": "e-61-0-substitution-nelson-deossa",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Nelson Deossa",
+      "detail": "On: Isco"
+    },
+    {
+      "id": "62-0-substitution-antony-matheus-dos-santos",
+      "anchor": "e-62-0-substitution-antony-matheus-dos-santos",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Antony Matheus dos Santos",
+      "detail": "On: Facundo Bernal"
+    },
+    {
+      "id": "65-0-yellow_card-diego-valentin-gomez",
+      "anchor": "e-65-0-yellow-card-diego-valentin-gomez",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Diego Valentín Gómez"
+    },
+    {
+      "id": "65-0-substitution-riki-rodriguez",
+      "anchor": "e-65-0-substitution-riki-rodriguez",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Riki Rodríguez",
+      "detail": "On: Luismi Cruz"
+    },
+    {
+      "id": "65-0-substitution-jonathan-asp-jensen",
+      "anchor": "e-65-0-substitution-jonathan-asp-jensen",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Jonathan Asp Jensen",
+      "detail": "On: Pierre-Emerick Aubameyang"
+    },
+    {
+      "id": "75-0-substitution-david-mella",
+      "anchor": "e-75-0-substitution-david-mella",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "David Mella",
+      "detail": "On: Yeremay Hernández"
+    },
+    {
+      "id": "75-0-substitution-bil-nsongo",
+      "anchor": "e-75-0-substitution-bil-nsongo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Bil Nsongo",
+      "detail": "On: Adama Traoré"
+    },
+    {
+      "id": "79-0-substitution-marc-roca",
+      "anchor": "e-79-0-substitution-marc-roca",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Marc Roca",
+      "detail": "On: Rodrigo Riquelme"
+    },
+    {
+      "id": "79-0-substitution-pablo-fornals",
+      "anchor": "e-79-0-substitution-pablo-fornals",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "detail": "On: Dani Ceballos"
+    },
+    {
+      "id": "87-0-goal-diego-villares",
+      "anchor": "e-87-0-goal-diego-villares",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Diego Villares",
+      "assist": "Mario Soriano",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Deportivo La Coruna",
+      "team_slug": "deportivo-la-coruna",
+      "formation": "4-4-2",
+      "coach": "Antonio Hidalgo",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Leo Román",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Ximo Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Giménez",
+          "position": "DF",
+          "slug": "jose-maria-gimenez"
+        },
+        {
+          "number": 22,
+          "name": "B. Ede",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "G. Quagliata",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "David Mella",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Marc Casadó",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Riki Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Jonathan Asp Jensen",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Mario Soriano",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "B. Nsongo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "L. Noubi",
+          "position": "DF",
+          "slug": "l-noubi"
+        },
+        {
+          "number": 24,
+          "name": "Adama Traoré",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Miguel Loureiro",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Peke",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Álvaro Fernández",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "Z. Eddahchouri",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Luismi Cruz",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Arnau Comas",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Adrià Alti",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "P. Aubameyang",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Dani Barcia",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Diego Villares",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-3-3",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "C. Hernández",
+          "position": "FW",
+          "slug": "cucho-hernandez"
+        },
+        {
+          "number": 10,
+          "name": "A. Ezzalzouli",
+          "position": "FW",
+          "slug": "abde-ezzalzouli"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Dani Ceballos",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 23,
+          "name": "Junior Firpo",
+          "position": "DF",
+          "slug": "junior-firpo"
+        },
+        {
+          "number": 16,
+          "name": "V. Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Manu González",
+          "position": "GK",
+          "slug": "manu-gonzalez"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "G. Lo Celso",
+          "position": "MF",
+          "slug": "giovani-lo-celso"
+        },
+        {
+          "number": 27,
+          "name": "J. A. Morante",
+          "position": "FW",
+          "slug": "j-a-morante"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        },
+        {
+          "number": 6,
+          "name": "F. Bernal",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 43,
+      "away": 57,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 23,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 419,
+      "away": 576,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

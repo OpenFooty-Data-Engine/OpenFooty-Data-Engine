@@ -1,0 +1,590 @@
+{
+  "meta": {
+    "id": "cornerflick:match:marseille-vs-paris-saint-germain-ligue-1-2026-09-20",
+    "url": "https://cornerflick.com/football/ligue-1/matches/marseille-vs-paris-saint-germain-ligue-1-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:23+00:00",
+    "last_updated_at": "2026-09-23T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:marseille-vs-paris-saint-germain-ligue-1-2026-09-20",
+    "slug": "marseille-vs-paris-saint-germain-ligue-1-2026-09-20",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Orange Vélodrome",
+      "city": "Marseille"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Francois Letexier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Marseille",
+      "slug": "marseille",
+      "code": "MAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/marseille"
+    },
+    "away": {
+      "name": "Paris Saint Germain",
+      "slug": "paris-saint-germain",
+      "code": "PAR",
+      "country_code": "FA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/paris-saint-germain"
+    }
+  },
+  "goals": [
+    {
+      "id": "66-0-goal-ferran-torres",
+      "anchor": "e-66-0-goal-ferran-torres",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ferrán Torres",
+      "assist": "Désiré Doue",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-angel-gomes",
+      "anchor": "e-72-0-goal-angel-gomes",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Angel Gomes",
+      "assist": "Amine Gouiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-marcos-aoas-correa",
+      "anchor": "e-74-0-goal-marcos-aoas-correa",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Marcos Aoás Corrêa",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-substitution-igor-paixao",
+      "anchor": "e-30-0-substitution-igor-paixao",
+      "minute": 30,
+      "clock": "30'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Igor Paixão",
+      "detail": "On: Angel Gomes"
+    },
+    {
+      "id": "32-0-yellow_card-timothy-weah",
+      "anchor": "e-32-0-yellow-card-timothy-weah",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Timothy Weah"
+    },
+    {
+      "id": "39-0-yellow_card-nuno-mendes",
+      "anchor": "e-39-0-yellow-card-nuno-mendes",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Nuno Mendes"
+    },
+    {
+      "id": "59-0-substitution-khvicha-kvaratskhelia",
+      "anchor": "e-59-0-substitution-khvicha-kvaratskhelia",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Khvicha Kvaratskhelia",
+      "detail": "On: Ferrán Torres"
+    },
+    {
+      "id": "63-0-substitution-amine-harit",
+      "anchor": "e-63-0-substitution-amine-harit",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Harit",
+      "detail": "On: Keyliane Abdallah"
+    },
+    {
+      "id": "65-0-substitution-fabian-ruiz",
+      "anchor": "e-65-0-substitution-fabian-ruiz",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Fabián Ruiz",
+      "detail": "On: Maghnes Akliouche"
+    },
+    {
+      "id": "66-0-goal-ferran-torres",
+      "anchor": "e-66-0-goal-ferran-torres",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ferrán Torres",
+      "assist": "Désiré Doue",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-angel-gomes",
+      "anchor": "e-72-0-goal-angel-gomes",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Angel Gomes",
+      "assist": "Amine Gouiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-marcos-aoas-correa",
+      "anchor": "e-74-0-goal-marcos-aoas-correa",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Marcos Aoás Corrêa",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-red_card-timothy-weah",
+      "anchor": "e-77-0-red-card-timothy-weah",
+      "minute": 77,
+      "clock": "77'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Timothy Weah"
+    },
+    {
+      "id": "79-0-substitution-ousmane-dembele",
+      "anchor": "e-79-0-substitution-ousmane-dembele",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ousmane Dembélé",
+      "detail": "On: Mika Godts"
+    },
+    {
+      "id": "79-0-substitution-desire-doue",
+      "anchor": "e-79-0-substitution-desire-doue",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Désiré Doue",
+      "detail": "On: Lucas Beraldo"
+    },
+    {
+      "id": "81-0-yellow_card-keyliane-abdallah",
+      "anchor": "e-81-0-yellow-card-keyliane-abdallah",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Keyliane Abdallah"
+    },
+    {
+      "id": "84-0-substitution-himad-abdelli",
+      "anchor": "e-84-0-substitution-himad-abdelli",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Himad Abdelli",
+      "detail": "On: Kelyann Bezahaf"
+    },
+    {
+      "id": "84-0-substitution-neal-maupay",
+      "anchor": "e-84-0-substitution-neal-maupay",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Neal Maupay",
+      "detail": "On: Faris Moumbagna"
+    },
+    {
+      "id": "84-0-substitution-emerson-palmieri",
+      "anchor": "e-84-0-substitution-emerson-palmieri",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Emerson Palmieri",
+      "detail": "On: Ulisses Garcia"
+    },
+    {
+      "id": "90-0-yellow_card-angel-gomes",
+      "anchor": "e-90-0-yellow-card-angel-gomes",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Angel Gomes"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Marseille",
+      "team_slug": "marseille",
+      "formation": "4-2-3-1",
+      "coach": "Bruno Genesio",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. de Lange",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Weah",
+          "position": "DF",
+          "slug": "timothy-weah"
+        },
+        {
+          "number": 4,
+          "name": "C. Egan-Riley",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "N. Aguerd",
+          "position": "DF",
+          "slug": "nayef-aguerd"
+        },
+        {
+          "number": 33,
+          "name": "Emerson",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "H. Abdelli",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "P. Højbjerg",
+          "position": "MF",
+          "slug": "p-hojbjerg"
+        },
+        {
+          "number": 77,
+          "name": "A. Harit",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Gouiri",
+          "position": "MF",
+          "slug": "amine-gouiri"
+        },
+        {
+          "number": 14,
+          "name": "Igor Paixão",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N. Maupay",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "D. Cornelius",
+          "position": "DF",
+          "slug": "derek-cornelius"
+        },
+        {
+          "number": 74,
+          "name": "K. Bezahaf",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "A. Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "U. Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "K. Abdallah",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "E. Mbondo",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "T. Mmadi",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "F. Moumbagna",
+          "position": "FW"
+        },
+        {
+          "number": 92,
+          "name": "T. Vermot",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Paris Saint Germain",
+      "team_slug": "paris-saint-germain",
+      "formation": "4-3-3",
+      "coach": "Luis Enrique",
+      "starting_xi": [
+        {
+          "number": 39,
+          "name": "M. Safonov",
+          "position": "GK",
+          "slug": "m-safonov"
+        },
+        {
+          "number": 33,
+          "name": "W. Zaïre-Emery",
+          "position": "DF",
+          "slug": "warren-zaire-emery"
+        },
+        {
+          "number": 5,
+          "name": "Marquinhos",
+          "position": "DF",
+          "slug": "marquinhos"
+        },
+        {
+          "number": 51,
+          "name": "W. Pacho",
+          "position": "DF",
+          "slug": "willian-pacho"
+        },
+        {
+          "number": 25,
+          "name": "Nuno Mendes",
+          "position": "DF",
+          "slug": "nuno-mendes"
+        },
+        {
+          "number": 87,
+          "name": "João Neves",
+          "position": "MF",
+          "slug": "joao-neves"
+        },
+        {
+          "number": 17,
+          "name": "Vitinha",
+          "position": "MF",
+          "slug": "vitinha"
+        },
+        {
+          "number": 8,
+          "name": "Fabián Ruiz",
+          "position": "MF",
+          "slug": "fabian-ruiz"
+        },
+        {
+          "number": 14,
+          "name": "D. Doué",
+          "position": "FW",
+          "slug": "desire-doue"
+        },
+        {
+          "number": 10,
+          "name": "O. Dembélé",
+          "position": "FW",
+          "slug": "ousmane-dembele"
+        },
+        {
+          "number": 7,
+          "name": "K. Kvaratskhelia",
+          "position": "FW",
+          "slug": "k-kvaratskhelia"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "M. Akliouche",
+          "position": "MF",
+          "slug": "maghnes-akliouche"
+        },
+        {
+          "number": 30,
+          "name": "L. Chevalier",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Digne",
+          "position": "DF",
+          "slug": "lucas-digne"
+        },
+        {
+          "number": 27,
+          "name": "Pedro Fernández",
+          "position": "MF",
+          "slug": "pedro-fernandez"
+        },
+        {
+          "number": 22,
+          "name": "M. Godts",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Beraldo",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Senny Mayulu",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Torres",
+          "position": "FW",
+          "slug": "ferran-torres"
+        },
+        {
+          "number": 6,
+          "name": "I. Zabarnyi",
+          "position": "DF",
+          "slug": "i-zabarnyi"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 39,
+      "away": 61,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 31,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 400,
+      "away": 627,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

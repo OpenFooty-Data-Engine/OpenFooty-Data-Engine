@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "id": "cornerflick:match:ajax-vs-excelsior-eredivisie-2026-09-19",
+    "url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-excelsior-eredivisie-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:57+00:00",
+    "last_updated_at": "2026-09-22T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:ajax-vs-excelsior-eredivisie-2026-09-19",
+    "slug": "ajax-vs-excelsior-eredivisie-2026-09-19",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-19T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Johan Cruijff Arena",
+      "city": "Amsterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jannick van der Laan"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Ajax",
+      "slug": "ajax",
+      "code": "AJA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/ajax"
+    },
+    "away": {
+      "name": "Excelsior",
+      "slug": "excelsior",
+      "code": "EXC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/excelsior"
+    }
+  },
+  "goals": [
+    {
+      "id": "32-0-goal-julian-brandt",
+      "anchor": "e-32-0-goal-julian-brandt",
+      "minute": 32,
+      "clock": "32'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "assist": "Kasper Dolberg",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-goal-lennard-hartjes",
+      "anchor": "e-45-1-goal-lennard-hartjes",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Lennard Hartjes",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-goal-aymen-sliti",
+      "anchor": "e-62-0-goal-aymen-sliti",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Aymen sliti",
+      "assist": "Irakli Yegoian",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-goal-tolu-arokodare",
+      "anchor": "e-64-0-goal-tolu-arokodare",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Tolu Arokodare",
+      "assist": "Oscar Gloukh",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-substitution-caio-henrique",
+      "anchor": "e-23-0-substitution-caio-henrique",
+      "minute": 23,
+      "clock": "23'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Caio Henrique",
+      "detail": "On: Owen Wijndal"
+    },
+    {
+      "id": "32-0-goal-julian-brandt",
+      "anchor": "e-32-0-goal-julian-brandt",
+      "minute": 32,
+      "clock": "32'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "assist": "Kasper Dolberg",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-yellow_card-jan-plug",
+      "anchor": "e-35-0-yellow-card-jan-plug",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Jan Plug"
+    },
+    {
+      "id": "45-1-goal-lennard-hartjes",
+      "anchor": "e-45-1-goal-lennard-hartjes",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Lennard Hartjes",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-viktor-tsygankov",
+      "anchor": "e-61-0-substitution-viktor-tsygankov",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Viktor Tsygankov",
+      "detail": "On: Oliver Valaker Edvardsen"
+    },
+    {
+      "id": "62-0-substitution-kasper-dolberg",
+      "anchor": "e-62-0-substitution-kasper-dolberg",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Kasper Dolberg",
+      "detail": "On: Tolu Arokodare"
+    },
+    {
+      "id": "62-0-goal-aymen-sliti",
+      "anchor": "e-62-0-goal-aymen-sliti",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Aymen sliti",
+      "assist": "Irakli Yegoian",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-goal-tolu-arokodare",
+      "anchor": "e-64-0-goal-tolu-arokodare",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Tolu Arokodare",
+      "assist": "Oscar Gloukh",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-substitution-eric-da-silva-moreira",
+      "anchor": "e-65-0-substitution-eric-da-silva-moreira",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Eric da Silva Moreira",
+      "detail": "On: Kasey Bos"
+    },
+    {
+      "id": "71-0-substitution-agust-orri-thorsteinsson",
+      "anchor": "e-71-0-substitution-agust-orri-thorsteinsson",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Ágúst Orri Thorsteinsson",
+      "detail": "On: Ilano Silva Timas"
+    },
+    {
+      "id": "71-0-substitution-aymen-sliti",
+      "anchor": "e-71-0-substitution-aymen-sliti",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Aymen sliti",
+      "detail": "On: Alireza Jahanbakhsh"
+    },
+    {
+      "id": "76-0-substitution-jorthy-mokio",
+      "anchor": "e-76-0-substitution-jorthy-mokio",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Jorthy Mokio",
+      "detail": "On: Sofyan Amrabat"
+    },
+    {
+      "id": "77-0-substitution-davy-klaassen",
+      "anchor": "e-77-0-substitution-davy-klaassen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Davy Klaassen",
+      "detail": "On: Abdellah Ouazane"
+    },
+    {
+      "id": "85-0-yellow_card-oscar-gloukh",
+      "anchor": "e-85-0-yellow-card-oscar-gloukh",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Oscar Gloukh"
+    },
+    {
+      "id": "85-0-yellow_card-irakli-yegoian",
+      "anchor": "e-85-0-yellow-card-irakli-yegoian",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Irakli Yegoian"
+    },
+    {
+      "id": "85-0-substitution-david-garden",
+      "anchor": "e-85-0-substitution-david-garden",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "David Garden",
+      "detail": "On: Mario Domínguez Franco"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Ajax",
+      "team_slug": "ajax",
+      "formation": "4-3-3",
+      "coach": "Míchel",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. ter Stegen",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Gaaei",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "T. Kehrer",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Y. Baas",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Caio Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "D. Klaassen",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. Mokio",
+          "position": "MF",
+          "slug": "j-mokio"
+        },
+        {
+          "number": 8,
+          "name": "J. Brandt",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "V. Tsygankov",
+          "position": "FW",
+          "slug": "v-tsygankov"
+        },
+        {
+          "number": 9,
+          "name": "K. Dolberg",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "O. Gloukh",
+          "position": "FW",
+          "slug": "o-gloukh"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "Lucas Rosa",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Amrabat",
+          "position": "MF",
+          "slug": "sofyan-amrabat"
+        },
+        {
+          "number": 99,
+          "name": "T. Arokodare",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "Rayane Bounida",
+          "position": "FW",
+          "slug": "rayane-bounida"
+        },
+        {
+          "number": 20,
+          "name": "O. Edvardsen",
+          "position": "FW"
+        },
+        {
+          "number": 36,
+          "name": "D. Janse",
+          "position": "DF",
+          "slug": "d-janse"
+        },
+        {
+          "number": 68,
+          "name": "A. Ouazane",
+          "position": "MF",
+          "slug": "a-ouazane"
+        },
+        {
+          "number": 26,
+          "name": "M. Paes",
+          "position": "GK",
+          "slug": "m-paes"
+        },
+        {
+          "number": 38,
+          "name": "Marcos Leonardo",
+          "position": "FW"
+        },
+        {
+          "number": 51,
+          "name": "C. Setford",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Jofre Torrents",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "O. Wijndal",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Excelsior",
+      "team_slug": "excelsior",
+      "formation": "4-3-3",
+      "coach": "R. den Uil",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. van Gassel",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Eric Emanuel da Silva Moreira",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Widell",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Plug",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Janssen",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "I. Yegoian",
+          "position": "MF",
+          "slug": "i-yegoian"
+        },
+        {
+          "number": 3,
+          "name": "R. Meissen",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "L. Hartjes",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Sliti",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "D. Garden",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Á. Þorsteinsson",
+          "position": "FW",
+          "slug": "a-thorsteinsson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Celton Biai",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "K. Bos",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Giulliano Cairo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Mario Domínguez",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "N. Groen",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "A. Jahanbakhsh",
+          "position": "FW",
+          "slug": "alireza-jahanbakhsh"
+        },
+        {
+          "number": 21,
+          "name": "I. Silva Timas",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "V. Sulzbacher",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "O. Turay",
+          "position": "DF",
+          "slug": "o-turay"
+        },
+        {
+          "number": 6,
+          "name": "D. van Vianen",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 81,
+      "away": 19,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 33,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 820,
+      "away": 197,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

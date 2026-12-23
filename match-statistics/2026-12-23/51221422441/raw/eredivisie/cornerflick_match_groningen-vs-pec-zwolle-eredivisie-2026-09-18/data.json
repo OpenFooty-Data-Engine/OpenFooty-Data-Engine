@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "id": "cornerflick:match:groningen-vs-pec-zwolle-eredivisie-2026-09-18",
+    "url": "https://cornerflick.com/football/eredivisie/matches/groningen-vs-pec-zwolle-eredivisie-2026-09-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:32+00:00",
+    "last_updated_at": "2026-09-21T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:groningen-vs-pec-zwolle-eredivisie-2026-09-18",
+    "slug": "groningen-vs-pec-zwolle-eredivisie-2026-09-18",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-18T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "Hitachi Capital Mobility Stadion",
+      "city": "Groningen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Martin Van den Kerkhof"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Groningen",
+      "slug": "groningen",
+      "code": "GRO",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/groningen"
+    },
+    "away": {
+      "name": "PEC Zwolle",
+      "slug": "pec-zwolle",
+      "code": "PEC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/pec-zwolle"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-thom-van-bergen",
+      "anchor": "e-20-0-goal-thom-van-bergen",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Thom Van Bergen",
+      "assist": "David van der Werff",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-jorg-schreuders",
+      "anchor": "e-43-0-goal-jorg-schreuders",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Jorg Schreuders",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-tygo-land",
+      "anchor": "e-68-0-goal-tygo-land",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Tygo Land",
+      "assist": "David van der Werff",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-goal-thom-van-bergen",
+      "anchor": "e-20-0-goal-thom-van-bergen",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Thom Van Bergen",
+      "assist": "David van der Werff",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-substitution-ibrahim-cissoko",
+      "anchor": "e-28-0-substitution-ibrahim-cissoko",
+      "minute": 28,
+      "clock": "28'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Ibrahim Cissoko",
+      "detail": "On: Elias Sörensen"
+    },
+    {
+      "id": "43-0-goal-jorg-schreuders",
+      "anchor": "e-43-0-goal-jorg-schreuders",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Jorg Schreuders",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-dylan-mbayo",
+      "anchor": "e-61-0-substitution-dylan-mbayo",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Dylan Mbayo",
+      "detail": "On: Gabriel Reiziger"
+    },
+    {
+      "id": "61-0-substitution-thijs-oosting",
+      "anchor": "e-61-0-substitution-thijs-oosting",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Thijs Oosting",
+      "detail": "On: Sydney van Hooijdonk"
+    },
+    {
+      "id": "66-0-substitution-jacob-ondrejka",
+      "anchor": "e-66-0-substitution-jacob-ondrejka",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Jacob Ondrejka",
+      "detail": "On: Tygo Land"
+    },
+    {
+      "id": "66-0-substitution-marco-rente",
+      "anchor": "e-66-0-substitution-marco-rente",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Marco Rente",
+      "detail": "On: Hans Hateboer"
+    },
+    {
+      "id": "68-0-goal-tygo-land",
+      "anchor": "e-68-0-goal-tygo-land",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Tygo Land",
+      "assist": "David van der Werff",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-yellow_card-sherel-floranus",
+      "anchor": "e-79-0-yellow-card-sherel-floranus",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Sherel Floranus"
+    },
+    {
+      "id": "79-0-yellow_card-koen-kostons",
+      "anchor": "e-79-0-yellow-card-koen-kostons",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Koen Kostons"
+    },
+    {
+      "id": "80-0-substitution-koen-kostons",
+      "anchor": "e-80-0-substitution-koen-kostons",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Koen Kostons",
+      "detail": "On: Gilles Van Der Wal"
+    },
+    {
+      "id": "80-0-substitution-olivier-aertssen",
+      "anchor": "e-80-0-substitution-olivier-aertssen",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Olivier Aertssen",
+      "detail": "On: jan burger"
+    },
+    {
+      "id": "85-0-substitution-brynjolfur-darri-willumsson",
+      "anchor": "e-85-0-substitution-brynjolfur-darri-willumsson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Brynjólfur Darri Willumsson",
+      "detail": "On: Alvin Vilhelm Valdemar Nordin"
+    },
+    {
+      "id": "85-0-substitution-david-van-der-werff",
+      "anchor": "e-85-0-substitution-david-van-der-werff",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "David van der Werff",
+      "detail": "On: Nils Eggens"
+    },
+    {
+      "id": "90-0-substitution-mark-csinger",
+      "anchor": "e-90-0-substitution-mark-csinger",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Mark Csinger",
+      "detail": "On: Jesper Mosselaar"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Groningen",
+      "team_slug": "groningen",
+      "formation": "4-2-3-1",
+      "coach": "D. Lukkien",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Vaessen",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "J. Schreuders",
+          "position": "DF",
+          "slug": "j-schreuders"
+        },
+        {
+          "number": 4,
+          "name": "M. Csinger",
+          "position": "DF",
+          "slug": "m-csinger"
+        },
+        {
+          "number": 3,
+          "name": "T. Blokzijl",
+          "position": "DF",
+          "slug": "t-blokzijl"
+        },
+        {
+          "number": 5,
+          "name": "M. Rente",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "T. de Jonge",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "P. Clement",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "D. van der Werff",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "T. van Bergen",
+          "position": "MF",
+          "slug": "t-van-bergen"
+        },
+        {
+          "number": 11,
+          "name": "J. Ondrejka",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "B. Willumsson",
+          "position": "FW",
+          "slug": "b-willumsson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "L. Štubljar",
+          "position": "GK",
+          "slug": "l-stubljar"
+        },
+        {
+          "number": 20,
+          "name": "Nils Eggens",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "Besnik Mashuku",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "P. Boevink",
+          "position": "GK"
+        },
+        {
+          "number": 53,
+          "name": "J. Hall",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "H. Hateboer",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "T. Land",
+          "position": "MF",
+          "slug": "t-land"
+        },
+        {
+          "number": 42,
+          "name": "J. Mosselaar",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Nordin",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "O. Zawada",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "PEC Zwolle",
+      "team_slug": "pec-zwolle",
+      "formation": "4-2-3-1",
+      "coach": "Henry van der Vegt",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Schendelaar",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "O. Aertssen",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "S. Graves",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Viergever",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "S. Floranus",
+          "position": "DF",
+          "slug": "sherel-floranus"
+        },
+        {
+          "number": 8,
+          "name": "T. Sommer",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "N. Fichtinger",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Mbayo",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "T. Oosting",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "I. Cissoko",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "K. Kostons",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "Jan Bürger",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "E. Sørensen",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Jadiel Pereira da Gama",
+          "position": "MF",
+          "slug": "jadiel-pereira-da-gama"
+        },
+        {
+          "number": 20,
+          "name": "G. Reiziger",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Dylan Ruward",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Gilles van der Wal",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "D. van der Haar",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. van Hooijdonk",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "T. de Graaff",
+          "position": "GK",
+          "slug": "t-de-graaff"
+        },
+        {
+          "number": 41,
+          "name": "D. Verduin",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "T. Velthuis",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "O. Velanas",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 496,
+      "away": 452,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

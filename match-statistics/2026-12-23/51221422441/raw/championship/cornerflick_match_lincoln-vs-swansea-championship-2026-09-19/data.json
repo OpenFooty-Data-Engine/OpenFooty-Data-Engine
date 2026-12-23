@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lincoln-vs-swansea-championship-2026-09-19",
+    "url": "https://cornerflick.com/football/championship/matches/lincoln-vs-swansea-championship-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:12+00:00",
+    "last_updated_at": "2026-09-22T23:00:45+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lincoln-vs-swansea-championship-2026-09-19",
+    "slug": "lincoln-vs-swansea-championship-2026-09-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Sincil Bank",
+      "city": "Lincoln"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Anthony Backhouse"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    },
+    "away": {
+      "name": "Swansea",
+      "slug": "swansea",
+      "code": "SWA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/swansea"
+    }
+  },
+  "goals": [
+    {
+      "id": "39-0-penalty-reeco-hackett-fairchild",
+      "anchor": "e-39-0-penalty-reeco-hackett-fairchild",
+      "minute": 39,
+      "clock": "39'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-goal-moussa-kounfolo-yeo",
+      "anchor": "e-47-0-goal-moussa-kounfolo-yeo",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "assist": "melker widell",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-stephen-eustaquio",
+      "anchor": "e-51-0-goal-stephen-eustaquio",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Stephen Eustáquio",
+      "assist": "Filip Lissah",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-yellow_card-ben-house",
+      "anchor": "e-6-0-yellow-card-ben-house",
+      "minute": 6,
+      "clock": "6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ben House"
+    },
+    {
+      "id": "25-0-yellow_card-ryley-towler",
+      "anchor": "e-25-0-yellow-card-ryley-towler",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ryley Towler"
+    },
+    {
+      "id": "39-0-penalty-reeco-hackett-fairchild",
+      "anchor": "e-39-0-penalty-reeco-hackett-fairchild",
+      "minute": 39,
+      "clock": "39'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-goal-moussa-kounfolo-yeo",
+      "anchor": "e-47-0-goal-moussa-kounfolo-yeo",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "assist": "melker widell",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-stephen-eustaquio",
+      "anchor": "e-51-0-goal-stephen-eustaquio",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Stephen Eustáquio",
+      "assist": "Filip Lissah",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-adam-idah",
+      "anchor": "e-60-0-substitution-adam-idah",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Adam Idah",
+      "detail": "On: Zan Vipotnik"
+    },
+    {
+      "id": "60-0-substitution-moussa-kounfolo-yeo",
+      "anchor": "e-60-0-substitution-moussa-kounfolo-yeo",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "detail": "On: Ronald Pereira Martins"
+    },
+    {
+      "id": "60-0-substitution-elijah-just",
+      "anchor": "e-60-0-substitution-elijah-just",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Elijah Just",
+      "detail": "On: Joseph Amankwaah Opoku"
+    },
+    {
+      "id": "64-0-substitution-adam-reach",
+      "anchor": "e-64-0-substitution-adam-reach",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Adam Reach",
+      "detail": "On: Chiedozie Ogbene"
+    },
+    {
+      "id": "64-0-substitution-conor-mcgrandles",
+      "anchor": "e-64-0-substitution-conor-mcgrandles",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Conor McGrandles",
+      "detail": "On: Yunus Konak"
+    },
+    {
+      "id": "64-0-substitution-ben-house",
+      "anchor": "e-64-0-substitution-ben-house",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ben House",
+      "detail": "On: Mikkel Ladefoged"
+    },
+    {
+      "id": "77-0-substitution-stephen-eustaquio",
+      "anchor": "e-77-0-substitution-stephen-eustaquio",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Stephen Eustáquio",
+      "detail": "On: Goncalo Franco"
+    },
+    {
+      "id": "77-0-substitution-ryley-towler",
+      "anchor": "e-77-0-substitution-ryley-towler",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ryley Towler",
+      "detail": "On: Robert Nicholas Street"
+    },
+    {
+      "id": "82-0-substitution-stephen-welsh",
+      "anchor": "e-82-0-substitution-stephen-welsh",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Stephen Welsh",
+      "detail": "On: Jenson Seelt"
+    },
+    {
+      "id": "84-0-yellow_card-c-cohen",
+      "anchor": "e-84-0-yellow-card-c-cohen",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "C. Cohen"
+    },
+    {
+      "id": "90-0-yellow_card-filip-lissah",
+      "anchor": "e-90-0-yellow-card-filip-lissah",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Filip Lissah"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "3-4-2-1",
+      "coach": "Chris Cohen",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "D. Elerewe",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Towler",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "MF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "C. McGrandles",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. House",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "F. Draper",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "E. Wheatley",
+          "position": "FW",
+          "slug": "e-wheatley"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Swansea",
+      "team_slug": "swansea",
+      "formation": "4-3-3",
+      "coach": "Vítor Matos",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "L. Vigouroux",
+          "position": "GK",
+          "slug": "l-vigouroux"
+        },
+        {
+          "number": 26,
+          "name": "F. Lissah",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Cabango",
+          "position": "DF",
+          "slug": "b-cabango"
+        },
+        {
+          "number": 23,
+          "name": "S. Welsh",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Tymon",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "E. Just",
+          "position": "MF",
+          "slug": "elijah-just"
+        },
+        {
+          "number": 6,
+          "name": "M. Stamenić",
+          "position": "MF",
+          "slug": "marko-stamenic"
+        },
+        {
+          "number": 46,
+          "name": "S. Eustáquio",
+          "position": "MF",
+          "slug": "stephen-eustaquio"
+        },
+        {
+          "number": 49,
+          "name": "M. Yeo",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "A. Idah",
+          "position": "FW",
+          "slug": "a-idah"
+        },
+        {
+          "number": 7,
+          "name": "M. Widell",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Z. Vipotnik",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "J. Seelt",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Ronald",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Tiago Parente",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Joseph Okopu",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Tom Iorpenda",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "J. Fulton",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Gonçalo Franco",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Fisher",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 237,
+      "away": 566,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

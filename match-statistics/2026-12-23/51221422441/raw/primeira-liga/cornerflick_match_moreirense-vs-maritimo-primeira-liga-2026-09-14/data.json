@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "id": "cornerflick:match:moreirense-vs-maritimo-primeira-liga-2026-09-14",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/moreirense-vs-maritimo-primeira-liga-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:44+00:00",
+    "last_updated_at": "2026-09-17T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:moreirense-vs-maritimo-primeira-liga-2026-09-14",
+    "slug": "moreirense-vs-maritimo-primeira-liga-2026-09-14",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-14T19:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+      "city": "Moreira de Cónegos"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Fabio Melo"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Moreirense",
+      "slug": "moreirense",
+      "code": "MOR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/moreirense"
+    },
+    "away": {
+      "name": "Maritimo",
+      "slug": "maritimo",
+      "code": "MAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/maritimo"
+    }
+  },
+  "goals": [
+    {
+      "id": "17-0-goal-manuel-mendonca",
+      "anchor": "e-17-0-goal-manuel-mendonca",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Manuel Mendonça",
+      "assist": "Tiago Andrade",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-leonardo-vonic",
+      "anchor": "e-28-0-goal-leonardo-vonic",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Leonardo Vonić",
+      "assist": "Kiko Bondoso",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-romain-correia",
+      "anchor": "e-79-0-goal-romain-correia",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Romain Correia",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-penalty-alexandre-parsemain",
+      "anchor": "e-86-0-penalty-alexandre-parsemain",
+      "minute": 86,
+      "clock": "86'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Alexandre Parsemain",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-yellow_card-rodri-andrade",
+      "anchor": "e-8-0-yellow-card-rodri-andrade",
+      "minute": 8,
+      "clock": "8'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rodri Andrade"
+    },
+    {
+      "id": "11-0-yellow_card-kiko-bondoso",
+      "anchor": "e-11-0-yellow-card-kiko-bondoso",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Kiko Bondoso"
+    },
+    {
+      "id": "17-0-goal-manuel-mendonca",
+      "anchor": "e-17-0-goal-manuel-mendonca",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Manuel Mendonça",
+      "assist": "Tiago Andrade",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-leonardo-vonic",
+      "anchor": "e-28-0-goal-leonardo-vonic",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Leonardo Vonić",
+      "assist": "Kiko Bondoso",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-rodri-andrade",
+      "anchor": "e-45-0-substitution-rodri-andrade",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rodri Andrade",
+      "detail": "On: Maxime Dominguez"
+    },
+    {
+      "id": "45-0-substitution-bryan-limbombe",
+      "anchor": "e-45-0-substitution-bryan-limbombe",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Bryan Limbombe",
+      "detail": "On: Israel Isaac Ayuma"
+    },
+    {
+      "id": "59-0-yellow_card-maxime-dominguez",
+      "anchor": "e-59-0-yellow-card-maxime-dominguez",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Maxime Dominguez"
+    },
+    {
+      "id": "61-0-substitution-leonardo-vonic",
+      "anchor": "e-61-0-substitution-leonardo-vonic",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Leonardo Vonić",
+      "detail": "On: Alexandre Parsemain"
+    },
+    {
+      "id": "61-0-substitution-kiko-bondoso",
+      "anchor": "e-61-0-substitution-kiko-bondoso",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Kiko Bondoso",
+      "detail": "On: Landerson Costa Araújo"
+    },
+    {
+      "id": "69-0-substitution-nile-john",
+      "anchor": "e-69-0-substitution-nile-john",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Nile John",
+      "detail": "On: Rodrigo Alonso"
+    },
+    {
+      "id": "71-0-substitution-vladan-danilovic",
+      "anchor": "e-71-0-substitution-vladan-danilovic",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "detail": "On: Samuel Bamba"
+    },
+    {
+      "id": "79-0-goal-romain-correia",
+      "anchor": "e-79-0-goal-romain-correia",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Romain Correia",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-substitution-jobson-de-brito-gonzaga",
+      "anchor": "e-81-0-substitution-jobson-de-brito-gonzaga",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Jóbson de Brito Gonzaga",
+      "detail": "On: Kevyn Monteiro"
+    },
+    {
+      "id": "81-0-substitution-manuel-mendonca",
+      "anchor": "e-81-0-substitution-manuel-mendonca",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Manuel Mendonça",
+      "detail": "On: Chipyoka Songa"
+    },
+    {
+      "id": "81-0-substitution-raphael-guzzo",
+      "anchor": "e-81-0-substitution-raphael-guzzo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Raphael Guzzo",
+      "detail": "On: Mons Rogeani Bassouamina"
+    },
+    {
+      "id": "81-0-substitution-martin-tejon",
+      "anchor": "e-81-0-substitution-martin-tejon",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón",
+      "detail": "On: Maurice Boakye"
+    },
+    {
+      "id": "86-0-penalty-alexandre-parsemain",
+      "anchor": "e-86-0-penalty-alexandre-parsemain",
+      "minute": 86,
+      "clock": "86'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Alexandre Parsemain",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-israel-isaac-ayuma",
+      "anchor": "e-90-3-yellow-card-israel-isaac-ayuma",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Israel Isaac Ayuma"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Moreirense",
+      "team_slug": "moreirense",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Costa",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "André Ferreira",
+          "position": "GK"
+        },
+        {
+          "number": 76,
+          "name": "Dinis Pinto",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Maracás",
+          "position": "DF"
+        },
+        {
+          "number": 66,
+          "name": "Gilberto Batista",
+          "position": "DF",
+          "slug": "gilberto-batista"
+        },
+        {
+          "number": 27,
+          "name": "Kiko",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Stjepanović",
+          "position": "MF",
+          "slug": "m-stjepanovic"
+        },
+        {
+          "number": 23,
+          "name": "N. John",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Tiago Andrade",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Manuel Ascenção Bebiano Mendonça",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Kiko Bondoso",
+          "position": "MF"
+        },
+        {
+          "number": 79,
+          "name": "L. Vonić",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Aranha",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "Afonso Assis",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Duville-Parsemain",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Kevyn Monteiro",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Landerson",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Álvaro Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Rodri Alonso",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Leandro Henrique Sousa Santos",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Chipyoka Songa",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "Maranhão",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Maritimo",
+      "team_slug": "maritimo",
+      "formation": "4-3-3",
+      "coach": "M. van der Gaag",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Alfonso Pastor",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Igor Julião",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Rafael Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Romain Correia",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Paulo Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Raphael Guzzo",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Rodrigo Andrade",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "V. Danilović",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "B. Limbombe",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Adrián Butzke",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Martín Tejón",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "I. Alani",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Fran Vieites",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Tomás Tavares",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "Gonçalo Tabuaço",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "G. Szalai",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Nilton Varela",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Dominguez",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "M. Bassouamina",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "S. Bamba",
+          "position": "FW"
+        },
+        {
+          "number": 66,
+          "name": "I. Ayuma",
+          "position": "MF"
+        },
+        {
+          "number": 90,
+          "name": "Maurice Osei Boakye",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 335,
+      "away": 535,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

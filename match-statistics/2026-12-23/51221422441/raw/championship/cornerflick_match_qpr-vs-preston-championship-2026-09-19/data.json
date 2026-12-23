@@ -1,0 +1,595 @@
+{
+  "meta": {
+    "id": "cornerflick:match:qpr-vs-preston-championship-2026-09-19",
+    "url": "https://cornerflick.com/football/championship/matches/qpr-vs-preston-championship-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:13+00:00",
+    "last_updated_at": "2026-09-22T23:00:45+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:qpr-vs-preston-championship-2026-09-19",
+    "slug": "qpr-vs-preston-championship-2026-09-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Loftus Road",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Parsons"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    },
+    "away": {
+      "name": "Preston",
+      "slug": "preston",
+      "code": "PRE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/preston"
+    }
+  },
+  "goals": [
+    {
+      "id": "1-0-goal-johnny-kenny",
+      "anchor": "e-1-0-goal-johnny-kenny",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Johnny Kenny",
+      "assist": "Stanley Mills",
+      "credited_side": "away"
+    },
+    {
+      "id": "26-0-goal-johnny-kenny",
+      "anchor": "e-26-0-goal-johnny-kenny",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Johnny Kenny",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-kwame-poku",
+      "anchor": "e-66-0-goal-kwame-poku",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Kwame Poku",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-paul-smyth",
+      "anchor": "e-90-0-goal-paul-smyth",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-goal-johnny-kenny",
+      "anchor": "e-1-0-goal-johnny-kenny",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Johnny Kenny",
+      "assist": "Stanley Mills",
+      "credited_side": "away"
+    },
+    {
+      "id": "15-0-red_card-dennis-cirkin",
+      "anchor": "e-15-0-red-card-dennis-cirkin",
+      "minute": 15,
+      "clock": "15'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Dennis Cirkin"
+    },
+    {
+      "id": "19-0-substitution-jonathan-varane",
+      "anchor": "e-19-0-substitution-jonathan-varane",
+      "minute": 19,
+      "clock": "19'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Jonathan Varane",
+      "detail": "On: Kealey Adamson"
+    },
+    {
+      "id": "22-0-yellow_card-leon-scarlett",
+      "anchor": "e-22-0-yellow-card-leon-scarlett",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Leon Scarlett"
+    },
+    {
+      "id": "24-0-yellow_card-andrew-hughes",
+      "anchor": "e-24-0-yellow-card-andrew-hughes",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrew Hughes"
+    },
+    {
+      "id": "26-0-goal-johnny-kenny",
+      "anchor": "e-26-0-goal-johnny-kenny",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Johnny Kenny",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-leon-scarlett",
+      "anchor": "e-45-0-substitution-leon-scarlett",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Leon Scarlett",
+      "detail": "On: Koki Saito"
+    },
+    {
+      "id": "55-0-yellow_card-koki-saito",
+      "anchor": "e-55-0-yellow-card-koki-saito",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Koki Saito"
+    },
+    {
+      "id": "65-0-yellow_card-julien-stephan",
+      "anchor": "e-65-0-yellow-card-julien-stephan",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Julien Stéphan"
+    },
+    {
+      "id": "65-0-substitution-amadou-salif-mbengue",
+      "anchor": "e-65-0-substitution-amadou-salif-mbengue",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Amadou Salif Mbengue",
+      "detail": "On: Paul Smyth"
+    },
+    {
+      "id": "66-0-goal-kwame-poku",
+      "anchor": "e-66-0-goal-kwame-poku",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Kwame Poku",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-leo-leroy",
+      "anchor": "e-67-0-substitution-leo-leroy",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Leo Leroy",
+      "detail": "On: Liam Gibbs"
+    },
+    {
+      "id": "67-0-substitution-johnny-kenny",
+      "anchor": "e-67-0-substitution-johnny-kenny",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Johnny Kenny",
+      "detail": "On: Jusef Erabi"
+    },
+    {
+      "id": "82-0-substitution-rumarn-burrell",
+      "anchor": "e-82-0-substitution-rumarn-burrell",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Rumarn Burrell",
+      "detail": "On: Alfie Lloyd"
+    },
+    {
+      "id": "89-0-substitution-andrija-vukcevic",
+      "anchor": "e-89-0-substitution-andrija-vukcevic",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrija Vukčević",
+      "detail": "On: Pol Valentin"
+    },
+    {
+      "id": "89-0-substitution-stanley-mills",
+      "anchor": "e-89-0-substitution-stanley-mills",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Stanley Mills",
+      "detail": "On: Odeluga Offiah"
+    },
+    {
+      "id": "90-0-yellow_card-harry-clarke",
+      "anchor": "e-90-0-yellow-card-harry-clarke",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Harry Clarke"
+    },
+    {
+      "id": "90-0-goal-paul-smyth",
+      "anchor": "e-90-0-goal-paul-smyth",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-4-2",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 27,
+          "name": "A. Mbengue",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Dunne",
+          "position": "DF",
+          "slug": "j-dunne"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "D. Cirkin",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 24,
+          "name": "N. Madsen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Leon Scarlett",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "R. Burrell",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "I. Alemayehu",
+          "position": "MF",
+          "slug": "i-alemayehu"
+        },
+        {
+          "number": 6,
+          "name": "J. Clarke-Salter",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Lloyd",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "L. Morrison",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "FW",
+          "slug": "p-smyth"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Preston",
+      "team_slug": "preston",
+      "formation": "5-3-2",
+      "coach": "P. Heckingbottom",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Iversen",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "S. Mills",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "H. Clarke",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Storey",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Hughes",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Vukčević",
+          "position": "DF",
+          "slug": "a-vukcevic"
+        },
+        {
+          "number": 27,
+          "name": "L. Leroy",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. Thompson",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Devine",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Lang",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "J. Kenny",
+          "position": "FW",
+          "slug": "j-kenny"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "J. Erabi",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "L. Gibbs",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "L. Lindsay",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "A. Moran",
+          "position": "MF",
+          "slug": "a-moran"
+        },
+        {
+          "number": 21,
+          "name": "L. Nicholls",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "O. Offiah",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "T. Small",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Pol Valentín",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "D. Burgzorg",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 30,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 469,
+      "away": 317,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

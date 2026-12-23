@@ -1,0 +1,983 @@
+{
+  "meta": {
+    "id": "cornerflick:match:arsenal-vs-leeds-premier-league-2026-10-10",
+    "url": "https://cornerflick.com/football/premier-league/matches/arsenal-vs-leeds-premier-league-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:10+00:00",
+    "last_updated_at": "2026-10-13T23:00:01+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:arsenal-vs-leeds-premier-league-2026-10-10",
+    "slug": "arsenal-vs-leeds-premier-league-2026-10-10",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-10T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Emirates Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Paul Tierney"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Arsenal",
+      "slug": "arsenal",
+      "code": "ARS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/arsenal"
+    },
+    "away": {
+      "name": "Leeds",
+      "slug": "leeds",
+      "code": "LEE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/leeds"
+    }
+  },
+  "goals": [
+    {
+      "id": "55-0-goal-james-justin",
+      "anchor": "e-55-0-goal-james-justin",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "James Justin",
+      "assist": "Gabriel Gudmundsson",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-goal-riccardo-calafiori",
+      "anchor": "e-62-0-goal-riccardo-calafiori",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Riccardo Calafiori",
+      "assist": "Ben White",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-bruno-guimaraes",
+      "anchor": "e-70-0-goal-bruno-guimaraes",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Bruno Guimarães",
+      "assist": "Declan Rice",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "36-0-yellow_card-ao-tanaka",
+      "anchor": "e-36-0-yellow-card-ao-tanaka",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Ao Tanaka"
+    },
+    {
+      "id": "38-0-yellow_card-ethan-ampadu",
+      "anchor": "e-38-0-yellow-card-ethan-ampadu",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Ethan Ampadu"
+    },
+    {
+      "id": "39-0-yellow_card-daniel-farke",
+      "anchor": "e-39-0-yellow-card-daniel-farke",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Daniel Farke"
+    },
+    {
+      "id": "55-0-goal-james-justin",
+      "anchor": "e-55-0-goal-james-justin",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "James Justin",
+      "assist": "Gabriel Gudmundsson",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-yellow_card-tarik-muharemovic",
+      "anchor": "e-59-0-yellow-card-tarik-muharemovic",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Tarik Muharemovic"
+    },
+    {
+      "id": "62-0-goal-riccardo-calafiori",
+      "anchor": "e-62-0-goal-riccardo-calafiori",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Riccardo Calafiori",
+      "assist": "Ben White",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-ben-white",
+      "anchor": "e-63-0-substitution-ben-white",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Ben White",
+      "detail": "On: Jurriën Timber"
+    },
+    {
+      "id": "63-0-substitution-kai-havertz",
+      "anchor": "e-63-0-substitution-kai-havertz",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "detail": "On: Viktor Gyökeres"
+    },
+    {
+      "id": "63-0-substitution-myles-lewis-skelly",
+      "anchor": "e-63-0-substitution-myles-lewis-skelly",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Myles Lewis-Skelly",
+      "detail": "On: Bruno Guimarães"
+    },
+    {
+      "id": "70-0-goal-bruno-guimaraes",
+      "anchor": "e-70-0-goal-bruno-guimaraes",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Bruno Guimarães",
+      "assist": "Declan Rice",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-ao-tanaka",
+      "anchor": "e-71-0-substitution-ao-tanaka",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Ao Tanaka",
+      "detail": "On: Harry Wilson"
+    },
+    {
+      "id": "71-0-substitution-noah-okafor",
+      "anchor": "e-71-0-substitution-noah-okafor",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Noah Okafor",
+      "detail": "On: Brenden Aaronson"
+    },
+    {
+      "id": "78-0-yellow_card-james-justin",
+      "anchor": "e-78-0-yellow-card-james-justin",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "James Justin"
+    },
+    {
+      "id": "79-0-substitution-james-justin",
+      "anchor": "e-79-0-substitution-james-justin",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "James Justin",
+      "detail": "On: Lukas Nmecha"
+    },
+    {
+      "id": "82-0-substitution-riccardo-calafiori",
+      "anchor": "e-82-0-substitution-riccardo-calafiori",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Riccardo Calafiori",
+      "detail": "On: Piero Hincapié"
+    },
+    {
+      "id": "84-0-yellow_card-martin-odegaard",
+      "anchor": "e-84-0-yellow-card-martin-odegaard",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Martin Odegaard"
+    },
+    {
+      "id": "86-0-substitution-jayden-bogle",
+      "anchor": "e-86-0-substitution-jayden-bogle",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Jayden Bogle",
+      "detail": "On: Jean Matteo Bahoya"
+    },
+    {
+      "id": "86-0-substitution-nico-elvedi",
+      "anchor": "e-86-0-substitution-nico-elvedi",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Leeds",
+      "player": "Nico Elvedi",
+      "detail": "On: Jaka Bijol"
+    },
+    {
+      "id": "90-0-substitution-martin-odegaard",
+      "anchor": "e-90-0-substitution-martin-odegaard",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "detail": "On: Mikel Merino"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Arsenal",
+      "team_slug": "arsenal",
+      "formation": "4-2-3-1",
+      "coach": "Mikel Arteta",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "David Raya",
+          "position": "GK",
+          "slug": "david-raya"
+        },
+        {
+          "number": 4,
+          "name": "B. White",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Konsa",
+          "position": "DF",
+          "slug": "ezri-konsa"
+        },
+        {
+          "number": 6,
+          "name": "Gabriel Magalhães",
+          "position": "DF",
+          "slug": "gabriel-magalhaes"
+        },
+        {
+          "number": 33,
+          "name": "R. Calafiori",
+          "position": "DF",
+          "slug": "r-calafiori"
+        },
+        {
+          "number": 41,
+          "name": "D. Rice",
+          "position": "MF",
+          "slug": "declan-rice"
+        },
+        {
+          "number": 49,
+          "name": "M. Lewis-Skelly",
+          "position": "MF",
+          "slug": "myles-lewis-skelly"
+        },
+        {
+          "number": 7,
+          "name": "B. Saka",
+          "position": "MF",
+          "slug": "bukayo-saka"
+        },
+        {
+          "number": 8,
+          "name": "M. Ødegaard",
+          "position": "MF",
+          "slug": "martin-odegaard"
+        },
+        {
+          "number": 20,
+          "name": "N. Madueke",
+          "position": "MF",
+          "slug": "noni-madueke"
+        },
+        {
+          "number": 29,
+          "name": "K. Havertz",
+          "position": "FW",
+          "slug": "kai-havertz"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "V. Gyökeres",
+          "position": "FW",
+          "slug": "viktor-gyokeres"
+        },
+        {
+          "number": 56,
+          "name": "M. Dowman",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "Bruno Guimarães",
+          "position": "MF",
+          "slug": "bruno-guimaraes"
+        },
+        {
+          "number": 36,
+          "name": "Martín Zubimendi",
+          "position": "MF",
+          "slug": "martin-zubimendi"
+        },
+        {
+          "number": 23,
+          "name": "Mikel Merino",
+          "position": "MF",
+          "slug": "mikel-merino"
+        },
+        {
+          "number": 10,
+          "name": "E. Eze",
+          "position": "MF",
+          "slug": "eberechi-eze"
+        },
+        {
+          "number": 12,
+          "name": "J. Timber",
+          "position": "DF",
+          "slug": "jurrien-timber"
+        },
+        {
+          "number": 5,
+          "name": "P. Hincapié",
+          "position": "DF",
+          "slug": "piero-hincapie"
+        },
+        {
+          "number": 13,
+          "name": "Kepa",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Leeds",
+      "team_slug": "leeds",
+      "formation": "3-4-2-1",
+      "coach": "D. Farke",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Trafford",
+          "position": "GK",
+          "slug": "james-trafford"
+        },
+        {
+          "number": 24,
+          "name": "J. Justin",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "N. Elvedi",
+          "position": "DF",
+          "slug": "nico-elvedi"
+        },
+        {
+          "number": 5,
+          "name": "T. Muharemović",
+          "position": "DF",
+          "slug": "tarik-muharemovic"
+        },
+        {
+          "number": 2,
+          "name": "J. Bogle",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "E. Ampadu",
+          "position": "MF",
+          "slug": "e-ampadu"
+        },
+        {
+          "number": 22,
+          "name": "A. Tanaka",
+          "position": "MF",
+          "slug": "ao-tanaka"
+        },
+        {
+          "number": 3,
+          "name": "G. Gudmundsson",
+          "position": "MF",
+          "slug": "gabriel-gudmundsson"
+        },
+        {
+          "number": 18,
+          "name": "A. Stach",
+          "position": "MF",
+          "slug": "a-stach"
+        },
+        {
+          "number": 19,
+          "name": "N. Okafor",
+          "position": "MF",
+          "slug": "noah-okafor"
+        },
+        {
+          "number": 9,
+          "name": "D. Calvert-Lewin",
+          "position": "FW",
+          "slug": "dominic-calvert-lewin"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "L. Nmecha",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "J. Bahoya",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "M. Zetterer",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "M. Bard",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "J. Bijol",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "S. Longstaff",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "I. Gruev",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Wilson",
+          "position": "FW",
+          "slug": "h-wilson"
+        },
+        {
+          "number": 11,
+          "name": "B. Aaronson",
+          "position": "MF",
+          "slug": "brenden-aaronson"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.14,
+      "away": 0.74,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 510,
+      "away": 352,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Bruno Guimarães",
+      "slug": "bruno-guimaraes",
+      "number": 39,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 27,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Rice",
+      "slug": "declan-rice",
+      "number": 41,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Calafiori",
+      "slug": "r-calafiori",
+      "number": 33,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 82,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Gudmundsson",
+      "slug": "gabriel-gudmundsson",
+      "number": 3,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Madueke",
+      "slug": "noni-madueke",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. White",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 63,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "David Raya",
+      "slug": "david-raya",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Konsa",
+      "slug": "ezri-konsa",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Justin",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Lewis-Skelly",
+      "slug": "myles-lewis-skelly",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "N. Elvedi",
+      "slug": "nico-elvedi",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "V. Gyökeres",
+      "slug": "viktor-gyokeres",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "J. Timber",
+      "slug": "jurrien-timber",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "E. Ampadu",
+      "slug": "e-ampadu",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ødegaard",
+      "slug": "martin-odegaard",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Muharemović",
+      "slug": "tarik-muharemovic",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Hincapié",
+      "slug": "piero-hincapie",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bijol",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "Gabriel Magalhães",
+      "slug": "gabriel-magalhaes",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Saka",
+      "slug": "bukayo-saka",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Havertz",
+      "slug": "kai-havertz",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bahoya",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "L. Nmecha",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "A. Stach",
+      "slug": "a-stach",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Wilson",
+      "slug": "h-wilson",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "B. Aaronson",
+      "slug": "brenden-aaronson",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "D. Calvert-Lewin",
+      "slug": "dominic-calvert-lewin",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bogle",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "N. Okafor",
+      "slug": "noah-okafor",
+      "number": 19,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "J. Trafford",
+      "slug": "james-trafford",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Tanaka",
+      "slug": "ao-tanaka",
+      "number": 22,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "M. Dowman",
+      "number": 56,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Martín Zubimendi",
+      "slug": "martin-zubimendi",
+      "number": 36,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mikel Merino",
+      "slug": "mikel-merino",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Eze",
+      "slug": "eberechi-eze",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Kepa",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Gruev",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Longstaff",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bard",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Zetterer",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

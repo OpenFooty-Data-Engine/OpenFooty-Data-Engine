@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sporting-cp-vs-arouca-primeira-liga-2026-09-19",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/sporting-cp-vs-arouca-primeira-liga-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:15:12+00:00",
+    "last_updated_at": "2026-09-22T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sporting-cp-vs-arouca-primeira-liga-2026-09-19",
+    "slug": "sporting-cp-vs-arouca-primeira-liga-2026-09-19",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-19T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estádio José Alvalade",
+      "city": "Lisbon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "David Rafael Oliveira da Silva"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sporting CP",
+      "slug": "sporting-cp",
+      "code": "SPO",
+      "country_code": "PR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sporting-cp"
+    },
+    "away": {
+      "name": "Arouca",
+      "slug": "arouca",
+      "code": "ARO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/arouca"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-goncalo-inacio",
+      "anchor": "e-3-0-goal-goncalo-inacio",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Gonçalo Inácio",
+      "assist": "Maximiliano Araujo",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-goal-luis-suarez",
+      "anchor": "e-17-0-goal-luis-suarez",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "assist": "Iván Fresneda",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-penalty-jose-fontan",
+      "anchor": "e-81-0-penalty-jose-fontan",
+      "minute": 81,
+      "clock": "81'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Jose Fontán",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-dylan-nandin",
+      "anchor": "e-87-0-goal-dylan-nandin",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Dylan Nandín",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-goncalo-inacio",
+      "anchor": "e-3-0-goal-goncalo-inacio",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Gonçalo Inácio",
+      "assist": "Maximiliano Araujo",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-goal-luis-suarez",
+      "anchor": "e-17-0-goal-luis-suarez",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "assist": "Iván Fresneda",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-yellow_card-espen-van-ee",
+      "anchor": "e-36-0-yellow-card-espen-van-ee",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Espen van Ee"
+    },
+    {
+      "id": "44-0-yellow_card-javi-sanchez",
+      "anchor": "e-44-0-yellow-card-javi-sanchez",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Javi Sánchez"
+    },
+    {
+      "id": "45-0-substitution-mateo-flores",
+      "anchor": "e-45-0-substitution-mateo-flores",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Mateo Flores",
+      "detail": "On: Gabrijel Rukavina"
+    },
+    {
+      "id": "51-0-yellow_card-jose-fontan",
+      "anchor": "e-51-0-yellow-card-jose-fontan",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Jose Fontán"
+    },
+    {
+      "id": "54-0-red_card-zeno-debast",
+      "anchor": "e-54-0-red-card-zeno-debast",
+      "minute": 54,
+      "clock": "54'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Zeno Debast"
+    },
+    {
+      "id": "57-0-substitution-nestory-irankunda",
+      "anchor": "e-57-0-substitution-nestory-irankunda",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Nestory Irankunda",
+      "detail": "On: Eduardo Quaresma"
+    },
+    {
+      "id": "59-0-substitution-espen-van-ee",
+      "anchor": "e-59-0-substitution-espen-van-ee",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Espen van Ee",
+      "detail": "On: Pedro Santos"
+    },
+    {
+      "id": "61-0-yellow_card-luis-suarez",
+      "anchor": "e-61-0-yellow-card-luis-suarez",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez"
+    },
+    {
+      "id": "61-0-yellow_card-pedro-santos",
+      "anchor": "e-61-0-yellow-card-pedro-santos",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Pedro Santos"
+    },
+    {
+      "id": "66-0-substitution-rodrigo-zalazar",
+      "anchor": "e-66-0-substitution-rodrigo-zalazar",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Rodrigo Zalazar",
+      "detail": "On: Silas Andersen"
+    },
+    {
+      "id": "69-0-substitution-alfonso-trezza",
+      "anchor": "e-69-0-substitution-alfonso-trezza",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Alfonso Trezza",
+      "detail": "On: Brian Mansilla"
+    },
+    {
+      "id": "78-0-var-ivan-barbero",
+      "anchor": "e-78-0-var-ivan-barbero",
+      "minute": 78,
+      "clock": "78'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "80-0-yellow_card-eduardo-quaresma",
+      "anchor": "e-80-0-yellow-card-eduardo-quaresma",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Eduardo Quaresma"
+    },
+    {
+      "id": "81-0-penalty-jose-fontan",
+      "anchor": "e-81-0-penalty-jose-fontan",
+      "minute": 81,
+      "clock": "81'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Jose Fontán",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-substitution-javi-sanchez",
+      "anchor": "e-86-0-substitution-javi-sanchez",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Javi Sánchez",
+      "detail": "On: Dylan Nandín"
+    },
+    {
+      "id": "86-0-substitution-ivan-barbero",
+      "anchor": "e-86-0-substitution-ivan-barbero",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "detail": "On: Fally Mayulu"
+    },
+    {
+      "id": "86-0-substitution-issa-doumbia",
+      "anchor": "e-86-0-substitution-issa-doumbia",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Issa Doumbia",
+      "detail": "On: Pedro Lima Barros"
+    },
+    {
+      "id": "86-0-substitution-luis-suarez",
+      "anchor": "e-86-0-substitution-luis-suarez",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "detail": "On: Fotis Ioannidis"
+    },
+    {
+      "id": "87-0-goal-dylan-nandin",
+      "anchor": "e-87-0-goal-dylan-nandin",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Dylan Nandín",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-yellow_card-brian-mansilla",
+      "anchor": "e-90-2-yellow-card-brian-mansilla",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arouca",
+      "player": "Brian Mansilla"
+    },
+    {
+      "id": "90-4-yellow_card-maximiliano-araujo",
+      "anchor": "e-90-4-yellow-card-maximiliano-araujo",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Maximiliano Araujo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sporting CP",
+      "team_slug": "sporting-cp",
+      "formation": "4-2-3-1",
+      "coach": "Rui Borges",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Rui Silva",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Iván Fresneda",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Z. Debast",
+          "position": "DF",
+          "slug": "zeno-debast"
+        },
+        {
+          "number": 25,
+          "name": "Gonçalo Inácio",
+          "position": "DF",
+          "slug": "goncalo-inacio"
+        },
+        {
+          "number": 20,
+          "name": "M. Araújo",
+          "position": "DF",
+          "slug": "maxi-araujo"
+        },
+        {
+          "number": 5,
+          "name": "Sergi Altimira",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "I. Doumbia",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Geny Catamo",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "R. Zalazar",
+          "position": "MF",
+          "slug": "rodrigo-zalazar"
+        },
+        {
+          "number": 19,
+          "name": "N. Irankunda",
+          "position": "MF",
+          "slug": "nestory-irankunda"
+        },
+        {
+          "number": 97,
+          "name": "L. Suárez",
+          "position": "FW",
+          "slug": "luis-suarez"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "J. Derry",
+          "position": "FW",
+          "slug": "j-derry"
+        },
+        {
+          "number": 4,
+          "name": "S. Andersen",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Rodrigo Dias",
+          "position": "DF"
+        },
+        {
+          "number": 58,
+          "name": "Flávio Gonçalves",
+          "position": "FW",
+          "slug": "flavio-goncalves"
+        },
+        {
+          "number": 7,
+          "name": "F. Ioannidis",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Kaique",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Luis Guilherme",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Rafael Ferreira Nel",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Pedro Lima",
+          "position": "MF"
+        },
+        {
+          "number": 72,
+          "name": "Eduardo Quaresma",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "João Simões",
+          "position": "MF",
+          "slug": "joao-simoes"
+        },
+        {
+          "number": 13,
+          "name": "G. Vagiannidis",
+          "position": "DF",
+          "slug": "g-vagiannidis"
+        }
+      ]
+    },
+    "away": {
+      "team": "Arouca",
+      "team_slug": "arouca",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Seabra",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "I. de Arruabarrena",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Tiago Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Javi Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "José Fontán",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "O. Lebedenko",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. van Ee",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Fukui",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Trezza",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Mateo Flores",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "N. Djouahra",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Barbero",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "Mario Climent",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Vinarčík",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "G. Rukavina",
+          "position": "FW",
+          "slug": "g-rukavina"
+        },
+        {
+          "number": 5,
+          "name": "B. Popović",
+          "position": "DF"
+        },
+        {
+          "number": 89,
+          "name": "Pedro Santos",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "S. Park",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Nandín",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Diogo Monteiro",
+          "position": "DF",
+          "slug": "diogo-monteiro"
+        },
+        {
+          "number": 9,
+          "name": "F. Mayulu",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "B. Mansilla",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Mamadu Balde",
+          "position": "FW"
+        },
+        {
+          "number": 71,
+          "name": "M. Duarte",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 474,
+      "away": 389,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

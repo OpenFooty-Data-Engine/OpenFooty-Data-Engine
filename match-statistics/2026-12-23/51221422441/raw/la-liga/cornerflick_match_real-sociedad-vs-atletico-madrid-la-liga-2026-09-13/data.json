@@ -1,0 +1,615 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-sociedad-vs-atletico-madrid-la-liga-2026-09-13",
+    "url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-atletico-madrid-la-liga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:36:25+00:00",
+    "last_updated_at": "2026-09-16T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-sociedad-vs-atletico-madrid-la-liga-2026-09-13",
+    "slug": "real-sociedad-vs-atletico-madrid-la-liga-2026-09-13",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-13T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 3
+    },
+    "venue": {
+      "name": "Reale Arena",
+      "city": "San Sebastian"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Juan Martinez Munuera"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Sociedad",
+      "slug": "real-sociedad",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/real-sociedad"
+    },
+    "away": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "84-0-penalty-alejandro-grimaldo",
+      "anchor": "e-84-0-penalty-alejandro-grimaldo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-goal-jonathan-david",
+      "anchor": "e-90-0-goal-jonathan-david",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "assist": "Alejandro Grimaldo",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-5-goal-giuliano-simeone-baldini",
+      "anchor": "e-90-5-goal-giuliano-simeone-baldini",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Giuliano Simeone Baldini",
+      "assist": "Dávid Hancko",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-yellow_card-yangel-herrera",
+      "anchor": "e-18-0-yellow-card-yangel-herrera",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Yangel Herrera"
+    },
+    {
+      "id": "59-0-substitution-alejandro-baena-rodriguez",
+      "anchor": "e-59-0-substitution-alejandro-baena-rodriguez",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Baena Rodríguez",
+      "detail": "On: Johnny Cardoso"
+    },
+    {
+      "id": "60-0-substitution-marcos-llorente",
+      "anchor": "e-60-0-substitution-marcos-llorente",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Marcos Llorente",
+      "detail": "On: Jonathan David"
+    },
+    {
+      "id": "60-0-substitution-lee-kang-in",
+      "anchor": "e-60-0-substitution-lee-kang-in",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "detail": "On: Koke"
+    },
+    {
+      "id": "72-0-yellow_card-pellegrino-matarazzo",
+      "anchor": "e-72-0-yellow-card-pellegrino-matarazzo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Pellegrino Matarazzo"
+    },
+    {
+      "id": "72-0-substitution-ander-barrenetxea",
+      "anchor": "e-72-0-substitution-ander-barrenetxea",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Ander Barrenetxea",
+      "detail": "On: Job Ochieng"
+    },
+    {
+      "id": "72-0-substitution-goncalo-guedes",
+      "anchor": "e-72-0-substitution-goncalo-guedes",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Gonçalo Guedes",
+      "detail": "On: Takefusa Kubo"
+    },
+    {
+      "id": "75-0-yellow_card-johnny-cardoso",
+      "anchor": "e-75-0-yellow-card-johnny-cardoso",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Johnny Cardoso"
+    },
+    {
+      "id": "76-0-substitution-ademola-lookman",
+      "anchor": "e-76-0-substitution-ademola-lookman",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Ademola Lookman",
+      "detail": "On: Arnau Ortiz"
+    },
+    {
+      "id": "78-0-substitution-carlos-soler",
+      "anchor": "e-78-0-substitution-carlos-soler",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Carlos Soler",
+      "detail": "On: Jon Gorrotxategi"
+    },
+    {
+      "id": "78-0-yellow_card-mikel-oyarzabal",
+      "anchor": "e-78-0-yellow-card-mikel-oyarzabal",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Mikel Oyarzabal"
+    },
+    {
+      "id": "79-0-substitution-mikel-oyarzabal",
+      "anchor": "e-79-0-substitution-mikel-oyarzabal",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Mikel Oyarzabal",
+      "detail": "On: Orri Steinn Óskarsson"
+    },
+    {
+      "id": "84-0-penalty-alejandro-grimaldo",
+      "anchor": "e-84-0-penalty-alejandro-grimaldo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-yangel-herrera",
+      "anchor": "e-85-0-substitution-yangel-herrera",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Sociedad",
+      "player": "Yangel Herrera",
+      "detail": "On: Arsen Zakharyan"
+    },
+    {
+      "id": "90-0-goal-jonathan-david",
+      "anchor": "e-90-0-goal-jonathan-david",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "assist": "Alejandro Grimaldo",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-5-goal-giuliano-simeone-baldini",
+      "anchor": "e-90-5-goal-giuliano-simeone-baldini",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Giuliano Simeone Baldini",
+      "assist": "Dávid Hancko",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Sociedad",
+      "team_slug": "real-sociedad",
+      "formation": "4-2-3-1",
+      "coach": "P. Matarazzo",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álex Remiro",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Aramburu",
+          "position": "DF",
+          "slug": "j-aramburu"
+        },
+        {
+          "number": 34,
+          "name": "Luken Beitia",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "M. Sarr",
+          "position": "DF",
+          "slug": "mamadou-sarr"
+        },
+        {
+          "number": 17,
+          "name": "Sergio Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Y. Herrera",
+          "position": "MF",
+          "slug": "y-herrera"
+        },
+        {
+          "number": 18,
+          "name": "Carlos Soler",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Gonçalo Guedes",
+          "position": "MF",
+          "slug": "goncalo-guedes"
+        },
+        {
+          "number": 24,
+          "name": "L. Sučić",
+          "position": "MF",
+          "slug": "luka-sucic"
+        },
+        {
+          "number": 7,
+          "name": "Barrenetxea",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Mikel Oyarzabal",
+          "position": "FW",
+          "slug": "mikel-oyarzabal"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Aihen Muñoz",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Unai Marrero",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Héctor Fort",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. Ochieng",
+          "position": "FW",
+          "slug": "j-ochieng"
+        },
+        {
+          "number": 4,
+          "name": "Jon Gorrotxategi",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "T. Kubo",
+          "position": "FW",
+          "slug": "takefusa-kubo"
+        },
+        {
+          "number": 16,
+          "name": "Jon Pacheco",
+          "position": "DF",
+          "slug": "jon-pacheco"
+        },
+        {
+          "number": 29,
+          "name": "Alex Garcia",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Beñat Turrientes",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Zakharyan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "O. Óskarsson",
+          "position": "FW",
+          "slug": "o-oskarsson"
+        },
+        {
+          "number": 27,
+          "name": "Gorka Carrera",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "D. Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF",
+          "slug": "marcos-llorente"
+        },
+        {
+          "number": 21,
+          "name": "C. Romero",
+          "position": "DF",
+          "slug": "cristian-romero"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF",
+          "slug": "d-hancko"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF",
+          "slug": "marc-pubill"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "MF",
+          "slug": "giuliano-simeone"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "MF",
+          "slug": "alex-baena"
+        },
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF",
+          "slug": "m-hjulmand"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "MF",
+          "slug": "alex-grimaldo"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "FW",
+          "slug": "lee-kang-in"
+        },
+        {
+          "number": 11,
+          "name": "A. Lookman",
+          "position": "FW",
+          "slug": "a-lookman"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. David",
+          "position": "FW",
+          "slug": "jonathan-david"
+        },
+        {
+          "number": 27,
+          "name": "J. Dominguez",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Salvador Esquivel",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Robin Le Normand",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Rodrigo Mendoza",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK",
+          "slug": "juan-musso"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "O. Vargas",
+          "position": "MF",
+          "slug": "obed-vargas"
+        },
+        {
+          "number": 45,
+          "name": "Javier Gil",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 519,
+      "away": 464,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

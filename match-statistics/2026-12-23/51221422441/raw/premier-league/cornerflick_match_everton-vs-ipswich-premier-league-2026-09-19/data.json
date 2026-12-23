@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "id": "cornerflick:match:everton-vs-ipswich-premier-league-2026-09-19",
+    "url": "https://cornerflick.com/football/premier-league/matches/everton-vs-ipswich-premier-league-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:09+00:00",
+    "last_updated_at": "2026-09-22T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:everton-vs-ipswich-premier-league-2026-09-19",
+    "slug": "everton-vs-ipswich-premier-league-2026-09-19",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Hill Dickinson Stadium",
+      "city": "Liverpool"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Stuart Attwell"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Everton",
+      "slug": "everton",
+      "code": "EVE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/everton"
+    },
+    "away": {
+      "name": "Ipswich",
+      "slug": "ipswich",
+      "code": "IPS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/ipswich"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-thierno-barry",
+      "anchor": "e-11-0-goal-thierno-barry",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "assist": "James Tarkowski",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-thierno-barry",
+      "anchor": "e-11-0-goal-thierno-barry",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "assist": "James Tarkowski",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-yellow_card-abdul-fatawu-issahaku",
+      "anchor": "e-35-0-yellow-card-abdul-fatawu-issahaku",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Abdul Fatawu Issahaku"
+    },
+    {
+      "id": "42-0-yellow_card-vitaliy-mykolenko",
+      "anchor": "e-42-0-yellow-card-vitaliy-mykolenko",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Vitaliy Mykolenko"
+    },
+    {
+      "id": "59-0-var-thierno-barry",
+      "anchor": "e-59-0-var-thierno-barry",
+      "minute": 59,
+      "clock": "59'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "66-0-substitution-jack-clarke",
+      "anchor": "e-66-0-substitution-jack-clarke",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Jack Clarke",
+      "detail": "On: Jaden Philogene-Bidace"
+    },
+    {
+      "id": "66-0-substitution-brennan-johnson",
+      "anchor": "e-66-0-substitution-brennan-johnson",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Brennan Johnson",
+      "detail": "On: Tyler Dibling"
+    },
+    {
+      "id": "67-0-red_card-abdul-fatawu-issahaku",
+      "anchor": "e-67-0-red-card-abdul-fatawu-issahaku",
+      "minute": 67,
+      "clock": "67'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Abdul Fatawu Issahaku"
+    },
+    {
+      "id": "73-0-substitution-sasa-lukic",
+      "anchor": "e-73-0-substitution-sasa-lukic",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Saša Lukić",
+      "detail": "On: Florentino Luís"
+    },
+    {
+      "id": "74-0-substitution-julio-enciso",
+      "anchor": "e-74-0-substitution-julio-enciso",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Julio Enciso",
+      "detail": "On: Daizen Maeda"
+    },
+    {
+      "id": "79-0-substitution-jack-grealish",
+      "anchor": "e-79-0-substitution-jack-grealish",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Jack Grealish",
+      "detail": "On: Tyrique George"
+    },
+    {
+      "id": "81-0-substitution-exequiel-palacios",
+      "anchor": "e-81-0-substitution-exequiel-palacios",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Exequiel Palacios",
+      "detail": "On: Chuba Akpom"
+    },
+    {
+      "id": "81-0-substitution-emersonn",
+      "anchor": "e-81-0-substitution-emersonn",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Emersonn",
+      "detail": "On: Zian Flemming"
+    },
+    {
+      "id": "90-1-substitution-kiernan-dewsbury-hall",
+      "anchor": "e-90-1-substitution-kiernan-dewsbury-hall",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Kiernan Dewsbury-Hall",
+      "detail": "On: Hayden Hackney"
+    },
+    {
+      "id": "90-1-substitution-ainsley-maitland-niles",
+      "anchor": "e-90-1-substitution-ainsley-maitland-niles",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Ainsley Maitland-Niles",
+      "detail": "On: Jake O'Brien"
+    },
+    {
+      "id": "90-2-yellow_card-zian-flemming",
+      "anchor": "e-90-2-yellow-card-zian-flemming",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Zian Flemming"
+    },
+    {
+      "id": "90-6-yellow_card-harrison-armstrong",
+      "anchor": "e-90-6-yellow-card-harrison-armstrong",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Harrison Armstrong"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Everton",
+      "team_slug": "everton",
+      "formation": "4-2-3-1",
+      "coach": "D. Moyes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Pickford",
+          "position": "GK",
+          "slug": "jordan-pickford"
+        },
+        {
+          "number": 2,
+          "name": "A. Maitland-Niles",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Tarkowski",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Branthwaite",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "V. Mykolenko",
+          "position": "DF",
+          "slug": "v-mykolenko"
+        },
+        {
+          "number": 45,
+          "name": "H. Armstrong",
+          "position": "MF",
+          "slug": "h-armstrong"
+        },
+        {
+          "number": 37,
+          "name": "J. Garner",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Dewsbury-Hall",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Grealish",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Barry",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 58,
+          "name": "B. Graham",
+          "position": "FW",
+          "slug": "b-graham"
+        },
+        {
+          "number": 19,
+          "name": "Tyrique George",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "H. Hackney",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "C. Alcaraz",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "T. Dibling",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "J. O&apos;Brien",
+          "position": "DF",
+          "slug": "j-oaposbrien"
+        },
+        {
+          "number": 5,
+          "name": "M. Keane",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "T. King",
+          "position": "GK",
+          "slug": "t-king"
+        },
+        {
+          "number": 12,
+          "name": "M. Travers",
+          "position": "GK",
+          "slug": "m-travers"
+        }
+      ]
+    },
+    "away": {
+      "team": "Ipswich",
+      "team_slug": "ipswich",
+      "formation": "4-2-3-1",
+      "coach": "G. O'Neil",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "C. Walton",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "A. Ouattara",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "I. Diop",
+          "position": "DF",
+          "slug": "issa-diop"
+        },
+        {
+          "number": 26,
+          "name": "D. O&apos;Shea",
+          "position": "DF",
+          "slug": "d-oaposshea"
+        },
+        {
+          "number": 3,
+          "name": "L. Davis",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "S. Lukić",
+          "position": "MF",
+          "slug": "s-lukic"
+        },
+        {
+          "number": 25,
+          "name": "E. Palacios",
+          "position": "MF",
+          "slug": "exequiel-palacios"
+        },
+        {
+          "number": 7,
+          "name": "A. Fatawu",
+          "position": "MF",
+          "slug": "issahaku-fatawu"
+        },
+        {
+          "number": 10,
+          "name": "J. Enciso",
+          "position": "MF",
+          "slug": "j-enciso"
+        },
+        {
+          "number": 47,
+          "name": "J. Clarke",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Emersonn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Z. Flemming",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "C. Akpom",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "D. Maeda",
+          "position": "FW",
+          "slug": "daizen-maeda"
+        },
+        {
+          "number": 11,
+          "name": "J. Philogene",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "M. Núñez",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Florentino",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "D. Furlong",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Greaves",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "K. Scherpen",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 504,
+      "away": 467,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

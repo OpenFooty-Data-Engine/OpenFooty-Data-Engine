@@ -1,0 +1,673 @@
+{
+  "meta": {
+    "id": "cornerflick:match:valencia-vs-real-sociedad-la-liga-2026-09-20",
+    "url": "https://cornerflick.com/football/la-liga/matches/valencia-vs-real-sociedad-la-liga-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:21+00:00",
+    "last_updated_at": "2026-09-23T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:valencia-vs-real-sociedad-la-liga-2026-09-20",
+    "slug": "valencia-vs-real-sociedad-la-liga-2026-09-20",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-20T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Estadio de Mestalla",
+      "city": "Valdivia"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "José Luis Munuera Montero"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Valencia",
+      "slug": "valencia",
+      "code": "VAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/valencia"
+    },
+    "away": {
+      "name": "Real Sociedad",
+      "slug": "real-sociedad",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/real-sociedad"
+    }
+  },
+  "goals": [
+    {
+      "id": "26-0-goal-luka-sucic",
+      "anchor": "e-26-0-goal-luka-sucic",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Luka Sučić",
+      "assist": "Job Ochieng",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-aaron-mayol",
+      "anchor": "e-57-0-goal-aaron-mayol",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Aaron Mayol",
+      "assist": "Hugo Duro",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-penalty-carlos-soler",
+      "anchor": "e-75-0-penalty-carlos-soler",
+      "minute": 75,
+      "clock": "75'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Carlos Soler",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-own_goal-luken-beitia-aguirregomezcorta",
+      "anchor": "e-84-0-own-goal-luken-beitia-aguirregomezcorta",
+      "minute": 84,
+      "clock": "84'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Luken Beitia Aguirregomezcorta",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-ander-barrenetxea",
+      "anchor": "e-90-1-goal-ander-barrenetxea",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Ander Barrenetxea",
+      "assist": "Carlos Soler",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-yellow_card-justin-de-haas",
+      "anchor": "e-11-0-yellow-card-justin-de-haas",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Justin De Haas"
+    },
+    {
+      "id": "12-0-yellow_card-jose-gaya",
+      "anchor": "e-12-0-yellow-card-jose-gaya",
+      "minute": 12,
+      "clock": "12'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "José Gayà"
+    },
+    {
+      "id": "26-0-goal-luka-sucic",
+      "anchor": "e-26-0-goal-luka-sucic",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Luka Sučić",
+      "assist": "Job Ochieng",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-filip-ugrinic",
+      "anchor": "e-45-0-substitution-filip-ugrinic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Filip Ugrinic",
+      "detail": "On: David Otorbi Ejededawe"
+    },
+    {
+      "id": "54-0-yellow_card-luka-sucic",
+      "anchor": "e-54-0-yellow-card-luka-sucic",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Luka Sučić"
+    },
+    {
+      "id": "57-0-goal-aaron-mayol",
+      "anchor": "e-57-0-goal-aaron-mayol",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Aaron Mayol",
+      "assist": "Hugo Duro",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-mikel-oyarzabal",
+      "anchor": "e-61-0-substitution-mikel-oyarzabal",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Mikel Oyarzabal",
+      "detail": "On: Orri Steinn Óskarsson"
+    },
+    {
+      "id": "61-0-substitution-job-ochieng",
+      "anchor": "e-61-0-substitution-job-ochieng",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Job Ochieng",
+      "detail": "On: Ander Barrenetxea"
+    },
+    {
+      "id": "69-0-substitution-jon-gorrotxategi",
+      "anchor": "e-69-0-substitution-jon-gorrotxategi",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Jon Gorrotxategi",
+      "detail": "On: Yangel Herrera"
+    },
+    {
+      "id": "69-0-substitution-sergio-gomez",
+      "anchor": "e-69-0-substitution-sergio-gomez",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Sergio Gómez",
+      "detail": "On: Aihen Muñoz"
+    },
+    {
+      "id": "69-0-substitution-guido-rodriguez",
+      "anchor": "e-69-0-substitution-guido-rodriguez",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Guido Rodríguez",
+      "detail": "On: Harvey Elliott"
+    },
+    {
+      "id": "75-0-penalty-carlos-soler",
+      "anchor": "e-75-0-penalty-carlos-soler",
+      "minute": 75,
+      "clock": "75'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Carlos Soler",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-jose-gaya",
+      "anchor": "e-82-0-substitution-jose-gaya",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "José Gayà",
+      "detail": "On: Jesús Vázquez"
+    },
+    {
+      "id": "82-0-substitution-hugo-duro",
+      "anchor": "e-82-0-substitution-hugo-duro",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Hugo Duro",
+      "detail": "On: Aimar Blázquez Labraca"
+    },
+    {
+      "id": "84-0-own_goal-luken-beitia-aguirregomezcorta",
+      "anchor": "e-84-0-own-goal-luken-beitia-aguirregomezcorta",
+      "minute": 84,
+      "clock": "84'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Luken Beitia Aguirregomezcorta",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-substitution-luka-sucic",
+      "anchor": "e-87-0-substitution-luka-sucic",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Luka Sučić",
+      "detail": "On: Arsen Zakharyan"
+    },
+    {
+      "id": "88-0-substitution-arnaut-danjuma",
+      "anchor": "e-88-0-substitution-arnaut-danjuma",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Arnaut Danjuma",
+      "detail": "On: Luis Rioja"
+    },
+    {
+      "id": "90-1-goal-ander-barrenetxea",
+      "anchor": "e-90-1-goal-ander-barrenetxea",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Ander Barrenetxea",
+      "assist": "Carlos Soler",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-yellow_card-orri-steinn-oskarsson",
+      "anchor": "e-90-6-yellow-card-orri-steinn-oskarsson",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Orri Steinn Óskarsson"
+    },
+    {
+      "id": "90-6-red_card-orri-steinn-oskarsson",
+      "anchor": "e-90-6-red-card-orri-steinn-oskarsson",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Real Sociedad",
+      "player": "Orri Steinn Óskarsson"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Valencia",
+      "team_slug": "valencia",
+      "formation": "4-4-2",
+      "coach": "Óscar Sánchez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Dimitrievski",
+          "position": "GK",
+          "slug": "s-dimitrievski"
+        },
+        {
+          "number": 24,
+          "name": "Pablo Maffeo",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Pepelu",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. de Haas",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "José Gayà",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Aaron Mayol",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "F. Ugrinic",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "G. Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Danjuma",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Javi Guerra",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Hugo Duro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 36,
+          "name": "Iker Córdoba",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Dieng",
+          "position": "MF",
+          "slug": "a-dieng"
+        },
+        {
+          "number": 10,
+          "name": "H. Elliott",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Arnau Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "David Otorbi",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Alex Panach",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Dani Raba",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Luis Rioja",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "R. Sato",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Jesús Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "K. van Oevelen",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "Aimar Blázquez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Sociedad",
+      "team_slug": "real-sociedad",
+      "formation": "4-4-2",
+      "coach": "P. Matarazzo",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álex Remiro",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Aramburu",
+          "position": "DF",
+          "slug": "j-aramburu"
+        },
+        {
+          "number": 34,
+          "name": "Luken Beitia",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Jon Martín",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Sergio Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Gonçalo Guedes",
+          "position": "MF",
+          "slug": "goncalo-guedes"
+        },
+        {
+          "number": 4,
+          "name": "Jon Gorrotxategi",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Carlos Soler",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "J. Ochieng",
+          "position": "MF",
+          "slug": "j-ochieng"
+        },
+        {
+          "number": 24,
+          "name": "L. Sučić",
+          "position": "FW",
+          "slug": "luka-sucic"
+        },
+        {
+          "number": 10,
+          "name": "Mikel Oyarzabal",
+          "position": "FW",
+          "slug": "mikel-oyarzabal"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "Barrenetxea",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Héctor Fort",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Y. Herrera",
+          "position": "MF",
+          "slug": "y-herrera"
+        },
+        {
+          "number": 14,
+          "name": "T. Kubo",
+          "position": "FW",
+          "slug": "takefusa-kubo"
+        },
+        {
+          "number": 29,
+          "name": "Alex Garcia",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Unai Marrero",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Aihen Muñoz",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Jon Pacheco",
+          "position": "DF",
+          "slug": "jon-pacheco"
+        },
+        {
+          "number": 19,
+          "name": "M. Sarr",
+          "position": "DF",
+          "slug": "mamadou-sarr"
+        },
+        {
+          "number": 8,
+          "name": "Beñat Turrientes",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Zakharyan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "O. Óskarsson",
+          "position": "FW",
+          "slug": "o-oskarsson"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 423,
+      "away": 370,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

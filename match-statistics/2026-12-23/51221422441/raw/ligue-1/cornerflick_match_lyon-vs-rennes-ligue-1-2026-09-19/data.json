@@ -1,0 +1,623 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lyon-vs-rennes-ligue-1-2026-09-19",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-rennes-ligue-1-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:55+00:00",
+    "last_updated_at": "2026-09-22T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lyon-vs-rennes-ligue-1-2026-09-19",
+    "slug": "lyon-vs-rennes-ligue-1-2026-09-19",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Groupama Stadium",
+      "city": "Lyon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Mathieu Vernice"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lyon",
+      "slug": "lyon",
+      "code": "LYO",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/lyon"
+    },
+    "away": {
+      "name": "Rennes",
+      "slug": "rennes",
+      "code": "REN",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/rennes"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-ernest-nuamah",
+      "anchor": "e-7-0-goal-ernest-nuamah",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "assist": "Corentin Tolisso",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-ernest-nuamah",
+      "anchor": "e-30-0-goal-ernest-nuamah",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "assist": "Pavel Šulc",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-zachary-athekame",
+      "anchor": "e-48-0-goal-zachary-athekame",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Zachary Athekame",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-corentin-tolisso",
+      "anchor": "e-76-0-goal-corentin-tolisso",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Corentin Tolisso",
+      "assist": "Zachary Athekame",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-yellow_card-moussa-niakhate",
+      "anchor": "e-2-0-yellow-card-moussa-niakhate",
+      "minute": 2,
+      "clock": "2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Moussa Niakhaté"
+    },
+    {
+      "id": "7-0-goal-ernest-nuamah",
+      "anchor": "e-7-0-goal-ernest-nuamah",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "assist": "Corentin Tolisso",
+      "credited_side": "home"
+    },
+    {
+      "id": "16-0-yellow_card-quentin-merlin",
+      "anchor": "e-16-0-yellow-card-quentin-merlin",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Quentin Merlin"
+    },
+    {
+      "id": "30-0-goal-ernest-nuamah",
+      "anchor": "e-30-0-goal-ernest-nuamah",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "assist": "Pavel Šulc",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-zachary-athekame",
+      "anchor": "e-48-0-goal-zachary-athekame",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Zachary Athekame",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-yellow_card-pavel-sulc",
+      "anchor": "e-60-0-yellow-card-pavel-sulc",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Pavel Šulc"
+    },
+    {
+      "id": "61-0-substitution-boulaye-dia",
+      "anchor": "e-61-0-substitution-boulaye-dia",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Boulaye Dia",
+      "detail": "On: Esteban Lepaul"
+    },
+    {
+      "id": "61-0-substitution-arnaud-nordin",
+      "anchor": "e-61-0-substitution-arnaud-nordin",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Arnaud Nordin",
+      "detail": "On: Mousa Al-Tamari"
+    },
+    {
+      "id": "62-0-substitution-eliezer-mayenda",
+      "anchor": "e-62-0-substitution-eliezer-mayenda",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Eliezer Mayenda",
+      "detail": "On: Ludovic Blas"
+    },
+    {
+      "id": "64-0-substitution-pavel-sulc",
+      "anchor": "e-64-0-substitution-pavel-sulc",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Pavel Šulc",
+      "detail": "On: Khalis Merah"
+    },
+    {
+      "id": "73-0-substitution-ernest-nuamah",
+      "anchor": "e-73-0-substitution-ernest-nuamah",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "detail": "On: Kail Boudache"
+    },
+    {
+      "id": "73-0-substitution-quentin-merlin",
+      "anchor": "e-73-0-substitution-quentin-merlin",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Quentin Merlin",
+      "detail": "On: Mahamadou Nagida"
+    },
+    {
+      "id": "73-0-substitution-przemyslaw-frankowski",
+      "anchor": "e-73-0-substitution-przemyslaw-frankowski",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Przemysław Frankowski",
+      "detail": "On: Bryan Reynolds"
+    },
+    {
+      "id": "76-0-goal-corentin-tolisso",
+      "anchor": "e-76-0-goal-corentin-tolisso",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Corentin Tolisso",
+      "assist": "Zachary Athekame",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-substitution-mads-bidstrup",
+      "anchor": "e-79-0-substitution-mads-bidstrup",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Mads Bidstrup",
+      "detail": "On: Tanner Tessmann"
+    },
+    {
+      "id": "79-0-substitution-tyler-morton",
+      "anchor": "e-79-0-substitution-tyler-morton",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Tyler Morton",
+      "detail": "On: Noah Teye Nartey"
+    },
+    {
+      "id": "79-0-substitution-lois-openda",
+      "anchor": "e-79-0-substitution-lois-openda",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Loïs Openda",
+      "detail": "On: Keito Nakamura"
+    },
+    {
+      "id": "81-0-yellow_card-valentin-rongier",
+      "anchor": "e-81-0-yellow-card-valentin-rongier",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Valentin Rongier"
+    },
+    {
+      "id": "86-0-yellow_card-zachary-athekame",
+      "anchor": "e-86-0-yellow-card-zachary-athekame",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Zachary Athekame"
+    },
+    {
+      "id": "90-2-yellow_card-noah-teye-nartey",
+      "anchor": "e-90-2-yellow-card-noah-teye-nartey",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Noah Teye Nartey"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lyon",
+      "team_slug": "lyon",
+      "formation": "4-2-3-1",
+      "coach": "Paulo Fonseca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Greif",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Z. Athekame",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "F. Bacher",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "M. Niakhaté",
+          "position": "DF",
+          "slug": "moussa-niakhate"
+        },
+        {
+          "number": 16,
+          "name": "Abner",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "M. Bidstrup",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Morton",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "E. Nuamah",
+          "position": "MF",
+          "slug": "ernest-nuamah"
+        },
+        {
+          "number": 8,
+          "name": "C. Tolisso",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "P. Šulc",
+          "position": "MF",
+          "slug": "p-sulc"
+        },
+        {
+          "number": 17,
+          "name": "L. Openda",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "T. Tessmann",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "K. Boudache",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "R. Descamps",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "R. Kluivert",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Clinton Mata",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "K. Merah",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Keito Nakamura",
+          "position": "FW",
+          "slug": "keito-nakamura"
+        },
+        {
+          "number": 99,
+          "name": "N. Nartey",
+          "position": "MF",
+          "slug": "n-nartey"
+        },
+        {
+          "number": 76,
+          "name": "M. Ouédraogo",
+          "position": "DF",
+          "slug": "m-ouedraogo"
+        }
+      ]
+    },
+    "away": {
+      "team": "Rennes",
+      "team_slug": "rennes",
+      "formation": "4-1-4-1",
+      "coach": "F. Haise",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "B. Samba",
+          "position": "GK",
+          "slug": "brice-samba"
+        },
+        {
+          "number": 95,
+          "name": "P. Frankowski",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "A. Ait Boudlal",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Cresswell",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Q. Merlin",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "V. Rongier",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Eliezer Mayenda",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "M. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Thomasson",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "A. Nordin",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "B. Dia",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "L. Blas",
+          "position": "FW"
+        },
+        {
+          "number": 65,
+          "name": "H. Do Marcolino",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "N. Lemaître",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "E. Lepaul",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "M. Nagida",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "B. Reynolds",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "A. Rouault",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Szymański",
+          "position": "MF",
+          "slug": "s-szymanski"
+        },
+        {
+          "number": 11,
+          "name": "Mousa Tamari",
+          "position": "FW",
+          "slug": "mousa-tamari"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 410,
+      "away": 470,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

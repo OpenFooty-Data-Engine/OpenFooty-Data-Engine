@@ -1,0 +1,969 @@
+{
+  "meta": {
+    "id": "cornerflick:match:academico-viseu-vs-estoril-primeira-liga-2026-10-10",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/academico-viseu-vs-estoril-primeira-liga-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:34+00:00",
+    "last_updated_at": "2026-10-13T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:academico-viseu-vs-estoril-primeira-liga-2026-10-10",
+    "slug": "academico-viseu-vs-estoril-primeira-liga-2026-10-10",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-10-10T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio do Fontelo",
+      "city": "Viseu"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Claudio Filipe Ruivo Pereira"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Academico Viseu",
+      "slug": "academico-viseu",
+      "code": "ACA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/academico-viseu"
+    },
+    "away": {
+      "name": "Estoril",
+      "slug": "estoril",
+      "code": "EST",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/estoril"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-cihan-kahraman",
+      "anchor": "e-29-0-goal-cihan-kahraman",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Cihan Kahraman",
+      "assist": "Anthony Correia",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-goal-rafik-guitane",
+      "anchor": "e-56-0-goal-rafik-guitane",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Rafik Guitane",
+      "assist": "João Carvalho",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-soufiane-messeguem",
+      "anchor": "e-88-0-goal-soufiane-messeguem",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Soufiane Messeguem",
+      "assist": "Alejandro Mestanza",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-yellow_card-jordan-holsgrove",
+      "anchor": "e-27-0-yellow-card-jordan-holsgrove",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Jordan Holsgrove"
+    },
+    {
+      "id": "29-0-goal-cihan-kahraman",
+      "anchor": "e-29-0-goal-cihan-kahraman",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Cihan Kahraman",
+      "assist": "Anthony Correia",
+      "credited_side": "home"
+    },
+    {
+      "id": "31-0-yellow_card-cihan-kahraman",
+      "anchor": "e-31-0-yellow-card-cihan-kahraman",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Cihan Kahraman"
+    },
+    {
+      "id": "45-0-substitution-milan-robin",
+      "anchor": "e-45-0-substitution-milan-robin",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Milan Robin",
+      "detail": "On: Nail Omerovic"
+    },
+    {
+      "id": "56-0-goal-rafik-guitane",
+      "anchor": "e-56-0-goal-rafik-guitane",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Rafik Guitane",
+      "assist": "João Carvalho",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-yellow_card-soufiane-messeguem",
+      "anchor": "e-60-0-yellow-card-soufiane-messeguem",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Soufiane Messeguem"
+    },
+    {
+      "id": "67-0-substitution-cihan-kahraman",
+      "anchor": "e-67-0-substitution-cihan-kahraman",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Cihan Kahraman",
+      "detail": "On: Alejandro Mestanza"
+    },
+    {
+      "id": "67-0-substitution-lorougnon-gohi",
+      "anchor": "e-67-0-substitution-lorougnon-gohi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Lorougnon Gohi",
+      "detail": "On: Nils Mortimer"
+    },
+    {
+      "id": "73-0-yellow_card-anthony-correia",
+      "anchor": "e-73-0-yellow-card-anthony-correia",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Anthony Correia"
+    },
+    {
+      "id": "74-0-substitution-ricard-sanchez-sendra",
+      "anchor": "e-74-0-substitution-ricard-sanchez-sendra",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Ricard Sanchez Sendra",
+      "detail": "On: Pedro Carvalho"
+    },
+    {
+      "id": "74-0-substitution-roko-jurisic",
+      "anchor": "e-74-0-substitution-roko-jurisic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Roko Jurišić",
+      "detail": "On: Tiago Parente"
+    },
+    {
+      "id": "83-0-substitution-joao-guilherme",
+      "anchor": "e-83-0-substitution-joao-guilherme",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "João Guilherme",
+      "detail": "On: Alvaro Zamora"
+    },
+    {
+      "id": "88-0-goal-soufiane-messeguem",
+      "anchor": "e-88-0-goal-soufiane-messeguem",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Soufiane Messeguem",
+      "assist": "Alejandro Mestanza",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-substitution-xavier-sintes-egea",
+      "anchor": "e-89-0-substitution-xavier-sintes-egea",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Xavier Sintes Egea",
+      "detail": "On: André Tiago Ramos das Neves"
+    },
+    {
+      "id": "90-4-substitution-andre-clovis",
+      "anchor": "e-90-4-substitution-andre-clovis",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "André Clóvis",
+      "detail": "On: Paulo Rafael Pereira Araujo"
+    },
+    {
+      "id": "90-4-substitution-soufiane-messeguem",
+      "anchor": "e-90-4-substitution-soufiane-messeguem",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Academico Viseu",
+      "player": "Soufiane Messeguem",
+      "detail": "On: Cristian Ferreira"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Academico Viseu",
+      "team_slug": "academico-viseu",
+      "formation": "4-2-3-1",
+      "coach": "Bruno Pinheiro",
+      "starting_xi": [
+        {
+          "number": 98,
+          "name": "Ewerton",
+          "position": "GK"
+        },
+        {
+          "number": 75,
+          "name": "Robinho",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "A. Correia",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "N. Michelis",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Miguel Brau",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "C. Kahraman",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Luís Silva",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "L. Gohi",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Messeguem",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "João Guilherme",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "André Clóvis",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "C. Ferreira",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Pedro Barcelos",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "M. Bouldini",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Tomás Domingos",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "André Ceitil",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Á. Zamora",
+          "position": "FW",
+          "slug": "a-zamora"
+        },
+        {
+          "number": 77,
+          "name": "Paulinho",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Nils Mortimer",
+          "position": "FW",
+          "slug": "nils-mortimer"
+        },
+        {
+          "number": 1,
+          "name": "Marcos Lavín",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "Rúben Pereira",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "Alejandro Mestanza",
+          "position": "MF"
+        },
+        {
+          "number": 57,
+          "name": "G. Costa",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estoril",
+      "team_slug": "estoril",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Matos",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Joel Robles",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Ricard Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Tsoungui",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Xavi Sintes",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "R. Jurišić",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "J. Holsgrove",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "M. Robin",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "R. Guitane",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "João Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "S. Amissah",
+          "position": "MF",
+          "slug": "s-amissah"
+        },
+        {
+          "number": 7,
+          "name": "André Lacximicant",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "N. Omerović",
+          "position": "FW",
+          "slug": "nail-omerovic"
+        },
+        {
+          "number": 16,
+          "name": "M. Turk",
+          "position": "GK"
+        },
+        {
+          "number": 43,
+          "name": "fletcher lowe",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "J. Arnolin",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Carvalho",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Ferro",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Peixinho",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Tiago Parreira Parente",
+          "position": "DF",
+          "slug": "tiago-parreira-parente"
+        },
+        {
+          "number": 3,
+          "name": "Fernando Medrano",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "A. Camblan",
+          "position": "FW"
+        },
+        {
+          "number": 90,
+          "name": "Tiago Brito",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.81,
+      "away": 1.42,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 438,
+      "away": 421,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 24,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Ewerton",
+      "number": 98,
+      "position": "GK",
+      "rating": 8.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Kahraman",
+      "number": 8,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 67,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Guitane",
+      "number": 99,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Messeguem",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 94,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Michelis",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "João Carvalho",
+      "number": 12,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Correia",
+      "number": 41,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "André Clóvis",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 94
+    },
+    {
+      "team_side": "away",
+      "name": "J. Holsgrove",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Robinho",
+      "number": 75,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Robin",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Alejandro Mestanza",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 23,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Omerović",
+      "slug": "nail-omerovic",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "A. Tsoungui",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Nils Mortimer",
+      "slug": "nils-mortimer",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "Á. Zamora",
+      "slug": "a-zamora",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "André Lacximicant",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Gohi",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "R. Jurišić",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "S. Amissah",
+      "slug": "s-amissah",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Miguel Brau",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Luís Silva",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Peixinho",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Ricard Sánchez",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "João Guilherme",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Joel Robles",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Tiago Parreira Parente",
+      "slug": "tiago-parreira-parente",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Pedro Carvalho",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Xavi Sintes",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "Rúben Pereira",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Marcos Lavín",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Paulinho",
+      "number": 77,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "André Ceitil",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Tomás Domingos",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bouldini",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Barcelos",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ferreira",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Costa",
+      "number": 57,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tiago Brito",
+      "number": 90,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Camblan",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Fernando Medrano",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ferro",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Arnolin",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "fletcher lowe",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Turk",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

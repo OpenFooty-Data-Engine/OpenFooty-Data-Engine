@@ -1,0 +1,796 @@
+{
+  "meta": {
+    "id": "cornerflick:match:preston-vs-millwall-championship-2026-10-10",
+    "url": "https://cornerflick.com/football/championship/matches/preston-vs-millwall-championship-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:02+00:00",
+    "last_updated_at": "2026-10-13T23:01:26+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:preston-vs-millwall-championship-2026-10-10",
+    "slug": "preston-vs-millwall-championship-2026-10-10",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-10T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Deepdale Stadium",
+      "city": "Preston"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Ben Speedie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Preston",
+      "slug": "preston",
+      "code": "PRE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/preston"
+    },
+    "away": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    }
+  },
+  "goals": [
+    {
+      "id": "79-0-goal-camiel-neghli",
+      "anchor": "e-79-0-goal-camiel-neghli",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Camiel Neghli",
+      "assist": "Luke Cundle",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-yellow_card-leo-leroy",
+      "anchor": "e-15-0-yellow-card-leo-leroy",
+      "minute": 15,
+      "clock": "15'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Leo Leroy"
+    },
+    {
+      "id": "19-0-yellow_card-jenson-metcalfe",
+      "anchor": "e-19-0-yellow-card-jenson-metcalfe",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe"
+    },
+    {
+      "id": "45-0-substitution-harry-clarke",
+      "anchor": "e-45-0-substitution-harry-clarke",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Harry Clarke",
+      "detail": "On: Pol Valentin"
+    },
+    {
+      "id": "59-0-substitution-callum-lang",
+      "anchor": "e-59-0-substitution-callum-lang",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Callum Lang",
+      "detail": "On: Delano Burgzorg"
+    },
+    {
+      "id": "66-0-substitution-ryan-leonard",
+      "anchor": "e-66-0-substitution-ryan-leonard",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Ryan Leonard",
+      "detail": "On: Tristan Crama"
+    },
+    {
+      "id": "66-0-substitution-kyrell-lisbie",
+      "anchor": "e-66-0-substitution-kyrell-lisbie",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie",
+      "detail": "On: Luke Cundle"
+    },
+    {
+      "id": "71-0-yellow_card-derek-mazou-sacko",
+      "anchor": "e-71-0-yellow-card-derek-mazou-sacko",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Derek Mazou Sacko"
+    },
+    {
+      "id": "72-0-substitution-andrija-vukcevic",
+      "anchor": "e-72-0-substitution-andrija-vukcevic",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Preston",
+      "player": "Andrija Vukčević",
+      "detail": "On: Thierry Small"
+    },
+    {
+      "id": "74-0-substitution-tairyk-arconte",
+      "anchor": "e-74-0-substitution-tairyk-arconte",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Taïryk Arconte",
+      "detail": "On: Mark Sykes"
+    },
+    {
+      "id": "79-0-goal-camiel-neghli",
+      "anchor": "e-79-0-goal-camiel-neghli",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Camiel Neghli",
+      "assist": "Luke Cundle",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Preston",
+      "team_slug": "preston",
+      "formation": "4-4-2",
+      "coach": "G. Alexander",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Iversen",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "O. Offiah",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Storey",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Hughes",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Vukčević",
+          "position": "DF",
+          "slug": "a-vukcevic"
+        },
+        {
+          "number": 4,
+          "name": "H. Clarke",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. Leroy",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. Thompson",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Devine",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Lang",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Erabi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "D. Burgzorg",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "L. Gibbs",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "G. Gryba",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "L. Lindsay",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "A. Moran",
+          "position": "MF",
+          "slug": "a-moran"
+        },
+        {
+          "number": 21,
+          "name": "L. Nicholls",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "T. Small",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Pol Valentín",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 34,
+          "name": "F. Marschall",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "R. Leonard",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW",
+          "slug": "lyndon-dykes"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Z. Lovelace",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Y. Issoufou",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "A. Doughty",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "L. Cundle",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 4,
+          "name": "T. Crama",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "D. Batth",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.64,
+      "away": 1.15,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 352,
+      "away": 420,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "C. Neghli",
+      "slug": "c-neghli",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Taylor",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Storey",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cooper",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Cundle",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 24,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Leroy",
+      "number": 27,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Leonard",
+      "number": 18,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "T. Crama",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "H. Clarke",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Jenson Metcalfe",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pol Valentín",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "K. Lisbie",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "O. Offiah",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sykes",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hughes",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Lang",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "Zak Norton Sturge",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Small",
+      "number": 11,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dykes",
+      "slug": "lyndon-dykes",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Marschall",
+      "number": 34,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Burgzorg",
+      "number": 37,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mazou-Sacko",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Vukčević",
+      "slug": "a-vukcevic",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "A. Devine",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Thompson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Arconte",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "J. Erabi",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Iversen",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Gibbs",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Gryba",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lindsay",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Moran",
+      "slug": "a-moran",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Nicholls",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Batth",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Crocombe",
+      "slug": "max-crocombe",
+      "number": 15,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Doughty",
+      "number": 45,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Issoufou",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Lovelace",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Osei-Tutu",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

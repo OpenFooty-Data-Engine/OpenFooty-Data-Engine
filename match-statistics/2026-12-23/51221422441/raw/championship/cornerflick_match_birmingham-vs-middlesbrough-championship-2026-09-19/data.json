@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "id": "cornerflick:match:birmingham-vs-middlesbrough-championship-2026-09-19",
+    "url": "https://cornerflick.com/football/championship/matches/birmingham-vs-middlesbrough-championship-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:14+00:00",
+    "last_updated_at": "2026-09-22T23:00:45+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:birmingham-vs-middlesbrough-championship-2026-09-19",
+    "slug": "birmingham-vs-middlesbrough-championship-2026-09-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-09-19T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "St. Andrew's Stadium",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "David Webb"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    },
+    "away": {
+      "name": "Middlesbrough",
+      "slug": "middlesbrough",
+      "code": "MID",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/middlesbrough"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-0-goal-max-arfsten",
+      "anchor": "e-45-0-goal-max-arfsten",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Max Arfsten",
+      "assist": "Amario Cozier-Duberry",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-liam-millar",
+      "anchor": "e-55-0-goal-liam-millar",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Jhon Elmer Solís Romero",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-own_goal-riley-mcgree",
+      "anchor": "e-59-0-own-goal-riley-mcgree",
+      "minute": 59,
+      "clock": "59'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Riley McGree",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-amalanda",
+      "anchor": "e-88-0-goal-amalanda",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "A.Malanda",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-yellow_card-luis-vasquez",
+      "anchor": "e-24-0-yellow-card-luis-vasquez",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Luis Vasquez"
+    },
+    {
+      "id": "45-0-goal-max-arfsten",
+      "anchor": "e-45-0-goal-max-arfsten",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Max Arfsten",
+      "assist": "Amario Cozier-Duberry",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-liam-millar",
+      "anchor": "e-55-0-goal-liam-millar",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Jhon Elmer Solís Romero",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-own_goal-riley-mcgree",
+      "anchor": "e-59-0-own-goal-riley-mcgree",
+      "minute": 59,
+      "clock": "59'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Riley McGree",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-myles-peart-harris",
+      "anchor": "e-63-0-substitution-myles-peart-harris",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Myles Peart-Harris",
+      "detail": "On: Tommy Conway"
+    },
+    {
+      "id": "63-0-substitution-riley-mcgree",
+      "anchor": "e-63-0-substitution-riley-mcgree",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Riley McGree",
+      "detail": "On: Sebastian Berhalter"
+    },
+    {
+      "id": "71-0-substitution-luis-vasquez",
+      "anchor": "e-71-0-substitution-luis-vasquez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Luis Vasquez",
+      "detail": "On: Marvin Ducksch"
+    },
+    {
+      "id": "74-0-substitution-amario-cozier-duberry",
+      "anchor": "e-74-0-substitution-amario-cozier-duberry",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Amario Cozier-Duberry",
+      "detail": "On: Jeremy Sarmiento"
+    },
+    {
+      "id": "83-0-substitution-jay-stansfield",
+      "anchor": "e-83-0-substitution-jay-stansfield",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "detail": "On: Paik Seung-Ho"
+    },
+    {
+      "id": "86-0-substitution-max-arfsten",
+      "anchor": "e-86-0-substitution-max-arfsten",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Max Arfsten",
+      "detail": "On: Neto Borges"
+    },
+    {
+      "id": "86-0-substitution-ashley-phillips",
+      "anchor": "e-86-0-substitution-ashley-phillips",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "Ashley Phillips",
+      "detail": "On: Kyle Joseph"
+    },
+    {
+      "id": "88-0-goal-amalanda",
+      "anchor": "e-88-0-goal-amalanda",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "A.Malanda",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-yellow_card-phil-neumann",
+      "anchor": "e-88-0-yellow-card-phil-neumann",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Phil Neumann"
+    },
+    {
+      "id": "90-1-substitution-carlos-vicente",
+      "anchor": "e-90-1-substitution-carlos-vicente",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Carlos Vicente",
+      "detail": "On: Patrick Roberts"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Beadle",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "L. Buchanan",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "M. Ducksch",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Fry",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "E. Laird",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "K. Lund",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Mazwi",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Paik Seung-Ho",
+          "position": "MF",
+          "slug": "paik-seung-ho"
+        },
+        {
+          "number": 16,
+          "name": "P. Roberts",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Middlesbrough",
+      "team_slug": "middlesbrough",
+      "formation": "3-4-2-1",
+      "coach": "K. Hellberg",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Vítek",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Ayling",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Phillips",
+          "position": "DF",
+          "slug": "a-phillips"
+        },
+        {
+          "number": 29,
+          "name": "A. Malanda",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brittain",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Morris",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "R. McGree",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Arfsten",
+          "position": "MF",
+          "slug": "max-arfsten"
+        },
+        {
+          "number": 11,
+          "name": "A. Cozier-Duberry",
+          "position": "MF",
+          "slug": "a-cozier-duberry"
+        },
+        {
+          "number": 14,
+          "name": "M. Peart-Harris",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "W. Lankshear",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "K. Joseph",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Neto Borges",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "R. Pukštas",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "J. Sarmiento",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "D. Strelec",
+          "position": "FW",
+          "slug": "d-strelec"
+        },
+        {
+          "number": 9,
+          "name": "T. Conway",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "S. Byram",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "S. Brynn",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "S. Berhalter",
+          "position": "MF",
+          "slug": "sebastian-berhalter"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 365,
+      "away": 391,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

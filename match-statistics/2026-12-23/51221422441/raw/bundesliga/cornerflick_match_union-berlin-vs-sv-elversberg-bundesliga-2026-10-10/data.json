@@ -1,0 +1,858 @@
+{
+  "meta": {
+    "id": "cornerflick:match:union-berlin-vs-sv-elversberg-bundesliga-2026-10-10",
+    "url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-sv-elversberg-bundesliga-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:05+00:00",
+    "last_updated_at": "2026-10-13T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:union-berlin-vs-sv-elversberg-bundesliga-2026-10-10",
+    "slug": "union-berlin-vs-sv-elversberg-bundesliga-2026-10-10",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-10-10T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "An der Alten Försterei",
+      "city": "Berlin"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tobias Reichel"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    },
+    "away": {
+      "name": "SV Elversberg",
+      "slug": "sv-elversberg",
+      "code": "SVE",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sv-elversberg"
+    }
+  },
+  "goals": [
+    {
+      "id": "81-0-goal-livan-burcu",
+      "anchor": "e-81-0-goal-livan-burcu",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Livan Burcu",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-yellow_card-janik-haberer",
+      "anchor": "e-7-0-yellow-card-janik-haberer",
+      "minute": 7,
+      "clock": "7'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Janik Haberer"
+    },
+    {
+      "id": "21-0-yellow_card-tim-skarke",
+      "anchor": "e-21-0-yellow-card-tim-skarke",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke"
+    },
+    {
+      "id": "58-0-substitution-kastriot-imeri",
+      "anchor": "e-58-0-substitution-kastriot-imeri",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Kastriot Imeri",
+      "detail": "On: Livan Burcu"
+    },
+    {
+      "id": "59-0-substitution-tom-zimmerschied",
+      "anchor": "e-59-0-substitution-tom-zimmerschied",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Tom Zimmerschied",
+      "detail": "On: Maurice Krattenmacher"
+    },
+    {
+      "id": "70-0-substitution-noel-futkeu",
+      "anchor": "e-70-0-substitution-noel-futkeu",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Noel Futkeu",
+      "detail": "On: Cole Campbell"
+    },
+    {
+      "id": "71-0-substitution-lasse-gunther",
+      "anchor": "e-71-0-substitution-lasse-gunther",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Lasse Günther",
+      "detail": "On: Nicholas Mickelson"
+    },
+    {
+      "id": "71-0-substitution-noah-darvich",
+      "anchor": "e-71-0-substitution-noah-darvich",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Noah Darvich",
+      "detail": "On: David Mokwa"
+    },
+    {
+      "id": "77-0-substitution-michel-aebischer",
+      "anchor": "e-77-0-substitution-michel-aebischer",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer",
+      "detail": "On: Christopher Trimmel"
+    },
+    {
+      "id": "78-0-substitution-woo-yeong-jeong",
+      "anchor": "e-78-0-substitution-woo-yeong-jeong",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Woo-Yeong Jeong",
+      "detail": "On: M. Gray"
+    },
+    {
+      "id": "78-0-substitution-tim-skarke",
+      "anchor": "e-78-0-substitution-tim-skarke",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke",
+      "detail": "On: Oliver Burke"
+    },
+    {
+      "id": "81-0-goal-livan-burcu",
+      "anchor": "e-81-0-goal-livan-burcu",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Livan Burcu",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-substitution-luca-sirch",
+      "anchor": "e-86-0-substitution-luca-sirch",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Luca Sirch",
+      "detail": "On: Frederik Schmahl"
+    },
+    {
+      "id": "90-2-yellow_card-maurice-krattenmacher",
+      "anchor": "e-90-2-yellow-card-maurice-krattenmacher",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SV Elversberg",
+      "player": "Maurice Krattenmacher"
+    },
+    {
+      "id": "90-2-substitution-andras-schafer",
+      "anchor": "e-90-2-substitution-andras-schafer",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "András Schäfer",
+      "detail": "On: Aljoscha Kemlein"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "4-1-4-1",
+      "coach": "M. Lustrinelli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK",
+          "slug": "f-ronnow"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "F. Uduokhai",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "R. Khedira",
+          "position": "MF",
+          "slug": "rani-khedira"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF",
+          "slug": "a-schafer"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "K. Imeri",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF",
+          "slug": "michel-aebischer"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "FW",
+          "slug": "livan-burcu"
+        },
+        {
+          "number": 7,
+          "name": "O. Burke",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Gray",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "SV Elversberg",
+      "team_slug": "sv-elversberg",
+      "formation": "4-2-3-1",
+      "coach": "V. Wagner",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "N. Kristof",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "L. Sirch",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "L. Pinckert",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Rohr",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "L. Günther",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "F. Keidel",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Ł. Poręba",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "L. Petkov",
+          "position": "MF",
+          "slug": "l-petkov"
+        },
+        {
+          "number": 10,
+          "name": "Noah Darvich",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "T. Zimmerschied",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "N. Futkeu",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "A. Condé",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Krattenmacher",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "F. Le Joncour",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "N. Mickelson",
+          "position": "DF",
+          "slug": "n-mickelson"
+        },
+        {
+          "number": 42,
+          "name": "D. Mokwa",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "F. Schmahl",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "L. Schnellbacher",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "William Cole Campbell",
+          "position": "FW",
+          "slug": "william-cole-campbell"
+        },
+        {
+          "number": 28,
+          "name": "T. Boss",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 43,
+      "away": 57,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.59,
+      "away": 0.28,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 322,
+      "away": 452,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Livan Burcu",
+      "slug": "livan-burcu",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 32,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kristof",
+      "number": 20,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Van Den Bosch",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Uduokhai",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Imeri",
+      "number": 30,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "L. Pinckert",
+      "number": 19,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rønnow",
+      "slug": "f-ronnow",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jeong Woo-Yeong",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "M. Rohr",
+      "number": 31,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Trimmel",
+      "number": 28,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "L. Sirch",
+      "number": 26,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "L. Günther",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "A. Schäfer",
+      "slug": "a-schafer",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Rothe",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Futkeu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "M. Aebischer",
+      "slug": "michel-aebischer",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "F. Keidel",
+      "number": 43,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Burke",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "R. Khedira",
+      "slug": "rani-khedira",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "William Cole Campbell",
+      "slug": "william-cole-campbell",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "M. Krattenmacher",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "T. Zimmerschied",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mickelson",
+      "slug": "n-mickelson",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "F. Schmahl",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gray",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mokwa",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "Ł. Poręba",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Noah Darvich",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "J. Haberer",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Skarke",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "L. Petkov",
+      "slug": "l-petkov",
+      "number": 25,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Raab",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Querfeld",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. LjubiÄiÄ",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Köhn",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kemlein",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Boss",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Condé",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Le Joncour",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Schnellbacher",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

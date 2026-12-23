@@ -1,0 +1,894 @@
+{
+  "meta": {
+    "id": "cornerflick:match:le-mans-vs-toulouse-ligue-1-2026-10-16",
+    "url": "https://cornerflick.com/football/ligue-1/matches/le-mans-vs-toulouse-ligue-1-2026-10-16",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:30+00:00",
+    "last_updated_at": "2026-10-19T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:le-mans-vs-toulouse-ligue-1-2026-10-16",
+    "slug": "le-mans-vs-toulouse-ligue-1-2026-10-16",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-10-16T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 3
+    },
+    "venue": {
+      "name": "MMArena",
+      "city": "Le Mans"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Aurelien Petit"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Le Mans",
+      "slug": "le-mans",
+      "code": "LEM",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/le-mans"
+    },
+    "away": {
+      "name": "Toulouse",
+      "slug": "toulouse",
+      "code": "TOU",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/toulouse"
+    }
+  },
+  "goals": [
+    {
+      "id": "46-0-goal-jacen-russell-rowe",
+      "anchor": "e-46-0-goal-jacen-russell-rowe",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Jacen Russell-Rowe",
+      "assist": "Aron Dønnum",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-goal-aron-donnum",
+      "anchor": "e-59-0-goal-aron-donnum",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Aron Dønnum",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-casper-tengstedt",
+      "anchor": "e-87-0-goal-casper-tengstedt",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "assist": "Cristian Casseres",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "46-0-goal-jacen-russell-rowe",
+      "anchor": "e-46-0-goal-jacen-russell-rowe",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Jacen Russell-Rowe",
+      "assist": "Aron Dønnum",
+      "credited_side": "away"
+    },
+    {
+      "id": "49-0-yellow_card-jacen-russell-rowe",
+      "anchor": "e-49-0-yellow-card-jacen-russell-rowe",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Jacen Russell-Rowe"
+    },
+    {
+      "id": "59-0-goal-aron-donnum",
+      "anchor": "e-59-0-goal-aron-donnum",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Aron Dønnum",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-yasser-larouci",
+      "anchor": "e-61-0-substitution-yasser-larouci",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Yasser Larouci",
+      "detail": "On: Lucas Calodat"
+    },
+    {
+      "id": "61-0-substitution-dame-gueye",
+      "anchor": "e-61-0-substitution-dame-gueye",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Dame Gueye",
+      "detail": "On: Habib Diallo"
+    },
+    {
+      "id": "61-0-substitution-daouda-traore",
+      "anchor": "e-61-0-substitution-daouda-traore",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Daouda Traore",
+      "detail": "On: Bilal Brahimi"
+    },
+    {
+      "id": "64-0-substitution-aron-donnum",
+      "anchor": "e-64-0-substitution-aron-donnum",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Aron Dønnum",
+      "detail": "On: Alexis Vossah"
+    },
+    {
+      "id": "69-0-substitution-lucas-buades",
+      "anchor": "e-69-0-substitution-lucas-buades",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Lucas Buades",
+      "detail": "On: Rayan Bamba"
+    },
+    {
+      "id": "76-0-substitution-jacen-russell-rowe",
+      "anchor": "e-76-0-substitution-jacen-russell-rowe",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Jacen Russell-Rowe",
+      "detail": "On: Julián Vignolo"
+    },
+    {
+      "id": "77-0-substitution-harold-voyer",
+      "anchor": "e-77-0-substitution-harold-voyer",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Harold Voyer",
+      "detail": "On: Noa Boissé"
+    },
+    {
+      "id": "78-0-var-casper-tengstedt",
+      "anchor": "e-78-0-var-casper-tengstedt",
+      "minute": 78,
+      "clock": "78'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "85-0-substitution-rasmus-nicolaisen",
+      "anchor": "e-85-0-substitution-rasmus-nicolaisen",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Rasmus Nicolaisen",
+      "detail": "On: Seny Koumbassa"
+    },
+    {
+      "id": "87-0-goal-casper-tengstedt",
+      "anchor": "e-87-0-goal-casper-tengstedt",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "assist": "Cristian Casseres",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-4-yellow_card-djibril-sidibe",
+      "anchor": "e-90-4-yellow-card-djibril-sidibe",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Djibril Sidibé"
+    },
+    {
+      "id": "90-0-yellow_card-samuel-yohou",
+      "anchor": "e-90-0-yellow-card-samuel-yohou",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Mans",
+      "player": "Samuel Yohou"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Le Mans",
+      "team_slug": "le-mans",
+      "formation": "3-1-4-2",
+      "coach": "P. Videira",
+      "starting_xi": [
+        {
+          "number": 98,
+          "name": "N. Kocik",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "D. Sidibé",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Yohou",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "H. Voyer",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Bretelle",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "L. Buadés",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Traoré",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Vercruysse",
+          "position": "MF"
+        },
+        {
+          "number": 76,
+          "name": "Y. Larouci",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "D. Guèye",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "L. Mafouta",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "N. Boissé",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "R. Bamba",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "B. Brahimi",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "L. Calodat",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "H. Diallo",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "W. Harhouz",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "E. Hatfout",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "A. Lauray",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Rabillard",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Toulouse",
+      "team_slug": "toulouse",
+      "formation": "4-2-3-1",
+      "coach": "Jens Berthel Askou",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "G. Restes",
+          "position": "GK",
+          "slug": "g-restes"
+        },
+        {
+          "number": 22,
+          "name": "R. Messali",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. McKenzie",
+          "position": "DF",
+          "slug": "mark-mckenzie"
+        },
+        {
+          "number": 2,
+          "name": "R. Nicolaisen",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "C. Tapé",
+          "position": "DF",
+          "slug": "c-tape"
+        },
+        {
+          "number": 23,
+          "name": "C. Cásseres",
+          "position": "MF",
+          "slug": "c-casseres"
+        },
+        {
+          "number": 14,
+          "name": "N. Sigur",
+          "position": "MF",
+          "slug": "niko-sigur"
+        },
+        {
+          "number": 15,
+          "name": "A. Dønnum",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "C. Tengstedt",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Jørgensen",
+          "position": "MF",
+          "slug": "t-jorgensen"
+        },
+        {
+          "number": 13,
+          "name": "J. Russell-Rowe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "A. Vossah",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Amougou",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "T. Collin",
+          "position": "GK"
+        },
+        {
+          "number": 94,
+          "name": "I. Diallo",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "S. Hidalgo",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "S. Koumbassa",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "D. Odogu",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "N. Schmidt",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Julián Vignolo",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.82,
+      "away": 1.74,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 561,
+      "away": 524,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "A. Dønnum",
+      "number": 15,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 64,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tengstedt",
+      "number": 20,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Cásseres",
+      "slug": "c-casseres",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Russell-Rowe",
+      "number": 13,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 76,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. McKenzie",
+      "slug": "mark-mckenzie",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Messali",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Nicolaisen",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tapé",
+      "slug": "c-tape",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Sigur",
+      "slug": "niko-sigur",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Vossah",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "S. Koumbassa",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "D. Guèye",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bretelle",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Restes",
+      "slug": "g-restes",
+      "number": 16,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Jørgensen",
+      "slug": "t-jorgensen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vercruysse",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Julián Vignolo",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "L. Calodat",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "B. Brahimi",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "H. Voyer",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sidibé",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Traoré",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "H. Diallo",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "N. Boissé",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "R. Bamba",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "S. Yohou",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Buadés",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Larouci",
+      "number": 76,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mafouta",
+      "number": 14,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Kocik",
+      "number": 98,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Rabillard",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Lauray",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Hatfout",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "W. Harhouz",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Amougou",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Collin",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Diallo",
+      "number": 94,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Hidalgo",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Odogu",
+      "number": 19,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Schmidt",
+      "number": 31,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

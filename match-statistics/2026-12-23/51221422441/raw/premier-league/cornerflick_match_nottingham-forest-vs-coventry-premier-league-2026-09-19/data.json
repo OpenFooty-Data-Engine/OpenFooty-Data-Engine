@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nottingham-forest-vs-coventry-premier-league-2026-09-19",
+    "url": "https://cornerflick.com/football/premier-league/matches/nottingham-forest-vs-coventry-premier-league-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:00+00:00",
+    "last_updated_at": "2026-09-22T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nottingham-forest-vs-coventry-premier-league-2026-09-19",
+    "slug": "nottingham-forest-vs-coventry-premier-league-2026-09-19",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "City Ground",
+      "city": "Nottingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jarred Gillett"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    },
+    "away": {
+      "name": "Coventry",
+      "slug": "coventry",
+      "code": "COV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/coventry"
+    }
+  },
+  "goals": [
+    {
+      "id": "55-0-goal-jay-dasilva",
+      "anchor": "e-55-0-goal-jay-dasilva",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Jay Dasilva",
+      "assist": "Carl Rushworth",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-0-substitution-ephron-mason-clark",
+      "anchor": "e-45-0-substitution-ephron-mason-clark",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Ephron Mason-Clark",
+      "detail": "On: Loum Tchaouna"
+    },
+    {
+      "id": "55-0-goal-jay-dasilva",
+      "anchor": "e-55-0-goal-jay-dasilva",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Jay Dasilva",
+      "assist": "Carl Rushworth",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-yellow_card-liam-delap",
+      "anchor": "e-59-0-yellow-card-liam-delap",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap"
+    },
+    {
+      "id": "59-0-substitution-dan-ndoye",
+      "anchor": "e-59-0-substitution-dan-ndoye",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Igor Jesus"
+    },
+    {
+      "id": "73-0-substitution-ousmane-diomande",
+      "anchor": "e-73-0-substitution-ousmane-diomande",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Ousmane Diomande",
+      "detail": "On: Chris Wood"
+    },
+    {
+      "id": "74-0-substitution-jack-rudoni",
+      "anchor": "e-74-0-substitution-jack-rudoni",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Jack Rudoni",
+      "detail": "On: Ellis Simms"
+    },
+    {
+      "id": "83-0-substitution-daniel-munoz",
+      "anchor": "e-83-0-substitution-daniel-munoz",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Daniel Muñoz",
+      "detail": "On: Luca Netz"
+    },
+    {
+      "id": "83-0-substitution-james-mcatee",
+      "anchor": "e-83-0-substitution-james-mcatee",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "James Mcatee",
+      "detail": "On: Ibrahim Sangaré"
+    },
+    {
+      "id": "88-0-var-igor-jesus",
+      "anchor": "e-88-0-var-igor-jesus",
+      "minute": 88,
+      "clock": "88'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Igor Jesus",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "90-1-substitution-caleb-yirenkyi",
+      "anchor": "e-90-1-substitution-caleb-yirenkyi",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Caleb Yirenkyi",
+      "detail": "On: Joel Latibeaudiere"
+    },
+    {
+      "id": "90-4-yellow_card-jair-cunha",
+      "anchor": "e-90-4-yellow-card-jair-cunha",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Jair Cunha"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF",
+          "slug": "jair"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "MF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Igor Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW",
+          "slug": "chris-wood"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Domínguez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Coventry",
+      "team_slug": "coventry",
+      "formation": "3-4-2-1",
+      "coach": "F. Lampard",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "C. Rushworth",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "E. Pinnock",
+          "position": "DF",
+          "slug": "e-pinnock"
+        },
+        {
+          "number": 4,
+          "name": "B. Thomas",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "S. Mfuni",
+          "position": "DF",
+          "slug": "s-mfuni"
+        },
+        {
+          "number": 16,
+          "name": "F. Onyeka",
+          "position": "MF",
+          "slug": "f-onyeka"
+        },
+        {
+          "number": 8,
+          "name": "Caleb Marfo Yirenkyi",
+          "position": "MF",
+          "slug": "caleb-marfo-yirenkyi"
+        },
+        {
+          "number": 6,
+          "name": "M. Grimes",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "J. Dasilva",
+          "position": "MF",
+          "slug": "j-dasilva"
+        },
+        {
+          "number": 5,
+          "name": "J. Rudoni",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "E. Mason-Clark",
+          "position": "MF",
+          "slug": "e-mason-clark"
+        },
+        {
+          "number": 23,
+          "name": "B. Thomas-Asante",
+          "position": "FW",
+          "slug": "brandon-thomas-asante"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "S. Cherif",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Y. Gboho",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Simms",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "G. Hamer",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "V. Torp",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Tchaouna",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "T. Sakamoto",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "J. Latibeaudiere",
+          "position": "DF",
+          "slug": "j-latibeaudiere"
+        },
+        {
+          "number": 25,
+          "name": "D. Bentley",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 506,
+      "away": 308,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

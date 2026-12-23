@@ -1,0 +1,1027 @@
+{
+  "meta": {
+    "id": "cornerflick:match:alaves-vs-atletico-madrid-la-liga-2026-10-10",
+    "url": "https://cornerflick.com/football/la-liga/matches/alaves-vs-atletico-madrid-la-liga-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:52+00:00",
+    "last_updated_at": "2026-10-13T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:alaves-vs-atletico-madrid-la-liga-2026-10-10",
+    "slug": "alaves-vs-atletico-madrid-la-liga-2026-10-10",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-10-10T14:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estadio Mendizorrotza",
+      "city": "Vitoria-Gasteiz"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "A. Quintero"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Alaves",
+      "slug": "alaves",
+      "code": "ALA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/alaves"
+    },
+    "away": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "33-0-goal-alejandro-grimaldo",
+      "anchor": "e-33-0-goal-alejandro-grimaldo",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "assist": "Jonathan David",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-6-penalty-lucas-boye",
+      "anchor": "e-45-6-penalty-lucas-boye",
+      "minute": 45,
+      "extra": 6,
+      "clock": "45+6'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Lucas Boyé",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-goal-cristian-romero",
+      "anchor": "e-87-0-goal-cristian-romero",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Cristian Romero",
+      "assist": "Alejandro Baena Rodríguez",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "33-0-goal-alejandro-grimaldo",
+      "anchor": "e-33-0-goal-alejandro-grimaldo",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Grimaldo",
+      "assist": "Jonathan David",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-ademola-lookman",
+      "anchor": "e-45-0-substitution-ademola-lookman",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Ademola Lookman",
+      "detail": "On: Julián Álvarez"
+    },
+    {
+      "id": "45-0-substitution-jonathan-david",
+      "anchor": "e-45-0-substitution-jonathan-david",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Jonathan David",
+      "detail": "On: Alejandro Baena Rodríguez"
+    },
+    {
+      "id": "45-6-penalty-lucas-boye",
+      "anchor": "e-45-6-penalty-lucas-boye",
+      "minute": 45,
+      "extra": 6,
+      "clock": "45+6'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Lucas Boyé",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-yellow_card-robin-le-normand",
+      "anchor": "e-45-1-yellow-card-robin-le-normand",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Robin Le Normand"
+    },
+    {
+      "id": "45-0-yellow_card-ademola-lookman",
+      "anchor": "e-45-0-yellow-card-ademola-lookman",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Ademola Lookman"
+    },
+    {
+      "id": "57-0-substitution-pablo-barrios-rivas",
+      "anchor": "e-57-0-substitution-pablo-barrios-rivas",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Pablo Barrios Rivas",
+      "detail": "On: Lee Kang-In"
+    },
+    {
+      "id": "60-0-var-angel-perez-hidalgo",
+      "anchor": "e-60-0-var-angel-perez-hidalgo",
+      "minute": 60,
+      "clock": "60'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Angel Pérez Hidalgo",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "61-0-red_card-angel-perez-hidalgo",
+      "anchor": "e-61-0-red-card-angel-perez-hidalgo",
+      "minute": 61,
+      "clock": "61'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Angel Pérez Hidalgo"
+    },
+    {
+      "id": "62-0-substitution-robin-le-normand",
+      "anchor": "e-62-0-substitution-robin-le-normand",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Robin Le Normand",
+      "detail": "On: Dávid Hancko"
+    },
+    {
+      "id": "64-0-substitution-lucas-boye",
+      "anchor": "e-64-0-substitution-lucas-boye",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Lucas Boyé",
+      "detail": "On: Ander Guevara"
+    },
+    {
+      "id": "64-0-substitution-toni-martinez",
+      "anchor": "e-64-0-substitution-toni-martinez",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Toni Martínez",
+      "detail": "On: Mariano Díaz"
+    },
+    {
+      "id": "64-0-substitution-antonio-blanco",
+      "anchor": "e-64-0-substitution-antonio-blanco",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Antonio Blanco",
+      "detail": "On: Carlos Protesoni"
+    },
+    {
+      "id": "71-0-substitution-nicolas-valentini",
+      "anchor": "e-71-0-substitution-nicolas-valentini",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Nicolas Valentini",
+      "detail": "On: Ville Koski"
+    },
+    {
+      "id": "73-0-substitution-giuliano-simeone-baldini",
+      "anchor": "e-73-0-substitution-giuliano-simeone-baldini",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Giuliano Simeone Baldini",
+      "detail": "On: Alexander Sørloth"
+    },
+    {
+      "id": "79-0-substitution-denis-suarez",
+      "anchor": "e-79-0-substitution-denis-suarez",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alaves",
+      "player": "Denis Suárez",
+      "detail": "On: Aitor Mañas"
+    },
+    {
+      "id": "87-0-goal-cristian-romero",
+      "anchor": "e-87-0-goal-cristian-romero",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Cristian Romero",
+      "assist": "Alejandro Baena Rodríguez",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-yellow_card-johnny-cardoso",
+      "anchor": "e-90-2-yellow-card-johnny-cardoso",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Johnny Cardoso"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Alaves",
+      "team_slug": "alaves",
+      "formation": "3-5-2",
+      "coach": "Quique Sánchez Flores",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Sivera",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "N. Tenaglia",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "N. Valentini",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Jonny",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Angel Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Pablo Ibáñez",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Antonio Blanco",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Denis Suárez",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Rebbach",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Boyé",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Toni Martínez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Yusi",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Selu Diallo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Carles Aleñá",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Díaz",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Guevara",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "V. Koski",
+          "position": "DF",
+          "slug": "v-koski"
+        },
+        {
+          "number": 20,
+          "name": "Aitor Mañas",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Hugo Novoa",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "X. Olaiz",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Benavídez",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "A. Giménez",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Miguel Rodríguez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "D. Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF",
+          "slug": "marcos-llorente"
+        },
+        {
+          "number": 24,
+          "name": "Robin Le Normand",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "C. Romero",
+          "position": "DF",
+          "slug": "cristian-romero"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "DF",
+          "slug": "alex-grimaldo"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "MF",
+          "slug": "giuliano-simeone"
+        },
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Barrios",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Lookman",
+          "position": "FW",
+          "slug": "a-lookman"
+        },
+        {
+          "number": 15,
+          "name": "J. David",
+          "position": "FW",
+          "slug": "jonathan-david"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "A. Sørloth",
+          "position": "FW",
+          "slug": "alexander-sorloth"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF",
+          "slug": "marc-pubill"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK",
+          "slug": "juan-musso"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "MF",
+          "slug": "lee-kang-in"
+        },
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF",
+          "slug": "m-hjulmand"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF",
+          "slug": "d-hancko"
+        },
+        {
+          "number": 27,
+          "name": "J. Dominguez",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "J. Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "MF",
+          "slug": "alex-baena"
+        },
+        {
+          "number": 19,
+          "name": "J. Álvarez",
+          "position": "FW",
+          "slug": "julian-alvarez"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 32,
+      "away": 68,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.13,
+      "away": 2.06,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 0,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 333,
+      "away": 702,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Álex Grimaldo",
+      "slug": "alex-grimaldo",
+      "number": 22,
+      "position": "DF",
+      "rating": 8.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Romero",
+      "slug": "cristian-romero",
+      "number": 21,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. David",
+      "slug": "jonathan-david",
+      "number": 15,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 46,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Koke",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Marcos Llorente",
+      "slug": "marcos-llorente",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Álex Baena",
+      "slug": "alex-baena",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 44,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Pablo Barrios",
+      "number": 8,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "Sivera",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Álvarez",
+      "slug": "julian-alvarez",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Denis Suárez",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Aitor Mañas",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cardoso",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Simeone",
+      "slug": "giuliano-simeone",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "L. Boyé",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 64,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Ibáñez",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Hancko",
+      "slug": "d-hancko",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "A. Sørloth",
+      "slug": "alexander-sorloth",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "N. Tenaglia",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Oblak",
+      "number": 13,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jonny",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Toni Martínez",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "Lee Kang-In",
+      "slug": "lee-kang-in",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "Antonio Blanco",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "M. Díaz",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "Robin Le Normand",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "N. Valentini",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "V. Koski",
+      "slug": "v-koski",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "C. Benavídez",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "A. Rebbach",
+      "number": 21,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Guevara",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "A. Lookman",
+      "slug": "a-lookman",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Angel Pérez",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "Yusi",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Selu Diallo",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Carles Aleñá",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Hugo Novoa",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "X. Olaiz",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Giménez",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Miguel Rodríguez",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Castillo",
+      "number": 46,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dominguez",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hjulmand",
+      "slug": "m-hjulmand",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Musso",
+      "slug": "juan-musso",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Arnau Ortiz",
+      "number": 16,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Marc Pubill",
+      "slug": "marc-pubill",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Dani MartÃ­nez",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

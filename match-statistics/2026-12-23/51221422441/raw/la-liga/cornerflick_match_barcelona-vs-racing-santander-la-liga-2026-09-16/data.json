@@ -1,0 +1,649 @@
+{
+  "meta": {
+    "id": "cornerflick:match:barcelona-vs-racing-santander-la-liga-2026-09-16",
+    "url": "https://cornerflick.com/football/la-liga/matches/barcelona-vs-racing-santander-la-liga-2026-09-16",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:35+00:00",
+    "last_updated_at": "2026-09-19T22:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:barcelona-vs-racing-santander-la-liga-2026-09-16",
+    "slug": "barcelona-vs-racing-santander-la-liga-2026-09-16",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-16T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 7,
+      "away": 2
+    },
+    "venue": {
+      "name": "Camp Nou",
+      "city": "Barcelona"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "José Luis Munuera Montero"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Barcelona",
+      "slug": "barcelona",
+      "code": "BAR",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 7,
+      "url": "https://cornerflick.com/football/teams/barcelona"
+    },
+    "away": {
+      "name": "Racing Santander",
+      "slug": "racing-santander",
+      "code": "RAC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/racing-santander"
+    }
+  },
+  "goals": [
+    {
+      "id": "8-0-goal-joao-cancelo",
+      "anchor": "e-8-0-goal-joao-cancelo",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "João Cancelo",
+      "assist": "Lamine Yamal",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-penalty-raphael-dias-belloli",
+      "anchor": "e-25-0-penalty-raphael-dias-belloli",
+      "minute": 25,
+      "clock": "25'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-maguette-gueye",
+      "anchor": "e-30-0-goal-maguette-gueye",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Maguette Gueye",
+      "assist": "Asier Villalibre",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-own_goal-asier-villalibre",
+      "anchor": "e-36-0-own-goal-asier-villalibre",
+      "minute": 36,
+      "clock": "36'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Asier Villalibre",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-raphael-dias-belloli",
+      "anchor": "e-42-0-goal-raphael-dias-belloli",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Daniel Olmo Carvajal",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-goal-yassir-zabiri",
+      "anchor": "e-65-0-goal-yassir-zabiri",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-goal-joao-cancelo",
+      "anchor": "e-8-0-goal-joao-cancelo",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "João Cancelo",
+      "assist": "Lamine Yamal",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-yellow_card-pedro-felipe",
+      "anchor": "e-23-0-yellow-card-pedro-felipe",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pedro Felipe"
+    },
+    {
+      "id": "25-0-penalty-raphael-dias-belloli",
+      "anchor": "e-25-0-penalty-raphael-dias-belloli",
+      "minute": 25,
+      "clock": "25'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-maguette-gueye",
+      "anchor": "e-30-0-goal-maguette-gueye",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Maguette Gueye",
+      "assist": "Asier Villalibre",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-own_goal-asier-villalibre",
+      "anchor": "e-36-0-own-goal-asier-villalibre",
+      "minute": 36,
+      "clock": "36'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Asier Villalibre",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-raphael-dias-belloli",
+      "anchor": "e-42-0-goal-raphael-dias-belloli",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Daniel Olmo Carvajal",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-missed_penalty-lamine-yamal",
+      "anchor": "e-45-0-missed-penalty-lamine-yamal",
+      "minute": 45,
+      "clock": "45'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Lamine Yamal"
+    },
+    {
+      "id": "45-5-yellow_card-lamine-yamal",
+      "anchor": "e-45-5-yellow-card-lamine-yamal",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Lamine Yamal"
+    },
+    {
+      "id": "45-0-substitution-joan-garcia",
+      "anchor": "e-45-0-substitution-joan-garcia",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Joan García",
+      "detail": "On: Wojciech Szczęsny"
+    },
+    {
+      "id": "59-0-substitution-asier-villalibre",
+      "anchor": "e-59-0-substitution-asier-villalibre",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Asier Villalibre",
+      "detail": "On: Iñigo Vicente"
+    },
+    {
+      "id": "59-0-substitution-pedro-felipe",
+      "anchor": "e-59-0-substitution-pedro-felipe",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pedro Felipe",
+      "detail": "On: Iker Luque"
+    },
+    {
+      "id": "59-0-substitution-juan-carlos-arana",
+      "anchor": "e-59-0-substitution-juan-carlos-arana",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Juan Carlos Arana",
+      "detail": "On: Yassir Zabiri"
+    },
+    {
+      "id": "60-0-yellow_card-karim-adeyemi",
+      "anchor": "e-60-0-yellow-card-karim-adeyemi",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Karim Adeyemi"
+    },
+    {
+      "id": "60-0-yellow_card-yassir-zabiri",
+      "anchor": "e-60-0-yellow-card-yassir-zabiri",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri"
+    },
+    {
+      "id": "61-0-substitution-rodrigo-hernandez-cascante",
+      "anchor": "e-61-0-substitution-rodrigo-hernandez-cascante",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Rodrigo Hernandez Cascante",
+      "detail": "On: Marc Bernal"
+    },
+    {
+      "id": "61-0-substitution-pedri",
+      "anchor": "e-61-0-substitution-pedri",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Pedri",
+      "detail": "On: Pablo Martín Páez Gavira"
+    },
+    {
+      "id": "65-0-goal-yassir-zabiri",
+      "anchor": "e-65-0-goal-yassir-zabiri",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Barcelona",
+      "team_slug": "barcelona",
+      "formation": "4-3-3",
+      "coach": "H. Flick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Joan García",
+          "position": "GK",
+          "slug": "joan-garcia"
+        },
+        {
+          "number": 24,
+          "name": "Eric García",
+          "position": "DF",
+          "slug": "eric-garcia"
+        },
+        {
+          "number": 15,
+          "name": "A. Christensen",
+          "position": "DF",
+          "slug": "a-christensen"
+        },
+        {
+          "number": 18,
+          "name": "Gerard Martín",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "João Cancelo",
+          "position": "DF",
+          "slug": "joao-cancelo"
+        },
+        {
+          "number": 8,
+          "name": "Pedri",
+          "position": "MF",
+          "slug": "pedri"
+        },
+        {
+          "number": 16,
+          "name": "Rodri",
+          "position": "MF",
+          "slug": "rodri"
+        },
+        {
+          "number": 20,
+          "name": "Dani Olmo",
+          "position": "MF",
+          "slug": "dani-olmo"
+        },
+        {
+          "number": 10,
+          "name": "Lamine Yamal",
+          "position": "FW",
+          "slug": "lamine-yamal"
+        },
+        {
+          "number": 11,
+          "name": "Raphinha",
+          "position": "FW",
+          "slug": "raphinha"
+        },
+        {
+          "number": 14,
+          "name": "K. Adeyemi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "Pau Cubarsí Paredes",
+          "position": "DF",
+          "slug": "pau-cubarsi"
+        },
+        {
+          "number": 22,
+          "name": "Marc Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "X. Espart",
+          "position": "DF",
+          "slug": "x-espart"
+        },
+        {
+          "number": 17,
+          "name": "A. Gordon",
+          "position": "FW",
+          "slug": "anthony-gordon"
+        },
+        {
+          "number": 23,
+          "name": "J. Koundé",
+          "position": "DF",
+          "slug": "jules-kounde"
+        },
+        {
+          "number": 25,
+          "name": "D. Livaković",
+          "position": "GK",
+          "slug": "dominik-livakovic"
+        },
+        {
+          "number": 7,
+          "name": "Fermín",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Gavi",
+          "position": "MF",
+          "slug": "gavi"
+        },
+        {
+          "number": 29,
+          "name": "H. Abdelkarim",
+          "position": "FW",
+          "slug": "hamza-abdelkarim"
+        },
+        {
+          "number": 13,
+          "name": "W. Szczęsny",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "Gabriel Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Alejandro Balde",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Racing Santander",
+      "team_slug": "racing-santander",
+      "formation": "4-1-3-2",
+      "coach": "José Alberto López",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Julen Agirrezabala",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Manu Hernando",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Felipe",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Facundo González",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Prati",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Sergio Canales",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "M. Gueye",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Íñigo Sainz-Maza",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Asier Villalibre",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Juan Carlos Arana",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "Laro Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "J. Belocian",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Pablo García",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "G. Guliashvili",
+          "position": "FW",
+          "slug": "g-guliashvili"
+        },
+        {
+          "number": 19,
+          "name": "Iker Luque",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "Álvaro Mantilla",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Iván Martín",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Pablo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Jorge Salinas",
+          "position": "DF",
+          "slug": "jorge-salinas"
+        },
+        {
+          "number": 10,
+          "name": "Iñigo Vicente",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "M. Zabiri",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 30,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 18,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 644,
+      "away": 287,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

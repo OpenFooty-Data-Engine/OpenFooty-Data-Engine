@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "id": "cornerflick:match:getafe-vs-deportivo-la-coruna-la-liga-2026-09-13",
+    "url": "https://cornerflick.com/football/la-liga/matches/getafe-vs-deportivo-la-coruna-la-liga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:36:25+00:00",
+    "last_updated_at": "2026-09-16T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:getafe-vs-deportivo-la-coruna-la-liga-2026-09-13",
+    "slug": "getafe-vs-deportivo-la-coruna-la-liga-2026-09-13",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-13T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Coliseum Alfonso Pérez",
+      "city": "Getafe"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Ricardo De Burgos Bengoetxea"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Getafe",
+      "slug": "getafe",
+      "code": "GET",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/getafe"
+    },
+    "away": {
+      "name": "Deportivo La Coruna",
+      "slug": "deportivo-la-coruna",
+      "code": "DEP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/deportivo-la-coruna"
+    }
+  },
+  "goals": [
+    {
+      "id": "66-0-goal-ramon-terrats",
+      "anchor": "e-66-0-goal-ramon-terrats",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats",
+      "assist": "Iván Azón",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-goal-pierre-emerick-aubameyang",
+      "anchor": "e-78-0-goal-pierre-emerick-aubameyang",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Deportivo La Coruna",
+      "player": "Pierre-Emerick Aubameyang",
+      "assist": "Yeremay Hernández",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "26-0-yellow_card-ivan-azon",
+      "anchor": "e-26-0-yellow-card-ivan-azon",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Iván Azón"
+    },
+    {
+      "id": "27-0-yellow_card-lucas-noubi",
+      "anchor": "e-27-0-yellow-card-lucas-noubi",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Deportivo La Coruna",
+      "player": "Lucas Noubi"
+    },
+    {
+      "id": "42-0-yellow_card-enes-unal",
+      "anchor": "e-42-0-yellow-card-enes-unal",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Enes Ünal"
+    },
+    {
+      "id": "62-0-substitution-marc-casado",
+      "anchor": "e-62-0-substitution-marc-casado",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Deportivo La Coruna",
+      "player": "Marc Casadó",
+      "detail": "On: Adama Traoré"
+    },
+    {
+      "id": "66-0-goal-ramon-terrats",
+      "anchor": "e-66-0-goal-ramon-terrats",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats",
+      "assist": "Iván Azón",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-luismi-cruz",
+      "anchor": "e-71-0-substitution-luismi-cruz",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Deportivo La Coruna",
+      "player": "Luismi Cruz",
+      "detail": "On: Yeremay Hernández"
+    },
+    {
+      "id": "71-0-substitution-bil-nsongo",
+      "anchor": "e-71-0-substitution-bil-nsongo",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Deportivo La Coruna",
+      "player": "Bil Nsongo",
+      "detail": "On: Zakaria Eddahchouri"
+    },
+    {
+      "id": "76-0-substitution-ivan-azon",
+      "anchor": "e-76-0-substitution-ivan-azon",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Iván Azón",
+      "detail": "On: Francho Serrano Gracia"
+    },
+    {
+      "id": "78-0-goal-pierre-emerick-aubameyang",
+      "anchor": "e-78-0-goal-pierre-emerick-aubameyang",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Deportivo La Coruna",
+      "player": "Pierre-Emerick Aubameyang",
+      "assist": "Yeremay Hernández",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-substitution-ramon-terrats",
+      "anchor": "e-84-0-substitution-ramon-terrats",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats",
+      "detail": "On: Jose Luis Perez del Amo"
+    },
+    {
+      "id": "84-0-substitution-juan-sebastian-boselli-graf",
+      "anchor": "e-84-0-substitution-juan-sebastian-boselli-graf",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Juan Sebastian Boselli Graf",
+      "detail": "On: Saba Sazonov"
+    },
+    {
+      "id": "89-0-substitution-martin-satriano",
+      "anchor": "e-89-0-substitution-martin-satriano",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "detail": "On: David Cordón Mancha"
+    },
+    {
+      "id": "90-6-yellow_card-mario-martin-rielves",
+      "anchor": "e-90-6-yellow-card-mario-martin-rielves",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Mario Martín Rielves"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Getafe",
+      "team_slug": "getafe",
+      "formation": "4-4-2",
+      "coach": "Pepe Bordalás",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "David Soria",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "J. Mojica",
+          "position": "DF",
+          "slug": "johan-mojica"
+        },
+        {
+          "number": 8,
+          "name": "N. Gudelj",
+          "position": "DF",
+          "slug": "n-gudelj"
+        },
+        {
+          "number": 2,
+          "name": "D. Dakonam",
+          "position": "DF",
+          "slug": "d-dakonam"
+        },
+        {
+          "number": 15,
+          "name": "S. Boselli",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Ramón Terrats",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Mario Martín",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "O. Mangala",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Satriano",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Ünal",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Iván Azón",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Davinchi",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "J. Valou",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Sazonov",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Borja Mayoral",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Óscar López",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "J. Letáček",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "Joselu",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Ebrahima Drammeh",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Diego Ferrer",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Francho Serrano",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "M. Hamdoune",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Moha Achraf",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Deportivo La Coruna",
+      "team_slug": "deportivo-la-coruna",
+      "formation": "4-4-2",
+      "coach": "Antonio Hidalgo",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Leo Román",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Ximo Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "L. Noubi",
+          "position": "DF",
+          "slug": "l-noubi"
+        },
+        {
+          "number": 20,
+          "name": "J. Giménez",
+          "position": "DF",
+          "slug": "jose-maria-gimenez"
+        },
+        {
+          "number": 12,
+          "name": "G. Quagliata",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Mario Soriano",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Marc Casadó",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "L. Amatucci",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Luismi Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Aubameyang",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "B. Nsongo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "Adrià Alti",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Angeliño",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Adama Traoré",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Riki Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "David Mella",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Miguel Loureiro",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Peke",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Álvaro Fernández",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "B. Ede",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Z. Eddahchouri",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Jonathan Asp Jensen",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Diego Villares",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 280,
+      "away": 515,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

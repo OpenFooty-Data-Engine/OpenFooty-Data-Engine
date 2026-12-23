@@ -1,0 +1,946 @@
+{
+  "meta": {
+    "id": "cornerflick:match:wolves-vs-bolton-championship-2026-10-13",
+    "url": "https://cornerflick.com/football/championship/matches/wolves-vs-bolton-championship-2026-10-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:01+00:00",
+    "last_updated_at": "2026-10-16T23:01:33+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:wolves-vs-bolton-championship-2026-10-13",
+    "slug": "wolves-vs-bolton-championship-2026-10-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-13T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Molineux Stadium",
+      "city": "Wolverhampton"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tim Robinson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    },
+    "away": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    }
+  },
+  "goals": [
+    {
+      "id": "28-0-goal-atsuki-ito",
+      "anchor": "e-28-0-goal-atsuki-ito",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Atsuki Ito",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-goal-jean-ricner-bellegarde",
+      "anchor": "e-50-0-goal-jean-ricner-bellegarde",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jean-Ricner Bellegarde",
+      "assist": "Ladislav Krejčí",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-goal-sam-dalby",
+      "anchor": "e-72-0-goal-sam-dalby",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "assist": "Gaizka Larrazabal",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-goal-josh-sheehan",
+      "anchor": "e-82-0-goal-josh-sheehan",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Josh Sheehan",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "26-0-yellow_card-mateus-mane",
+      "anchor": "e-26-0-yellow-card-mateus-mane",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Mateus Mane"
+    },
+    {
+      "id": "28-0-goal-atsuki-ito",
+      "anchor": "e-28-0-goal-atsuki-ito",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Atsuki Ito",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-1-yellow_card-gaizka-larrazabal",
+      "anchor": "e-45-1-yellow-card-gaizka-larrazabal",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Gaizka Larrazabal"
+    },
+    {
+      "id": "50-0-goal-jean-ricner-bellegarde",
+      "anchor": "e-50-0-goal-jean-ricner-bellegarde",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jean-Ricner Bellegarde",
+      "assist": "Ladislav Krejčí",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-mateus-mane",
+      "anchor": "e-63-0-substitution-mateus-mane",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Mateus Mane",
+      "detail": "On: Rafiki Said Ahamada"
+    },
+    {
+      "id": "63-0-substitution-samuel-iling",
+      "anchor": "e-63-0-substitution-samuel-iling",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Samuel Iling",
+      "detail": "On: Jayden Nelson"
+    },
+    {
+      "id": "66-0-substitution-atsuki-ito",
+      "anchor": "e-66-0-substitution-atsuki-ito",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Atsuki Ito",
+      "detail": "On: Ruben Rodrigues"
+    },
+    {
+      "id": "66-0-substitution-thelonius-bair",
+      "anchor": "e-66-0-substitution-thelonius-bair",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Thelonius Bair",
+      "detail": "On: Sam Dalby"
+    },
+    {
+      "id": "72-0-goal-sam-dalby",
+      "anchor": "e-72-0-goal-sam-dalby",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "assist": "Gaizka Larrazabal",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-yellow_card-ethan-erhahon",
+      "anchor": "e-76-0-yellow-card-ethan-erhahon",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ethan Erhahon"
+    },
+    {
+      "id": "78-0-substitution-ethan-erhahon",
+      "anchor": "e-78-0-substitution-ethan-erhahon",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ethan Erhahon",
+      "detail": "On: Xavier Simons"
+    },
+    {
+      "id": "78-0-substitution-thierry-gale",
+      "anchor": "e-78-0-substitution-thierry-gale",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Thierry Gale",
+      "detail": "On: Max Conway"
+    },
+    {
+      "id": "80-0-substitution-jordan-james",
+      "anchor": "e-80-0-substitution-jordan-james",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jordan James",
+      "detail": "On: Marshall Munetsi"
+    },
+    {
+      "id": "80-0-substitution-hugo-bueno",
+      "anchor": "e-80-0-substitution-hugo-bueno",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Hugo Bueno",
+      "detail": "On: Ghislain Konan"
+    },
+    {
+      "id": "82-0-goal-josh-sheehan",
+      "anchor": "e-82-0-goal-josh-sheehan",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Josh Sheehan",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-andre",
+      "anchor": "e-85-0-substitution-andre",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "André",
+      "detail": "On: Sean Neave"
+    },
+    {
+      "id": "89-0-yellow_card-kieran-trippier",
+      "anchor": "e-89-0-yellow-card-kieran-trippier",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Kieran Trippier"
+    },
+    {
+      "id": "90-3-yellow_card-sean-neave",
+      "anchor": "e-90-3-yellow-card-sean-neave",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Sean Neave"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 2,
+          "name": "K. Trippier",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "N. Djiga",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. James",
+          "position": "MF",
+          "slug": "j-james"
+        },
+        {
+          "number": 27,
+          "name": "J. Bellegarde",
+          "position": "MF",
+          "slug": "jean-ricner-bellegarde"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "MF",
+          "slug": "m-mane"
+        },
+        {
+          "number": 10,
+          "name": "A. Armstrong",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Toti Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "R. Saïd",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        },
+        {
+          "number": 33,
+          "name": "G. Konan",
+          "position": "DF",
+          "slug": "g-konan"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Chirewa",
+          "position": "FW",
+          "slug": "t-chirewa"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "G. Bazunu",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "E. Toal",
+          "position": "DF",
+          "slug": "e-toal"
+        },
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Famewo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF",
+          "slug": "j-sheehan"
+        },
+        {
+          "number": 21,
+          "name": "E. Erhahon",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "J. Nelson",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "R. Hardie",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "S. Dalby",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "Max Lott",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.27,
+      "away": 1.62,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 487,
+      "away": 327,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "J. Sheehan",
+      "slug": "j-sheehan",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Dalby",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 24,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ito",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 66,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Brunt",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Toal",
+      "slug": "e-toal",
+      "number": 18,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bellegarde",
+      "slug": "jean-ricner-bellegarde",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Krejčí",
+      "slug": "l-krejci",
+      "number": 37,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Trippier",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Saïd",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "N. Djiga",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Conway",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "Hugo Bueno",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "Ruben Rodrigues",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "J. Nelson",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "S. Iling-Junior",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "A. Armstrong",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "André",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Gaizka Larrazabal",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Famewo",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "X. Simons",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "S. Neave",
+      "slug": "s-neave",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gale",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "Fer López",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bair",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mane",
+      "slug": "m-mane",
+      "number": 36,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "J. James",
+      "slug": "j-james",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "José Sá",
+      "slug": "jose-sa",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Erhahon",
+      "number": 21,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "G. Konan",
+      "slug": "g-konan",
+      "number": 33,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "M. Munetsi",
+      "slug": "m-munetsi",
+      "number": 5,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "G. Bazunu",
+      "number": 31,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "João Virgínia",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Toti Gomes",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tchatchoua",
+      "number": 38,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Doyle",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Chirewa",
+      "slug": "t-chirewa",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hardie",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Davies",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bonham",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Max Lott",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

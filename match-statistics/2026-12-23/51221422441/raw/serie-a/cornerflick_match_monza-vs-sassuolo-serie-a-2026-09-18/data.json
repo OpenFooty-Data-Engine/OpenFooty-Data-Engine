@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "id": "cornerflick:match:monza-vs-sassuolo-serie-a-2026-09-18",
+    "url": "https://cornerflick.com/football/serie-a/matches/monza-vs-sassuolo-serie-a-2026-09-18",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:29+00:00",
+    "last_updated_at": "2026-09-21T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:monza-vs-sassuolo-serie-a-2026-09-18",
+    "slug": "monza-vs-sassuolo-serie-a-2026-09-18",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-18T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "U-Power Stadium",
+      "city": "Monza"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniele Perenzoni"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Monza",
+      "slug": "monza",
+      "code": "MON",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/monza"
+    },
+    "away": {
+      "name": "Sassuolo",
+      "slug": "sassuolo",
+      "code": "SAS",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sassuolo"
+    }
+  },
+  "goals": [
+    {
+      "id": "51-0-goal-g-varela",
+      "anchor": "e-51-0-goal-g-varela",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "G. Varela",
+      "assist": "S. Birindelli",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-penalty-g-varela",
+      "anchor": "e-63-0-penalty-g-varela",
+      "minute": 63,
+      "clock": "63'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "G. Varela",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-v-adzic",
+      "anchor": "e-88-0-goal-v-adzic",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "V. Adzic",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-yellow_card-e-kouadio",
+      "anchor": "e-30-0-yellow-card-e-kouadio",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "E. Kouadio"
+    },
+    {
+      "id": "51-0-goal-g-varela",
+      "anchor": "e-51-0-goal-g-varela",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "G. Varela",
+      "assist": "S. Birindelli",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-substitution-p-cutrone",
+      "anchor": "e-56-0-substitution-p-cutrone",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "P. Cutrone",
+      "detail": "On: D. Mota"
+    },
+    {
+      "id": "56-0-substitution-r-mangas",
+      "anchor": "e-56-0-substitution-r-mangas",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "R. Mangas",
+      "detail": "On: A. Bakoune"
+    },
+    {
+      "id": "56-0-substitution-e-akinsanmiro",
+      "anchor": "e-56-0-substitution-e-akinsanmiro",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "E. Akinsanmiro",
+      "detail": "On: F. Ondoa"
+    },
+    {
+      "id": "63-0-penalty-g-varela",
+      "anchor": "e-63-0-penalty-g-varela",
+      "minute": 63,
+      "clock": "63'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "G. Varela",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-k-thorstvedt",
+      "anchor": "e-64-0-substitution-k-thorstvedt",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "K. Thorstvedt",
+      "detail": "On: K. Bowie"
+    },
+    {
+      "id": "64-0-substitution-n-matic",
+      "anchor": "e-64-0-substitution-n-matic",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "N. Matic",
+      "detail": "On: L. Lipani"
+    },
+    {
+      "id": "72-0-substitution-d-berardi",
+      "anchor": "e-72-0-substitution-d-berardi",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "D. Berardi",
+      "detail": "On: B. Dominguez"
+    },
+    {
+      "id": "72-0-substitution-s-esposito",
+      "anchor": "e-72-0-substitution-s-esposito",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "S. Esposito",
+      "detail": "On: V. Adzic"
+    },
+    {
+      "id": "74-0-yellow_card-m-folorunsho",
+      "anchor": "e-74-0-yellow-card-m-folorunsho",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "M. Folorunsho"
+    },
+    {
+      "id": "82-0-substitution-j-robinson",
+      "anchor": "e-82-0-substitution-j-robinson",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "J. Robinson",
+      "detail": "On: M. Mout"
+    },
+    {
+      "id": "82-0-substitution-d-bakola",
+      "anchor": "e-82-0-substitution-d-bakola",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "D. Bakola",
+      "detail": "On: L. Skjellerup"
+    },
+    {
+      "id": "85-0-yellow_card-l-lipani",
+      "anchor": "e-85-0-yellow-card-l-lipani",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "L. Lipani"
+    },
+    {
+      "id": "85-0-yellow_card-s-birindelli",
+      "anchor": "e-85-0-yellow-card-s-birindelli",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "S. Birindelli"
+    },
+    {
+      "id": "88-0-goal-v-adzic",
+      "anchor": "e-88-0-goal-v-adzic",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "V. Adzic",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-yellow_card-g-varela",
+      "anchor": "e-90-2-yellow-card-g-varela",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "G. Varela"
+    },
+    {
+      "id": "90-3-substitution-s-birindelli",
+      "anchor": "e-90-3-substitution-s-birindelli",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "S. Birindelli",
+      "detail": "On: Y. Maye"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Monza",
+      "team_slug": "monza",
+      "formation": "3-4-2-1",
+      "coach": "Ivan Juric",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Noel Törnqvist",
+          "position": "GK"
+        },
+        {
+          "number": 60,
+          "name": "Eddy Kouadio",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Lorenzo Lucchesi",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Andrea Carboni",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Samuele Birindelli",
+          "position": "MF"
+        },
+        {
+          "number": 90,
+          "name": "Michael Folorunsho",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Ebenezer Akinsanmiro",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ricardo Mangas",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Patrick Cutrone",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "Jay Robinson",
+          "position": "FW",
+          "slug": "jay-robinson"
+        },
+        {
+          "number": 9,
+          "name": "Gustavo Varela",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 43,
+          "name": "Aljaz Strajnar",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Demba Thiam",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "Valentin Antov",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Saba Goglichidze",
+          "position": "DF",
+          "slug": "s-goglichidze"
+        },
+        {
+          "number": 24,
+          "name": "Adam Bakoune",
+          "position": "DF",
+          "slug": "a-bakoune"
+        },
+        {
+          "number": 5,
+          "name": "Yvan Maye",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "Mathis Mout",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Leonardo Colombo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Manga Foe Ondoa",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Omari Forson",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Exequiel Zeballos",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Cyril Ngonge",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Andrea Colpani",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Dany Mota",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sassuolo",
+      "team_slug": "sassuolo",
+      "formation": "4-3-3",
+      "coach": "Alberto Aquilani",
+      "starting_xi": [
+        {
+          "number": 49,
+          "name": "Arijanet Murić",
+          "position": "GK",
+          "slug": "a-muric"
+        },
+        {
+          "number": 46,
+          "name": "Simone Cinquegrano",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Fedde Leysen",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Duje Ćaleta-Car",
+          "position": "DF",
+          "slug": "duje-caleta-car"
+        },
+        {
+          "number": 3,
+          "name": "Josh Doig",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Kristian Thorstvedt",
+          "position": "MF",
+          "slug": "kristian-thorstvedt"
+        },
+        {
+          "number": 18,
+          "name": "Nemanja Matić",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Darryl Bakola",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Domenico Berardi",
+          "position": "FW"
+        },
+        {
+          "number": 94,
+          "name": "Sebastiano Esposito",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "Armand Laurienté",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 80,
+          "name": "Stefano Turati",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Giacomo Satalino",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Ignace Van der Brempt",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Cas Odenthal",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Vasilije Adžić",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Andrea Ghion",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Rafael Obrador",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Benjamín Domínguez",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Luca Lipani",
+          "position": "MF",
+          "slug": "l-lipani"
+        },
+        {
+          "number": 55,
+          "name": "Ibrahim Sulemana",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Kieron Bowie",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Laurs Skjellerup",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "Nicholas Pierini",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.45,
+      "away": 1.58,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 311,
+      "away": 566,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 80,
+      "away": 89,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

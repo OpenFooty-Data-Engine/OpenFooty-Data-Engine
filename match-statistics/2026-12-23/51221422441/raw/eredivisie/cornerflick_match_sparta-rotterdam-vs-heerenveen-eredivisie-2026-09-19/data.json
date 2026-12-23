@@ -1,0 +1,598 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sparta-rotterdam-vs-heerenveen-eredivisie-2026-09-19",
+    "url": "https://cornerflick.com/football/eredivisie/matches/sparta-rotterdam-vs-heerenveen-eredivisie-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:59+00:00",
+    "last_updated_at": "2026-09-22T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sparta-rotterdam-vs-heerenveen-eredivisie-2026-09-19",
+    "slug": "sparta-rotterdam-vs-heerenveen-eredivisie-2026-09-19",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-19T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 4
+    },
+    "venue": {
+      "name": "Sparta Stadium Het Kasteel",
+      "city": "Rotterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robin Hensgens"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sparta Rotterdam",
+      "slug": "sparta-rotterdam",
+      "code": "SPA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sparta-rotterdam"
+    },
+    "away": {
+      "name": "Heerenveen",
+      "slug": "heerenveen",
+      "code": "HEE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/heerenveen"
+    }
+  },
+  "goals": [
+    {
+      "id": "28-0-goal-nolhan-courtens",
+      "anchor": "e-28-0-goal-nolhan-courtens",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "assist": "Levi Smans",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-jacob-trenskow",
+      "anchor": "e-43-0-goal-jacob-trenskow",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Jacob Trenskow",
+      "assist": "Maxence Rivera",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-maxence-rivera",
+      "anchor": "e-56-0-goal-maxence-rivera",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Maxence Rivera",
+      "assist": "Levi Smans",
+      "credited_side": "away"
+    },
+    {
+      "id": "75-0-goal-marko-farji",
+      "anchor": "e-75-0-goal-marko-farji",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Marko Farji",
+      "assist": "Luca Oyen",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-yellow_card-julian-baas",
+      "anchor": "e-24-0-yellow-card-julian-baas",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Julian Baas"
+    },
+    {
+      "id": "28-0-goal-nolhan-courtens",
+      "anchor": "e-28-0-goal-nolhan-courtens",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "assist": "Levi Smans",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-jacob-trenskow",
+      "anchor": "e-43-0-goal-jacob-trenskow",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Jacob Trenskow",
+      "assist": "Maxence Rivera",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-maxence-rivera",
+      "anchor": "e-56-0-goal-maxence-rivera",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Maxence Rivera",
+      "assist": "Levi Smans",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-yellow_card-marvin-young",
+      "anchor": "e-61-0-yellow-card-marvin-young",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Marvin Young"
+    },
+    {
+      "id": "62-0-substitution-bruno-martins-indi",
+      "anchor": "e-62-0-substitution-bruno-martins-indi",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Bruno Martins Indi",
+      "detail": "On: Robin van Cruijsen"
+    },
+    {
+      "id": "62-0-substitution-joel-ideho",
+      "anchor": "e-62-0-substitution-joel-ideho",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Joel Ideho",
+      "detail": "On: Teo Quintero León"
+    },
+    {
+      "id": "62-0-substitution-isaac-achmed-koroma-junior-babadi",
+      "anchor": "e-62-0-substitution-isaac-achmed-koroma-junior-babadi",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Isaac Achmed Koroma Junior Babadi",
+      "detail": "On: Nick Verschuren"
+    },
+    {
+      "id": "62-0-substitution-julian-baas",
+      "anchor": "e-62-0-substitution-julian-baas",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Julian Baas",
+      "detail": "On: Andrej Kostić"
+    },
+    {
+      "id": "72-0-substitution-lushendry-martes",
+      "anchor": "e-72-0-substitution-lushendry-martes",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Lushendry Martes",
+      "detail": "On: Boyd Reith"
+    },
+    {
+      "id": "73-0-substitution-jacob-trenskow",
+      "anchor": "e-73-0-substitution-jacob-trenskow",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Jacob Trenskow",
+      "detail": "On: Marko Farji"
+    },
+    {
+      "id": "73-0-substitution-levi-smans",
+      "anchor": "e-73-0-substitution-levi-smans",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Levi Smans",
+      "detail": "On: Luca Oyen"
+    },
+    {
+      "id": "75-0-goal-marko-farji",
+      "anchor": "e-75-0-goal-marko-farji",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Marko Farji",
+      "assist": "Luca Oyen",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-substitution-dylan-vente",
+      "anchor": "e-80-0-substitution-dylan-vente",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Dylan Vente",
+      "detail": "On: Roberts Uldriķis"
+    },
+    {
+      "id": "80-0-substitution-marcus-linday",
+      "anchor": "e-80-0-substitution-marcus-linday",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "marcus linday",
+      "detail": "On: Ringo Meerveld"
+    },
+    {
+      "id": "85-0-substitution-nolhan-courtens",
+      "anchor": "e-85-0-substitution-nolhan-courtens",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "detail": "On: Anass Bouziane"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sparta Rotterdam",
+      "team_slug": "sparta-rotterdam",
+      "formation": "4-2-3-1",
+      "coach": "R. Meijer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Brouwer",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "L. Martes",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Young",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. Martins Indi",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Kuipers",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Cedric Hatenboer",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Baas",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Terho",
+          "position": "MF",
+          "slug": "c-terho"
+        },
+        {
+          "number": 10,
+          "name": "I. Babadi",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Joel Ideho",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Zonneveld",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "Andrej Kostić",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "P. Kuiper",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Teo Quintero",
+          "position": "DF",
+          "slug": "teo-quintero"
+        },
+        {
+          "number": 12,
+          "name": "B. Reith",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Roaldsøy",
+          "position": "MF",
+          "slug": "a-roaldsoy"
+        },
+        {
+          "number": 21,
+          "name": "J. Toornstra",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "N. Verschuren",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "G. Vianello",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Robin van Cruijsen",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "F. Bednarek",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Heerenveen",
+      "team_slug": "heerenveen",
+      "formation": "4-2-3-1",
+      "coach": "R. Veldeman",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Klaverboer",
+          "position": "GK",
+          "slug": "b-klaverboer"
+        },
+        {
+          "number": 45,
+          "name": "O. Braude",
+          "position": "DF",
+          "slug": "o-braude"
+        },
+        {
+          "number": 4,
+          "name": "S. Kersten",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Willemsen",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "V. Zagaritis",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "N. Courtens",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "M. Linday",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "J. Trenskow",
+          "position": "MF",
+          "slug": "j-trenskow"
+        },
+        {
+          "number": 14,
+          "name": "L. Smans",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Rivera",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "D. Vente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "R. Uldriķis",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "T. Schreuder",
+          "position": "GK"
+        },
+        {
+          "number": 41,
+          "name": "J. Scholten",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "L. Oyen",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "A. Noppert",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "R. Meerveld",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "L. Machine",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "H. Petrov",
+          "position": "DF",
+          "slug": "h-petrov"
+        },
+        {
+          "number": 21,
+          "name": "M. Farji",
+          "position": "FW",
+          "slug": "marko-farji"
+        },
+        {
+          "number": 49,
+          "name": "Anass Bouziane",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Bladi",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 23,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 0,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 415,
+      "away": 472,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

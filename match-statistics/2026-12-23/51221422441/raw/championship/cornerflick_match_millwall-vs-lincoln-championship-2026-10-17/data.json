@@ -1,0 +1,993 @@
+{
+  "meta": {
+    "id": "cornerflick:match:millwall-vs-lincoln-championship-2026-10-17",
+    "url": "https://cornerflick.com/football/championship/matches/millwall-vs-lincoln-championship-2026-10-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:25+00:00",
+    "last_updated_at": "2026-10-20T23:01:31+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:millwall-vs-lincoln-championship-2026-10-17",
+    "slug": "millwall-vs-lincoln-championship-2026-10-17",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-17T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "The Den",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Ruebyn Ricardo"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    },
+    "away": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    }
+  },
+  "goals": [
+    {
+      "id": "1-0-goal-andrei-coubis",
+      "anchor": "e-1-0-goal-andrei-coubis",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Andrei Coubiș",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-robert-nicholas-street",
+      "anchor": "e-33-0-goal-robert-nicholas-street",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Robert Nicholas Street",
+      "assist": "Sonny Bradley",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-kyrell-lisbie",
+      "anchor": "e-63-0-goal-kyrell-lisbie",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-jake-cooper",
+      "anchor": "e-82-0-goal-jake-cooper",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jake Cooper",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-goal-andrei-coubis",
+      "anchor": "e-1-0-goal-andrei-coubis",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Andrei Coubiș",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-robert-nicholas-street",
+      "anchor": "e-33-0-goal-robert-nicholas-street",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Robert Nicholas Street",
+      "assist": "Sonny Bradley",
+      "credited_side": "away"
+    },
+    {
+      "id": "35-0-yellow_card-tristan-crama",
+      "anchor": "e-35-0-yellow-card-tristan-crama",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Tristan Crama"
+    },
+    {
+      "id": "35-0-yellow_card-robert-nicholas-street",
+      "anchor": "e-35-0-yellow-card-robert-nicholas-street",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Robert Nicholas Street"
+    },
+    {
+      "id": "41-0-yellow_card-f-draper",
+      "anchor": "e-41-0-yellow-card-f-draper",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "F. Draper"
+    },
+    {
+      "id": "45-0-substitution-filip-marshall",
+      "anchor": "e-45-0-substitution-filip-marshall",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Filip Marshall",
+      "detail": "On: Max Crocombe"
+    },
+    {
+      "id": "45-0-substitution-mark-sykes",
+      "anchor": "e-45-0-substitution-mark-sykes",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Mark Sykes",
+      "detail": "On: Luke Cundle"
+    },
+    {
+      "id": "63-0-goal-kyrell-lisbie",
+      "anchor": "e-63-0-goal-kyrell-lisbie",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-reeco-hackett-fairchild",
+      "anchor": "e-66-0-substitution-reeco-hackett-fairchild",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "detail": "On: Daniel Oyegoke"
+    },
+    {
+      "id": "69-0-yellow_card-andrei-coubis",
+      "anchor": "e-69-0-yellow-card-andrei-coubis",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Andrei Coubiș"
+    },
+    {
+      "id": "72-0-yellow_card-kyrell-lisbie",
+      "anchor": "e-72-0-yellow-card-kyrell-lisbie",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie"
+    },
+    {
+      "id": "72-0-substitution-jenson-metcalfe",
+      "anchor": "e-72-0-substitution-jenson-metcalfe",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe",
+      "detail": "On: Romain Esse"
+    },
+    {
+      "id": "72-0-substitution-tristan-crama",
+      "anchor": "e-72-0-substitution-tristan-crama",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Tristan Crama",
+      "detail": "On: Ryan Leonard"
+    },
+    {
+      "id": "80-0-substitution-adam-reach",
+      "anchor": "e-80-0-substitution-adam-reach",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Adam Reach",
+      "detail": "On: Ryley Towler"
+    },
+    {
+      "id": "80-0-substitution-dom-jefferies",
+      "anchor": "e-80-0-substitution-dom-jefferies",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Dom Jefferies",
+      "detail": "On: Callum Elder"
+    },
+    {
+      "id": "80-0-substitution-kyrell-lisbie",
+      "anchor": "e-80-0-substitution-kyrell-lisbie",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie",
+      "detail": "On: Zakariya Lovelace"
+    },
+    {
+      "id": "82-0-goal-jake-cooper",
+      "anchor": "e-82-0-goal-jake-cooper",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jake Cooper",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-red_card-deji-elerewe",
+      "anchor": "e-84-0-red-card-deji-elerewe",
+      "minute": 84,
+      "clock": "84'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Deji Elerewe"
+    },
+    {
+      "id": "86-0-yellow_card-zak-sturge",
+      "anchor": "e-86-0-yellow-card-zak-sturge",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Zak Sturge"
+    },
+    {
+      "id": "90-1-yellow_card-ryan-leonard",
+      "anchor": "e-90-1-yellow-card-ryan-leonard",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Ryan Leonard"
+    },
+    {
+      "id": "90-1-yellow_card-callum-elder",
+      "anchor": "e-90-1-yellow-card-callum-elder",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Callum Elder"
+    },
+    {
+      "id": "90-2-yellow_card-camiel-neghli",
+      "anchor": "e-90-2-yellow-card-camiel-neghli",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Camiel Neghli"
+    },
+    {
+      "id": "90-3-substitution-f-draper",
+      "anchor": "e-90-3-substitution-f-draper",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "F. Draper",
+      "detail": "On: Mikkel Ladefoged"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 34,
+          "name": "F. Marschall",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "T. Crama",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW",
+          "slug": "lyndon-dykes"
+        }
+      ],
+      "bench": [
+        {
+          "number": 45,
+          "name": "A. Doughty",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Esse",
+          "position": "MF",
+          "slug": "r-esse"
+        },
+        {
+          "number": 18,
+          "name": "R. Leonard",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF",
+          "slug": "e-baggott"
+        },
+        {
+          "number": 29,
+          "name": "Z. Lovelace",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 25,
+          "name": "L. Cundle",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "3-4-2-1",
+      "coach": "Chris Cohen",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "D. Elerewe",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "DF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "F. Draper",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "C. Elder",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "J. Honohan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 19,
+          "name": "I. Olaofe",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Towler",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 70,
+      "away": 30,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.67,
+      "away": 0.75,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 12,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 390,
+      "away": 176,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Cooper",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Lisbie",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 80,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Street",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bradley",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Taylor",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Coubiș",
+      "slug": "a-coubis",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mazou-Sacko",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Draper",
+      "number": 34,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 93
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Lovelace",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "G. Wickens",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Cundle",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "L. Dykes",
+      "slug": "lyndon-dykes",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hackett",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "D. Oyegoke",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "Zak Norton Sturge",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Neghli",
+      "slug": "c-neghli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Reach",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Konak",
+      "slug": "y-konak",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Esse",
+      "slug": "r-esse",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sykes",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "R. Towler",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "D. Jefferies",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Jenson Metcalfe",
+      "number": 14,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "I. Varfolomeev",
+      "slug": "i-varfolomeev",
+      "number": 24,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Crama",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "C. Elder",
+      "number": 20,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "R. Leonard",
+      "number": 18,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crocombe",
+      "slug": "max-crocombe",
+      "number": 15,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "D. Elerewe",
+      "number": 25,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "F. Marschall",
+      "number": 34,
+      "position": "GK",
+      "rating": 5.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "J. Osei-Tutu",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kelly",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Doughty",
+      "number": 45,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Baggott",
+      "slug": "e-baggott",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bayliss",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gauci",
+      "number": 46,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Honohan",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ladefoged",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ogbene",
+      "slug": "c-ogbene",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Olaofe",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

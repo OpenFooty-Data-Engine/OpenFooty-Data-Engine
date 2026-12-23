@@ -1,0 +1,574 @@
+{
+  "meta": {
+    "id": "cornerflick:match:angers-vs-estac-troyes-ligue-1-2026-09-19",
+    "url": "https://cornerflick.com/football/ligue-1/matches/angers-vs-estac-troyes-ligue-1-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:56+00:00",
+    "last_updated_at": "2026-09-22T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:angers-vs-estac-troyes-ligue-1-2026-09-19",
+    "slug": "angers-vs-estac-troyes-ligue-1-2026-09-19",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-19T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stade Raymond Kopa",
+      "city": "Angers"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Azzedine Souifi"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/angers"
+    },
+    "away": {
+      "name": "Estac Troyes",
+      "slug": "estac-troyes",
+      "code": "EST",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/estac-troyes"
+    }
+  },
+  "goals": [
+    {
+      "id": "42-0-goal-prosper-peter",
+      "anchor": "e-42-0-goal-prosper-peter",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Prosper Peter",
+      "assist": "Amine Sbaï",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-amine-sbai",
+      "anchor": "e-57-0-goal-amine-sbai",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine Sbaï",
+      "assist": "Amine El Ouazzani",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "35-0-yellow_card-iron-gomis",
+      "anchor": "e-35-0-yellow-card-iron-gomis",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Iron Gomis"
+    },
+    {
+      "id": "42-0-goal-prosper-peter",
+      "anchor": "e-42-0-goal-prosper-peter",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Prosper Peter",
+      "assist": "Amine Sbaï",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-var-amine-el-ouazzani",
+      "anchor": "e-51-0-var-amine-el-ouazzani",
+      "minute": 51,
+      "clock": "51'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "57-0-goal-amine-sbai",
+      "anchor": "e-57-0-goal-amine-sbai",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine Sbaï",
+      "assist": "Amine El Ouazzani",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-yellow_card-jim-allevinah",
+      "anchor": "e-63-0-yellow-card-jim-allevinah",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Jim Allevinah"
+    },
+    {
+      "id": "67-0-substitution-noah-donkor",
+      "anchor": "e-67-0-substitution-noah-donkor",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Noah Donkor",
+      "detail": "On: Lucas Maronnier"
+    },
+    {
+      "id": "67-0-substitution-timothee-nkada",
+      "anchor": "e-67-0-substitution-timothee-nkada",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Timothee Nkada",
+      "detail": "On: Hugo Picard"
+    },
+    {
+      "id": "67-0-substitution-mouhamed-diop",
+      "anchor": "e-67-0-substitution-mouhamed-diop",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Mouhamed Diop",
+      "detail": "On: Renaud Ripart"
+    },
+    {
+      "id": "69-0-substitution-prosper-peter",
+      "anchor": "e-69-0-substitution-prosper-peter",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Prosper Peter",
+      "detail": "On: Usman Simbakoli"
+    },
+    {
+      "id": "69-0-substitution-jim-allevinah",
+      "anchor": "e-69-0-substitution-jim-allevinah",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Jim Allevinah",
+      "detail": "On: Harouna Djibirin"
+    },
+    {
+      "id": "73-0-substitution-jeremy-le-douaron",
+      "anchor": "e-73-0-substitution-jeremy-le-douaron",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Jérémy Le Douaron",
+      "detail": "On: Yacouba Koné"
+    },
+    {
+      "id": "77-0-substitution-amine-el-ouazzani",
+      "anchor": "e-77-0-substitution-amine-el-ouazzani",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "detail": "On: Haris Belkebla"
+    },
+    {
+      "id": "77-0-substitution-carlens-arcus",
+      "anchor": "e-77-0-substitution-carlens-arcus",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus",
+      "detail": "On: Lillian Rao-Lisoa"
+    },
+    {
+      "id": "78-0-substitution-yacouba-kone",
+      "anchor": "e-78-0-substitution-yacouba-kone",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Yacouba Koné",
+      "detail": "On: Kandet Diawara"
+    },
+    {
+      "id": "85-0-substitution-amine-sbai",
+      "anchor": "e-85-0-substitution-amine-sbai",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine Sbaï",
+      "detail": "On: Anthony Bermont"
+    },
+    {
+      "id": "86-0-yellow_card-yassine-belkdim",
+      "anchor": "e-86-0-yellow-card-yassine-belkdim",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Yassine Belkdim"
+    },
+    {
+      "id": "89-0-yellow_card-antoine-mille",
+      "anchor": "e-89-0-yellow-card-antoine-mille",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille"
+    },
+    {
+      "id": "90-2-yellow_card-ousmane-camara",
+      "anchor": "e-90-2-yellow-card-ousmane-camara",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Ousmane Camara"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "4-2-3-1",
+      "coach": "S. Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "DF",
+          "slug": "carlens-arcus"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF",
+          "slug": "j-lefort"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Allevinah",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. El Ouazzani",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "MF",
+          "slug": "a-sbai"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 93,
+          "name": "H. Belkebla",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "A. Bermont",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Bane Diatta",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "L. Rao-Lisoa",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "U. Simbakoli",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "M. Zinga",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estac Troyes",
+      "team_slug": "estac-troyes",
+      "formation": "4-2-3-1",
+      "coach": "S. Dumont",
+      "starting_xi": [
+        {
+          "number": 33,
+          "name": "P. Beach",
+          "position": "GK",
+          "slug": "patrick-beach"
+        },
+        {
+          "number": 31,
+          "name": "Noah Donkor",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Monfray",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Diaz",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Ouzenadji",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "D. Karim",
+          "position": "MF",
+          "slug": "d-karim"
+        },
+        {
+          "number": 23,
+          "name": "T. Nkada",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Mille",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "I. Gomis",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Le Douaron",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "K. Diawara",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "H. Konaté",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "Y. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "L. Maronnier",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "H. Picard",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Ripart",
+          "position": "FW"
+        },
+        {
+          "number": 36,
+          "name": "I. Soukouna",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "Enisio Carneiro",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Lassana Simakha",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 491,
+      "away": 305,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,910 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nice-vs-strasbourg-ligue-1-2026-10-11",
+    "url": "https://cornerflick.com/football/ligue-1/matches/nice-vs-strasbourg-ligue-1-2026-10-11",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:27+00:00",
+    "last_updated_at": "2026-10-14T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nice-vs-strasbourg-ligue-1-2026-10-11",
+    "slug": "nice-vs-strasbourg-ligue-1-2026-10-11",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-11T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Allianz Riviera",
+      "city": "Nice"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeremie Pignard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Nice",
+      "slug": "nice",
+      "code": "NIC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nice"
+    },
+    "away": {
+      "name": "Strasbourg",
+      "slug": "strasbourg",
+      "code": "STR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/strasbourg"
+    }
+  },
+  "goals": [
+    {
+      "id": "41-0-goal-dario-essugo",
+      "anchor": "e-41-0-goal-dario-essugo",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Dario Essugo",
+      "assist": "Conrad Harder",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-2-own_goal-pape-demba-diop",
+      "anchor": "e-45-2-own-goal-pape-demba-diop",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Pape Demba Diop",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-jonathan-clauss",
+      "anchor": "e-81-0-goal-jonathan-clauss",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Jonathan Clauss",
+      "assist": "Sofiane Diop",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "37-0-substitution-djibril-coulibaly",
+      "anchor": "e-37-0-substitution-djibril-coulibaly",
+      "minute": 37,
+      "clock": "37'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Djibril Coulibaly",
+      "detail": "On: Hicham Boudaoui"
+    },
+    {
+      "id": "41-0-goal-dario-essugo",
+      "anchor": "e-41-0-goal-dario-essugo",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Dario Essugo",
+      "assist": "Conrad Harder",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-2-own_goal-pape-demba-diop",
+      "anchor": "e-45-2-own-goal-pape-demba-diop",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Pape Demba Diop",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-yellow_card-joaquin-martinez-gauna",
+      "anchor": "e-47-0-yellow-card-joaquin-martinez-gauna",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Joaquín Martínez Gauna"
+    },
+    {
+      "id": "63-0-substitution-conrad-harder",
+      "anchor": "e-63-0-substitution-conrad-harder",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Conrad Harder",
+      "detail": "On: Jacobo Ortega"
+    },
+    {
+      "id": "63-0-substitution-diogo-sousa",
+      "anchor": "e-63-0-substitution-diogo-sousa",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Diogo Sousa",
+      "detail": "On: Giovanni Reyna"
+    },
+    {
+      "id": "73-0-substitution-dario-essugo",
+      "anchor": "e-73-0-substitution-dario-essugo",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Dario Essugo",
+      "detail": "On: Samir El-Mourabet"
+    },
+    {
+      "id": "73-0-substitution-samuel-amo-ameyaw",
+      "anchor": "e-73-0-substitution-samuel-amo-ameyaw",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Samuel Amo-Ameyaw",
+      "detail": "On: Fábio Baldé"
+    },
+    {
+      "id": "73-0-substitution-sepe-elye-wahi",
+      "anchor": "e-73-0-substitution-sepe-elye-wahi",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi",
+      "detail": "On: Sofiane Diop"
+    },
+    {
+      "id": "75-0-yellow_card-sofiane-diop",
+      "anchor": "e-75-0-yellow-card-sofiane-diop",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sofiane Diop"
+    },
+    {
+      "id": "76-0-substitution-jeyland-mitchell",
+      "anchor": "e-76-0-substitution-jeyland-mitchell",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Jeyland Mitchell",
+      "detail": "On: Lucas Høgsberg"
+    },
+    {
+      "id": "81-0-goal-jonathan-clauss",
+      "anchor": "e-81-0-goal-jonathan-clauss",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Jonathan Clauss",
+      "assist": "Sofiane Diop",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-substitution-axel-witsel",
+      "anchor": "e-86-0-substitution-axel-witsel",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Axel Witsel",
+      "detail": "On: Everton Pereira"
+    },
+    {
+      "id": "86-0-substitution-gauthier-hein",
+      "anchor": "e-86-0-substitution-gauthier-hein",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Gauthier Hein",
+      "detail": "On: Isak Jansson"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nice",
+      "team_slug": "nice",
+      "formation": "3-4-2-1",
+      "coach": "O. Pantaloni",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "Y. Diouf",
+          "position": "GK",
+          "slug": "yehvann-diouf"
+        },
+        {
+          "number": 5,
+          "name": "Mohamed Abdelmonem",
+          "position": "DF",
+          "slug": "mohamed-abdelmonem"
+        },
+        {
+          "number": 55,
+          "name": "Y. Ndayishimiye",
+          "position": "DF",
+          "slug": "y-ndayishimiye"
+        },
+        {
+          "number": 35,
+          "name": "X. Mandza Tsiendi",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "J. Clauss",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "D. Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Witsel",
+          "position": "MF",
+          "slug": "axel-witsel"
+        },
+        {
+          "number": 27,
+          "name": "N. Nkounkou",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "G. Hein",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Amoura",
+          "position": "MF",
+          "slug": "mohamed-amoura"
+        },
+        {
+          "number": 11,
+          "name": "E. Wahi",
+          "position": "FW",
+          "slug": "e-wahi"
+        }
+      ],
+      "bench": [
+        {
+          "number": 77,
+          "name": "T. Boulhendi",
+          "position": "GK",
+          "slug": "t-boulhendi"
+        },
+        {
+          "number": 6,
+          "name": "H. Boudaoui",
+          "position": "MF",
+          "slug": "hicham-boudaoui"
+        },
+        {
+          "number": 10,
+          "name": "S. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "A. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Jansson",
+          "position": "FW"
+        },
+        {
+          "number": 84,
+          "name": "H. Koutoune",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "D. Morana",
+          "position": "FW"
+        },
+        {
+          "number": 87,
+          "name": "E. Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "A. Seidu",
+          "position": "DF",
+          "slug": "alidu-seidu"
+        }
+      ]
+    },
+    "away": {
+      "team": "Strasbourg",
+      "team_slug": "strasbourg",
+      "formation": "4-3-3",
+      "coach": "Hugo Oliveira",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Jörgensen",
+          "position": "GK",
+          "slug": "f-jorgensen"
+        },
+        {
+          "number": 16,
+          "name": "G. Antwi",
+          "position": "DF",
+          "slug": "g-antwi"
+        },
+        {
+          "number": 4,
+          "name": "J. Mitchell",
+          "position": "DF",
+          "slug": "j-mitchell"
+        },
+        {
+          "number": 31,
+          "name": "Abdoul Karim Coulibaly",
+          "position": "DF",
+          "slug": "abdoul-karim-coulibaly"
+        },
+        {
+          "number": 36,
+          "name": "Oso",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Diogo Sousa",
+          "position": "MF",
+          "slug": "diogo-sousa"
+        },
+        {
+          "number": 21,
+          "name": "P. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Dário Essugo",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Gessime Yassine",
+          "position": "FW",
+          "slug": "gessime-yassine"
+        },
+        {
+          "number": 40,
+          "name": "C. Harder",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "S. Amo-Ameyaw",
+          "position": "FW",
+          "slug": "s-amo-ameyaw"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "G. Reyna",
+          "position": "MF",
+          "slug": "giovanni-reyna"
+        },
+        {
+          "number": 19,
+          "name": "Fabio Amadu Uri Baldé",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "Y. Becker",
+          "position": "DF",
+          "slug": "y-becker"
+        },
+        {
+          "number": 35,
+          "name": "Yaya Dieme",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "S. El Mourabet",
+          "position": "MF",
+          "slug": "samir-el-mourabet"
+        },
+        {
+          "number": 24,
+          "name": "L. Høgsberg",
+          "position": "DF",
+          "slug": "l-hogsberg"
+        },
+        {
+          "number": 28,
+          "name": "Tyrese Noubissie",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ortega",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "M. Piekutowski",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.3,
+      "away": 0.56,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 445,
+      "away": 539,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Clauss",
+      "number": 92,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Dário Essugo",
+      "number": 14,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 73,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Ndayishimiye",
+      "slug": "y-ndayishimiye",
+      "number": 55,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Mohamed Abdelmonem",
+      "slug": "mohamed-abdelmonem",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Antwi",
+      "slug": "g-antwi",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Harder",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 63,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Diouf",
+      "slug": "yehvann-diouf",
+      "number": 23,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Boudaoui",
+      "slug": "hicham-boudaoui",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 53
+    },
+    {
+      "team_side": "home",
+      "name": "G. Hein",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "F. Jörgensen",
+      "slug": "f-jorgensen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Mitchell",
+      "slug": "j-mitchell",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "X. Mandza Tsiendi",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Abdoul Karim Coulibaly",
+      "slug": "abdoul-karim-coulibaly",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Reyna",
+      "slug": "giovanni-reyna",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "I. Jansson",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "A. Witsel",
+      "slug": "axel-witsel",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "Gessime Yassine",
+      "slug": "gessime-yassine",
+      "number": 80,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Nkounkou",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Diogo Sousa",
+      "slug": "diogo-sousa",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "P. Diop",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Pereira",
+      "number": 87,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "D. Coulibaly",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 37
+    },
+    {
+      "team_side": "away",
+      "name": "Oso",
+      "number": 36,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Diop",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 17,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Fabio Amadu Uri Baldé",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "L. Høgsberg",
+      "slug": "l-hogsberg",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "E. Wahi",
+      "slug": "e-wahi",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "S. Amo-Ameyaw",
+      "slug": "s-amo-ameyaw",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "S. El Mourabet",
+      "slug": "samir-el-mourabet",
+      "number": 29,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ortega",
+      "number": 30,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "M. Amoura",
+      "slug": "mohamed-amoura",
+      "number": 9,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Seidu",
+      "slug": "alidu-seidu",
+      "number": 36,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Morana",
+      "number": 41,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Koutoune",
+      "number": 84,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Boulhendi",
+      "slug": "t-boulhendi",
+      "number": 77,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Camara",
+      "number": 38,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Becker",
+      "slug": "y-becker",
+      "number": 43,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Yaya Dieme",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrese Noubissie",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Piekutowski",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

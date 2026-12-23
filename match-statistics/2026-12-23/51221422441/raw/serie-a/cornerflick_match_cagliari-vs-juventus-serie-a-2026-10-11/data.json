@@ -1,0 +1,1011 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cagliari-vs-juventus-serie-a-2026-10-11",
+    "url": "https://cornerflick.com/football/serie-a/matches/cagliari-vs-juventus-serie-a-2026-10-11",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:11+00:00",
+    "last_updated_at": "2026-10-14T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cagliari-vs-juventus-serie-a-2026-10-11",
+    "slug": "cagliari-vs-juventus-serie-a-2026-10-11",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-11T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Unipol Domus",
+      "city": "Cagliari"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matteo Marcenaro"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Cagliari",
+      "slug": "cagliari",
+      "code": "CAG",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/cagliari"
+    },
+    "away": {
+      "name": "Juventus",
+      "slug": "juventus",
+      "code": "JUV",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/juventus"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-daniel-maldini",
+      "anchor": "e-20-0-goal-daniel-maldini",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Daniel Maldini",
+      "assist": "Paul Mendy",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-randal-kolo-muani",
+      "anchor": "e-81-0-goal-randal-kolo-muani",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Randal Kolo Muani",
+      "assist": "Kerim Alajbegovic",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "17-0-yellow_card-weston-mckennie",
+      "anchor": "e-17-0-yellow-card-weston-mckennie",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Weston McKennie"
+    },
+    {
+      "id": "20-0-goal-daniel-maldini",
+      "anchor": "e-20-0-goal-daniel-maldini",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Daniel Maldini",
+      "assist": "Paul Mendy",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-yellow_card-juan-rodriguez",
+      "anchor": "e-45-1-yellow-card-juan-rodriguez",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Juan Rodriguez"
+    },
+    {
+      "id": "45-0-substitution-weston-mckennie",
+      "anchor": "e-45-0-substitution-weston-mckennie",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Weston McKennie",
+      "detail": "On: Kerim Alajbegovic"
+    },
+    {
+      "id": "45-0-substitution-francisco-conceicao",
+      "anchor": "e-45-0-substitution-francisco-conceicao",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Francisco Conceicao",
+      "detail": "On: Edon Zhegrova"
+    },
+    {
+      "id": "45-0-substitution-juan-rodriguez",
+      "anchor": "e-45-0-substitution-juan-rodriguez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Juan Rodriguez",
+      "detail": "On: Alessandro Deiola"
+    },
+    {
+      "id": "60-0-substitution-yanis-massolin",
+      "anchor": "e-60-0-substitution-yanis-massolin",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Yanis Massolin",
+      "detail": "On: Alieu Fadera"
+    },
+    {
+      "id": "60-0-substitution-nicolas-ivan-gonzalez",
+      "anchor": "e-60-0-substitution-nicolas-ivan-gonzalez",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Nicolás Iván Gonzalez",
+      "detail": "On: Nick Woltemade"
+    },
+    {
+      "id": "64-0-substitution-zeki-celik",
+      "anchor": "e-64-0-substitution-zeki-celik",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Zeki Çelik",
+      "detail": "On: Andrea Cambiaso"
+    },
+    {
+      "id": "69-0-substitution-daniel-maldini",
+      "anchor": "e-69-0-substitution-daniel-maldini",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Daniel Maldini",
+      "detail": "On: Yukinari Sugawara"
+    },
+    {
+      "id": "69-0-substitution-paul-mendy",
+      "anchor": "e-69-0-substitution-paul-mendy",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Paul Mendy",
+      "detail": "On: M'Bala Nzola"
+    },
+    {
+      "id": "81-0-goal-randal-kolo-muani",
+      "anchor": "e-81-0-goal-randal-kolo-muani",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Randal Kolo Muani",
+      "assist": "Kerim Alajbegovic",
+      "credited_side": "away"
+    },
+    {
+      "id": "83-0-yellow_card-alessandro-deiola",
+      "anchor": "e-83-0-yellow-card-alessandro-deiola",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Alessandro Deiola"
+    },
+    {
+      "id": "84-0-substitution-adam-obert",
+      "anchor": "e-84-0-substitution-adam-obert",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cagliari",
+      "player": "Adam Obert",
+      "detail": "On: Jacopo Fazzini"
+    },
+    {
+      "id": "84-0-substitution-douglas-luiz-soares",
+      "anchor": "e-84-0-substitution-douglas-luiz-soares",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Juventus",
+      "player": "Douglas Luiz Soares",
+      "detail": "On: Teun Koopmeiners"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cagliari",
+      "team_slug": "cagliari",
+      "formation": "4-3-2-1",
+      "coach": "F. Pisacane",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Caprile",
+          "position": "GK",
+          "slug": "e-caprile"
+        },
+        {
+          "number": 2,
+          "name": "Zé Pedro",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Mina",
+          "position": "DF",
+          "slug": "yerry-mina"
+        },
+        {
+          "number": 15,
+          "name": "J. Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "A. Obert",
+          "position": "DF",
+          "slug": "a-obert"
+        },
+        {
+          "number": 8,
+          "name": "M. Adopo",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "H. Winks",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "A. Romano",
+          "position": "MF"
+        },
+        {
+          "number": 79,
+          "name": "Y. Massolin",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "D. Maldini",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "P. Mendy",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "A. Fadera",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "J. Fazzini",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Ivan Stoyanov Sulev",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Gagliardini",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Kevin Carlos",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "R. Kofler",
+          "position": "DF",
+          "slug": "r-kofler"
+        },
+        {
+          "number": 27,
+          "name": "J. Liteta",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M&apos;Bala Nzola",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "B. Radunović",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "A. Sherri",
+          "position": "GK",
+          "slug": "a-sherri"
+        },
+        {
+          "number": 28,
+          "name": "Y. Sugawara",
+          "position": "DF",
+          "slug": "yukinari-sugawara"
+        },
+        {
+          "number": 14,
+          "name": "A. Deiola",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Ciervo",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "G. Aurelio",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "A. Sugamele",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Juventus",
+      "team_slug": "juventus",
+      "formation": "4-2-3-1",
+      "coach": "L. Spalletti",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "G. Vicario",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "P. Kalulu",
+          "position": "DF",
+          "slug": "pierre-kalulu"
+        },
+        {
+          "number": 3,
+          "name": "Bremer",
+          "position": "DF",
+          "slug": "bremer"
+        },
+        {
+          "number": 26,
+          "name": "J. Lucumí",
+          "position": "DF",
+          "slug": "jhon-lucumi"
+        },
+        {
+          "number": 2,
+          "name": "Z. Çelik",
+          "position": "DF",
+          "slug": "zeki-celik"
+        },
+        {
+          "number": 29,
+          "name": "P. Sarr",
+          "position": "MF",
+          "slug": "pape-matar-sarr"
+        },
+        {
+          "number": 12,
+          "name": "Douglas Luiz",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Francisco Conceição",
+          "position": "MF",
+          "slug": "francisco-conceicao"
+        },
+        {
+          "number": 22,
+          "name": "W. McKennie",
+          "position": "MF",
+          "slug": "weston-mckennie"
+        },
+        {
+          "number": 31,
+          "name": "N. González",
+          "position": "MF",
+          "slug": "nico-gonzalez"
+        },
+        {
+          "number": 9,
+          "name": "R. Kolo Muani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "E. Zhegrova",
+          "position": "FW",
+          "slug": "e-zhegrova"
+        },
+        {
+          "number": 27,
+          "name": "N. Woltemade",
+          "position": "FW",
+          "slug": "nick-woltemade"
+        },
+        {
+          "number": 4,
+          "name": "F. Gatti",
+          "position": "DF",
+          "slug": "f-gatti"
+        },
+        {
+          "number": 24,
+          "name": "D. Rugani",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Pinsoglio",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "T. Koopmeiners",
+          "position": "MF",
+          "slug": "teun-koopmeiners"
+        },
+        {
+          "number": 6,
+          "name": "L. Kelly",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cambiaso",
+          "position": "DF",
+          "slug": "a-cambiaso"
+        },
+        {
+          "number": 32,
+          "name": "J. Cabal",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Kerim-Sam Alajbegović",
+          "position": "FW",
+          "slug": "kerim-sam-alajbegovic"
+        },
+        {
+          "number": 40,
+          "name": "Riccardo Adrian Radu",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 28,
+      "away": 72,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 4,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.54,
+      "away": 1.94,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 9,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 337,
+      "away": 829,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "E. Caprile",
+      "slug": "e-caprile",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kolo Muani",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Kerim-Sam Alajbegović",
+      "slug": "kerim-sam-alajbegovic",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 44,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Maldini",
+      "number": 70,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 69,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Sarr",
+      "slug": "pape-matar-sarr",
+      "number": 29,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Douglas Luiz",
+      "number": 12,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "P. Mendy",
+      "number": 31,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 69,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Çelik",
+      "slug": "zeki-celik",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Massolin",
+      "number": 79,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "Bremer",
+      "slug": "bremer",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Obert",
+      "slug": "a-obert",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Mina",
+      "slug": "yerry-mina",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Kalulu",
+      "slug": "pierre-kalulu",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Zhegrova",
+      "slug": "e-zhegrova",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Zé Pedro",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Lucumí",
+      "slug": "jhon-lucumi",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. McKennie",
+      "slug": "weston-mckennie",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "A. Fadera",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cambiaso",
+      "slug": "a-cambiaso",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "N. Woltemade",
+      "slug": "nick-woltemade",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "H. Winks",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Adopo",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. González",
+      "slug": "nico-gonzalez",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "M&apos;Bala Nzola",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fazzini",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "A. Deiola",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Francisco Conceição",
+      "slug": "francisco-conceicao",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "A. Romano",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Rodríguez",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "T. Koopmeiners",
+      "slug": "teun-koopmeiners",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "G. Vicario",
+      "number": 25,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Sugawara",
+      "slug": "yukinari-sugawara",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "Ivan Stoyanov Sulev",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Gagliardini",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Kevin Carlos",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kofler",
+      "slug": "r-kofler",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Liteta",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Radunović",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sherri",
+      "slug": "a-sherri",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ciervo",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Aurelio",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sugamele",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Gatti",
+      "slug": "f-gatti",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cabal",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Kelly",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Pinsoglio",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Rugani",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Riccardo Adrian Radu",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

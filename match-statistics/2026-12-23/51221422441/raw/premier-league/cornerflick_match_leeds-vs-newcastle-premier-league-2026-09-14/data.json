@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "id": "cornerflick:match:leeds-vs-newcastle-premier-league-2026-09-14",
+    "url": "https://cornerflick.com/football/premier-league/matches/leeds-vs-newcastle-premier-league-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:45+00:00",
+    "last_updated_at": "2026-09-17T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:leeds-vs-newcastle-premier-league-2026-09-14",
+    "slug": "leeds-vs-newcastle-premier-league-2026-09-14",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-14T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Elland Road",
+      "city": "Leeds"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Salisbury"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Leeds",
+      "slug": "leeds",
+      "code": "LEE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/leeds"
+    },
+    "away": {
+      "name": "Newcastle",
+      "slug": "newcastle",
+      "code": "NEW",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/newcastle"
+    }
+  },
+  "goals": [
+    {
+      "id": "32-0-own_goal-lewis-miley",
+      "anchor": "e-32-0-own-goal-lewis-miley",
+      "minute": 32,
+      "clock": "32'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Lewis Miley",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-goal-jayden-bogle",
+      "anchor": "e-34-0-goal-jayden-bogle",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Jayden Bogle",
+      "assist": "Dominic Calvert-Lewin",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-goal-dominic-calvert-lewin",
+      "anchor": "e-45-1-goal-dominic-calvert-lewin",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Dominic Calvert-Lewin",
+      "assist": "Tarik Muharemovic",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-noah-okafor",
+      "anchor": "e-59-0-goal-noah-okafor",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Noah Okafor",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-bazoumana-toure",
+      "anchor": "e-90-0-goal-bazoumana-toure",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Bazoumana Touré",
+      "assist": "Valentino Livramento",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-substitution-nico-gonzalez",
+      "anchor": "e-19-0-substitution-nico-gonzalez",
+      "minute": 19,
+      "clock": "19'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Nico González",
+      "detail": "On: Sean Steur"
+    },
+    {
+      "id": "32-0-own_goal-lewis-miley",
+      "anchor": "e-32-0-own-goal-lewis-miley",
+      "minute": 32,
+      "clock": "32'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Lewis Miley",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-goal-jayden-bogle",
+      "anchor": "e-34-0-goal-jayden-bogle",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Jayden Bogle",
+      "assist": "Dominic Calvert-Lewin",
+      "credited_side": "home"
+    },
+    {
+      "id": "44-0-yellow_card-dominic-calvert-lewin",
+      "anchor": "e-44-0-yellow-card-dominic-calvert-lewin",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Dominic Calvert-Lewin"
+    },
+    {
+      "id": "45-1-goal-dominic-calvert-lewin",
+      "anchor": "e-45-1-goal-dominic-calvert-lewin",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Dominic Calvert-Lewin",
+      "assist": "Tarik Muharemovic",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-yellow_card-jacob-murphy",
+      "anchor": "e-54-0-yellow-card-jacob-murphy",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Jacob Murphy"
+    },
+    {
+      "id": "57-0-substitution-jacob-murphy",
+      "anchor": "e-57-0-substitution-jacob-murphy",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Jacob Murphy",
+      "detail": "On: Bazoumana Touré"
+    },
+    {
+      "id": "57-0-substitution-matias-fernandez-pardo",
+      "anchor": "e-57-0-substitution-matias-fernandez-pardo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Matias Fernandez-Pardo",
+      "detail": "On: Joe Willock"
+    },
+    {
+      "id": "58-0-substitution-amar-dedic",
+      "anchor": "e-58-0-substitution-amar-dedic",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Amar Dedić",
+      "detail": "On: Valentino Livramento"
+    },
+    {
+      "id": "59-0-goal-noah-okafor",
+      "anchor": "e-59-0-goal-noah-okafor",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Noah Okafor",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-substitution-noah-okafor",
+      "anchor": "e-72-0-substitution-noah-okafor",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Noah Okafor",
+      "detail": "On: Harry Wilson"
+    },
+    {
+      "id": "72-0-substitution-ao-tanaka",
+      "anchor": "e-72-0-substitution-ao-tanaka",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Ao Tanaka",
+      "detail": "On: Brenden Aaronson"
+    },
+    {
+      "id": "72-0-substitution-gabriel-gudmundsson",
+      "anchor": "e-72-0-substitution-gabriel-gudmundsson",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Gabriel Gudmundsson",
+      "detail": "On: Melvin Bard"
+    },
+    {
+      "id": "78-0-substitution-dominic-calvert-lewin",
+      "anchor": "e-78-0-substitution-dominic-calvert-lewin",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Dominic Calvert-Lewin",
+      "detail": "On: Lukas Nmecha"
+    },
+    {
+      "id": "80-0-substitution-lewis-miley",
+      "anchor": "e-80-0-substitution-lewis-miley",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Lewis Miley",
+      "detail": "On: Aladji Bamba"
+    },
+    {
+      "id": "83-0-substitution-jayden-bogle",
+      "anchor": "e-83-0-substitution-jayden-bogle",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Jayden Bogle",
+      "detail": "On: Daniel James"
+    },
+    {
+      "id": "88-0-substitution-anton-stach",
+      "anchor": "e-88-0-substitution-anton-stach",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Leeds",
+      "player": "Anton Stach",
+      "detail": "On: Sean Longstaff"
+    },
+    {
+      "id": "90-0-goal-bazoumana-toure",
+      "anchor": "e-90-0-goal-bazoumana-toure",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Bazoumana Touré",
+      "assist": "Valentino Livramento",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-yellow_card-valentino-livramento",
+      "anchor": "e-90-1-yellow-card-valentino-livramento",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Valentino Livramento"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Leeds",
+      "team_slug": "leeds",
+      "formation": "3-5-2",
+      "coach": "D. Farke",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Trafford",
+          "position": "GK",
+          "slug": "james-trafford"
+        },
+        {
+          "number": 24,
+          "name": "J. Justin",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "N. Elvedi",
+          "position": "DF",
+          "slug": "nico-elvedi"
+        },
+        {
+          "number": 5,
+          "name": "T. Muharemović",
+          "position": "DF",
+          "slug": "tarik-muharemovic"
+        },
+        {
+          "number": 2,
+          "name": "J. Bogle",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "A. Stach",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "E. Ampadu",
+          "position": "MF",
+          "slug": "e-ampadu"
+        },
+        {
+          "number": 22,
+          "name": "A. Tanaka",
+          "position": "MF",
+          "slug": "ao-tanaka"
+        },
+        {
+          "number": 3,
+          "name": "G. Gudmundsson",
+          "position": "MF",
+          "slug": "gabriel-gudmundsson"
+        },
+        {
+          "number": 9,
+          "name": "D. Calvert-Lewin",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "N. Okafor",
+          "position": "FW",
+          "slug": "noah-okafor"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "M. Zetterer",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "B. Aaronson",
+          "position": "MF",
+          "slug": "brenden-aaronson"
+        },
+        {
+          "number": 23,
+          "name": "J. Bahoya",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "M. Bard",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "J. Bijol",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "D. James",
+          "position": "FW",
+          "slug": "d-james"
+        },
+        {
+          "number": 8,
+          "name": "S. Longstaff",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Nmecha",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "H. Wilson",
+          "position": "FW",
+          "slug": "h-wilson"
+        }
+      ]
+    },
+    "away": {
+      "team": "Newcastle",
+      "team_slug": "newcastle",
+      "formation": "4-2-3-1",
+      "coach": "Matthias Jaissle",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "L. Horníček",
+          "position": "GK",
+          "slug": "l-hornicek"
+        },
+        {
+          "number": 37,
+          "name": "A. Dedić",
+          "position": "DF",
+          "slug": "amar-dedic"
+        },
+        {
+          "number": 12,
+          "name": "M. Thiaw",
+          "position": "DF",
+          "slug": "malick-thiaw"
+        },
+        {
+          "number": 4,
+          "name": "S. Botman",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Hall",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Nico González",
+          "position": "MF"
+        },
+        {
+          "number": 67,
+          "name": "L. Miley",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "J. Murphy",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Fernandez-Pardo",
+          "position": "MF",
+          "slug": "matias-fernandez-pardo"
+        },
+        {
+          "number": 11,
+          "name": "H. Barnes",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Wissa",
+          "position": "FW",
+          "slug": "yoane-wissa"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "N. Pope",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "T. Livramento",
+          "position": "DF",
+          "slug": "tino-livramento"
+        },
+        {
+          "number": 5,
+          "name": "F. Schär",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "A. Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Sean Steur",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "B. Touré",
+          "position": "FW",
+          "slug": "b-toure"
+        },
+        {
+          "number": 28,
+          "name": "J. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "J. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 76,
+          "name": "M. Miley",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 429,
+      "away": 417,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "id": "cornerflick:match:arouca-vs-santa-clara-primeira-liga-2026-09-13",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/arouca-vs-santa-clara-primeira-liga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:56+00:00",
+    "last_updated_at": "2026-09-16T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:arouca-vs-santa-clara-primeira-liga-2026-09-13",
+    "slug": "arouca-vs-santa-clara-primeira-liga-2026-09-13",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-13T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "city": "Arouca"
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Arouca",
+      "slug": "arouca",
+      "code": "ARO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/arouca"
+    },
+    "away": {
+      "name": "Santa Clara",
+      "slug": "santa-clara",
+      "code": "SAN",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/santa-clara"
+    }
+  },
+  "goals": [
+    {
+      "id": "22-0-goal-goncalo-paciencia",
+      "anchor": "e-22-0-goal-goncalo-paciencia",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Gonçalo Paciência",
+      "assist": "José Tavares",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-goal-jose-tavares",
+      "anchor": "e-36-0-goal-jose-tavares",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "José Tavares",
+      "assist": "Pedro Pacheco",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-goal-ivan-barbero",
+      "anchor": "e-46-0-goal-ivan-barbero",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "assist": "Näis Djouahra",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-goal-goncalo-paciencia",
+      "anchor": "e-22-0-goal-goncalo-paciencia",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Gonçalo Paciência",
+      "assist": "José Tavares",
+      "credited_side": "away"
+    },
+    {
+      "id": "23-0-substitution-pablo-gozalbez",
+      "anchor": "e-23-0-substitution-pablo-gozalbez",
+      "minute": 23,
+      "clock": "23'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Pablo Gozálbez",
+      "detail": "On: Mateo Flores"
+    },
+    {
+      "id": "33-0-yellow_card-emanuel-moreira",
+      "anchor": "e-33-0-yellow-card-emanuel-moreira",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Emanuel Moreira"
+    },
+    {
+      "id": "36-0-goal-jose-tavares",
+      "anchor": "e-36-0-goal-jose-tavares",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "José Tavares",
+      "assist": "Pedro Pacheco",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-goal-ivan-barbero",
+      "anchor": "e-46-0-goal-ivan-barbero",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "assist": "Näis Djouahra",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-yellow_card-nais-djouahra",
+      "anchor": "e-54-0-yellow-card-nais-djouahra",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Näis Djouahra"
+    },
+    {
+      "id": "62-0-substitution-jose-tavares",
+      "anchor": "e-62-0-substitution-jose-tavares",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "José Tavares",
+      "detail": "On: Dani Borges"
+    },
+    {
+      "id": "64-0-yellow_card-vasco-cesar-freire-de-seabra",
+      "anchor": "e-64-0-yellow-card-vasco-cesar-freire-de-seabra",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Vasco César Freire de Seabra"
+    },
+    {
+      "id": "65-0-yellow_card-tiago-ribeiro",
+      "anchor": "e-65-0-yellow-card-tiago-ribeiro",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Tiago Ribeiro"
+    },
+    {
+      "id": "65-0-yellow_card-espen-van-ee",
+      "anchor": "e-65-0-yellow-card-espen-van-ee",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Espen van Ee"
+    },
+    {
+      "id": "68-0-substitution-espen-van-ee",
+      "anchor": "e-68-0-substitution-espen-van-ee",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Espen van Ee",
+      "detail": "On: Pedro Santos"
+    },
+    {
+      "id": "68-0-substitution-nais-djouahra",
+      "anchor": "e-68-0-substitution-nais-djouahra",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Näis Djouahra",
+      "detail": "On: Gabrijel Rukavina"
+    },
+    {
+      "id": "72-0-yellow_card-pedro-ferreira",
+      "anchor": "e-72-0-yellow-card-pedro-ferreira",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Pedro Ferreira"
+    },
+    {
+      "id": "73-0-substitution-tiago-ribeiro",
+      "anchor": "e-73-0-substitution-tiago-ribeiro",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Tiago Ribeiro",
+      "detail": "On: Henrique Silva"
+    },
+    {
+      "id": "73-0-substitution-brenner-lucas-goncalves-santos",
+      "anchor": "e-73-0-substitution-brenner-lucas-goncalves-santos",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Brenner Lucas Goncalves Santos",
+      "detail": "On: Welinton Torrão"
+    },
+    {
+      "id": "73-0-substitution-goncalo-paciencia",
+      "anchor": "e-73-0-substitution-goncalo-paciencia",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Gonçalo Paciência",
+      "detail": "On: Luis Fernando Santos Oliveira"
+    },
+    {
+      "id": "81-0-substitution-alfonso-trezza",
+      "anchor": "e-81-0-substitution-alfonso-trezza",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Alfonso Trezza",
+      "detail": "On: Brian Mansilla"
+    },
+    {
+      "id": "81-0-substitution-orest-lebedenko",
+      "anchor": "e-81-0-substitution-orest-lebedenko",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Orest Lebedenko",
+      "detail": "On: Fally Mayulu"
+    },
+    {
+      "id": "82-0-substitution-vinicius-lopes",
+      "anchor": "e-82-0-substitution-vinicius-lopes",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Vinicius lopes",
+      "detail": "On: Luiz Fernando Salles De Castro"
+    },
+    {
+      "id": "84-0-yellow_card-luiz-fernando-salles-de-castro",
+      "anchor": "e-84-0-yellow-card-luiz-fernando-salles-de-castro",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Luiz Fernando Salles De Castro"
+    },
+    {
+      "id": "85-0-red_card-luiz-fernando-salles-de-castro",
+      "anchor": "e-85-0-red-card-luiz-fernando-salles-de-castro",
+      "minute": 85,
+      "clock": "85'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Santa Clara",
+      "player": "Luiz Fernando Salles De Castro"
+    },
+    {
+      "id": "87-0-yellow_card-gabrijel-rukavina",
+      "anchor": "e-87-0-yellow-card-gabrijel-rukavina",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Gabrijel Rukavina"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Arouca",
+      "team_slug": "arouca",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Seabra",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "I. de Arruabarrena",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Tiago Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Javi Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "José Fontán",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "O. Lebedenko",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. van Ee",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Fukui",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Trezza",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Pablo Gozálbez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "N. Djouahra",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Barbero",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "Mario Climent",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Mateo Flores",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "B. Mansilla",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "F. Mayulu",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Diogo Monteiro",
+          "position": "DF",
+          "slug": "diogo-monteiro"
+        },
+        {
+          "number": 23,
+          "name": "D. Nandín",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "S. Park",
+          "position": "FW"
+        },
+        {
+          "number": 89,
+          "name": "Pedro Santos",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "B. Popović",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "G. Rukavina",
+          "position": "FW",
+          "slug": "g-rukavina"
+        },
+        {
+          "number": 1,
+          "name": "J. Vinarčík",
+          "position": "GK"
+        },
+        {
+          "number": 71,
+          "name": "M. Duarte",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Santa Clara",
+      "team_slug": "santa-clara",
+      "formation": "4-3-3",
+      "coach": "Petit",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Lucas França",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "Lucas Soares",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Pedro Pacheco",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Emanuel Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Guilherme Romão",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Tiago Ribeiro",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Pedro Ferreira",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "José Luís Rocha Tavares",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Brenner Lucas Gonçalves Santos",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Gonçalo Paciência",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "Vinícius Lopes",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Vitinho",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "JoÃ£o Vasconcelos",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Sorriso",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Henrique Silva",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Neneca",
+          "position": "GK"
+        },
+        {
+          "number": 73,
+          "name": "Léo Jacó",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Luis Fernando Santos Oliveira",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "Daniel Borges",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Welinton Torrão",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Ythallo",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Duarte",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "F. Medeiros",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 504,
+      "away": 297,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

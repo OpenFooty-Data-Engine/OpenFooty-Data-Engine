@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "id": "cornerflick:match:stade-brestois-29-vs-paris-saint-germain-ligue-1-2026-09-13",
+    "url": "https://cornerflick.com/football/ligue-1/matches/stade-brestois-29-vs-paris-saint-germain-ligue-1-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:54+00:00",
+    "last_updated_at": "2026-09-16T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:stade-brestois-29-vs-paris-saint-germain-ligue-1-2026-09-13",
+    "slug": "stade-brestois-29-vs-paris-saint-germain-ligue-1-2026-09-13",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-13T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade Francis-Le-Blé",
+      "city": "Brest"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Willy Delajod"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Stade Brestois 29",
+      "slug": "stade-brestois-29",
+      "code": "STA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/stade-brestois-29"
+    },
+    "away": {
+      "name": "Paris Saint Germain",
+      "slug": "paris-saint-germain",
+      "code": "PAR",
+      "country_code": "FA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/paris-saint-germain"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-ferran-torres",
+      "anchor": "e-5-0-goal-ferran-torres",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ferrán Torres",
+      "assist": "Ousmane Dembélé",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-ferran-torres",
+      "anchor": "e-5-0-goal-ferran-torres",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ferrán Torres",
+      "assist": "Ousmane Dembélé",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-yellow_card-kamory-doumbia",
+      "anchor": "e-30-0-yellow-card-kamory-doumbia",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia"
+    },
+    {
+      "id": "39-0-substitution-achraf-hakimi",
+      "anchor": "e-39-0-substitution-achraf-hakimi",
+      "minute": 39,
+      "clock": "39'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Achraf Hakimi",
+      "detail": "On: Fabián Ruiz"
+    },
+    {
+      "id": "66-0-substitution-ousmane-dembele",
+      "anchor": "e-66-0-substitution-ousmane-dembele",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ousmane Dembélé",
+      "detail": "On: Maghnes Akliouche"
+    },
+    {
+      "id": "66-0-substitution-khvicha-kvaratskhelia",
+      "anchor": "e-66-0-substitution-khvicha-kvaratskhelia",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Khvicha Kvaratskhelia",
+      "detail": "On: Désiré Doue"
+    },
+    {
+      "id": "66-0-substitution-giovani-versini",
+      "anchor": "e-66-0-substitution-giovani-versini",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stade Brestois 29",
+      "player": "Giovani Versini",
+      "detail": "On: Joseph Nonge"
+    },
+    {
+      "id": "77-0-substitution-warren-zaire-emery",
+      "anchor": "e-77-0-substitution-warren-zaire-emery",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Warren Zaire-Emery",
+      "detail": "On: Dro Fernández"
+    },
+    {
+      "id": "77-0-substitution-ferran-torres",
+      "anchor": "e-77-0-substitution-ferran-torres",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ferrán Torres",
+      "detail": "On: Mika Godts"
+    },
+    {
+      "id": "78-0-substitution-joris-chotard",
+      "anchor": "e-78-0-substitution-joris-chotard",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stade Brestois 29",
+      "player": "Joris Chotard",
+      "detail": "On: Lucas Tousart"
+    },
+    {
+      "id": "78-0-substitution-kamory-doumbia",
+      "anchor": "e-78-0-substitution-kamory-doumbia",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "detail": "On: Djylian N´Guessan"
+    },
+    {
+      "id": "84-0-yellow_card-vitinha",
+      "anchor": "e-84-0-yellow-card-vitinha",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Vitinha"
+    },
+    {
+      "id": "87-0-yellow_card-dro-fernandez",
+      "anchor": "e-87-0-yellow-card-dro-fernandez",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Dro Fernández"
+    },
+    {
+      "id": "88-0-substitution-bradley-locko",
+      "anchor": "e-88-0-substitution-bradley-locko",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stade Brestois 29",
+      "player": "Bradley Locko",
+      "detail": "On: Justin Bourgault"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Stade Brestois 29",
+      "team_slug": "stade-brestois-29",
+      "formation": "4-2-3-1",
+      "coach": "Julien Lachuer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Selvik",
+          "position": "GK",
+          "slug": "egil-selvik"
+        },
+        {
+          "number": 70,
+          "name": "K. Lala",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "R. Le Guen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Lloris",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "B. Locko",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "J. Chotard",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Magnetti",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "G. Versini",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "K. Doumbia",
+          "position": "MF",
+          "slug": "k-doumbia"
+        },
+        {
+          "number": 9,
+          "name": "P. Mboup",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ajorque",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "L. Zogbe",
+          "position": "DF",
+          "slug": "l-zogbe"
+        },
+        {
+          "number": 29,
+          "name": "L. Tousart",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Patouillet",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "J. Nonge Boende",
+          "position": "MF",
+          "slug": "j-nonge-boende"
+        },
+        {
+          "number": 39,
+          "name": "D. N´Guessan",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Enzo Monchatre",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "L. C. Laine M.",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Ibrahim Yayiya Kante",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "J. Bourgault",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Paris Saint Germain",
+      "team_slug": "paris-saint-germain",
+      "formation": "4-3-3",
+      "coach": "Luis Enrique",
+      "starting_xi": [
+        {
+          "number": 39,
+          "name": "M. Safonov",
+          "position": "GK",
+          "slug": "m-safonov"
+        },
+        {
+          "number": 2,
+          "name": "A. Hakimi",
+          "position": "DF",
+          "slug": "achraf-hakimi"
+        },
+        {
+          "number": 5,
+          "name": "Marquinhos",
+          "position": "DF",
+          "slug": "marquinhos"
+        },
+        {
+          "number": 51,
+          "name": "W. Pacho",
+          "position": "DF",
+          "slug": "willian-pacho"
+        },
+        {
+          "number": 25,
+          "name": "Nuno Mendes",
+          "position": "DF",
+          "slug": "nuno-mendes"
+        },
+        {
+          "number": 33,
+          "name": "W. Zaïre-Emery",
+          "position": "MF",
+          "slug": "warren-zaire-emery"
+        },
+        {
+          "number": 17,
+          "name": "Vitinha",
+          "position": "MF",
+          "slug": "vitinha"
+        },
+        {
+          "number": 87,
+          "name": "João Neves",
+          "position": "MF",
+          "slug": "joao-neves"
+        },
+        {
+          "number": 10,
+          "name": "O. Dembélé",
+          "position": "FW",
+          "slug": "ousmane-dembele"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Torres",
+          "position": "FW",
+          "slug": "ferran-torres"
+        },
+        {
+          "number": 7,
+          "name": "K. Kvaratskhelia",
+          "position": "FW",
+          "slug": "k-kvaratskhelia"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "L. Digne",
+          "position": "DF",
+          "slug": "lucas-digne"
+        },
+        {
+          "number": 30,
+          "name": "L. Chevalier",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "M. Akliouche",
+          "position": "MF",
+          "slug": "maghnes-akliouche"
+        },
+        {
+          "number": 14,
+          "name": "D. Doué",
+          "position": "FW",
+          "slug": "desire-doue"
+        },
+        {
+          "number": 27,
+          "name": "Pedro Fernández",
+          "position": "MF",
+          "slug": "pedro-fernandez"
+        },
+        {
+          "number": 22,
+          "name": "M. Godts",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "L. Hernández",
+          "position": "DF",
+          "slug": "lucas-hernandez"
+        },
+        {
+          "number": 4,
+          "name": "Beraldo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Fabián Ruiz",
+          "position": "MF",
+          "slug": "fabian-ruiz"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 420,
+      "away": 646,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

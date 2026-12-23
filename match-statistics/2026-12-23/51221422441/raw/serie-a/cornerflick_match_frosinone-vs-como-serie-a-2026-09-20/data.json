@@ -1,0 +1,641 @@
+{
+  "meta": {
+    "id": "cornerflick:match:frosinone-vs-como-serie-a-2026-09-20",
+    "url": "https://cornerflick.com/football/serie-a/matches/frosinone-vs-como-serie-a-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:41+00:00",
+    "last_updated_at": "2026-09-23T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:frosinone-vs-como-serie-a-2026-09-20",
+    "slug": "frosinone-vs-como-serie-a-2026-09-20",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-20T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stadio Benito Stirpe",
+      "city": "Frosinone"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniele Chiffi"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Frosinone",
+      "slug": "frosinone",
+      "code": "FRO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/frosinone"
+    },
+    "away": {
+      "name": "Como",
+      "slug": "como",
+      "code": "COM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/como"
+    }
+  },
+  "goals": [
+    {
+      "id": "14-0-goal-g-calo",
+      "anchor": "e-14-0-goal-g-calo",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Calo",
+      "assist": "R. Schmid",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-3-goal-g-kvernadze",
+      "anchor": "e-45-3-goal-g-kvernadze",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Kvernadze",
+      "assist": "R. Schmid",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-goal-g-calo",
+      "anchor": "e-14-0-goal-g-calo",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Calo",
+      "assist": "R. Schmid",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-yellow_card-y-couto",
+      "anchor": "e-34-0-yellow-card-y-couto",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Y. Couto"
+    },
+    {
+      "id": "45-1-yellow_card-g-kvernadze",
+      "anchor": "e-45-1-yellow-card-g-kvernadze",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Kvernadze"
+    },
+    {
+      "id": "45-3-goal-g-kvernadze",
+      "anchor": "e-45-3-goal-g-kvernadze",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Kvernadze",
+      "assist": "R. Schmid",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-substitution-l-da-cunha",
+      "anchor": "e-46-0-substitution-l-da-cunha",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "L. Da Cunha",
+      "detail": "On: S. Ricci"
+    },
+    {
+      "id": "46-0-substitution-a-douvikas",
+      "anchor": "e-46-0-substitution-a-douvikas",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "A. Douvikas",
+      "detail": "On: M. Kean"
+    },
+    {
+      "id": "46-0-substitution-m-baturina",
+      "anchor": "e-46-0-substitution-m-baturina",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "M. Baturina",
+      "detail": "On: J. Rodriguez"
+    },
+    {
+      "id": "53-0-substitution-i-monterisi",
+      "anchor": "e-53-0-substitution-i-monterisi",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "I. Monterisi",
+      "detail": "On: G. Cittadini"
+    },
+    {
+      "id": "56-0-yellow_card-g-bracaglia",
+      "anchor": "e-56-0-yellow-card-g-bracaglia",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Bracaglia"
+    },
+    {
+      "id": "73-0-substitution-l-milla",
+      "anchor": "e-73-0-substitution-l-milla",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "L. Milla",
+      "detail": "On: M. Perrone"
+    },
+    {
+      "id": "73-0-substitution-a-valle",
+      "anchor": "e-73-0-substitution-a-valle",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "A. Valle",
+      "detail": "On: Kaiki"
+    },
+    {
+      "id": "79-0-substitution-g-calo",
+      "anchor": "e-79-0-substitution-g-calo",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Calo",
+      "detail": "On: M. Cichella"
+    },
+    {
+      "id": "80-0-substitution-g-kvernadze",
+      "anchor": "e-80-0-substitution-g-kvernadze",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "G. Kvernadze",
+      "detail": "On: A. Zerbin"
+    },
+    {
+      "id": "88-0-substitution-f-ghedjemis",
+      "anchor": "e-88-0-substitution-f-ghedjemis",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "F. Ghedjemis",
+      "detail": "On: W. Amey"
+    },
+    {
+      "id": "88-0-substitution-r-schmid",
+      "anchor": "e-88-0-substitution-r-schmid",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "R. Schmid",
+      "detail": "On: A. El Azzouzi"
+    },
+    {
+      "id": "90-2-yellow_card-a-raimondo",
+      "anchor": "e-90-2-yellow-card-a-raimondo",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Frosinone",
+      "player": "A. Raimondo"
+    },
+    {
+      "id": "90-5-yellow_card-a-diao",
+      "anchor": "e-90-5-yellow-card-a-diao",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Como",
+      "player": "A. Diao"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Frosinone",
+      "team_slug": "frosinone",
+      "formation": "4-2-3-1",
+      "coach": "Massimiliano Alvini",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "Lorenzo Palmisani",
+          "position": "GK",
+          "slug": "l-palmisani"
+        },
+        {
+          "number": 20,
+          "name": "Anthony Oyono",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gabriele Calvani",
+          "position": "DF",
+          "slug": "g-calvani"
+        },
+        {
+          "number": 30,
+          "name": "Ilario Monterisi",
+          "position": "DF"
+        },
+        {
+          "number": 79,
+          "name": "Gabriele Bracaglia",
+          "position": "DF"
+        },
+        {
+          "number": 73,
+          "name": "Patrizio Masini",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Giacomo Calò",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Farès Ghedjemis",
+          "position": "MF",
+          "slug": "fares-ghedjemis"
+        },
+        {
+          "number": 10,
+          "name": "Romano Schmid",
+          "position": "MF",
+          "slug": "romano-schmid"
+        },
+        {
+          "number": 17,
+          "name": "Giorgi Kvernadze",
+          "position": "MF",
+          "slug": "g-kvernadze"
+        },
+        {
+          "number": 9,
+          "name": "Antonio Raimondo",
+          "position": "FW",
+          "slug": "a-raimondo"
+        }
+      ],
+      "bench": [
+        {
+          "number": 91,
+          "name": "Sebastiano Desplanches",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Matteo Pisseri",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Giorgio Cittadini",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Wisdom Amey",
+          "position": "DF",
+          "slug": "w-amey"
+        },
+        {
+          "number": 25,
+          "name": "Kevin Akpoguma",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "Enzo Tchato Mbiayi",
+          "position": "DF"
+        },
+        {
+          "number": 74,
+          "name": "Omar Fayed",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "Luis Hasa",
+          "position": "MF",
+          "slug": "l-hasa"
+        },
+        {
+          "number": 16,
+          "name": "Matteo Cichella",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Anouar El Azzouzi",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Alessio Zerbin",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Daniel Bîrligea",
+          "position": "FW",
+          "slug": "d-birligea"
+        },
+        {
+          "number": 89,
+          "name": "Tomáš Bobček",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Seydou Fini",
+          "position": "FW",
+          "slug": "s-fini"
+        }
+      ]
+    },
+    "away": {
+      "team": "Como",
+      "team_slug": "como",
+      "formation": "4-2-3-1",
+      "coach": "Cesc Fabregas",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Jean Butez",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Yan Couto",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Jacobo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "Trevoh Chalobah",
+          "position": "DF",
+          "slug": "t-chalobah"
+        },
+        {
+          "number": 3,
+          "name": "Álex Valle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Luis Milla",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Lucas Da Cunha",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Assane Diao",
+          "position": "MF",
+          "slug": "assane-diao"
+        },
+        {
+          "number": 10,
+          "name": "Nico Paz",
+          "position": "MF",
+          "slug": "nico-paz"
+        },
+        {
+          "number": 20,
+          "name": "Martin Baturina",
+          "position": "MF",
+          "slug": "martin-baturina"
+        },
+        {
+          "number": 9,
+          "name": "Anastasios Douvikas",
+          "position": "FW",
+          "slug": "t-douvikas"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Mauro Vigorito",
+          "position": "GK"
+        },
+        {
+          "number": 97,
+          "name": "Robert Sánchez",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Kaiki",
+          "position": "DF"
+        },
+        {
+          "number": 53,
+          "name": "Willy Kambwala",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Ivan Smolčić",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Alberto Dossena",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Edoardo Goldaniga",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Marc Kempf",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Máximo Perrone",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Jesús Rodriguez",
+          "position": "FW"
+        },
+        {
+          "number": 42,
+          "name": "Jayden Addai",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Samuele Ricci",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Maxence Caqueret",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Mattia Liberali",
+          "position": "MF",
+          "slug": "m-liberali"
+        },
+        {
+          "number": 90,
+          "name": "Moise Kean",
+          "position": "FW",
+          "slug": "m-kean"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 35,
+      "away": 65,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 26,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.96,
+      "away": 2.17,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 248,
+      "away": 487,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 73,
+      "away": 87,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    }
+  ]
+}

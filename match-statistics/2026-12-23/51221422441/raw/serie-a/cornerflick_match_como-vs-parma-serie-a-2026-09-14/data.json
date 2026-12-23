@@ -1,0 +1,620 @@
+{
+  "meta": {
+    "id": "cornerflick:match:como-vs-parma-serie-a-2026-09-14",
+    "url": "https://cornerflick.com/football/serie-a/matches/como-vs-parma-serie-a-2026-09-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:49+00:00",
+    "last_updated_at": "2026-09-17T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:como-vs-parma-serie-a-2026-09-14",
+    "slug": "como-vs-parma-serie-a-2026-09-14",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-14T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadio Giuseppe Sinigaglia",
+      "city": "Como"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Giuseppe Mucera"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Como",
+      "slug": "como",
+      "code": "COM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/como"
+    },
+    "away": {
+      "name": "Parma",
+      "slug": "parma",
+      "code": "PAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/parma"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-j-ramon",
+      "anchor": "e-23-0-goal-j-ramon",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Como",
+      "player": "J. Ramon",
+      "assist": "N. Paz",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-kaiki",
+      "anchor": "e-83-0-goal-kaiki",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Como",
+      "player": "Kaiki",
+      "assist": "M. Perrone",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-d-romero",
+      "anchor": "e-90-2-goal-d-romero",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "D. Romero",
+      "assist": "P. Almqvist",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-goal-j-ramon",
+      "anchor": "e-23-0-goal-j-ramon",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Como",
+      "player": "J. Ramon",
+      "assist": "N. Paz",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-substitution-m-baturina",
+      "anchor": "e-55-0-substitution-m-baturina",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "M. Baturina",
+      "detail": "On: M. Caqueret"
+    },
+    {
+      "id": "55-0-substitution-a-diao",
+      "anchor": "e-55-0-substitution-a-diao",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "A. Diao",
+      "detail": "On: J. Rodriguez"
+    },
+    {
+      "id": "55-0-substitution-e-b-toure",
+      "anchor": "e-55-0-substitution-e-b-toure",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "E. B. Toure",
+      "detail": "On: M. Frigan"
+    },
+    {
+      "id": "64-0-substitution-m-kean",
+      "anchor": "e-64-0-substitution-m-kean",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "M. Kean",
+      "detail": "On: A. Douvikas"
+    },
+    {
+      "id": "64-0-substitution-n-elphege",
+      "anchor": "e-64-0-substitution-n-elphege",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "N. Elphege",
+      "detail": "On: D. Romero"
+    },
+    {
+      "id": "64-0-substitution-v-sierro",
+      "anchor": "e-64-0-substitution-v-sierro",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "V. Sierro",
+      "detail": "On: A. Bernabe"
+    },
+    {
+      "id": "76-0-yellow_card-m-caqueret",
+      "anchor": "e-76-0-yellow-card-m-caqueret",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Como",
+      "player": "M. Caqueret"
+    },
+    {
+      "id": "80-0-substitution-s-lontani",
+      "anchor": "e-80-0-substitution-s-lontani",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "S. Lontani",
+      "detail": "On: G. Fabbian"
+    },
+    {
+      "id": "80-0-substitution-s-britschgi",
+      "anchor": "e-80-0-substitution-s-britschgi",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "S. Britschgi",
+      "detail": "On: P. Almqvist"
+    },
+    {
+      "id": "80-0-substitution-n-paz",
+      "anchor": "e-80-0-substitution-n-paz",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "N. Paz",
+      "detail": "On: S. Ricci"
+    },
+    {
+      "id": "80-0-substitution-l-da-cunha",
+      "anchor": "e-80-0-substitution-l-da-cunha",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "L. Da Cunha",
+      "detail": "On: L. Milla"
+    },
+    {
+      "id": "83-0-goal-kaiki",
+      "anchor": "e-83-0-goal-kaiki",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Como",
+      "player": "Kaiki",
+      "assist": "M. Perrone",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-d-romero",
+      "anchor": "e-90-2-goal-d-romero",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "D. Romero",
+      "assist": "P. Almqvist",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Como",
+      "team_slug": "como",
+      "formation": "4-2-3-1",
+      "coach": "Cesc Fabregas",
+      "starting_xi": [
+        {
+          "number": 97,
+          "name": "Robert Sánchez",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Yan Couto",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Marc Kempf",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Jacobo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Kaiki",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Lucas Da Cunha",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Máximo Perrone",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Assane Diao",
+          "position": "MF",
+          "slug": "assane-diao"
+        },
+        {
+          "number": 10,
+          "name": "Nico Paz",
+          "position": "MF",
+          "slug": "nico-paz"
+        },
+        {
+          "number": 20,
+          "name": "Martin Baturina",
+          "position": "MF",
+          "slug": "martin-baturina"
+        },
+        {
+          "number": 90,
+          "name": "Moise Kean",
+          "position": "FW",
+          "slug": "m-kean"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Mauro Vigorito",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Jean Butez",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Ivan Smolčić",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Álex Valle",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Edoardo Goldaniga",
+          "position": "DF"
+        },
+        {
+          "number": 53,
+          "name": "Willy Kambwala",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Alberto Dossena",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "Trevoh Chalobah",
+          "position": "DF",
+          "slug": "t-chalobah"
+        },
+        {
+          "number": 15,
+          "name": "Adrian Lahdo",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Jesús Rodriguez",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Luis Milla",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Samuele Ricci",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Maxence Caqueret",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Mattia Liberali",
+          "position": "MF",
+          "slug": "m-liberali"
+        },
+        {
+          "number": 9,
+          "name": "Anastasios Douvikas",
+          "position": "FW",
+          "slug": "t-douvikas"
+        }
+      ]
+    },
+    "away": {
+      "team": "Parma",
+      "team_slug": "parma",
+      "formation": "3-4-2-1",
+      "coach": "Carlos Cuesta",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "Edoardo Corvi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Enrico Delprato",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Diego Carlos",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Mariano Troilo",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Sascha Britschgi",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Vincent Sierro",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Mandela Keita",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Emanuele Valeri",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "El Bilal Touré",
+          "position": "FW",
+          "slug": "e-toure"
+        },
+        {
+          "number": 76,
+          "name": "Simone Lontani",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Nesta Elphege",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Simone Ghidotti",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Giovanni Daffara",
+          "position": "GK",
+          "slug": "g-daffara"
+        },
+        {
+          "number": 5,
+          "name": "Lautaro Valenti",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Dominik Drobnic",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Abdoulaye Ndiaye",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "Abdou-Salam Konate",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Benjamin Cremaschi",
+          "position": "MF",
+          "slug": "b-cremaschi"
+        },
+        {
+          "number": 80,
+          "name": "Giovanni Fabbian",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Franco Carboni",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Adrián Bernabé",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Christian Ordoñez",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Thomas de Martis",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Pontus Almqvist",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Matija Frigan",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "David Romero",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 28,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.24,
+      "away": 0.97,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 649,
+      "away": 358,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 90,
+      "away": 81,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

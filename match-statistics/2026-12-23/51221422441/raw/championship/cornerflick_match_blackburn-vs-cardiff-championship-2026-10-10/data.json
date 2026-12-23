@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "id": "cornerflick:match:blackburn-vs-cardiff-championship-2026-10-10",
+    "url": "https://cornerflick.com/football/championship/matches/blackburn-vs-cardiff-championship-2026-10-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:00+00:00",
+    "last_updated_at": "2026-10-13T23:01:26+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:blackburn-vs-cardiff-championship-2026-10-10",
+    "slug": "blackburn-vs-cardiff-championship-2026-10-10",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-10-10T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Ewood Park",
+      "city": "Blackburn"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tom Nield"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    },
+    "away": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    }
+  },
+  "goals": [
+    {
+      "id": "28-0-goal-andri-gudjohnsen",
+      "anchor": "e-28-0-goal-andri-gudjohnsen",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-todd-cantwell",
+      "anchor": "e-38-0-goal-todd-cantwell",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "assist": "Ryoya Morishita",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-callum-robinson",
+      "anchor": "e-53-0-goal-callum-robinson",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Callum Robinson",
+      "assist": "Jack Moylan",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-goal-andri-gudjohnsen",
+      "anchor": "e-28-0-goal-andri-gudjohnsen",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-todd-cantwell",
+      "anchor": "e-38-0-goal-todd-cantwell",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "assist": "Ryoya Morishita",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-callum-robinson",
+      "anchor": "e-53-0-goal-callum-robinson",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Callum Robinson",
+      "assist": "Jack Moylan",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-c-ashford",
+      "anchor": "e-60-0-substitution-c-ashford",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "C. Ashford",
+      "detail": "On: Christopher Willock"
+    },
+    {
+      "id": "63-0-substitution-andri-gudjohnsen",
+      "anchor": "e-63-0-substitution-andri-gudjohnsen",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "detail": "On: Moussa·Baradji"
+    },
+    {
+      "id": "64-0-substitution-ryoya-morishita",
+      "anchor": "e-64-0-substitution-ryoya-morishita",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Ryoya Morishita",
+      "detail": "On: J. Fevrier"
+    },
+    {
+      "id": "71-0-substitution-joel-colwill",
+      "anchor": "e-71-0-substitution-joel-colwill",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Joel Colwill",
+      "detail": "On: David Turnbull"
+    },
+    {
+      "id": "71-0-substitution-callum-robinson",
+      "anchor": "e-71-0-substitution-callum-robinson",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Callum Robinson",
+      "detail": "On: Isaak Davies"
+    },
+    {
+      "id": "74-0-substitution-oladapo-afolayan",
+      "anchor": "e-74-0-substitution-oladapo-afolayan",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "detail": "On: Augustus Kargbo"
+    },
+    {
+      "id": "78-0-substitution-joel-bagan",
+      "anchor": "e-78-0-substitution-joel-bagan",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Joel Bagan",
+      "detail": "On: Ronan Kpakio"
+    },
+    {
+      "id": "78-0-substitution-dylan-lawlor",
+      "anchor": "e-78-0-substitution-dylan-lawlor",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Dylan Lawlor",
+      "detail": "On: Calum Scanlon"
+    },
+    {
+      "id": "83-0-substitution-kristi-montgomery",
+      "anchor": "e-83-0-substitution-kristi-montgomery",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Kristi Montgomery",
+      "detail": "On: Jake Garrett"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "5-4-1",
+      "coach": "Tony Mowbray",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Tóth",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "R. Alebiosu",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Sam Morsy",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "H. Carter",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF",
+          "slug": "kristi-montgomery"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF",
+          "slug": "tom-atcheson"
+        },
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. De Neve",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Kargbo",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "H. Pates",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-2-3-1",
+      "coach": "B. Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "P. Ng",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Osho",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "D. Lawlor",
+          "position": "DF",
+          "slug": "d-lawlor"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Robertson",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "MF",
+          "slug": "j-colwill"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "MF",
+          "slug": "j-moylan"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "C. Robinson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF",
+          "slug": "r-kpakio"
+        },
+        {
+          "number": 43,
+          "name": "P. Moreno",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "W. Fish",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "I. Davies",
+          "position": "FW",
+          "slug": "i-davies"
+        },
+        {
+          "number": 50,
+          "name": "Charlie Holt",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.79,
+      "away": 0.86,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 327,
+      "away": 460,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "T. Cantwell",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Guðjohnsen",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 63,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Robinson",
+      "number": 47,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Morishita",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 64,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Kristi Montgomery",
+      "slug": "kristi-montgomery",
+      "number": 31,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "N. Trott",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Afolayan",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "H. Carter",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bagan",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fevrier",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kargbo",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "Sam Morsy",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Lawlor",
+      "slug": "d-lawlor",
+      "number": 48,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "O. Tanner",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Robertson",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Garrett",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "I. Davies",
+      "slug": "i-davies",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "M. Baradji",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "R. Alebiosu",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Turnbull",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "C. Willock",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "H. Pickering",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kpakio",
+      "slug": "r-kpakio",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "C. Scanlon",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "B. Tóth",
+      "number": 22,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. McLoughlin",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Moylan",
+      "slug": "j-moylan",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Colwill",
+      "slug": "j-colwill",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Cian Ashford",
+      "number": 45,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "P. Ng",
+      "number": 38,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Osho",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Pears",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. De Neve",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Gady Beyuku",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Tom Atcheson",
+      "slug": "tom-atcheson",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Pates",
+      "number": 39,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Fish",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Moreno",
+      "number": 43,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Tyrer",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Charlie Holt",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,895 @@
+{
+  "meta": {
+    "id": "cornerflick:match:birmingham-vs-qpr-championship-2026-10-17",
+    "url": "https://cornerflick.com/football/championship/matches/birmingham-vs-qpr-championship-2026-10-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:15+00:00",
+    "last_updated_at": "2026-10-20T23:01:31+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:birmingham-vs-qpr-championship-2026-10-17",
+    "slug": "birmingham-vs-qpr-championship-2026-10-17",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-17T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "St. Andrew's Stadium",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Kirk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    },
+    "away": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-goal-liam-millar",
+      "anchor": "e-27-0-goal-liam-millar",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Tomoki Iwata",
+      "credited_side": "home"
+    },
+    {
+      "id": "49-0-goal-liam-millar",
+      "anchor": "e-49-0-goal-liam-millar",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Tomoki Iwata",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-demarai-gray",
+      "anchor": "e-90-1-goal-demarai-gray",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Demarai Gray",
+      "assist": "Luis Vasquez",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-yellow_card-jhon-elmer-solis-romero",
+      "anchor": "e-23-0-yellow-card-jhon-elmer-solis-romero",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jhon Elmer Solís Romero"
+    },
+    {
+      "id": "27-0-goal-liam-millar",
+      "anchor": "e-27-0-goal-liam-millar",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Tomoki Iwata",
+      "credited_side": "home"
+    },
+    {
+      "id": "44-0-yellow_card-harvey-vale",
+      "anchor": "e-44-0-yellow-card-harvey-vale",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Harvey Vale"
+    },
+    {
+      "id": "49-0-goal-liam-millar",
+      "anchor": "e-49-0-goal-liam-millar",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "assist": "Tomoki Iwata",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-yellow_card-rayan-jawad-kolli",
+      "anchor": "e-50-0-yellow-card-rayan-jawad-kolli",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Rayan Jawad Kolli"
+    },
+    {
+      "id": "57-0-substitution-jhon-elmer-solis-romero",
+      "anchor": "e-57-0-substitution-jhon-elmer-solis-romero",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jhon Elmer Solís Romero",
+      "detail": "On: Max Bird"
+    },
+    {
+      "id": "57-0-substitution-patrick-roberts",
+      "anchor": "e-57-0-substitution-patrick-roberts",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Patrick Roberts",
+      "detail": "On: Carlos Vicente"
+    },
+    {
+      "id": "62-0-substitution-rayan-jawad-kolli",
+      "anchor": "e-62-0-substitution-rayan-jawad-kolli",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Rayan Jawad Kolli",
+      "detail": "On: Richard Kone"
+    },
+    {
+      "id": "69-0-yellow_card-christophklarer",
+      "anchor": "e-69-0-yellow-card-christophklarer",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Christoph·Klarer"
+    },
+    {
+      "id": "71-0-substitution-liam-millar",
+      "anchor": "e-71-0-substitution-liam-millar",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "detail": "On: Demarai Gray"
+    },
+    {
+      "id": "72-0-substitution-jake-clarke-salter",
+      "anchor": "e-72-0-substitution-jake-clarke-salter",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jake Clarke-Salter",
+      "detail": "On: Jonathan Varane"
+    },
+    {
+      "id": "81-0-substitution-paul-smyth",
+      "anchor": "e-81-0-substitution-paul-smyth",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Koki Saito"
+    },
+    {
+      "id": "81-0-substitution-glen-kamara",
+      "anchor": "e-81-0-substitution-glen-kamara",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Glen Kamara",
+      "detail": "On: Leon Scarlett"
+    },
+    {
+      "id": "86-0-substitution-august-priske",
+      "anchor": "e-86-0-substitution-august-priske",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "detail": "On: Luis Vasquez"
+    },
+    {
+      "id": "90-1-goal-demarai-gray",
+      "anchor": "e-90-1-goal-demarai-gray",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Demarai Gray",
+      "assist": "Luis Vasquez",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Beadle",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "P. Roberts",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 9,
+          "name": "A. Priske",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "M. Bird",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Ducksch",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Fry",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Gardner-Hickman",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Gray",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "E. Laird",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-2-3-1",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Dunne",
+          "position": "DF",
+          "slug": "j-dunne"
+        },
+        {
+          "number": 6,
+          "name": "J. Clarke-Salter",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "B. Kemper",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "MF",
+          "slug": "p-smyth"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Rayan Jawad Kolli",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Justin Patrick Nnamdi Obikwu",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "L. Morrison",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Madsen",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "R. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "I. Alemayehu",
+          "position": "MF",
+          "slug": "i-alemayehu"
+        },
+        {
+          "number": 33,
+          "name": "Leon Scarlett",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.34,
+      "away": 1.17,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 499,
+      "away": 443,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Millar",
+      "slug": "liam-millar",
+      "number": 17,
+      "position": "MF",
+      "rating": 9.7,
+      "minutes": 71,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "T. Iwata",
+      "number": 24,
+      "position": "MF",
+      "rating": 8.6,
+      "minutes": 90,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "C. Klarer",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Gray",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 19,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cochrane",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Neumann",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Vázquez",
+      "number": 32,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 4,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bird",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "R. Edwards",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Roberts",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "J. Beadle",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Solis",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "B. Osayi-Samuel",
+      "slug": "b-osayi-samuel",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Carlos Vicente",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dunne",
+      "slug": "j-dunne",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stansfield",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Leon Scarlett",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "G. Kamara",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "Rayan Jawad Kolli",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "K. Saito",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "A. Priske",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kone",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "K. Poku",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Vale",
+      "slug": "h-vale",
+      "number": 20,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Varane",
+      "number": 40,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "J. Clarke-Salter",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "K. Adamson",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Smyth",
+      "slug": "p-smyth",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "P. Charles",
+      "slug": "p-charles",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Kemper",
+      "number": 12,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Allsop",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ducksch",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Fry",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gardner-Hickman",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Laird",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Alemayehu",
+      "slug": "i-alemayehu",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Madsen",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Morrison",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Justin Patrick Nnamdi Obikwu",
+      "number": 25,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ward",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

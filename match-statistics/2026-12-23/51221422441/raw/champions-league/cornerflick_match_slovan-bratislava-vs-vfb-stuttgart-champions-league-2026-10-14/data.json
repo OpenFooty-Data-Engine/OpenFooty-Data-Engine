@@ -1,0 +1,973 @@
+{
+  "meta": {
+    "id": "cornerflick:match:slovan-bratislava-vs-vfb-stuttgart-champions-league-2026-10-14",
+    "url": "https://cornerflick.com/football/champions-league/matches/slovan-bratislava-vs-vfb-stuttgart-champions-league-2026-10-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T00:17:32+00:00",
+    "last_updated_at": "2026-10-17T23:00:19+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:slovan-bratislava-vs-vfb-stuttgart-champions-league-2026-10-14",
+    "slug": "slovan-bratislava-vs-vfb-stuttgart-champions-league-2026-10-14",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-10-14T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 3
+    },
+    "venue": {
+      "name": "Tehelne Pole Stadion",
+      "city": "Bratislava"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Irfan Peljto"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Slovan Bratislava",
+      "slug": "slovan-bratislava",
+      "code": "SLO",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/slovan-bratislava"
+    },
+    "away": {
+      "name": "VfB Stuttgart",
+      "slug": "vfb-stuttgart",
+      "code": "VFB",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/vfb-stuttgart"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-deniz-undav",
+      "anchor": "e-29-0-goal-deniz-undav",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Deniz Undav",
+      "assist": "Angelo Stiller",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-own_goal-sandro-cruz",
+      "anchor": "e-64-0-own-goal-sandro-cruz",
+      "minute": 64,
+      "clock": "64'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Sandro Cruz",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-goal-ermedin-demirovic",
+      "anchor": "e-90-0-goal-ermedin-demirovic",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Ermedin Demirović",
+      "assist": "Lorenz Assignon",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-yellow_card-ramon-hendriks",
+      "anchor": "e-12-0-yellow-card-ramon-hendriks",
+      "minute": 12,
+      "clock": "12'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Ramon Hendriks"
+    },
+    {
+      "id": "26-0-yellow_card-bilal-el-khannouss",
+      "anchor": "e-26-0-yellow-card-bilal-el-khannouss",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss"
+    },
+    {
+      "id": "29-0-goal-deniz-undav",
+      "anchor": "e-29-0-goal-deniz-undav",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Deniz Undav",
+      "assist": "Angelo Stiller",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-own_goal-sandro-cruz",
+      "anchor": "e-64-0-own-goal-sandro-cruz",
+      "minute": 64,
+      "clock": "64'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Sandro Cruz",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-substitution-chris-fuhrich",
+      "anchor": "e-71-0-substitution-chris-fuhrich",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Chris Führich",
+      "detail": "On: Leo Sauer"
+    },
+    {
+      "id": "71-0-substitution-dzenan-pejcinovic",
+      "anchor": "e-71-0-substitution-dzenan-pejcinovic",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Dženan Pejčinović",
+      "detail": "On: Jamie Leweling"
+    },
+    {
+      "id": "75-0-substitution-cristian-martinez",
+      "anchor": "e-75-0-substitution-cristian-martinez",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "Cristian Martínez",
+      "detail": "On: artur gajdos"
+    },
+    {
+      "id": "75-0-substitution-sandro-cruz",
+      "anchor": "e-75-0-substitution-sandro-cruz",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "Sandro Cruz",
+      "detail": "On: Kevin Wimmer"
+    },
+    {
+      "id": "77-0-yellow_card-josha-vagnoman",
+      "anchor": "e-77-0-yellow-card-josha-vagnoman",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Josha Vagnoman"
+    },
+    {
+      "id": "80-0-substitution-angelo-stiller",
+      "anchor": "e-80-0-substitution-angelo-stiller",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Angelo Stiller",
+      "detail": "On: Atakan Karazor"
+    },
+    {
+      "id": "81-0-substitution-bilal-el-khannouss",
+      "anchor": "e-81-0-substitution-bilal-el-khannouss",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "detail": "On: Ermedin Demirović"
+    },
+    {
+      "id": "81-0-substitution-tigranbarseghyan",
+      "anchor": "e-81-0-substitution-tigranbarseghyan",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "Tigran·Barseghyan",
+      "detail": "On: Roman Cerepkai"
+    },
+    {
+      "id": "81-0-substitution-andraz-sporar",
+      "anchor": "e-81-0-substitution-andraz-sporar",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "Andraž Šporar",
+      "detail": "On: Alasana Yirajang"
+    },
+    {
+      "id": "81-0-substitution-suleiman-camara",
+      "anchor": "e-81-0-substitution-suleiman-camara",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "Suleiman Camara",
+      "detail": "On: Nino Marcelli"
+    },
+    {
+      "id": "85-0-yellow_card-peterpokorny",
+      "anchor": "e-85-0-yellow-card-peterpokorny",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "Peter·Pokorny"
+    },
+    {
+      "id": "86-0-substitution-josha-vagnoman",
+      "anchor": "e-86-0-substitution-josha-vagnoman",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Josha Vagnoman",
+      "detail": "On: Lorenz Assignon"
+    },
+    {
+      "id": "90-0-goal-ermedin-demirovic",
+      "anchor": "e-90-0-goal-ermedin-demirovic",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Ermedin Demirović",
+      "assist": "Lorenz Assignon",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Slovan Bratislava",
+      "team_slug": "slovan-bratislava",
+      "formation": "4-2-3-1",
+      "coach": "Yaya Touré",
+      "starting_xi": [
+        {
+          "number": 71,
+          "name": "D. Takáč",
+          "position": "GK",
+          "slug": "d-takac"
+        },
+        {
+          "number": 28,
+          "name": "C. Blackman",
+          "position": "DF",
+          "slug": "cesar-blackman"
+        },
+        {
+          "number": 12,
+          "name": "K. Bajrič",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Marković",
+          "position": "DF"
+        },
+        {
+          "number": 57,
+          "name": "Sandro Cruz",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Mustafić",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "P. Pokorný",
+          "position": "MF",
+          "slug": "p-pokorny"
+        },
+        {
+          "number": 11,
+          "name": "T. Barseghyan",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "Cristian Jesús Martínez",
+          "position": "MF",
+          "slug": "cristian-martinez"
+        },
+        {
+          "number": 21,
+          "name": "Suleiman Camara",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "A. Šporar",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "A. Gajdoš",
+          "position": "MF",
+          "slug": "a-gajdos"
+        },
+        {
+          "number": 5,
+          "name": "R. Ibrahim",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "D. Ignatenko",
+          "position": "MF",
+          "slug": "d-ignatenko"
+        },
+        {
+          "number": 2,
+          "name": "S. Kozlovský",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "N. Marcelli",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "A. Maroš",
+          "position": "FW"
+        },
+        {
+          "number": 88,
+          "name": "D. Matsuoka",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Popović",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "K. Wimmer",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Yirajang",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "R. Čerepkai",
+          "position": "FW",
+          "slug": "r-cerepkai"
+        },
+        {
+          "number": 49,
+          "name": "S. Camara",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "VfB Stuttgart",
+      "team_slug": "vfb-stuttgart",
+      "formation": "4-2-3-1",
+      "coach": "S. Hoeneb",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Bredlow",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "J. Vagnoman",
+          "position": "DF",
+          "slug": "j-vagnoman"
+        },
+        {
+          "number": 29,
+          "name": "Finn Jeltsch",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Chabot",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Hendriks",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "G. Prömel",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Stiller",
+          "position": "MF",
+          "slug": "angelo-stiller"
+        },
+        {
+          "number": 11,
+          "name": "B. El Khannouss",
+          "position": "MF",
+          "slug": "bilal-el-khannouss"
+        },
+        {
+          "number": 26,
+          "name": "D. Undav",
+          "position": "MF",
+          "slug": "deniz-undav"
+        },
+        {
+          "number": 10,
+          "name": "C. Führich",
+          "position": "MF",
+          "slug": "c-fuhrich"
+        },
+        {
+          "number": 17,
+          "name": "D. Pejčinović",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "Y. Spalt",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "D. Seimen",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "L. Sauer",
+          "position": "FW",
+          "slug": "l-sauer"
+        },
+        {
+          "number": 18,
+          "name": "J. Leweling",
+          "position": "FW",
+          "slug": "jamie-leweling"
+        },
+        {
+          "number": 16,
+          "name": "A. Karazor",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Jaquez",
+          "position": "DF",
+          "slug": "luca-jaquez"
+        },
+        {
+          "number": 33,
+          "name": "M. Funk",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "E. Demirović",
+          "position": "FW",
+          "slug": "ermedin-demirovic"
+        },
+        {
+          "number": 22,
+          "name": "L. Assignon",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.73,
+      "away": 1.81,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 358,
+      "away": 629,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "D. Undav",
+      "slug": "deniz-undav",
+      "number": 26,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Chabot",
+      "number": 24,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Stiller",
+      "slug": "angelo-stiller",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 80,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Führich",
+      "slug": "c-fuhrich",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Finn Jeltsch",
+      "number": 29,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Demirović",
+      "slug": "ermedin-demirovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 9,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Assignon",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 4,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Prömel",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. El Khannouss",
+      "slug": "bilal-el-khannouss",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hendriks",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Leweling",
+      "slug": "jamie-leweling",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "A. Karazor",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "C. Blackman",
+      "slug": "cesar-blackman",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Bredlow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Čerepkai",
+      "slug": "r-cerepkai",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "D. Takáč",
+      "slug": "d-takac",
+      "number": 71,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Cristian Jesús Martínez",
+      "slug": "cristian-martinez",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "S. Marković",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Barseghyan",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "L. Sauer",
+      "slug": "l-sauer",
+      "number": 44,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vagnoman",
+      "slug": "j-vagnoman",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "A. Šporar",
+      "number": 99,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "A. Yirajang",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "K. Bajrič",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Pejčinović",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "Suleiman Camara",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "K. Wimmer",
+      "number": 6,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "P. Pokorný",
+      "slug": "p-pokorny",
+      "number": 3,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Mustafić",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Gajdoš",
+      "slug": "a-gajdos",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "N. Marcelli",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "Sandro Cruz",
+      "number": 57,
+      "position": "DF",
+      "rating": 5,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "S. Camara",
+      "number": 49,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Popović",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Matsuoka",
+      "number": 88,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Maroš",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Kozlovský",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ignatenko",
+      "slug": "d-ignatenko",
+      "number": 77,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ibrahim",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Spalt",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Seimen",
+      "number": 41,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jaquez",
+      "slug": "luca-jaquez",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Funk",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,938 @@
+{
+  "meta": {
+    "id": "cornerflick:match:middlesbrough-vs-cardiff-championship-2026-10-17",
+    "url": "https://cornerflick.com/football/championship/matches/middlesbrough-vs-cardiff-championship-2026-10-17",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:24+00:00",
+    "last_updated_at": "2026-10-20T23:01:31+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:middlesbrough-vs-cardiff-championship-2026-10-17",
+    "slug": "middlesbrough-vs-cardiff-championship-2026-10-17",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-10-17T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Riverside Stadium",
+      "city": "Middlesbrough"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tom Nield"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Middlesbrough",
+      "slug": "middlesbrough",
+      "code": "MID",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/middlesbrough"
+    },
+    "away": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    }
+  },
+  "goals": [
+    {
+      "id": "22-0-goal-jack-moylan",
+      "anchor": "e-22-0-goal-jack-moylan",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "Ollie·Tanner",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-1-goal-ollietanner",
+      "anchor": "e-45-1-goal-ollietanner",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "assist": "Jack Moylan",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-goal-tommy-conway",
+      "anchor": "e-58-0-goal-tommy-conway",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Tommy Conway",
+      "assist": "Callum Brittain",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-will-lankshear",
+      "anchor": "e-61-0-goal-will-lankshear",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "will lankshear",
+      "assist": "Amario Cozier-Duberry",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-yellow_card-brian-barry-murphy",
+      "anchor": "e-19-0-yellow-card-brian-barry-murphy",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Brian Barry-Murphy"
+    },
+    {
+      "id": "22-0-goal-jack-moylan",
+      "anchor": "e-22-0-goal-jack-moylan",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "Ollie·Tanner",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-yellow_card-joel-bagan",
+      "anchor": "e-25-0-yellow-card-joel-bagan",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Joel Bagan"
+    },
+    {
+      "id": "45-1-goal-ollietanner",
+      "anchor": "e-45-1-goal-ollietanner",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "assist": "Jack Moylan",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-kyle-joseph",
+      "anchor": "e-45-0-substitution-kyle-joseph",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Kyle Joseph",
+      "detail": "On: will lankshear"
+    },
+    {
+      "id": "45-0-substitution-luke-ayling",
+      "anchor": "e-45-0-substitution-luke-ayling",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Luke Ayling",
+      "detail": "On: Sebastian Berhalter"
+    },
+    {
+      "id": "45-0-substitution-joel-colwill",
+      "anchor": "e-45-0-substitution-joel-colwill",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Joel Colwill",
+      "detail": "On: David Turnbull"
+    },
+    {
+      "id": "58-0-goal-tommy-conway",
+      "anchor": "e-58-0-goal-tommy-conway",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Tommy Conway",
+      "assist": "Callum Brittain",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-will-lankshear",
+      "anchor": "e-61-0-goal-will-lankshear",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "will lankshear",
+      "assist": "Amario Cozier-Duberry",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-christopher-willock",
+      "anchor": "e-63-0-substitution-christopher-willock",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "detail": "On: William Fish"
+    },
+    {
+      "id": "73-0-substitution-ronan-kpakio",
+      "anchor": "e-73-0-substitution-ronan-kpakio",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Ronan Kpakio",
+      "detail": "On: Calum Scanlon"
+    },
+    {
+      "id": "74-0-substitution-amario-cozier-duberry",
+      "anchor": "e-74-0-substitution-amario-cozier-duberry",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Amario Cozier-Duberry",
+      "detail": "On: Max Arfsten"
+    },
+    {
+      "id": "79-0-substitution-ollietanner",
+      "anchor": "e-79-0-substitution-ollietanner",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "detail": "On: Isaak Davies"
+    },
+    {
+      "id": "79-0-substitution-riley-mcgree",
+      "anchor": "e-79-0-substitution-riley-mcgree",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Riley McGree",
+      "detail": "On: Myles Peart-Harris"
+    },
+    {
+      "id": "83-0-red_card-gabriel-osho",
+      "anchor": "e-83-0-red-card-gabriel-osho",
+      "minute": 83,
+      "clock": "83'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Gabriel Osho"
+    },
+    {
+      "id": "88-0-yellow_card-jack-moylan",
+      "anchor": "e-88-0-yellow-card-jack-moylan",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Jack Moylan"
+    },
+    {
+      "id": "89-0-substitution-neto-borges",
+      "anchor": "e-89-0-substitution-neto-borges",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Neto Borges",
+      "detail": "On: Jeremy Sarmiento"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Middlesbrough",
+      "team_slug": "middlesbrough",
+      "formation": "4-2-3-1",
+      "coach": "K. Hellberg",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Vítek",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "C. Brittain",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "L. Ayling",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Phillips",
+          "position": "DF",
+          "slug": "a-phillips"
+        },
+        {
+          "number": 30,
+          "name": "Neto Borges",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "A. Malanda",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Morris",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Cozier-Duberry",
+          "position": "MF",
+          "slug": "a-cozier-duberry"
+        },
+        {
+          "number": 8,
+          "name": "R. McGree",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Conway",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "K. Joseph",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "J. Sarmiento",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "M. Peart-Harris",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Arfsten",
+          "position": "DF",
+          "slug": "max-arfsten"
+        },
+        {
+          "number": 18,
+          "name": "C. Barron",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "S. Berhalter",
+          "position": "MF",
+          "slug": "sebastian-berhalter"
+        },
+        {
+          "number": 31,
+          "name": "S. Brynn",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "S. Byram",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Leo Castledine",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "W. Lankshear",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-1-4-1",
+      "coach": "B. Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF",
+          "slug": "r-kpakio"
+        },
+        {
+          "number": 4,
+          "name": "G. Osho",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "K. Bielik",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Robertson",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "MF",
+          "slug": "j-colwill"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "FW",
+          "slug": "j-moylan"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "W. Fish",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "P. Moreno",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "T. Perrett",
+          "position": "MF",
+          "slug": "t-perrett"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "R. Tankiewicz",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "I. Davies",
+          "position": "FW",
+          "slug": "i-davies"
+        },
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 50,
+          "name": "Charlie Holt",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 34,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 12,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.67,
+      "away": 0.91,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 486,
+      "away": 378,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "T. Conway",
+      "number": 9,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "W. Lankshear",
+      "number": 7,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "O. Tanner",
+      "number": 11,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 79,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Brittain",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Moylan",
+      "slug": "j-moylan",
+      "number": 8,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cozier-Duberry",
+      "slug": "a-cozier-duberry",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 74,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Trott",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Berhalter",
+      "slug": "sebastian-berhalter",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Cian Ashford",
+      "number": 45,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Joseph",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Robertson",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Bielik",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ayling",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "A. Phillips",
+      "slug": "a-phillips",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kpakio",
+      "slug": "r-kpakio",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "J. Sarmiento",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bagan",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Malanda",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. McGree",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "A. Morris",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Davies",
+      "slug": "i-davies",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "W. Fish",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "Neto Borges",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "C. Scanlon",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "J. Colwill",
+      "slug": "j-colwill",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "M. Arfsten",
+      "slug": "max-arfsten",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "R. Vítek",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Turnbull",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "C. Willock",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "M. Peart-Harris",
+      "number": 14,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "G. Osho",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Leo Castledine",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Byram",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Brynn",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Barron",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Tyrer",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Moreno",
+      "number": 43,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Perrett",
+      "slug": "t-perrett",
+      "number": 52,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Tankiewicz",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Charlie Holt",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

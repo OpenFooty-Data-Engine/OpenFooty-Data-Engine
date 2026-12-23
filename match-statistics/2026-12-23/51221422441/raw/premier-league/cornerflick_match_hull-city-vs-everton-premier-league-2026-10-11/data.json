@@ -1,0 +1,958 @@
+{
+  "meta": {
+    "id": "cornerflick:match:hull-city-vs-everton-premier-league-2026-10-11",
+    "url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-everton-premier-league-2026-10-11",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:47:24+00:00",
+    "last_updated_at": "2026-10-14T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:hull-city-vs-everton-premier-league-2026-10-11",
+    "slug": "hull-city-vs-everton-premier-league-2026-10-11",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-10-11T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "MKM Stadium",
+      "city": "Hull"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Salisbury"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Hull City",
+      "slug": "hull-city",
+      "code": "HUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/hull-city"
+    },
+    "away": {
+      "name": "Everton",
+      "slug": "everton",
+      "code": "EVE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/everton"
+    }
+  },
+  "goals": [
+    {
+      "id": "48-0-goal-joe-gelhardt",
+      "anchor": "e-48-0-goal-joe-gelhardt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Joe Gelhardt",
+      "assist": "Sorba Thomas",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-kiernan-dewsbury-hall",
+      "anchor": "e-55-0-goal-kiernan-dewsbury-hall",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Kiernan Dewsbury-Hall",
+      "assist": "Ainsley Maitland-Niles",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-goal-thierno-barry",
+      "anchor": "e-68-0-goal-thierno-barry",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "assist": "Kiernan Dewsbury-Hall",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-goal-mohamed-belloumi",
+      "anchor": "e-74-0-goal-mohamed-belloumi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "assist": "Elliot Stroud",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-matt-crooks",
+      "anchor": "e-13-0-yellow-card-matt-crooks",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Matt Crooks"
+    },
+    {
+      "id": "21-0-yellow_card-oliver-mcburnie",
+      "anchor": "e-21-0-yellow-card-oliver-mcburnie",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie"
+    },
+    {
+      "id": "34-0-var-brennan-johnson",
+      "anchor": "e-34-0-var-brennan-johnson",
+      "minute": 34,
+      "clock": "34'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Brennan Johnson",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "48-0-goal-joe-gelhardt",
+      "anchor": "e-48-0-goal-joe-gelhardt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Joe Gelhardt",
+      "assist": "Sorba Thomas",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-kiernan-dewsbury-hall",
+      "anchor": "e-55-0-goal-kiernan-dewsbury-hall",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Kiernan Dewsbury-Hall",
+      "assist": "Ainsley Maitland-Niles",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-substitution-ryan-giles",
+      "anchor": "e-64-0-substitution-ryan-giles",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Ryan Giles",
+      "detail": "On: Elliot Stroud"
+    },
+    {
+      "id": "64-0-substitution-joe-gelhardt",
+      "anchor": "e-64-0-substitution-joe-gelhardt",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Joe Gelhardt",
+      "detail": "On: Mohamed Belloumi"
+    },
+    {
+      "id": "65-0-substitution-matt-crooks",
+      "anchor": "e-65-0-substitution-matt-crooks",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Matt Crooks",
+      "detail": "On: Tim Iroegbunam"
+    },
+    {
+      "id": "66-0-substitution-brennan-johnson",
+      "anchor": "e-66-0-substitution-brennan-johnson",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Brennan Johnson",
+      "detail": "On: Tyrique George"
+    },
+    {
+      "id": "68-0-goal-thierno-barry",
+      "anchor": "e-68-0-goal-thierno-barry",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "assist": "Kiernan Dewsbury-Hall",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-goal-mohamed-belloumi",
+      "anchor": "e-74-0-goal-mohamed-belloumi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "assist": "Elliot Stroud",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-regan-slater",
+      "anchor": "e-75-0-substitution-regan-slater",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Regan Slater",
+      "detail": "On: Hidemasa Morita"
+    },
+    {
+      "id": "78-0-substitution-ainsley-maitland-niles",
+      "anchor": "e-78-0-substitution-ainsley-maitland-niles",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Ainsley Maitland-Niles",
+      "detail": "On: Jake O'Brien"
+    },
+    {
+      "id": "78-0-substitution-harrison-armstrong",
+      "anchor": "e-78-0-substitution-harrison-armstrong",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Harrison Armstrong",
+      "detail": "On: Hayden Hackney"
+    },
+    {
+      "id": "86-0-substitution-thierno-barry",
+      "anchor": "e-86-0-substitution-thierno-barry",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "detail": "On: Charly Alcaraz"
+    },
+    {
+      "id": "86-0-substitution-jack-grealish",
+      "anchor": "e-86-0-substitution-jack-grealish",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Jack Grealish",
+      "detail": "On: Tyler Dibling"
+    },
+    {
+      "id": "86-0-substitution-sorba-thomas",
+      "anchor": "e-86-0-substitution-sorba-thomas",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Sorba Thomas",
+      "detail": "On: Robinio Vaz"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Hull City",
+      "team_slug": "hull-city",
+      "formation": "5-4-1",
+      "coach": "S. Jakirović",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "K. Tzolakis",
+          "position": "GK",
+          "slug": "k-tzolakis"
+        },
+        {
+          "number": 2,
+          "name": "L. Coyle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Ajayi",
+          "position": "DF",
+          "slug": "s-ajayi"
+        },
+        {
+          "number": 15,
+          "name": "J. Egan",
+          "position": "DF",
+          "slug": "j-egan"
+        },
+        {
+          "number": 32,
+          "name": "N. Mendy",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Giles",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "J. Gelhardt",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Crooks",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "R. Slater",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "S. Thomas",
+          "position": "MF",
+          "slug": "s-thomas"
+        },
+        {
+          "number": 9,
+          "name": "O. McBurnie",
+          "position": "FW",
+          "slug": "oliver-mcburnie"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "R. Vaz",
+          "position": "FW"
+        },
+        {
+          "number": 42,
+          "name": "T. Iroegbunam",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "E. Stroud",
+          "position": "MF",
+          "slug": "elliot-stroud"
+        },
+        {
+          "number": 18,
+          "name": "B. Norton-Cuffy",
+          "position": "DF",
+          "slug": "b-norton-cuffy"
+        },
+        {
+          "number": 5,
+          "name": "H. Morita",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Belloumi",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "L. Herrington",
+          "position": "DF",
+          "slug": "lucas-herrington"
+        },
+        {
+          "number": 17,
+          "name": "P. McNair",
+          "position": "DF",
+          "slug": "p-mcnair"
+        },
+        {
+          "number": 12,
+          "name": "D. Phillips",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Everton",
+      "team_slug": "everton",
+      "formation": "4-2-3-1",
+      "coach": "D. Moyes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Pickford",
+          "position": "GK",
+          "slug": "jordan-pickford"
+        },
+        {
+          "number": 2,
+          "name": "A. Maitland-Niles",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Tarkowski",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Keane",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Branthwaite",
+          "position": "DF",
+          "slug": "jarrad-branthwaite"
+        },
+        {
+          "number": 37,
+          "name": "J. Garner",
+          "position": "MF",
+          "slug": "james-garner"
+        },
+        {
+          "number": 45,
+          "name": "H. Armstrong",
+          "position": "MF",
+          "slug": "h-armstrong"
+        },
+        {
+          "number": 22,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Dewsbury-Hall",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Grealish",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Barry",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 58,
+          "name": "B. Graham",
+          "position": "FW",
+          "slug": "b-graham"
+        },
+        {
+          "number": 19,
+          "name": "Tyrique George",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "H. Hackney",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "M. Röhl",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "C. Alcaraz",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "C. Nørgaard",
+          "position": "MF",
+          "slug": "c-norgaard"
+        },
+        {
+          "number": 20,
+          "name": "T. Dibling",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "J. O&apos;Brien",
+          "position": "DF",
+          "slug": "j-oaposbrien"
+        },
+        {
+          "number": 12,
+          "name": "M. Travers",
+          "position": "GK",
+          "slug": "m-travers"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.42,
+      "away": 1.73,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 307,
+      "away": 585,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "K. Dewsbury-Hall",
+      "number": 8,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Belloumi",
+      "number": 10,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 26,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gelhardt",
+      "number": 11,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 64,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Thomas",
+      "slug": "s-thomas",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 86,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Barry",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Garner",
+      "slug": "james-garner",
+      "number": 37,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Keane",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tarkowski",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Maitland-Niles",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 78,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Grealish",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "K. Tzolakis",
+      "slug": "k-tzolakis",
+      "number": 19,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Coyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Branthwaite",
+      "slug": "jarrad-branthwaite",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Dibling",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "R. Vaz",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "R. Slater",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrique George",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "O. McBurnie",
+      "slug": "oliver-mcburnie",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crooks",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "B. Johnson",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "H. Armstrong",
+      "slug": "h-armstrong",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "R. Giles",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "S. Ajayi",
+      "slug": "s-ajayi",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Alcaraz",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "J. O&apos;Brien",
+      "slug": "j-oaposbrien",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mendy",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Morita",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "J. Pickford",
+      "slug": "jordan-pickford",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Iroegbunam",
+      "number": 42,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "H. Hackney",
+      "number": 30,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "J. Egan",
+      "slug": "j-egan",
+      "number": 15,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Stroud",
+      "slug": "elliot-stroud",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 26,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Norton-Cuffy",
+      "slug": "b-norton-cuffy",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Herrington",
+      "slug": "lucas-herrington",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. McNair",
+      "slug": "p-mcnair",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Phillips",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Graham",
+      "slug": "b-graham",
+      "number": 58,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Röhl",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Nørgaard",
+      "slug": "c-norgaard",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Travers",
+      "slug": "m-travers",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

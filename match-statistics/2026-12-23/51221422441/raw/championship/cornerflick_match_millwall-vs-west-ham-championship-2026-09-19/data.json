@@ -1,0 +1,600 @@
+{
+  "meta": {
+    "id": "cornerflick:match:millwall-vs-west-ham-championship-2026-09-19",
+    "url": "https://cornerflick.com/football/championship/matches/millwall-vs-west-ham-championship-2026-09-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:49:24+00:00",
+    "last_updated_at": "2026-09-22T23:00:45+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:millwall-vs-west-ham-championship-2026-09-19",
+    "slug": "millwall-vs-west-ham-championship-2026-09-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 8",
+    "matchday": 8,
+    "kickoff_at": "2026-09-19T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "The Den",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Paul Tierney"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    },
+    "away": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    }
+  },
+  "goals": [
+    {
+      "id": "16-0-goal-caleb-taylor",
+      "anchor": "e-16-0-goal-caleb-taylor",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Caleb Taylor",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-3-goal-camiel-neghli",
+      "anchor": "e-45-3-goal-camiel-neghli",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Camiel Neghli",
+      "assist": "Lyndon Dykes",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-mohamadou-kante",
+      "anchor": "e-74-0-goal-mohamadou-kante",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Mohamadou Kante",
+      "assist": "Pablo Felipe Pereira de Jesus",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-goal-konstantinos-mavropanos",
+      "anchor": "e-80-0-goal-konstantinos-mavropanos",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "assist": "Manor Solomon",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-goal-caleb-taylor",
+      "anchor": "e-16-0-goal-caleb-taylor",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Caleb Taylor",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-felipe-morato",
+      "anchor": "e-40-0-yellow-card-felipe-morato",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Felipe Morato"
+    },
+    {
+      "id": "45-3-goal-camiel-neghli",
+      "anchor": "e-45-3-goal-camiel-neghli",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Camiel Neghli",
+      "assist": "Lyndon Dykes",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-joel-piroe",
+      "anchor": "e-45-0-substitution-joel-piroe",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Joel Piroe",
+      "detail": "On: Pablo Felipe Pereira de Jesus"
+    },
+    {
+      "id": "45-0-substitution-kyle-walker-peters",
+      "anchor": "e-45-0-substitution-kyle-walker-peters",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters",
+      "detail": "On: Mohamadou Kante"
+    },
+    {
+      "id": "68-0-substitution-divine-mukasa",
+      "anchor": "e-68-0-substitution-divine-mukasa",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Divine Mukasa",
+      "detail": "On: Edvin Austbö"
+    },
+    {
+      "id": "70-0-substitution-mark-sykes",
+      "anchor": "e-70-0-substitution-mark-sykes",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Mark Sykes",
+      "detail": "On: Elkan Baggott"
+    },
+    {
+      "id": "74-0-goal-mohamadou-kante",
+      "anchor": "e-74-0-goal-mohamadou-kante",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Mohamadou Kante",
+      "assist": "Pablo Felipe Pereira de Jesus",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-goal-konstantinos-mavropanos",
+      "anchor": "e-80-0-goal-konstantinos-mavropanos",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "assist": "Manor Solomon",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-substitution-tairyk-arconte",
+      "anchor": "e-81-0-substitution-tairyk-arconte",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Taïryk Arconte",
+      "detail": "On: Kyrell Lisbie"
+    },
+    {
+      "id": "81-0-substitution-jenson-metcalfe",
+      "anchor": "e-81-0-substitution-jenson-metcalfe",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe",
+      "detail": "On: M. Servais"
+    },
+    {
+      "id": "83-0-yellow_card-pablo-felipe-pereira-de-jesus",
+      "anchor": "e-83-0-yellow-card-pablo-felipe-pereira-de-jesus",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Pablo Felipe Pereira de Jesus"
+    },
+    {
+      "id": "86-0-yellow_card-maximilian-kilman",
+      "anchor": "e-86-0-yellow-card-maximilian-kilman",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Maximilian Kilman"
+    },
+    {
+      "id": "89-0-red_card-mohamadou-kante",
+      "anchor": "e-89-0-red-card-mohamadou-kante",
+      "minute": 89,
+      "clock": "89'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Mohamadou Kante"
+    },
+    {
+      "id": "90-1-substitution-taty-castellanos",
+      "anchor": "e-90-1-substitution-taty-castellanos",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Taty Castellanos",
+      "detail": "On: Lewis Orford"
+    },
+    {
+      "id": "90-1-substitution-derek-mazou-sacko",
+      "anchor": "e-90-1-substitution-derek-mazou-sacko",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Derek Mazou Sacko",
+      "detail": "On: Luke Cundle"
+    },
+    {
+      "id": "90-6-yellow_card-kyrell-lisbie",
+      "anchor": "e-90-6-yellow-card-kyrell-lisbie",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 34,
+          "name": "F. Marschall",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "MF",
+          "slug": "lyndon-dykes"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF",
+          "slug": "e-baggott"
+        },
+        {
+          "number": 23,
+          "name": "D. Batth",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 25,
+          "name": "L. Cundle",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "A. Doughty",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Y. Issoufou",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "M. Servais",
+          "position": "MF",
+          "slug": "m-servais"
+        }
+      ]
+    },
+    "away": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-4-2",
+      "coach": "Nuno Espírito Santo",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker-Peters",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "K. Mavropanos",
+          "position": "DF",
+          "slug": "k-mavropanos"
+        },
+        {
+          "number": 3,
+          "name": "M. Kilman",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Bowen",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "MF",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "V. Castellanos",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "O. Scarles",
+          "position": "DF",
+          "slug": "o-scarles"
+        },
+        {
+          "number": 19,
+          "name": "Pablo",
+          "position": "FW"
+        },
+        {
+          "number": 61,
+          "name": "L. Orford",
+          "position": "MF",
+          "slug": "l-orford"
+        },
+        {
+          "number": 27,
+          "name": "S. Magassa",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "F. Herrick",
+          "position": "GK",
+          "slug": "f-herrick"
+        },
+        {
+          "number": 58,
+          "name": "A. Golambeckis",
+          "position": "DF",
+          "slug": "a-golambeckis"
+        },
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "FW",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 66,
+          "name": "J. Ajala",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 33,
+      "away": 67,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 211,
+      "away": 425,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

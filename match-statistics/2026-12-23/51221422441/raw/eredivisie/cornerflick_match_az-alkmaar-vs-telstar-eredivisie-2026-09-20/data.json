@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "id": "cornerflick:match:az-alkmaar-vs-telstar-eredivisie-2026-09-20",
+    "url": "https://cornerflick.com/football/eredivisie/matches/az-alkmaar-vs-telstar-eredivisie-2026-09-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:48:45+00:00",
+    "last_updated_at": "2026-09-23T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:az-alkmaar-vs-telstar-eredivisie-2026-09-20",
+    "slug": "az-alkmaar-vs-telstar-eredivisie-2026-09-20",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-20T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "AFAS Stadion（Alkmaar）",
+      "city": "Alkmaar"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sander van der Eijk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AZ Alkmaar",
+      "slug": "az-alkmaar",
+      "code": "AZA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/az-alkmaar"
+    },
+    "away": {
+      "name": "Telstar",
+      "slug": "telstar",
+      "code": "TEL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/telstar"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-mexx-meerdink",
+      "anchor": "e-19-0-goal-mexx-meerdink",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "assist": "Valdemar Byskov Andreasen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-mexx-meerdink",
+      "anchor": "e-19-0-goal-mexx-meerdink",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "assist": "Valdemar Byskov Andreasen",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-yellow_card-gerald-alders",
+      "anchor": "e-41-0-yellow-card-gerald-alders",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Gerald Alders"
+    },
+    {
+      "id": "45-0-substitution-valdemar-byskov-andreasen",
+      "anchor": "e-45-0-substitution-valdemar-byskov-andreasen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Valdemar Byskov Andreasen",
+      "detail": "On: Kees Smit"
+    },
+    {
+      "id": "45-0-substitution-gerald-alders",
+      "anchor": "e-45-0-substitution-gerald-alders",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Gerald Alders",
+      "detail": "On: Rojendro Oudsten"
+    },
+    {
+      "id": "57-0-var-kees-smit",
+      "anchor": "e-57-0-var-kees-smit",
+      "minute": 57,
+      "clock": "57'",
+      "type": "var",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Kees Smit",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "63-0-substitution-jeff-hardeveld",
+      "anchor": "e-63-0-substitution-jeff-hardeveld",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Jeff Hardeveld",
+      "detail": "On: Emirhan Demircan"
+    },
+    {
+      "id": "71-0-substitution-ro-zangelo-daal",
+      "anchor": "e-71-0-substitution-ro-zangelo-daal",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal",
+      "detail": "On: Ayoub Oufkir"
+    },
+    {
+      "id": "71-0-substitution-calvin-stengs",
+      "anchor": "e-71-0-substitution-calvin-stengs",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Calvin Stengs",
+      "detail": "On: Weslley Pinto Batista"
+    },
+    {
+      "id": "71-0-substitution-mexx-meerdink",
+      "anchor": "e-71-0-substitution-mexx-meerdink",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "detail": "On: Jizz Hornkamp"
+    },
+    {
+      "id": "74-0-substitution-jelani-seedorf",
+      "anchor": "e-74-0-substitution-jelani-seedorf",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Jelani Seedorf",
+      "detail": "On: Ar'jany Martha"
+    },
+    {
+      "id": "83-0-substitution-rui-mendes",
+      "anchor": "e-83-0-substitution-rui-mendes",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Rui Mendes",
+      "detail": "On: Prince Aning"
+    },
+    {
+      "id": "88-0-yellow_card-wouter-goes",
+      "anchor": "e-88-0-yellow-card-wouter-goes",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Wouter Goes"
+    },
+    {
+      "id": "89-0-substitution-elijah-dijkstra",
+      "anchor": "e-89-0-substitution-elijah-dijkstra",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Elijah Dijkstra",
+      "detail": "On: Seiya Maikuma"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AZ Alkmaar",
+      "team_slug": "az-alkmaar",
+      "formation": "4-2-3-1",
+      "coach": "L. Echteld",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "J. De Busser",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "E. Dijkstra",
+          "position": "DF",
+          "slug": "e-dijkstra"
+        },
+        {
+          "number": 3,
+          "name": "W. Goes",
+          "position": "DF",
+          "slug": "w-goes"
+        },
+        {
+          "number": 4,
+          "name": "L. Schouten",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Chávez",
+          "position": "DF",
+          "slug": "mateo-chavez"
+        },
+        {
+          "number": 6,
+          "name": "P. Koopmeiners",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "D. Kwakman",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "C. Stengs",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "V. Byskov",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Daal",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Meerdink",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "W. Hoedt",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Clasie",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Hornkamp",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "B. Kovacs",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "S. Maikuma",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Natali",
+          "position": "DF",
+          "slug": "a-natali"
+        },
+        {
+          "number": 24,
+          "name": "A. Oufkir",
+          "position": "FW",
+          "slug": "a-oufkir"
+        },
+        {
+          "number": 1,
+          "name": "R. Owusu-Oduro",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "Weslley Patati",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "K. Smit",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "H. Verhulst",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "M. de Wit",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Telstar",
+      "team_slug": "telstar",
+      "formation": "3-4-2-1",
+      "coach": "H. Brugge",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Koeman",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "S. Valk",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Soualhia",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "M. Peersman",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gerald Alders",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Owusu",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "N. Rossen",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Hardeveld",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Rui Mendes",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "P. Brouwer",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Jelani Seedorf",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "G. Caschili",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "E. Demircan",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "H. Kuster",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "A. Martha",
+          "position": "DF",
+          "slug": "arjany-martha"
+        },
+        {
+          "number": 13,
+          "name": "Finn Mulder",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "R. Oudsten",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "D. Reiziger",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "N. Shenkman",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "F. Turay",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Isaiah Ahmed",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "N. Nwankwo",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "P. Aning",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 586,
+      "away": 350,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

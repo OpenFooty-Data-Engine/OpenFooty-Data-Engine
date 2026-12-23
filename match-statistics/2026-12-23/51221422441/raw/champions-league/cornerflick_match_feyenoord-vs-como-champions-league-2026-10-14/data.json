@@ -1,0 +1,1031 @@
+{
+  "meta": {
+    "id": "cornerflick:match:feyenoord-vs-como-champions-league-2026-10-14",
+    "url": "https://cornerflick.com/football/champions-league/matches/feyenoord-vs-como-champions-league-2026-10-14",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-22T23:54:39+00:00",
+    "last_updated_at": "2026-10-17T23:00:19+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:feyenoord-vs-como-champions-league-2026-10-14",
+    "slug": "feyenoord-vs-como-champions-league-2026-10-14",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-10-14T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadion Feijenoord",
+      "city": "Rotterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Donatas Rumsas"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Feyenoord",
+      "slug": "feyenoord",
+      "code": "FEY",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/feyenoord"
+    },
+    "away": {
+      "name": "Como",
+      "slug": "como",
+      "code": "COM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/como"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-assane-diao-diaoune",
+      "anchor": "e-18-0-goal-assane-diao-diaoune",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "assist": "Jacobo Ramón",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-goal-gjivai-zechiel",
+      "anchor": "e-20-0-goal-gjivai-zechiel",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "assist": "Luciano Valente",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-goal-anis-hadj-moussa",
+      "anchor": "e-52-0-goal-anis-hadj-moussa",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Anis Hadj Moussa",
+      "assist": "Gaoussou Kyassou Diarra",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-own_goal-robert-sanchez",
+      "anchor": "e-81-0-own-goal-robert-sanchez",
+      "minute": 81,
+      "clock": "81'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Robert Sanchez",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-anastasios-douvikas",
+      "anchor": "e-90-3-goal-anastasios-douvikas",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Anastasios Douvikas",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-goal-assane-diao-diaoune",
+      "anchor": "e-18-0-goal-assane-diao-diaoune",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "assist": "Jacobo Ramón",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-goal-gjivai-zechiel",
+      "anchor": "e-20-0-goal-gjivai-zechiel",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "assist": "Luciano Valente",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-substitution-assane-diao-diaoune",
+      "anchor": "e-23-0-substitution-assane-diao-diaoune",
+      "minute": 23,
+      "clock": "23'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "detail": "On: Jesús Rodríguez"
+    },
+    {
+      "id": "45-0-substitution-luciano-valente",
+      "anchor": "e-45-0-substitution-luciano-valente",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "detail": "On: Gaoussou Kyassou Diarra"
+    },
+    {
+      "id": "50-0-yellow_card-gaoussou-kyassou-diarra",
+      "anchor": "e-50-0-yellow-card-gaoussou-kyassou-diarra",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Gaoussou Kyassou Diarra"
+    },
+    {
+      "id": "52-0-goal-anis-hadj-moussa",
+      "anchor": "e-52-0-goal-anis-hadj-moussa",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Anis Hadj Moussa",
+      "assist": "Gaoussou Kyassou Diarra",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-yellow_card-ivan-smolcic",
+      "anchor": "e-57-0-yellow-card-ivan-smolcic",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Ivan Smolcic"
+    },
+    {
+      "id": "60-0-substitution-luis-milla",
+      "anchor": "e-60-0-substitution-luis-milla",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Luis Milla",
+      "detail": "On: Lucas Da Cunha"
+    },
+    {
+      "id": "60-0-substitution-kaiki-bruno",
+      "anchor": "e-60-0-substitution-kaiki-bruno",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Kaiki Bruno",
+      "detail": "On: Anastasios Douvikas"
+    },
+    {
+      "id": "60-0-substitution-ivan-smolcic",
+      "anchor": "e-60-0-substitution-ivan-smolcic",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Ivan Smolcic",
+      "detail": "On: Yan Couto"
+    },
+    {
+      "id": "69-0-yellow_card-jacobo-ramon",
+      "anchor": "e-69-0-yellow-card-jacobo-ramon",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Jacobo Ramón"
+    },
+    {
+      "id": "74-0-yellow_card-lucas-da-cunha",
+      "anchor": "e-74-0-yellow-card-lucas-da-cunha",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Lucas Da Cunha"
+    },
+    {
+      "id": "79-0-substitution-jeremiah-st-juste",
+      "anchor": "e-79-0-substitution-jeremiah-st-juste",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Jeremiah St. Juste",
+      "detail": "On: Tsuyoshi Watanabe"
+    },
+    {
+      "id": "79-0-substitution-nacho-ferri",
+      "anchor": "e-79-0-substitution-nacho-ferri",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri",
+      "detail": "On: Tobias van den Elshout"
+    },
+    {
+      "id": "79-0-substitution-martin-baturina",
+      "anchor": "e-79-0-substitution-martin-baturina",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina",
+      "detail": "On: Mattia Liberali"
+    },
+    {
+      "id": "81-0-own_goal-robert-sanchez",
+      "anchor": "e-81-0-own-goal-robert-sanchez",
+      "minute": 81,
+      "clock": "81'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Robert Sanchez",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-yellow_card-givairo-read",
+      "anchor": "e-84-0-yellow-card-givairo-read",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Givairo Read"
+    },
+    {
+      "id": "90-1-substitution-anis-hadj-moussa",
+      "anchor": "e-90-1-substitution-anis-hadj-moussa",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Anis Hadj Moussa",
+      "detail": "On: Jerayno Schaken"
+    },
+    {
+      "id": "90-3-goal-anastasios-douvikas",
+      "anchor": "e-90-3-goal-anastasios-douvikas",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Anastasios Douvikas",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Feyenoord",
+      "team_slug": "feyenoord",
+      "formation": "4-3-3",
+      "coach": "G. van Bronckhorst",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Ernst",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "G. Read",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. St. Juste",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Mika Màrmol",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Javi López",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "G. Zechiël",
+          "position": "MF",
+          "slug": "g-zechiel"
+        },
+        {
+          "number": 34,
+          "name": "C. Vanhoutte",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "O. Targhalline",
+          "position": "MF",
+          "slug": "o-targhalline"
+        },
+        {
+          "number": 23,
+          "name": "A. Hadj-Moussa",
+          "position": "FW",
+          "slug": "anis-hadj-moussa"
+        },
+        {
+          "number": 19,
+          "name": "Nacho Ferri",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "L. Valente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Gonçalo Borges",
+          "position": "FW"
+        },
+        {
+          "number": 36,
+          "name": "J. Zinhagel",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "L. Bossin",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "M. Deijl",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "G. Diarra",
+          "position": "FW",
+          "slug": "g-diarra"
+        },
+        {
+          "number": 33,
+          "name": "F. Kastenmeier",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Kraaijeveld",
+          "position": "MF"
+        },
+        {
+          "number": 57,
+          "name": "J. Schaken",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "S. Steijn",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "T. van den Elshout",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "T. Watanabe",
+          "position": "DF",
+          "slug": "tsuyoshi-watanabe"
+        },
+        {
+          "number": 32,
+          "name": "T. Wessels",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Como",
+      "team_slug": "como",
+      "formation": "4-2-3-1",
+      "coach": "Cesc Fàbregas",
+      "starting_xi": [
+        {
+          "number": 97,
+          "name": "Robert Sánchez",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "I. Smolčić",
+          "position": "DF",
+          "slug": "ivan-smolcic"
+        },
+        {
+          "number": 4,
+          "name": "Jacobo Ramón Naveros",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "T. Chalobah",
+          "position": "DF",
+          "slug": "t-chalobah"
+        },
+        {
+          "number": 3,
+          "name": "Álex Valle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Luis Milla",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Perrone",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Assane Diao",
+          "position": "MF",
+          "slug": "assane-diao"
+        },
+        {
+          "number": 20,
+          "name": "M. Baturina",
+          "position": "MF",
+          "slug": "martin-baturina"
+        },
+        {
+          "number": 16,
+          "name": "Kaiki",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Paz",
+          "position": "FW",
+          "slug": "nico-paz"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Jesús Rodríguez",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "S. Ricci",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Liberali",
+          "position": "MF",
+          "slug": "m-liberali"
+        },
+        {
+          "number": 2,
+          "name": "M. Kempf",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Lorenzo Luigi Ginelli",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "T. Douvikas",
+          "position": "FW",
+          "slug": "t-douvikas"
+        },
+        {
+          "number": 13,
+          "name": "A. Dossena",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "L. da Cunha",
+          "position": "MF",
+          "slug": "lucas-da-cunha"
+        },
+        {
+          "number": 27,
+          "name": "Yan Couto",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Butez",
+          "position": "GK",
+          "slug": "jean-butez"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.61,
+      "away": 1.25,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 519,
+      "away": 564,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "G. Zechiël",
+      "slug": "g-zechiel",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hadj-Moussa",
+      "slug": "anis-hadj-moussa",
+      "number": 23,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 91,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Valente",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 46,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "G. Diarra",
+      "slug": "g-diarra",
+      "number": 27,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 44,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Assane Diao",
+      "slug": "assane-diao",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 23,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Douvikas",
+      "slug": "t-douvikas",
+      "number": 9,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 30,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Vanhoutte",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Javi López",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Targhalline",
+      "slug": "o-targhalline",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Perrone",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Mika Màrmol",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jesús Rodríguez",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "J. St. Juste",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Álex Valle",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jacobo Ramón Naveros",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Ernst",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Baturina",
+      "slug": "martin-baturina",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Luis Milla",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "N. Paz",
+      "slug": "nico-paz",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Nacho Ferri",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "T. Chalobah",
+      "slug": "t-chalobah",
+      "number": 99,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Read",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Watanabe",
+      "slug": "tsuyoshi-watanabe",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "L. da Cunha",
+      "slug": "lucas-da-cunha",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "T. van den Elshout",
+      "number": 22,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "I. Smolčić",
+      "slug": "ivan-smolcic",
+      "number": 28,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "M. Liberali",
+      "slug": "m-liberali",
+      "number": 30,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Kaiki",
+      "number": 16,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "Yan Couto",
+      "number": 27,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "Robert Sánchez",
+      "number": 97,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Zinhagel",
+      "number": 36,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Gonçalo Borges",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bossin",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Deijl",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Kastenmeier",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Kraaijeveld",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schaken",
+      "number": 57,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Steijn",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Wessels",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Butez",
+      "slug": "jean-butez",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Dossena",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Lorenzo Luigi Ginelli",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kempf",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ricci",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

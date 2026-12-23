@@ -1,0 +1,889 @@
+{
+  "meta": {
+    "id": "cornerflick:match:wrexham-vs-west-brom-championship-2026-10-13",
+    "url": "https://cornerflick.com/football/championship/matches/wrexham-vs-west-brom-championship-2026-10-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T01:46:56+00:00",
+    "last_updated_at": "2026-10-16T23:01:33+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:wrexham-vs-west-brom-championship-2026-10-13",
+    "slug": "wrexham-vs-west-brom-championship-2026-10-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-10-13T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Racecourse Ground",
+      "city": "Wrexham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Kirk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Wrexham",
+      "slug": "wrexham",
+      "code": "WRE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wrexham"
+    },
+    "away": {
+      "name": "West Brom",
+      "slug": "west-brom",
+      "code": "WES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/west-brom"
+    }
+  },
+  "goals": [
+    {
+      "id": "64-0-goal-kieffer-moore",
+      "anchor": "e-64-0-goal-kieffer-moore",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Kieffer Moore",
+      "assist": "Oliver Rathbone",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-isaac-price",
+      "anchor": "e-79-0-goal-isaac-price",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Isaac Price",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-goal-aune-heggebo",
+      "anchor": "e-84-0-goal-aune-heggebo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "assist": "Isaac Price",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "39-0-yellow_card-rabby-nzingoula",
+      "anchor": "e-39-0-yellow-card-rabby-nzingoula",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Rabby Nzingoula"
+    },
+    {
+      "id": "64-0-goal-kieffer-moore",
+      "anchor": "e-64-0-goal-kieffer-moore",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Kieffer Moore",
+      "assist": "Oliver Rathbone",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-kieffer-moore",
+      "anchor": "e-69-0-substitution-kieffer-moore",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Kieffer Moore",
+      "detail": "On: Sam Smith"
+    },
+    {
+      "id": "69-0-substitution-issa-kabore",
+      "anchor": "e-69-0-substitution-issa-kabore",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Issa Kabore",
+      "detail": "On: Danny Imray"
+    },
+    {
+      "id": "72-0-substitution-oliver-rathbone",
+      "anchor": "e-72-0-substitution-oliver-rathbone",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Oliver Rathbone",
+      "detail": "On: Lewis O'Brien"
+    },
+    {
+      "id": "76-0-substitution-harry-whitwell",
+      "anchor": "e-76-0-substitution-harry-whitwell",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Harry Whitwell",
+      "detail": "On: J. Morgan"
+    },
+    {
+      "id": "76-0-substitution-barney-stewart",
+      "anchor": "e-76-0-substitution-barney-stewart",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Barney Stewart",
+      "detail": "On: Aune Heggebo"
+    },
+    {
+      "id": "79-0-goal-isaac-price",
+      "anchor": "e-79-0-goal-isaac-price",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Isaac Price",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-substitution-chris-mepham",
+      "anchor": "e-80-0-substitution-chris-mepham",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Chris Mepham",
+      "detail": "On: Nathaniel Phillips"
+    },
+    {
+      "id": "83-0-yellow_card-zak-vyner",
+      "anchor": "e-83-0-yellow-card-zak-vyner",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Zak Vyner"
+    },
+    {
+      "id": "83-0-substitution-toby-collyer",
+      "anchor": "e-83-0-substitution-toby-collyer",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Toby Collyer",
+      "detail": "On: Ousmane·Diakite"
+    },
+    {
+      "id": "84-0-goal-aune-heggebo",
+      "anchor": "e-84-0-goal-aune-heggebo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "assist": "Isaac Price",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-substitution-jacques-ekomie",
+      "anchor": "e-88-0-substitution-jacques-ekomie",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Jacques Ekomié",
+      "detail": "On: Ryan·Longman"
+    },
+    {
+      "id": "88-0-substitution-zak-vyner",
+      "anchor": "e-88-0-substitution-zak-vyner",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Zak Vyner",
+      "detail": "On: B. Cadamarteri"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Wrexham",
+      "team_slug": "wrexham",
+      "formation": "3-4-2-1",
+      "coach": "P. Parkinson",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "A. Patterson",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Z. Vyner",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "D. Hyam",
+          "position": "DF",
+          "slug": "dominic-hyam"
+        },
+        {
+          "number": 2,
+          "name": "C. Doyle",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "I. Kaboré",
+          "position": "MF",
+          "slug": "i-kabore"
+        },
+        {
+          "number": 15,
+          "name": "G. Dobson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Whiteman",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "J. Ekomié",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "O. Rathbone",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "C. O&apos;Hare",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Moore",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "D. Ward",
+          "position": "GK",
+          "slug": "d-ward"
+        },
+        {
+          "number": 6,
+          "name": "J. Worrall",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Daniel Edward Peter Imray",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "A. James",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "L. O&apos;Brien",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "R. Longman",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "S. Smith",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "B. Cadamarteri",
+          "position": "FW",
+          "slug": "b-cadamarteri"
+        },
+        {
+          "number": 50,
+          "name": "Samuel Chesworth",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "West Brom",
+      "team_slug": "west-brom",
+      "formation": "4-4-2",
+      "coach": "J. Morrison",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. O’Leary",
+          "position": "GK",
+          "slug": "m-oleary"
+        },
+        {
+          "number": 2,
+          "name": "C. Mepham",
+          "position": "DF",
+          "slug": "c-mepham"
+        },
+        {
+          "number": 18,
+          "name": "B. Pereira",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "G. Campbell",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Styles",
+          "position": "DF",
+          "slug": "c-styles"
+        },
+        {
+          "number": 29,
+          "name": "Harry Whitwell",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Nzingoula",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Molumby",
+          "position": "MF",
+          "slug": "j-molumby"
+        },
+        {
+          "number": 21,
+          "name": "I. Price",
+          "position": "MF",
+          "slug": "i-price"
+        },
+        {
+          "number": 9,
+          "name": "B. Stewart",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Tobias Christopher Collyer",
+          "position": "FW",
+          "slug": "tobias-christopher-collyer"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "A. Heggebø",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "T. Bany",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "J. Morgan",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "O. Diakité",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "F. Myhre",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "N. Phillips",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "C. Townsend",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "M. Ingram",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "M. Crowther",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.4,
+      "away": 1.01,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 353,
+      "away": 528,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "I. Price",
+      "slug": "i-price",
+      "number": 21,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Moore",
+      "number": 19,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 69,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Heggebø",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 14,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Rathbone",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 72,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Whiteman",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Styles",
+      "slug": "c-styles",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Campbell",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Pereira",
+      "number": 18,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Hyam",
+      "slug": "dominic-hyam",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ekomié",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "C. Mepham",
+      "slug": "c-mepham",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "M. O’Leary",
+      "slug": "m-oleary",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Doyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Kaboré",
+      "slug": "i-kabore",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Tobias Christopher Collyer",
+      "slug": "tobias-christopher-collyer",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "J. Molumby",
+      "slug": "j-molumby",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Morgan",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "S. Smith",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Edward Peter Imray",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "N. Phillips",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "L. O&apos;Brien",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "B. Cadamarteri",
+      "slug": "b-cadamarteri",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "B. Stewart",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "O. Diakité",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "G. Dobson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. O&apos;Hare",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Harry Whitwell",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "R. Nzingoula",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Longman",
+      "number": 47,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Vyner",
+      "number": 26,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "A. Patterson",
+      "number": 22,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ward",
+      "slug": "d-ward",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Worrall",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. James",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Samuel Chesworth",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ingram",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Townsend",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Myhre",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bany",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Crowther",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}
