@@ -224,7 +224,7 @@ BEGIN
     IF lower(p_content_type) LIKE 'text/html%' THEN
         v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
         v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
-        v_response_normalized := regexp_replace(v_response_normalized,'<!--[\\s\\S]*?-->',' ','g');
+        v_response_normalized := regexp_replace(v_response_normalized,'<!--.*?-->',' ','g');
         v_response_normalized := regexp_replace(v_response_normalized,'<[^>]+>',' ','g');
         v_response_normalized := replace(v_response_normalized,'&nbsp;',' ');
         v_response_normalized := replace(v_response_normalized,'&amp;','&');
