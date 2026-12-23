@@ -65,6 +65,7 @@ test("scheduled verifier refuses a source URL outside its registered base path",
   await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
   assert.equal(fetchCount, 0);
   assert.equal(sql.calls.some(x => x.query.includes("attest_team_statistic_source_fetch")), false);
+  assert.equal(sql.calls.some(x => x.query.includes("record_source_fetch_failure") && x.params[1] === "source_host_not_registered"), true);
 });
 
 test("scheduled verifier rejects redirects and does not attest them", async () => {
@@ -85,6 +86,7 @@ test("scheduled verifier rejects redirects and does not attest them", async () =
   });
   await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
   assert.equal(sql.calls.some(x => x.query.includes("attest_team_statistic_source_fetch")), false);
+  assert.equal(sql.calls.some(x => x.query.includes("record_source_fetch_failure") && x.params[1] === "redirect_not_followed"), true);
 });
 
 test("missing verifier database binding performs no work", async () => {
