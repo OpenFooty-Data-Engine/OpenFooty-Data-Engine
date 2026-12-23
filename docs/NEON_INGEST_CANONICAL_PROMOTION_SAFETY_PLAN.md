@@ -194,3 +194,14 @@ The repair is complete only when:
 The Neon project currently reports its branch limit has been reached. A request to create a fresh no-compute test branch was rejected with `branches limit exceeded`. No existing branch was deleted or repurposed to work around this. Before testing migrations, identify an existing disposable test branch with an exact, confirmed parent/snapshot and owner approval, or have the project owner free a branch slot. Do not delete a branch based only on its name.
 
 The GitHub working branch for this proposal is `safety/neon-ingest-canonical-verification`. This document is planning-only; it does not modify Worker code or the database.
+
+
+## Runtime-path gate added 2026-12-23
+
+The Python CLI path is not an approved fallback to the staging Worker. Its `NeonIngestionService.submit()` writes directly to staging tables and then calls `promote_ingestion_batch(uuid)`; the intended `openfooty_ingest_runtime` login cannot execute that function under current grants, so the direct call should fail closed. Do not grant it direct promoter EXECUTE to make the CLI work.
+
+The same runtime login, the historical `openfooty_ingestion_worker`, and the Cloudflare Worker login can execute `promote_verified_ingestion_batch(uuid)`. The wrapper's current proof is only that every item has an observation and evidence classification `verified`; it does not independently verify the evidence. The Python packet contract accepts caller-supplied `verified` classifications and the runtime can insert evidence records, so this wrapper is not a trustworthy promotion gate. Do not call it from any path until it is replaced by the DB-owned verifier described above.
+
+The Worker itself currently calls only `stage_ai_ingestion_batch`; keep it staging-only. The live `openfooty_ingest_runtime` is a LOGIN member of `openfooty_ingest`; the historical `openfooty_ingestion_worker` is a separate LOGIN role with no membership in that group. Both had no active sessions at inspection time. No repository workflow was found configuring `OPENFOOTY_CANONICAL_DATABASE_URL`, but this does not rule out an external deployment or operator-managed secret.
+
+**Do not repair this by granting direct promoter access, by trusting a caller-provided verified flag, or by using the owner role.** First identify runtime consumers, then replace the wrapper with a verifier that independently establishes source lineage/authority and claim agreement, is idempotent and atomic, and selects one canonical representative per business natural key. Remove wrapper EXECUTE from non-owner ingestion logins in the same reviewed migration after tests prove no legitimate consumer relies on it.
