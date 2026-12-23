@@ -85,6 +85,15 @@ BEGIN
     IF NOT v_conflict_seen THEN
         RAISE EXCEPTION 'Different payload reuse was not rejected';
     END IF;
+
+    BEGIN
+        PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_id,NULL::jsonb);
+        RAISE EXCEPTION 'Expected SQL NULL packet rejection was not raised';
+    EXCEPTION WHEN raise_exception THEN
+        IF SQLERRM <> 'batch id and JSON array required' THEN
+            RAISE;
+        END IF;
+    END;
 END
 $test$;
 
