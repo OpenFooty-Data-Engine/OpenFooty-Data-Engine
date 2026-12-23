@@ -49,7 +49,7 @@ function validatePacket(packet) {
       }
       const value = String(item.candidate_payload.numeric_value ?? "");
       const claim = evidence.structured_claim;
-      if (!/^-?[0-9]+(\\.[0-9]+)?$/.test(value)) return "items[" + index + "].candidate_payload.numeric_value must be numeric";
+      if (!/^-?[0-9]+(\.[0-9]+)?$/.test(value)) return "items[" + index + "].candidate_payload.numeric_value must be numeric";
       if (!claim || typeof claim !== "object" || Array.isArray(claim)) return "items[" + index + "].evidence.structured_claim is required for team statistics";
       if (String(claim.numeric_value ?? "") !== value) return "items[" + index + "].evidence.structured_claim.numeric_value must match candidate_payload.numeric_value";
       if (typeof claim.quote !== "string" || claim.quote.trim().length < 20 || claim.quote.length > 4000 || !claim.quote.includes(value)) return "items[" + index + "].evidence.structured_claim.quote must quote the numeric claim (20-4000 characters)";
