@@ -53,6 +53,7 @@ test("scheduled verifier fetches only same registered HTTPS host and attests sou
   assert.equal(retryQuery.params[0], 39, "retry work should fit inside the 40-group total run cap");
   assert.match(retryQuery.query, /verified_at IS NULL OR verified_at <= now\(\)-interval '6 hours'/);
   assert.match(retryQuery.query, /ORDER BY COALESCE\(verified_at,created_at\)/);
+  assert.match(retryQuery.query, /verification_status='quarantined'\s+AND \(verified_at IS NULL OR verified_at < now\(\)-interval '6 hours'\)/);
   assert.doesNotMatch(retryQuery.query, /14 days/);
 });
 
