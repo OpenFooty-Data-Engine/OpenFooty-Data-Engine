@@ -15,32 +15,31 @@ This Worker is a scheduled, fail-closed verifier for staged team-statistic obser
 - Quarantined groups are retried no more frequently than every six hours.
 - The Worker never writes canonical rows directly. It calls the restricted database functions to attest, register, verify and promote.
 
-## Required database role
+## Development environment (2026-12-23)
 
-Provision a dedicated login role named `openfooty_evidence_verifier` for the development branch. Do not reuse `openfooty_owner`, `openfooty_ingestion_worker`, or the ingestion Worker's Hyperdrive credentials.
+The following development-only prerequisites have already been provisioned:
 
-Grant only:
+- Neon project `red-pond-93820022`, branch `rebuild-schema-dev`, database `openfooty`.
+- Migrations 036, 037 and 038 are applied on that development branch.
+- Dedicated login role `openfooty_evidence_verifier`.
+- Cloudflare Hyperdrive `openfooty-neon-verifier-dev` (ID `f4921ea3366e4777930a10737d81d99e`), using the verifier role, TLS required, caching disabled, and a five-connection limit.
+- `wrangler.toml` binds this Hyperdrive as `VERIFIER_DB`.
 
-- `USAGE` on schema `openfooty`.
-- `SELECT` on `ingestion_item_observations`, `ingestion_batch_items`, `evidence_records`, `sources`, `evidence_fetch_attestations`, `evidence_fetch_retry_state`, `ingestion_candidate_group_evidence`, and `ingestion_candidate_groups`.
-- `EXECUTE` on:
-  - `attest_team_statistic_source_fetch(uuid,text,smallint,text,text,text)`
-  - `record_source_fetch_failure(uuid,text)`
-  - `register_team_statistic_candidate(uuid)`
-  - `promote_verified_team_statistic_candidate_group(uuid)`
+The verifier role has only the required schema usage, SELECT access to its eight evidence/staging tables, and EXECUTE access to the four verifier functions. It has no direct write privileges on canonical or staging tables, no staging-function execution, and no owner membership. These permissions must be rechecked after any privilege migration.
 
-Do not grant direct INSERT/UPDATE/DELETE/TRUNCATE privileges, stage-function execution, owner membership, or access to unrelated schemas. Revoke broad schema-wide/default SELECT grants after creating the login role.
+## Source authority
 
-## Cloudflare setup
+Approval is separate from fetching and verification. The database currently contains only six explicitly approved scopes: Championship 2026-27, metrics `interceptions` and `yellow_cards`, from Football Web Pages, CardStats and SportMetrics as independent secondary sources. These approvals do not authorize other competitions, seasons, metrics or sources. The Worker cannot create, approve or widen a source scope. All other candidates remain subject to the database's fail-closed promotion checks.
 
-1. Create a separate Hyperdrive configuration connected as `openfooty_evidence_verifier` to the development Neon branch.
-2. Add its ID as the `VERIFIER_DB` binding in `wrangler.toml`.
-3. Verify the role cannot stage batches or directly mutate canonical tables.
-4. Deploy `openfooty-source-verifier` to development only.
-5. Confirm scheduled runs fetch/attest sources, register candidate groups and promote only eligible rows.
-6. Confirm fetch failures back off and no source scope is implicitly approved.
-7. Only after sustained clean development runs should production be considered, with a separate role/Hyperdrive and explicit owner approval.
+## Deployment and operation
+
+- The Worker is deployed only through the guarded GitHub Actions workflow `.github/workflows/deploy-neon-source-verifier-worker.yml`, using the `openfooty-dev` environment.
+- Deployment runs the Worker tests and Wrangler dry-run check before publishing.
+- The configured Cron cadence is every 15 minutes.
+- Verify the deployed script and Cron schedule in Cloudflare, then inspect an actual scheduled invocation and its summary logs before treating the Worker as operational.
+- No production database, role, Hyperdrive, Worker or schedule is configured by this development deployment.
+- Production must use a separate least-privilege role and Hyperdrive, with explicit owner approval.
 
 ## Current status
 
-The Worker and Cron configuration are code-only. The Hyperdrive binding is intentionally unconfigured. No verifier DB role, secret, Hyperdrive resource, Cron trigger or deployment has been created. Source authority scopes must be approved separately; this Worker cannot approve sources or widen their scope.
+The development database role, Hyperdrive and Cron configuration are prepared. The Worker has not yet been deployed; the deployment workflow must pass before the schedule becomes active.
