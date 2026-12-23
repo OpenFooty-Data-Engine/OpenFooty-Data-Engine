@@ -258,11 +258,14 @@ BEGIN
           FROM openfooty.ingestion_candidate_group_evidence l
           JOIN openfooty.ingestion_item_observations o ON o.observation_id=l.observation_id
           JOIN openfooty.source_authority_scopes a ON a.source_id=l.source_id
+          JOIN openfooty.evidence_records e ON e.evidence_id=l.evidence_id
          WHERE l.candidate_group_id=p_candidate_group_id
            AND a.perimeter='team_statistic' AND a.approval_status='approved'
            AND a.competition_key IN ('*',COALESCE(l.natural_key->>'competition_key','*'))
            AND a.season_key IN ('*',COALESCE(l.natural_key->>'season_key','*'))
            AND a.metric_key IN ('*',COALESCE(l.natural_key->>'metric_key','*'))
+           AND a.valid_from <= COALESCE(e.observed_at,e.retrieved_at)
+           AND (a.valid_to IS NULL OR a.valid_to >= COALESCE(e.observed_at,e.retrieved_at))
          ORDER BY CASE a.authority_role
                     WHEN 'official_primary' THEN 1
                     WHEN 'official_secondary' THEN 2
@@ -330,6 +333,22 @@ BEGIN
       JOIN openfooty.ingestion_item_observations o ON o.observation_id=l.observation_id
      WHERE l.candidate_group_id=p_candidate_group_id
        AND i.batch_item_id=o.batch_item_id;
+
+    UPDATE openfooty.ingestion_batches b
+       SET status=CASE
+           WHEN NOT EXISTS (
+               SELECT 1 FROM openfooty.ingestion_batch_items i
+                WHERE i.batch_id=b.batch_id
+                  AND i.status IN ('provisional','conflicted','rejected','failed')
+           ) THEN 'accepted'
+           ELSE 'partial'
+       END
+     WHERE b.batch_id IN (
+         SELECT DISTINCT o.batch_id
+           FROM openfooty.ingestion_candidate_group_evidence l
+           JOIN openfooty.ingestion_item_observations o ON o.observation_id=l.observation_id
+          WHERE l.candidate_group_id=p_candidate_group_id
+     );
 
     UPDATE openfooty.ingestion_candidate_groups
        SET verification_status='promoted',canonical_team_stat_id=v_existing_id,
