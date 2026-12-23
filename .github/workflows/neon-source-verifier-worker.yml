@@ -18,8 +18,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: workers/neon-verifier/package.json
       - name: Install verifier worker dependencies
         working-directory: workers/neon-verifier
         run: npm install --ignore-scripts --no-audit --no-fund
