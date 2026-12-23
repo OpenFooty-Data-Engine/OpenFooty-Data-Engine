@@ -268,3 +268,48 @@ The following work is now implemented as stacked, review-pending code candidates
 Validation: migrations 036–038 and both transactional SQL test blocks were executed together on the development branch inside a savepoint. The tests passed, including a real promotion into an unused fixture/team/metric slot, idempotent retry, conflict handling, shared-lineage rejection, source-host/base-path validation, fetch retry backoff, legacy-promoter blocking and direct duplicate-insert rejection. The savepoint was rolled back; the migration ledger and all verifier tables/indexes remained absent afterward.
 
 Current state: these PRs are not merged; no migration has been applied; the scheduled verifier Worker is not deployed; no verifier Hyperdrive binding or dedicated verifier DB role has been provisioned; no source authority scopes have been pre-approved. The existing ingestion Worker remains request-driven and staging-only. Automatic population and verified promotion remain the required destination, but are not yet live.
+
+
+## Verified continuation status — 2026-12-23 (after PRs #1448 and #1449)
+
+This addendum supersedes earlier status statements in this document where they conflict with the live checks below.
+
+### GitHub and Cloudflare
+
+- PR #1448 (observation-scoped, side-specific team-statistic fetch attestations) is merged.
+- PR #1449 (verifier schema-readiness guard) is merged.
+- Both post-merge workflows for #1449 completed successfully: Worker deployment and repository Tests.
+- The deployed verifier checks for migration 040 and `openfooty.evidence_observation_fetch_attestations` before it queries pending observations. If either is absent, it emits the bounded reason `migration_040_not_applied` and exits without source fetch or promotion.
+- The Worker remains a team-statistic-only verifier. It does not provide general promotion for the other ingestion perimeters.
+
+### Live development database — read-only verification
+
+Project `red-pond-93820022`, branch `br-polished-block-biwg82yd`, database `openfooty`:
+
+| Check | Verified value |
+|---|---:|
+| Migration 039 | Applied |
+| Migration 040 | Not applied |
+| Observation-scoped attestation table | Absent |
+| Canonical `fixture_team_statistics` rows | 80,795 |
+| Provisional team-statistic observations | 69 |
+| Candidate groups | 0 |
+| Legacy fetch attestations | 0 |
+| Approved source authority scopes | 6 |
+| Generic promotion execute for `openfooty_cloudflare_worker` | Denied |
+| Dedicated team-stat promotion execute for `openfooty_evidence_verifier` | Granted |
+
+No migration, canonical write, retry-state mutation, or permission change was made during this continuation. Production remains untouched.
+
+### Migration-history gate remains in force
+
+Migration 040 has been merged as code but has **not** been applied to the live development database. The repository still lacks a fully reproducible migration baseline: 013–020 require recovery/reconstruction review, 021–030 are represented by a consolidated reconstruction rather than their original individual scripts, and 034's exact applied SQL remains unavailable. Migration 033's executable file has since been restored to `migrations/033_simple_flow_cleanup.sql`, but its live effects still need reconciliation as part of the complete catalog comparison.
+
+Do not apply migration 040, or any other new migration, until the migration-history gate is closed by a deterministic, reviewed comparison of the complete live catalog and relevant data effects against the repository's executable/reconstructed baseline. Do not fabricate migration 034 from its ledger description or observed data changes.
+
+### Next actions
+
+1. Complete and review the migration baseline reconciliation, preserving the live ledger and all protected Neon branches.
+2. Once the gate is closed, apply migration 040 to development in a controlled transaction and run its SQL regression suite.
+3. Observe the scheduled verifier after schema readiness; inspect exact source captures, per-observation attestations, candidate groups, and promotion outcomes.
+4. Only then expand beyond team statistics through separate perimeter-specific, evidence-backed promotion logic. Do not restore generic promoter grants.
