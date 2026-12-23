@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createWorker } from "./index.js";
+
+const packet = {
+  batch_id: "123e4567-e89b-42d3-a456-426614174000",
+  items: [{
+    item_key: "result-1", perimeter: "result",
+    natural_key: { fixture_key: "fixture-1", result_basis: "regulation" },
+    candidate_payload: { home_score: 2, away_score: 1 },
+    evidence: { source_id: "123e4567-e89b-42d3-a456-426614174001", source_url: "https://example.org/match/1", content: "Official match report confirms full-time score 2-1.", method_version: "official-report-v1" }
+  }]
+};
+const env = { OPENFOOTY_INGEST_TOKEN: "test-secret", HYPERDRIVE: { connectionString: "postgres://test" } };
+const req = (body = packet, auth = "Bearer test-secret") => new Request("https://worker.test/v1/ingest/batches", { method: "POST", headers: { authorization: auth, "content-type": "application/json" }, body: JSON.stringify(body) });
+
+test("health endpoint returns staging-only status", async () => {
+  const response = await createWorker().fetch(new Request("https://worker.test/healthz"), {});
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).mode, "staging-only");
+});
+test("rejects unauthenticated callers before connecting", async () => {
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  assert.equal((await worker.fetch(req(packet, ""), env)).status, 401);
+});
+test("rejects batches larger than ten before connecting", async () => {
+  const body = { ...packet, items: Array.from({ length: 11 }, (_, i) => ({ ...packet.items[0], item_key: "item-" + i })) };
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  const response = await worker.fetch(req(body), env);
+  assert.equal(response.status, 400);
+  assert.match((await response.json()).detail, /between 1 and 10/);
+});
+test("rejects non-HTTPS evidence", async () => {
+  const body = structuredClone(packet);
+  body.items[0].evidence.source_url = "http://example.org/match/1";
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  assert.equal((await worker.fetch(req(body), env)).status, 400);
+});
+test("calls staging only and reports provisional status", async () => {
+  let query, params;
+  const worker = createWorker({ connect: () => ({ unsafe: async (q, p) => { query = q; params = p; return [{ batch_id: packet.batch_id, staged_items: 1, batch_status: "partial" }]; }, end: async () => {} }) });
+  const response = await worker.fetch(req(), env);
+  assert.equal(response.status, 202);
+  assert.match(query, /stage_ai_ingestion_batch/);
+  assert.doesNotMatch(query, /promote_/);
+  assert.equal(params[0], packet.batch_id);
+  const body = await response.json();
+  assert.equal(body.evidence_classification, "provisional");
+  assert.equal(body.canonical_promotion, false);
+});
