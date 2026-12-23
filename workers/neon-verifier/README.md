@@ -11,6 +11,7 @@ This Worker is a scheduled, fail-closed verifier for staged team-statistic obser
 - Only HTTPS URLs under the registered source host and base path are fetched. Credentials, IP literals, localhost/.local hosts and non-standard ports are rejected.
 - The bounded queue includes only observations covered by an approved source/competition/season/metric scope and carrying a 12–4,000 character quote.
 - Candidate numbers must match a complete numeric token in the quote. A candidate value of `1` cannot be supported by `10` or `1.5`.
+- Numeric HTML entities and Unicode whitespace are normalized consistently by the Worker and database attestation.
 - Redirects, unsupported content types, invalid quotes and candidate values not present as exact numeric tokens are rejected.
 - A successful fetch is recorded by the database-owned immutable attestation function.
 - Fetch failures use database-backed exponential backoff (15 minutes initially, up to 24 hours).
