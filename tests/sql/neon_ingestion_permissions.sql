@@ -58,12 +58,35 @@ BEGIN
         RAISE EXCEPTION 'Legacy ingestion login still has verified-promotion capability';
     END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
-       AND has_function_privilege('openfooty_cloudflare_worker', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE') THEN
-        RAISE EXCEPTION 'Cloudflare Worker still has verified-promotion capability';
+       AND (has_function_privilege('openfooty_cloudflare_worker', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE')
+         OR has_function_privilege('openfooty_cloudflare_worker', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE')
+         OR has_function_privilege('openfooty_cloudflare_worker', 'openfooty.promote_verified_team_statistic_candidate_group(uuid)', 'EXECUTE')) THEN
+        RAISE EXCEPTION 'Cloudflare Worker still has a promotion capability';
     END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
        AND NOT has_function_privilege('openfooty_cloudflare_worker', 'openfooty.stage_ai_ingestion_batch(uuid,jsonb)', 'EXECUTE') THEN
         RAISE EXCEPTION 'Cloudflare Worker lost its staging-only function';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
+       AND (NOT has_schema_privilege('openfooty_cloudflare_worker','openfooty','USAGE')
+         OR has_schema_privilege('openfooty_cloudflare_worker','openfooty','CREATE')) THEN
+        RAISE EXCEPTION 'Cloudflare Worker has an invalid schema privilege';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM pg_proc p
+        JOIN pg_namespace n ON n.oid=p.pronamespace
+        WHERE n.nspname='openfooty' AND p.prosecdef
+          AND p.oid <> 'openfooty.stage_ai_ingestion_batch(uuid,jsonb)'::regprocedure
+          AND has_function_privilege('openfooty_cloudflare_worker',p.oid,'EXECUTE')
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare Worker can execute an unexpected SECURITY DEFINER function';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM pg_default_acl d
+        CROSS JOIN LATERAL aclexplode(d.defaclacl) acl
+        WHERE acl.grantee='openfooty_cloudflare_worker'::regrole
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare Worker has default privileges on future objects';
     END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
        AND (has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixtures', 'INSERT')
