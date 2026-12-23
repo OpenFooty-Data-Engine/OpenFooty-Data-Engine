@@ -361,3 +361,17 @@ The SQL permission test was updated to assert that ingestion roles cannot execut
 ### Deployment/operational status
 
 The repository safety branch is still a draft PR. Main has not received these Python, test, permission-migration or documentation changes. The deployed Worker remains on the previous staging-only implementation. No Neon roles, grants, data, migration ledger, Cloudflare configuration or deployments were changed.
+
+
+## 18. Migration 035 transactional rehearsal passed (2026-12-23)
+
+The exact five executable statements from proposed migration 035 were rehearsed against the live development branch inside a transaction protected by a savepoint. The rehearsal applied both REVOKEs temporarily, ran the migration's postconditions, executed the full updated `tests/sql/neon_ingestion_permissions.sql` assertion block, rolled back to the savepoint, and checked the final state.
+
+Results:
+- Migration preconditions passed.
+- Both REVOKE statements executed successfully.
+- All post-revoke privilege assertions passed: the ingest group/runtime, Cloudflare Worker and historical ingestion login had neither direct promoter nor verified-wrapper EXECUTE; `openfooty_owner` retained both.
+- The full updated SQL permission test passed, including staging-only Worker and read-only prediction-role assertions.
+- After rollback, `schema_migrations` had no persistent 035 row and the original wrapper grants were restored for the non-owner roles. This confirms the rehearsal left no permission or migration-ledger changes behind.
+
+This is a successful transactional rehearsal of the SQL and database permission assertions on the actual development schema, not a committed migration. Migration 035 remains unapplied. The Python unit suite still has no observed CI run, and the migration still needs independent review plus a durable backup/rollback checkpoint before application.
