@@ -334,7 +334,6 @@ def test_service_automatically_attributes_unregistered_research_source():
     service = NeonIngestionService(connect=lambda: connection)
     result = service.submit(sample_batch())
 
-    assert result["status"] == "accepted"
     assert result["status"] == "partial"
     assert connection.state["source_auto_registered"] is True
 
