@@ -1,6 +1,9 @@
 -- Read-only assertions for the current staging-only ingestion security model.
 DO $$
 BEGIN
+    IF NOT EXISTS (SELECT 1 FROM openfooty.schema_migrations WHERE version='043') THEN
+        RAISE EXCEPTION 'Apply migration 043 before running current Cloudflare permission assertions';
+    END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'openfooty_ingest') THEN
         RAISE EXCEPTION 'Missing openfooty_ingest group role';
     END IF;
@@ -68,6 +71,17 @@ BEGIN
          OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'INSERT')
          OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'UPDATE')) THEN
         RAISE EXCEPTION 'Cloudflare Worker has direct canonical write privileges';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM information_schema.role_table_grants
+         WHERE grantee='openfooty_cloudflare_worker' AND table_schema='openfooty'
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare Worker has direct table privileges; use its SECURITY DEFINER staging function only';
+    END IF;
+    IF has_table_privilege('openfooty_cloudflare_worker', 'openfooty.sources', 'SELECT')
+       OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.evidence_records', 'SELECT')
+       OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'SELECT') THEN
+        RAISE EXCEPTION 'Cloudflare Worker retains unnecessary direct read access';
     END IF;
     IF NOT has_function_privilege('openfooty_owner', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE') THEN
         RAISE EXCEPTION 'Owner promotion capability unexpectedly removed';
