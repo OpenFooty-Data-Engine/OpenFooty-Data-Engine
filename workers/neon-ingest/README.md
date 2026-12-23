@@ -11,7 +11,7 @@ Isolated Cloudflare Worker entry point for evidence-backed AI submissions to the
 - Team-statistic quotes may be 12–4,000 characters. The candidate number must match a complete numeric token, and paired home/away claims are checked against the matching team key and side-specific value.
 - Request bodies are streamed and capped at 1 MB before the complete payload is buffered.
 - The Worker calls only `openfooty.stage_ai_ingestion_batch(uuid,jsonb)`. The database function stores evidence as provisional.
-- The Worker never calls promotion, never marks evidence verified and has no direct table-write privileges.
+- The Worker never calls promotion, never marks evidence verified and has no direct table or sequence privileges; its database login can execute only the bounded staging function.
 
 ## Cloudflare setup
 
