@@ -398,3 +398,39 @@ The latest PR has no review objects submitted yet; the independent audit workflo
 A live request to the deployed Worker's `/healthz` endpoint returned `ok:true`, service `openfooty-neon-ingest`, mode `staging-only`. Cloudflare's current architecture read shows the deployed version at 100% traffic, with Hyperdrive bound and workers.dev enabled; no schedule/Cron Trigger is configured. This confirms current health/configuration, not continuous ingestion or proof of recent request volume.
 
 No Worker deployment or Neon mutation was performed during this recheck.
+
+
+## 20. Superseding operational state — 2026-12-23
+
+This section supersedes earlier statements in this document about migration 035 being unapplied, the old Python promotion path, and non-owner wrapper grants. Earlier sections remain historical evidence snapshots.
+
+### Migration 035 and current permissions
+
+Migration 035 is now applied on Neon development branch `br-polished-block-biwg82yd` (project `red-pond-93820022`), with its SQL permission test passing. It revokes EXECUTE on both `promote_ingestion_batch(uuid)` and `promote_verified_ingestion_batch(uuid)` from `PUBLIC`, `openfooty_ingest`, `openfooty_ingestion_worker`, and `openfooty_cloudflare_worker`. Those roles cannot invoke either promotion function. `openfooty_owner` retains execution. Production was not changed.
+
+The header comment in `migrations/035_revoke_unverified_promotion_execution.sql` still says “NOT applied”; that text reflects the PR proposal state and is stale. Do not infer live state from that historical comment: the development migration ledger contains 035 at 2026-12-23 08:24:00.893 UTC, and the live permission assertions passed.
+
+### Current Worker and Python paths
+
+- The deployed `openfooty-neon-ingest` Worker is healthy, at 100% traffic, and bound to Hyperdrive. Its code calls only `stage_ai_ingestion_batch`; its response explicitly says `canonical_promotion=false`.
+- Cloudflare architecture inspection shows no Cron Trigger, no custom route/domain, and no incoming Worker service binding. The Worker is request-driven, not a continuously running collector.
+- The current `main` Python `NeonIngestionService.submit()` path is staging-only: it rejects caller-supplied `verified`, stages provisional evidence, supports same-payload replay in Python, and does not call either promotion function.
+- Neither the Worker nor the intended ingestion runtime should be treated as an automatic promoter.
+
+### Manual population batches observed after migration 035
+
+The development database contains batches #379–#387, submitted as `cloudflare-worker`, comprising 90 team-statistic items. Eighty-six were promoted and four remain provisional. The 86 promoted observations cover 45 fixtures and are all expected-goals values from `web:www.fotmob.com`; they are visible in both `v_prediction_team_statistics` and `v_prediction_qualified_team_statistics`.
+
+This batch stream aligns with the user's parallel manual Neon population session, which was proceeding in five-fixture batches. It is not evidence of a scheduled Worker or autonomous Cron process. The Worker role cannot execute the promoter after migration 035, so the promotion was performed through a privileged owner/superuser SQL path. The canonical change-log actor `ai-auto-promoter` is hard-coded by the promoter function; it does not identify the SQL session or the originating conversation.
+
+The records use source family `ai_research`, have no explicit FotMob lineage row, and the repository source register describes FotMob as research-only/an aggregator. Their evidence records contain short submitted excerpts and structured claims; the SHA-256 is a hash of that submitted text, not a retained raw capture of the remote page. The `fotmob-optax-page-crosscheck` reviewer label is metadata, not an independent source or cryptographic attestation. The values may have been checked manually in the parallel population session, but the database alone cannot prove page-to-claim correspondence or independent corroboration. Do not delete or reclassify these rows without a separate review; preserve this limitation when using them.
+
+### Migration recovery and next changes
+
+- Migration 033's exact SQL was recovered from the preserved `simple-flow-cleanup` branch and is being restored to `main` in PR #1434. It has not been rerun against development.
+- Migration 034's original SQL remains unrecovered. Its observed audit table contains 996 rows from 2026-12-22 17:26:56.942 UTC: 988 `accepted → provisional` changes because evidence was provisional, and eight `accepted → superseded` changes for a partial-score snapshot. Preserve the audit rows; do not invent original migration SQL from the description.
+- PR #1435 proposes migration 036 for idempotent Worker staging retries. Its exact migration and SQL test passed in a savepoint rehearsal on development; the savepoint was rolled back and verification confirmed no migration 036 row, function change or test source persisted. PR #1435 is not merged and migration 036 is not applied.
+- PR #1432's bounded GOAL API probe tests pass. Its live probe job was skipped for the pull-request event; GOAL API has not been activated as a canonical or prediction source.
+- PRs #1432–#1435 are awaiting independent reviewer action. Passing CI is not equivalent to reviewer approval or merge.
+
+No canonical records, evidence classifications, roles, grants, migration ledger rows, Worker configuration, or production resources were changed during this read-only reconciliation.
