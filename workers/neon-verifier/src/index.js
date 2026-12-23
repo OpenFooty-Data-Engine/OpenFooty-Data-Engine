@@ -209,10 +209,14 @@ export function createVerifierWorker({
                   to_regclass('openfooty.evidence_observation_fetch_attestations') IS NOT NULL
                     AS attestation_table_exists,
                   to_regprocedure('openfooty.quote_contains_numeric_token(text,numeric)') IS NOT NULL
-                    AS numeric_token_function_exists`
+                    AS numeric_token_function_exists,
+                  has_function_privilege(current_user,
+                    'openfooty.quote_contains_numeric_token(text,numeric)', 'EXECUTE')
+                    AS numeric_token_function_executable`
         );
         if (!schemaReadiness[0]?.migration_applied || !schemaReadiness[0]?.attestation_table_exists ||
-            !schemaReadiness[0]?.numeric_token_function_exists) {
+            !schemaReadiness[0]?.numeric_token_function_exists ||
+            !schemaReadiness[0]?.numeric_token_function_executable) {
           logger.warn("openfooty source verifier waiting for migration 043", {
             reason: "migration_043_not_applied"
           });
