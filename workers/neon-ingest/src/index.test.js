@@ -151,6 +151,22 @@ test("accepts concise tabular quotes and resolves the value for the matching tea
   assert.equal(awayResponse.status, 202, "the away-side value must be selected from away_value");
 });
 
+test("rejects a paired claim when the natural team key matches neither side value", async () => {
+  const body = structuredClone(packet);
+  body.items[0].perimeter = "team_statistic";
+  body.items[0].natural_key = { fixture_key: "fixture-1", team_key: "away", metric_key: "yellow_cards" };
+  body.items[0].candidate_payload = { numeric_value: 3 };
+  body.items[0].evidence.structured_claim = {
+    home_team_key: "home", away_team_key: "away",
+    home_value: 3, away_value: 8, numeric_value: 3,
+    quote: "Home recorded 3 and away recorded 8 yellow cards in this match."
+  };
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  const response = await worker.fetch(req(body), env);
+  assert.equal(response.status, 400);
+  assert.match((await response.json()).detail, /candidate value for this team/);
+});
+
 test("rejects a numeric substring instead of an exact numeric token", async () => {
   const body = structuredClone(packet);
   body.items[0].perimeter = "team_statistic";
