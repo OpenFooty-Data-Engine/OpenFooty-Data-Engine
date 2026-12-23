@@ -43,6 +43,17 @@ function validatePacket(packet) {
     if (sourceUrl.protocol !== "https:" || sourceUrl.username || sourceUrl.password) return "items[" + index + "].evidence.source_url must be HTTPS without embedded credentials";
     if (typeof evidence.content !== "string" || evidence.content.trim().length < 20 || evidence.content.length > 20_000) return "items[" + index + "].evidence.content must contain 20-20000 characters";
     if (typeof evidence.method_version !== "string" || !evidence.method_version.trim() || evidence.method_version.length > 200) return "items[" + index + "].evidence.method_version is required";
+    if (item.perimeter === "team_statistic") {
+      for (const key of ["fixture_key", "team_key", "metric_key"]) {
+        if (typeof item.natural_key[key] !== "string" || !item.natural_key[key].trim()) return "items[" + index + "].natural_key." + key + " is required for team statistics";
+      }
+      const value = String(item.candidate_payload.numeric_value ?? "");
+      const claim = evidence.structured_claim;
+      if (!/^-?[0-9]+(\\.[0-9]+)?$/.test(value)) return "items[" + index + "].candidate_payload.numeric_value must be numeric";
+      if (!claim || typeof claim !== "object" || Array.isArray(claim)) return "items[" + index + "].evidence.structured_claim is required for team statistics";
+      if (String(claim.numeric_value ?? "") !== value) return "items[" + index + "].evidence.structured_claim.numeric_value must match candidate_payload.numeric_value";
+      if (typeof claim.quote !== "string" || claim.quote.trim().length < 20 || claim.quote.length > 4000 || !claim.quote.includes(value)) return "items[" + index + "].evidence.structured_claim.quote must quote the numeric claim (20-4000 characters)";
+    }
   }
   return null;
 }
