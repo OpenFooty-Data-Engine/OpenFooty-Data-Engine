@@ -1,0 +1,13 @@
+name = "openfooty-neon-ingest"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+compatibility_flags = ["nodejs_compat"]
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "e8259bb16b5f4209917fe75e2cbe9016"
+
+[observability]
+enabled = true
+
+# No Cron Trigger until authenticated integration tests pass.
