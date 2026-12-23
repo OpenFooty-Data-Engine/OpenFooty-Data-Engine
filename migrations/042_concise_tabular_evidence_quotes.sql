@@ -66,7 +66,7 @@ BEGIN
        AND conname='evidence_observation_fetch_attestations_matched_quote_check';
 
     IF position('))<12' IN v_definition)=0
-       OR position('BETWEEN 12 AND 4000' IN v_constraint)=0
+       OR position('>= 12' IN v_constraint)=0 OR position('<= 4000' IN v_constraint)=0
        OR position('length(p_raw_response)<20' IN v_definition)=0 THEN
         RAISE EXCEPTION 'Migration 042 postflight failed';
     END IF;
