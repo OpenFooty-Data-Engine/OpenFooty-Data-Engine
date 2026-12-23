@@ -410,12 +410,12 @@ REVOKE ALL ON openfooty.source_authority_scopes,
               openfooty.evidence_content_captures,
               openfooty.ingestion_candidate_groups,
               openfooty.ingestion_candidate_group_evidence
-FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker,openfooty_app_runtime;
+FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker;
 
 REVOKE ALL ON FUNCTION openfooty.resolve_source_lineage_root(UUID),
               openfooty.register_team_statistic_candidate(UUID),
               openfooty.verify_team_statistic_candidate_group(UUID)
-FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker,openfooty_app_runtime;
+FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker;
 
 GRANT SELECT,INSERT,UPDATE ON openfooty.source_authority_scopes TO openfooty_owner;
 GRANT SELECT ON openfooty.evidence_content_captures,
