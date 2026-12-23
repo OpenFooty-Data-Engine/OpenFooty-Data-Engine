@@ -202,8 +202,34 @@ BEGIN
     IF position('LEAST(current_retry.attempts,7)' IN v_definition)=0 THEN
         RAISE EXCEPTION 'Retry backoff 24-hour ceiling was not applied';
     END IF;
+
+    IF NOT has_schema_privilege('openfooty_cloudflare_worker','openfooty','USAGE')
+       OR NOT has_function_privilege('openfooty_cloudflare_worker',
+          'openfooty.stage_ai_ingestion_batch(uuid,jsonb)','EXECUTE') THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role lost its required staging capability';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM information_schema.role_table_grants
+         WHERE grantee='openfooty_cloudflare_worker' AND table_schema='openfooty'
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role still has direct table privileges';
+    END IF;
+    IF has_table_privilege('openfooty_cloudflare_worker','openfooty.fixture_team_statistics','SELECT')
+       OR has_table_privilege('openfooty_cloudflare_worker','openfooty.sources','SELECT')
+       OR has_table_privilege('openfooty_cloudflare_worker','openfooty.evidence_records','SELECT') THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role retains unnecessary direct read access';
+    END IF;
 END
 $postflight$;
+
+-- The Worker invokes only this SECURITY DEFINER staging function. Direct
+-- reads of canonical, evidence and prediction tables are not required.
+REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA openfooty FROM openfooty_cloudflare_worker;
+REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA openfooty FROM openfooty_cloudflare_worker;
+ALTER DEFAULT PRIVILEGES FOR ROLE openfooty_owner IN SCHEMA openfooty
+    REVOKE ALL ON TABLES FROM openfooty_cloudflare_worker;
+ALTER DEFAULT PRIVILEGES FOR ROLE openfooty_owner IN SCHEMA openfooty
+    REVOKE ALL ON SEQUENCES FROM openfooty_cloudflare_worker;
 
 INSERT INTO openfooty.schema_migrations(version,description)
 VALUES('043','Exact numeric quote tokens, consistent HTML entities and 24-hour retry backoff');
