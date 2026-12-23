@@ -129,6 +129,56 @@ BEGIN
 END
 $attestation_patch$;
 
+DO $paired_team_claim_patch$
+DECLARE
+    v_definition text;
+    v_anchor text := $anchor$v_claimed_value := CASE
+        WHEN v_observation.structured_claim->>'home_team_key' = v_observation.natural_key->>'team_key'
+             AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'home_value')::numeric
+        WHEN v_observation.structured_claim->>'away_team_key' = v_observation.natural_key->>'team_key'
+             AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'away_value')::numeric
+        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'team_value')::numeric
+        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'numeric_value')::numeric
+        ELSE NULL
+    END;$anchor$;
+    v_replacement text := $replacement$v_claimed_value := CASE
+        WHEN v_observation.structured_claim->>'home_team_key' IS NOT NULL
+          OR v_observation.structured_claim->>'away_team_key' IS NOT NULL
+          OR v_observation.structured_claim->>'home_value' IS NOT NULL
+          OR v_observation.structured_claim->>'away_value' IS NOT NULL
+        THEN CASE
+            WHEN v_observation.structured_claim->>'home_team_key' = v_observation.natural_key->>'team_key'
+                 AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+                THEN (v_observation.structured_claim->>'home_value')::numeric
+            WHEN v_observation.structured_claim->>'away_team_key' = v_observation.natural_key->>'team_key'
+                 AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+                THEN (v_observation.structured_claim->>'away_value')::numeric
+            ELSE NULL
+        END
+        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'team_value')::numeric
+        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'numeric_value')::numeric
+        ELSE NULL
+    END;$replacement$;
+BEGIN
+    SELECT pg_get_functiondef(
+        'openfooty.attest_team_statistic_source_fetch(uuid,text,smallint,text,text,text)'::regprocedure
+    ) INTO v_definition;
+
+    IF position(v_anchor IN v_definition)=0 THEN
+        RAISE EXCEPTION 'Could not locate the legacy paired-team claim fallback';
+    END IF;
+
+    v_definition := replace(v_definition,v_anchor,v_replacement);
+    EXECUTE v_definition;
+END
+$paired_team_claim_patch$;
+
 DO $html_entity_normalization_patch$
 DECLARE
     v_definition text;
@@ -203,8 +253,9 @@ BEGIN
     ) INTO v_definition;
     IF position('quote_contains_numeric_token' IN v_definition)=0
        OR position('decode_html_numeric_entities' IN v_definition)=0
-       OR position('position(v_value::text in v_quote)' IN v_definition)>0 THEN
-        RAISE EXCEPTION 'Attestation function does not use the hardened quote checks';
+       OR position('position(v_value::text in v_quote)' IN v_definition)>0
+       OR position($guard$home_team_key' IS NOT NULL$guard$ IN v_definition)=0 THEN
+        RAISE EXCEPTION 'Attestation function does not use the hardened quote and team-side checks';
     END IF;
 
     SELECT pg_get_functiondef(
