@@ -4,8 +4,9 @@
 -- corresponding team keys rather than a single numeric_value. The previous
 -- attestation function rejected these otherwise verifiable observations.
 --
--- This migration changes only the attestation validation function. It does not
--- edit evidence, retry state, candidate groups, canonical statistics, or data.
+-- This migration adds observation-scoped fetch attestations and updates the
+-- attestation and candidate-verification functions for side-specific values.
+-- It preserves existing evidence, retry state, candidate groups and canonical rows.
 
 BEGIN;
 
@@ -290,10 +291,19 @@ BEGIN
        OR position('evidence_observation_fetch_attestations' IN v_definition)=0 THEN
         RAISE EXCEPTION 'Migration 040 attestation function postflight failed';
     END IF;
+
+    SELECT pg_get_functiondef(
+        'openfooty.verify_team_statistic_candidate_group(uuid)'::regprocedure
+    ) INTO v_definition;
+    IF position('evidence_observation_fetch_attestations' IN v_definition)=0
+       OR position('v_claimed_value' IN v_definition)=0
+       OR position('l.observation_id' IN v_definition)=0 THEN
+        RAISE EXCEPTION 'Migration 040 candidate verifier postflight failed';
+    END IF;
 END
 $postflight$;
 
 INSERT INTO openfooty.schema_migrations(version,description)
-VALUES('040','Support side-specific team statistic values in source-fetch attestations');
+VALUES('040','Support side-specific values with observation-scoped source-fetch attestations');
 
 COMMIT;
