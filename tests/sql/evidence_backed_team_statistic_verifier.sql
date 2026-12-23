@@ -64,7 +64,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/fixture',
           'content',v_content_a,'method_version','verifier-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',12))
+          'structured_claim',jsonb_build_object('numeric_value',12,'quote',v_content_a))
     ));
     v_items_b := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-b','perimeter','team_statistic',
@@ -72,7 +72,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/fixture',
           'content',v_content_b,'method_version','verifier-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',12))
+          'structured_claim',jsonb_build_object('numeric_value',12,'quote',v_content_b))
     ));
 
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_a,v_items_a);
@@ -86,6 +86,13 @@ BEGIN
       FROM openfooty.ingestion_batch_items i
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
      WHERE i.batch_id=v_batch_b;
+
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_obs_a,'https://example.invalid/a/fixture',200,'text/plain',v_content_a,'verifier-test-v1'
+    );
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_obs_b,'https://example.invalid/b/fixture',200,'text/plain',v_content_b,'verifier-test-v1'
+    );
 
     v_group := openfooty.register_team_statistic_candidate(v_obs_a);
     IF openfooty.register_team_statistic_candidate(v_obs_b) <> v_group THEN
@@ -139,7 +146,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/lineage',
           'content',v_content_lineage_a,'method_version','verifier-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',12))
+          'structured_claim',jsonb_build_object('numeric_value',12,'quote',v_content_lineage_a))
     ));
     v_items_lineage_c := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-lineage-c','perimeter','team_statistic',
@@ -147,7 +154,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_c,'source_url','https://example.invalid/c/lineage',
           'content',v_content_lineage_c,'method_version','verifier-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',12))
+          'structured_claim',jsonb_build_object('numeric_value',12,'quote',v_content_lineage_c))
     ));
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_lineage_a,v_items_lineage_a);
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_lineage_c,v_items_lineage_c);
@@ -157,6 +164,12 @@ BEGIN
     SELECT o.observation_id INTO v_obs_lineage_c
       FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
      WHERE i.batch_id=v_batch_lineage_c;
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_obs_lineage_a,'https://example.invalid/a/lineage',200,'text/plain',v_content_lineage_a,'verifier-test-v1'
+    );
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_obs_lineage_c,'https://example.invalid/c/lineage',200,'text/plain',v_content_lineage_c,'verifier-test-v1'
+    );
     v_lineage_group := openfooty.register_team_statistic_candidate(v_obs_lineage_a);
     PERFORM openfooty.register_team_statistic_candidate(v_obs_lineage_c);
     SELECT * INTO v_result FROM openfooty.verify_team_statistic_candidate_group(v_lineage_group);
