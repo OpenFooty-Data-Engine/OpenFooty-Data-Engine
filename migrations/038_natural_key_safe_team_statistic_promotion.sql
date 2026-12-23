@@ -369,7 +369,7 @@ BEGIN
            ELSE 'partial'
        END
      WHERE b.batch_id IN (
-         SELECT DISTINCT o.batch_id
+         SELECT DISTINCT i.batch_id
            FROM openfooty.ingestion_candidate_group_evidence l
            JOIN openfooty.ingestion_item_observations o ON o.observation_id=l.observation_id
            JOIN openfooty.ingestion_batch_items i ON i.batch_item_id=o.batch_item_id
