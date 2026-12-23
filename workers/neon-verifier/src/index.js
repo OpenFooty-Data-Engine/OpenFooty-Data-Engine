@@ -117,7 +117,7 @@ async function fetchEvidence(row, fetchImpl) {
   const quote = normalizeWhitespace(row.structured_claim?.quote);
   const normalizedResponse = normalizeWhitespace(extracted);
   const numericValue = String(row.candidate_payload?.numeric_value ?? "");
-  if (quote.length < 20 || quote.length > 4000 || !normalizedResponse.includes(quote)) {
+  if (quote.length < 12 || quote.length > 4000 || !normalizedResponse.includes(quote)) {
     throw new Error("source_quote_not_found");
   }
   if (!numericValue || !quote.includes(numericValue)) throw new Error("quote_does_not_contain_candidate_value");
@@ -188,7 +188,7 @@ export function createVerifierWorker({
                      AND (scope.valid_to IS NULL OR scope.valid_to >= COALESCE(e.observed_at,e.retrieved_at))
               )
               -- Apply the same quote-shape checks as fetchEvidence before spending a network request.
-              AND length(btrim(COALESCE(e.structured_claim->>'quote',''))) BETWEEN 20 AND 4000
+              AND length(btrim(COALESCE(e.structured_claim->>'quote',''))) BETWEEN 12 AND 4000
               AND COALESCE(o.candidate_payload->>'numeric_value','') <> ''
               AND position(
                     (o.candidate_payload->>'numeric_value') in (e.structured_claim->>'quote')

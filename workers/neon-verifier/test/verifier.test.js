@@ -225,3 +225,35 @@ test("scheduled verifier waits safely when migration 040 is not applied", async 
   assert.equal(warnings[0][1].reason, "migration_040_not_applied");
   assert.equal(sql.calls.some(x => x.query.includes("FROM openfooty.ingestion_item_observations")), false);
 });
+
+
+test("scheduled verifier accepts a short exact tabular quote while preserving response matching", async () => {
+  const quote = "1 Yellow cards 1";
+  assert.equal(quote.length, 16);
+  const sql = mockSql({
+    onUnsafe: query => {
+      if (query.includes("FROM openfooty.ingestion_item_observations")) return [{
+        observation_id: "obs-short-quote", evidence_id: "ev-short-quote",
+        candidate_payload: { numeric_value: 1 },
+        structured_claim: { numeric_value: 1, quote },
+        source_url: "https://stats.example.test/match/short-quote",
+        base_url: "https://stats.example.test",
+        is_attested: false, is_registered: false
+      }];
+      if (query.includes("register_team_statistic_candidate")) return [{ candidate_group_id: "group-short-quote" }];
+      if (query.includes("promote_verified_team_statistic_candidate_group")) return [{ promotion_status: "promoted" }];
+      return [];
+    }
+  });
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => new Response(quote, {
+      status: 200, headers: { "content-type": "text/plain" }
+    }),
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  const attest = sql.calls.find(call => call.query.includes("attest_team_statistic_source_fetch"));
+  assert.ok(attest, "short exact table quote should be attested");
+  assert.equal(attest.params[3], quote);
+});
