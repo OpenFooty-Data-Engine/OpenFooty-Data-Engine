@@ -62,7 +62,27 @@ $anchor$;
        OR position(v_value::text in v_quote)=0 THEN
         RAISE EXCEPTION 'source quote does not support the candidate numeric value';
     END IF;
-$value_replacement$;
+$replacement$;
+
+    v_html_anchor TEXT := $html_anchor$
+    IF lower(p_content_type) LIKE 'text/html%' THEN
+        v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<!--.*?-->',' ','gs');
+        v_response_normalized := regexp_replace(v_response_normalized,'<[^>]+>',' ','g');
+    ELSE
+        v_response_normalized := p_raw_response;
+    END IF;
+$html_anchor$;
+    v_html_replacement TEXT := $html_replacement$
+    IF lower(p_content_type) LIKE 'text/html%' THEN
+        -- The Worker already verifies the quote against visible page text.
+        -- PostgreSQL's .*? expression can span script blocks and erase visible content.
+        v_response_normalized := regexp_replace(p_raw_response,'<[^>]+>',' ','g');
+    ELSE
+        v_response_normalized := p_raw_response;
+    END IF;
+$html_replacement$;
 BEGIN
     SELECT pg_get_functiondef(
         'openfooty.attest_team_statistic_source_fetch(uuid,text,smallint,text,text,text)'::regprocedure
@@ -74,9 +94,13 @@ BEGIN
     IF position(v_value_anchor IN v_definition)=0 THEN
         RAISE EXCEPTION 'Could not locate the expected numeric claim check in attestation function';
     END IF;
+    IF position(v_html_anchor IN v_definition)=0 THEN
+        RAISE EXCEPTION 'Could not locate the expected HTML normalization block in attestation function';
+    END IF;
 
     v_definition := replace(v_definition,v_select_anchor,v_select_replacement);
     v_definition := replace(v_definition,v_value_anchor,v_value_replacement);
+    v_definition := replace(v_definition,v_html_anchor,v_html_replacement);
 
     IF position('    v_claimed_value NUMERIC;' IN v_definition)=0 THEN
         IF position('    v_value NUMERIC;' IN v_definition)=0 THEN
@@ -104,7 +128,9 @@ BEGIN
     IF position('o.natural_key' IN v_definition)=0
        OR position('v_claimed_value' IN v_definition)=0
        OR position('home_team_key' IN v_definition)=0
-       OR position('away_team_key' IN v_definition)=0 THEN
+       OR position('away_team_key' IN v_definition)=0
+       OR position('<[^>]+>' IN v_definition)=0
+       OR position('.*?</script>' IN v_definition)>0 THEN
         RAISE EXCEPTION 'Migration 040 attestation function postflight failed';
     END IF;
 END
