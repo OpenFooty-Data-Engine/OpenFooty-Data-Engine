@@ -79,10 +79,19 @@ async function readLimited(response, maxBytes) {
   return new TextDecoder().decode(joined);
 }
 
-async function fetchEvidence(row, fetchImpl) {
-  if (!sameRegisteredOrigin(row.source_url, row.base_url)) throw new Error("source_host_not_registered");
+async function fetchEvidence(row, fetchImpl, logger) {
+  const registeredUrl = safeHttpsUrl(row.base_url);
   let currentUrl = safeHttpsUrl(row.source_url);
-  if (!currentUrl) throw new Error("source_host_not_registered");
+  if (!currentUrl || !registeredUrl || !sameRegisteredOrigin(row.source_url, row.base_url)) {
+    logger.warn("openfooty source URL rejected before fetch", {
+      reason: "source_host_not_registered",
+      evidence_id: row.evidence_id,
+      source_host: currentUrl?.hostname || "invalid",
+      registered_host: registeredUrl?.hostname || "invalid",
+      stage: "initial_url"
+    });
+    throw new Error("source_host_not_registered");
+  }
   let response;
   for (let redirectCount = 0; redirectCount <= 3; redirectCount += 1) {
     response = await fetchImpl(currentUrl.toString(), {
@@ -99,9 +108,17 @@ async function fetchEvidence(row, fetchImpl) {
       if (!location || redirectCount === 3) throw new Error("redirect_not_followed");
       let nextUrl;
       try { nextUrl = safeHttpsUrl(new URL(location, currentUrl).toString()); } catch { nextUrl = null; }
-      if (!nextUrl || !sameRegisteredOrigin(nextUrl.toString(), row.base_url)) {
-        throw new Error("redirect_origin_mismatch");
-      }
+      const allowed = Boolean(nextUrl && sameRegisteredOrigin(nextUrl.toString(), row.base_url));
+      logger.info("openfooty source redirect observed", {
+        evidence_id: row.evidence_id,
+        redirect_count: redirectCount + 1,
+        http_status: response.status,
+        from_host: currentUrl.hostname,
+        to_host: nextUrl?.hostname || "invalid",
+        registered_host: registeredUrl.hostname,
+        allowed
+      });
+      if (!allowed) throw new Error("redirect_origin_mismatch");
       currentUrl = nextUrl;
       continue;
     }
@@ -212,7 +229,7 @@ export function createVerifierWorker({
             if (cached?.error) continue;
             try {
               if (!cached) {
-                cached = { fetched: await fetchEvidence(row, fetchImpl) };
+                cached = { fetched: await fetchEvidence(row, fetchImpl, logger) };
                 fetchCache.set(row.evidence_id, cached);
                 summary.fetched += 1;
               }

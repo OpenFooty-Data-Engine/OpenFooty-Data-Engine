@@ -85,6 +85,7 @@ test("scheduled verifier follows bounded same-origin redirects and refuses cross
     }
   });
   let calls = 0;
+  const redirectDiagnostics = [];
   const worker = createVerifierWorker({
     connect: () => sql,
     fetchImpl: async url => {
@@ -93,10 +94,17 @@ test("scheduled verifier follows bounded same-origin redirects and refuses cross
       assert.equal(url, "https://stats.example.test/match/1/");
       return new Response("The home side recorded 12 shots in the match.", { status: 200, headers: { "content-type": "text/plain" } });
     },
-    logger: { info() {}, warn() {}, error() {} }
+    logger: { info: (...args) => redirectDiagnostics.push(args), warn() {}, error() {} }
   });
   await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
   assert.equal(calls, 2);
+  const redirectEvent = redirectDiagnostics.find(([message]) => message === "openfooty source redirect observed");
+  assert.ok(redirectEvent, "same-origin redirect should emit safe diagnostics");
+  assert.equal(redirectEvent[1].http_status, 301);
+  assert.equal(redirectEvent[1].from_host, "stats.example.test");
+  assert.equal(redirectEvent[1].to_host, "stats.example.test");
+  assert.equal(redirectEvent[1].allowed, true);
+  assert.equal("to_url" in redirectEvent[1], false, "diagnostics must not log full URLs");
   assert.equal(sql.calls.some(x => x.query.includes("attest_team_statistic_source_fetch")), true);
 
   const crossSql = mockSql({
