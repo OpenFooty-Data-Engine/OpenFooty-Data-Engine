@@ -313,3 +313,47 @@ Do not apply migration 040, or any other new migration, until the migration-hist
 2. Once the gate is closed, apply migration 040 to development in a controlled transaction and run its SQL regression suite.
 3. Observe the scheduled verifier after schema readiness; inspect exact source captures, per-observation attestations, candidate groups, and promotion outcomes.
 4. Only then expand beyond team statistics through separate perimeter-specific, evidence-backed promotion logic. Do not restore generic promoter grants.
+
+
+## Read-only recovery-branch comparison — 2026-12-23 (after PR #1450)
+
+The existing Neon recovery branches were inspected using read-only catalog queries. No branches were deleted, no new compute was provisioned, and no database rows or permissions were changed.
+
+### What the recovery branches establish
+
+- `phase1-migrations-011-020-replay` (`br-calm-salad-bi9qw75i`) has ledger entries 002–020.
+- `phase1-migrations-013-020-replay` (`br-falling-shape-bisrf9ty`) has ledger entries 002–020, with 013–020 replayed as a group after its parent state.
+- `phase1-migrations-014-020-replay` (`br-sweet-block-bikwj7xl`) has ledger entries 002–030. Versions 021–030 share one applied timestamp and are a consolidated replay state, not proof of ten independently recovered original scripts.
+- The separate `phase1-migration-013-replay` branch (`br-solitary-sound-bite8lun`) has ledger entries 002–013.
+- The branches provide useful historical schema comparison points. Their ledger rows and catalog snapshots do **not** by themselves recover the original SQL or prove the exact data effects of the missing migrations. Keep the existing reconstruction/provenance labels.
+
+### Catalog comparison: migration-030 replay versus current development
+
+The read-only comparison returned:
+
+| Catalog measure | 030 replay branch | Current development |
+|---|---:|---:|
+| `information_schema.tables` objects (tables plus views) | 55 | 64 |
+| Views | 16 | 19 |
+| Routines in `openfooty` | 9 | 21 |
+| Indexes | 84 | 96 |
+
+The 030 replay branch still contains `source_model_eligibility`; current development does not. Current development has newer ingestion/verifier objects, including `source_authority_scopes`, `ingestion_candidate_groups`, `ingestion_candidate_group_evidence`, `evidence_fetch_retry_state`, `evidence_fetch_attestations`, `evidence_content_captures`, and `team_statistic_status_audit`. Several prediction-facing view definitions also differ. These deltas span migrations 031–039 and cannot safely be attributed to migration 034 alone.
+
+### Migration 034 data-effect evidence
+
+Current development contains these append-only status-audit groups:
+
+- 988 rows changed to `provisional` where the evidence classification was `provisional`, with reason: supporting evidence classification was not verified; original observation/evidence retained.
+- 8 rows changed to `superseded` where the evidence classification was `provisional`, with reason describing a partial 0–1 source snapshot superseded by the completed 1–1 result and separately evidenced completed-match statistics.
+- A further 26 `superseded` audit rows have `verified` evidence and concern mixed-provider/FotMob xG replacement policy; they must not be conflated with the 996 provisional-evidence changes above.
+
+Current canonical team-statistic status counts are 75,353 accepted, 1,540 provisional, 1 rejected, and 3,901 superseded. There are 69 provisional team-statistic ingestion observations. Migration 040 remains absent from the live ledger, and the observation-scoped attestation table remains absent.
+
+These data effects support the known description of migration 034, but they do not reconstruct its exact SQL, affected view definitions, function bodies, triggers, or ordering. The 030 replay branch is not a pre-034 snapshot of the current development database. Migration 034 therefore remains an unresolved migration-history blocker.
+
+### Updated next action
+
+Use the recovery branches as comparison baselines, not as executable migration sources. The next recovery task is to produce a deterministic object-by-object diff for migrations 031–039 and a separately reviewed data-effect record for 034. In particular, recover the exact pre-034 and post-034 definitions/effects from authoritative Git commit/artifact sources if possible. If that cannot be done, document the precise unrecoverable gap and build a reviewed current-state baseline without claiming the original 034 SQL was recovered.
+
+**Safety decision unchanged:** do not apply migration 040 or any other new migration to development until the migration-history gate is formally closed. Do not alter canonical rows, migration ledger entries, promotion grants, or production.
