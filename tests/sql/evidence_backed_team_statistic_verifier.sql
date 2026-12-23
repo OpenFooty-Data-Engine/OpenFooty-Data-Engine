@@ -220,4 +220,75 @@ BEGIN
 END
 $test$;
 
+
+-- Paired team values must be attested independently even when both observations
+-- point to the same evidence record and one HTTP response.
+DO $paired_observation_test$
+DECLARE
+    v_source UUID;
+    v_batch UUID := gen_random_uuid();
+    v_items JSONB;
+    v_home_obs UUID;
+    v_away_obs UUID;
+    v_home_evidence UUID;
+    v_quote TEXT := 'Home recorded 3 and away recorded 8 yellow cards in this match.';
+    v_content TEXT := 'Home recorded 3 and away recorded 8 yellow cards in this match.';
+BEGIN
+    INSERT INTO openfooty.sources(source_key,display_name,source_type,source_family,base_url,active)
+    VALUES('test:paired-attestation:' || txid_current()::text,'Paired attestation test source','other','test','https://example.invalid/paired',true)
+    RETURNING source_id INTO v_source;
+
+    v_items := jsonb_build_array(
+      jsonb_build_object(
+        'item_key','paired-home','perimeter','team_statistic',
+        'natural_key',jsonb_build_object('fixture_key','test:paired-fixture','team_key','home','metric_key','yellow_cards'),
+        'candidate_payload',jsonb_build_object('numeric_value',3),
+        'evidence',jsonb_build_object('source_id',v_source,'source_url','https://example.invalid/paired/match',
+          'content',v_content,'method_version','paired-attestation-test-v1',
+          'structured_claim',jsonb_build_object('numeric_value',3,'home_value',3,'away_value',8,
+            'home_team_key','home','away_team_key','away','quote',v_quote))
+      ),
+      jsonb_build_object(
+        'item_key','paired-away','perimeter','team_statistic',
+        'natural_key',jsonb_build_object('fixture_key','test:paired-fixture','team_key','away','metric_key','yellow_cards'),
+        'candidate_payload',jsonb_build_object('numeric_value',8),
+        'evidence',jsonb_build_object('source_id',v_source,'source_url','https://example.invalid/paired/match',
+          'content',v_content,'method_version','paired-attestation-test-v1',
+          'structured_claim',jsonb_build_object('numeric_value',3,'home_value',3,'away_value',8,
+            'home_team_key','home','away_team_key','away','quote',v_quote))
+      )
+    );
+    PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch,v_items);
+    SELECT o.observation_id,o.evidence_id INTO v_home_obs,v_home_evidence
+      FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
+     WHERE i.batch_id=v_batch AND i.item_key='paired-home';
+    SELECT o.observation_id INTO v_away_obs
+      FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
+     WHERE i.batch_id=v_batch AND i.item_key='paired-away';
+
+    -- Model the real shape: one captured evidence page supports two team observations.
+    UPDATE openfooty.ingestion_item_observations
+       SET evidence_id=v_home_evidence
+     WHERE observation_id=v_away_obs;
+
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_home_obs,'https://example.invalid/paired/match',200::smallint,'text/plain',v_content,'paired-test-v1'
+    );
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_away_obs,'https://example.invalid/paired/match',200::smallint,'text/plain',v_content,'paired-test-v1'
+    );
+
+    IF (SELECT count(*) FROM openfooty.evidence_observation_fetch_attestations
+         WHERE observation_id IN (v_home_obs,v_away_obs)) <> 2 THEN
+        RAISE EXCEPTION 'Expected two observation-scoped attestations for one evidence page';
+    END IF;
+    IF (SELECT attested_numeric_value FROM openfooty.evidence_observation_fetch_attestations
+         WHERE observation_id=v_home_obs) <> 3
+       OR (SELECT attested_numeric_value FROM openfooty.evidence_observation_fetch_attestations
+         WHERE observation_id=v_away_obs) <> 8 THEN
+        RAISE EXCEPTION 'Paired home/away numeric values were not attested independently';
+    END IF;
+END
+$paired_observation_test$;
+
 ROLLBACK;
