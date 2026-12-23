@@ -1,10 +1,10 @@
-name: Neon Ingest Staging Smoke Test
+name: Neon Ingest Worker Safety Smoke Test
 
 on:
   workflow_dispatch:
     inputs:
       confirm_staging_test:
-        description: "Enter STAGE-ONE to submit exactly one provisional EFL standings item"
+        description: "Enter VERIFY-HEALTH to check the Worker without submitting football data"
         required: true
         type: string
 
@@ -17,83 +17,43 @@ concurrency:
 
 jobs:
   staging-smoke-test:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_staging_test == 'STAGE-ONE'
+    if: github.ref == 'refs/heads/main' && inputs.confirm_staging_test == 'VERIFY-HEALTH'
     runs-on: ubuntu-latest
     environment: openfooty-dev
     timeout-minutes: 5
     steps:
-      - name: Build one evidence-backed staging packet
+      - name: Check the staging-only health endpoint
         shell: bash
         run: |
           set -euo pipefail
-          node <<'NODE' > packet.json
-          const { randomUUID } = require("node:crypto");
-          const packet = {
-            batch_id: randomUUID(),
-            items: [{
-              item_key: "efl-championship-wolves-table-2026-12-19",
-              perimeter: "standing_snapshot",
-              natural_key: {
-                competition: "Championship",
-                season: "2026/27",
-                team_id: "31a026a4-2736-4e95-948d-7960b5df3ee7",
-                as_of_date: "2026-12-19"
-              },
-              candidate_payload: {
-                competition: "Championship",
-                season: "2026/27",
-                team_id: "31a026a4-2736-4e95-948d-7960b5df3ee7",
-                team_name: "Wolverhampton Wanderers",
-                as_of_date: "2026-12-19",
-                played: 22,
-                wins: 12,
-                draws: 6,
-                losses: 4,
-                goals_for: 38,
-                goals_against: 24,
-                goal_difference: 14,
-                points: 42
-              },
-              evidence: {
-                source_id: "d1d43507-2c95-4901-902a-daa5867d6615",
-                source_url: "https://www.efl.com/news/2026/december/19/sky-bet-championship-results--table---stats/",
-                source_native_id: "efl-championship-table-2026-12-19",
-                published_at: "2026-12-19T20:31:29Z",
-                observed_at: new Date().toISOString(),
-                content: "EFL official Championship table published 19 December 2026: Wolverhampton Wanderers — played 22, won 12, drawn 6, lost 4, goals for 38, goals against 24, goal difference +14, points 42.",
-                structured_claim: {
-                  team: "Wolverhampton Wanderers",
-                  played: 22, wins: 12, draws: 6, losses: 4,
-                  goals_for: 38, goals_against: 24, goal_difference: 14, points: 42
-                },
-                method_version: "neon-ai-ingestion-smoke-v1",
-                confidence: "1.0"
-              }
-            }]
-          };
-          process.stdout.write(JSON.stringify(packet));
-          NODE
-
-      - name: Submit to the staging-only Worker
-        env:
-          OPENFOOTY_INGEST_TOKEN: ${{ secrets.OPENFOOTY_INGEST_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$OPENFOOTY_INGEST_TOKEN"
-          status="$(curl --silent --show-error --output response.json --write-out '%{http_code}' \
-            --request POST \
-            --header "Authorization: Bearer $OPENFOOTY_INGEST_TOKEN" \
-            --header "Content-Type: application/json" \
-            --data-binary @packet.json \
-            https://openfooty-neon-ingest.jacksonader002.workers.dev/v1/ingest/batches)"
-          echo "HTTP status: $status"
-          cat response.json
-          test "$status" = "202"
+          curl --fail --silent --show-error \
+            https://openfooty-neon-ingest.jacksonader002.workers.dev/healthz \
+            --output health.json
           node -e '
-            const r = require("./response.json");
-            if (r.staged_items !== 1 || r.evidence_classification !== "provisional" || r.canonical_promotion !== false || r.batch_status !== "partial") {
-              console.error("Unexpected staging response"); process.exit(1);
+            const health = require("./health.json");
+            if (health.ok !== true || health.service !== "openfooty-neon-ingest" || health.mode !== "staging-only") {
+              console.error("Unexpected Worker health response");
+              process.exit(1);
             }
-            console.log("Validated: one item staged provisionally; canonical promotion is false.");
+            console.log("Worker health confirmed; endpoint is staging-only.");
+          '
+
+      - name: Verify writes reject an invalid token before database access
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(curl --silent --show-error --output auth.json --write-out '%{http_code}' \
+            --request POST \
+            --header "Authorization: Bearer intentionally-invalid-smoke-token" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            https://openfooty-neon-ingest.jacksonader002.workers.dev/v1/ingest/batches)"
+          test "$status" = "401"
+          node -e '
+            const result = require("./auth.json");
+            if (result.error !== "unauthorized") {
+              console.error("Worker did not reject the invalid token as expected");
+              process.exit(1);
+            }
+            console.log("Invalid token rejected before any batch could be staged.");
           '
