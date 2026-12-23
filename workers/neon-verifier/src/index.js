@@ -229,7 +229,7 @@ export function createVerifierWorker({
             if (cached?.error) continue;
             try {
               if (!cached) {
-                cached = { fetched: await fetchEvidence(row, fetchImpl) };
+                cached = { fetched: await fetchEvidence(row, fetchImpl, logger) };
                 fetchCache.set(row.evidence_id, cached);
                 summary.fetched += 1;
               }
