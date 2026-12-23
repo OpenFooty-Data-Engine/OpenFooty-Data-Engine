@@ -177,7 +177,7 @@ Do not:
 - run the GOAL API live probe until PR #1432 is independently approved and merged;
 - activate GOAL API as a canonical or prediction source based on endpoint success alone;
 - re-enable any old promotion grants;
-- treat the FotMob xG rows from batches #379/#380 as prediction-approved or independently corroborated until the source-use decision and owner-level promotion path are resolved;
+- treat the FotMob xG rows from batches #379–#387 as independently corroborated merely because they are marked verified; they are already visible in prediction views, so preserve the limitation in downstream analysis;
 - call either existing promotion function from the Worker;
 - run the proposed migration 033 from closed PR #1428;
 - replay reconstructed migrations on the existing dev branch;
