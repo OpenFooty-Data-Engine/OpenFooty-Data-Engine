@@ -223,15 +223,25 @@ BEGIN
         RAISE EXCEPTION 'Cloudflare ingestion role lost its required staging capability';
     END IF;
     IF EXISTS (
-        SELECT 1 FROM information_schema.role_table_grants
-         WHERE grantee='openfooty_cloudflare_worker' AND table_schema='openfooty'
+        SELECT 1
+          FROM pg_class c
+          JOIN pg_namespace n ON n.oid=c.relnamespace
+         WHERE n.nspname='openfooty'
+           AND c.relkind IN ('r','p','v','m','f')
+           AND has_table_privilege('openfooty_cloudflare_worker',c.oid,'SELECT')
     ) THEN
-        RAISE EXCEPTION 'Cloudflare ingestion role still has direct table privileges';
+        RAISE EXCEPTION 'Cloudflare ingestion role still has effective direct table read access';
     END IF;
-    IF has_table_privilege('openfooty_cloudflare_worker','openfooty.fixture_team_statistics','SELECT')
-       OR has_table_privilege('openfooty_cloudflare_worker','openfooty.sources','SELECT')
-       OR has_table_privilege('openfooty_cloudflare_worker','openfooty.evidence_records','SELECT') THEN
-        RAISE EXCEPTION 'Cloudflare ingestion role retains unnecessary direct read access';
+    IF EXISTS (
+        SELECT 1
+          FROM pg_class c
+          JOIN pg_namespace n ON n.oid=c.relnamespace
+         WHERE n.nspname='openfooty' AND c.relkind='S'
+           AND (has_sequence_privilege('openfooty_cloudflare_worker',c.oid,'USAGE')
+             OR has_sequence_privilege('openfooty_cloudflare_worker',c.oid,'SELECT')
+             OR has_sequence_privilege('openfooty_cloudflare_worker',c.oid,'UPDATE'))
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role still has effective sequence privileges';
     END IF;
 END
 $privilege_postflight$;
