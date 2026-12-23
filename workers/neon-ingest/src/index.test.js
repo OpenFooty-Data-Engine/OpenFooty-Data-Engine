@@ -86,3 +86,31 @@ test("maps known staging function failures to safe reason categories", async () 
   assert.equal(entries[0][1].reason, "unknown_or_inactive_source");
   assert.doesNotMatch(JSON.stringify(entries), /unknown or inactive evidence source/);
 });
+
+test("requires a source quote and matching numeric claim for team statistics", async () => {
+  const body = structuredClone(packet);
+  body.items[0].perimeter = "team_statistic";
+  body.items[0].natural_key = { fixture_key: "fixture-1", team_key: "team-1", metric_key: "shots" };
+  body.items[0].candidate_payload = { numeric_value: 12 };
+  body.items[0].evidence.structured_claim = { numeric_value: 12, quote: "The home team recorded 12 total shots." };
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  assert.equal((await worker.fetch(req(body), env)).status, 202);
+});
+
+test("rejects team statistic claims without a quote or with a mismatched value", async () => {
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  const missingQuote = structuredClone(packet);
+  missingQuote.items[0].perimeter = "team_statistic";
+  missingQuote.items[0].natural_key = { fixture_key: "fixture-1", team_key: "team-1", metric_key: "shots" };
+  missingQuote.items[0].candidate_payload = { numeric_value: 12 };
+  missingQuote.items[0].evidence.structured_claim = { numeric_value: 12 };
+  const missingResponse = await worker.fetch(req(missingQuote), env);
+  assert.equal(missingResponse.status, 400);
+  assert.match((await missingResponse.json()).detail, /quote/);
+
+  const mismatched = structuredClone(missingQuote);
+  mismatched.items[0].evidence.structured_claim = { numeric_value: 13, quote: "The home team recorded 13 total shots." };
+  const mismatchResponse = await worker.fetch(req(mismatched), env);
+  assert.equal(mismatchResponse.status, 400);
+  assert.match((await mismatchResponse.json()).detail, /must match/);
+});
