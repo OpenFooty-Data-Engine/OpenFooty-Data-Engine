@@ -194,3 +194,42 @@ Migration 034 remains the unresolved file: its live ledger description is known,
 | 034 | Only live ledger description confirmed so far | Unresolved |
 
 Do not claim that the database is unrecoverable: substantial recovery work already exists. Equally, do not treat reconstructed candidates as original migration files or replay them against the live branch without a deliberate baseline comparison and independent review.
+
+
+## 12. Follow-up verification: role scope, view grants and migration 034 effects
+
+### Migration 034's observed data effects
+
+The live audit table contains 996 rows, all recorded at `2026-12-22 17:26:56.942+00` by actor `openfooty-evidence-integrity-repair`:
+- 988 rows changed from `accepted` to `provisional`, with evidence classification `provisional`;
+- 8 rows changed from `accepted` to `superseded`, with evidence classification `provisional`.
+
+This is strong evidence of the data-repair operation associated with migration 034's description, but it is not the migration's original SQL. Preserve this distinction. Current team-statistic rows include accepted/verified, provisional/provisional, provisional/verified, and superseded rows across verified, provisional and unknown evidence classifications. The prediction views' filters remain important.
+
+### Role attributes and effective grants
+
+Catalog checks confirm:
+- `openfooty_cloudflare_worker` is a LOGIN role, not a member of another role in the inspected membership catalog; it is not superuser, does not create roles/databases, and does not bypass RLS.
+- `openfooty_ingestion_worker` is a separate LOGIN role with the same non-superuser/non-bypass attributes, and no inspected inherited membership.
+- `openfooty_ingest` is NOLOGIN.
+- All three SECURITY DEFINER routines are owned by `openfooty_owner`.
+- The Cloudflare Worker role has EXECUTE on `stage_ai_ingestion_batch` and `promote_verified_ingestion_batch`, but not on `promote_ingestion_batch`.
+- The legacy `openfooty_ingestion_worker` also has EXECUTE on `promote_verified_ingestion_batch`, but not the underlying promoter directly.
+
+The Cloudflare Worker role has SELECT grants on many canonical and ingestion tables, including source lineage, evidence, statistics, audit and prediction views. The inspected grant listing shows no direct INSERT/UPDATE/DELETE grants on canonical domain tables for this role.
+
+The legacy role has 14 non-SELECT privilege entries on base objects: INSERT on evidence/batch/item/source tables; INSERT/UPDATE/DELETE on `fixture_reconciliation_audit`, `team_identity_merges` and `team_statistic_status_audit`. It also has DML grants on a set of views, but the inspected views report `is_updatable=NO` and `is_insertable_into=NO`; those view grants do not make those particular views writable. The legacy base-table grants remain significant and must not be revoked until their consumers are identified.
+
+### Source lineage and registry observations
+
+The current lineage graph has one recorded edge: Cornerflick `derived_from` API-Football. The source registry includes many active records with inconsistent `source_family` labels and mixed source types (official, league, club, statistics, media, research and other). Some active records are general AI-research discovery hosts rather than validated statistical publishers. Therefore:
+- an active source record is not, by itself, proof of authority for every perimeter/metric;
+- source family is not a reliable independence key;
+- the verifier needs perimeter-scoped source eligibility and transitive lineage traversal;
+- no broad source-family shortcut should allow an otherwise unqualified source to promote canonical facts.
+
+### Promotion and idempotency implications
+
+The full promoter's team-statistic branch and the table constraint were inspected. The unique key includes `evidence_id`, so multiple evidence rows for the same fixture/team/statistic/value are permitted. A future verifier must select exactly one canonical representative for each natural-key claim and retain corroborating evidence without passing every corroborator through the current promoter as a separate canonical write. The qualified prediction view can detect value disagreement, but it is not a substitute for preventing duplicate canonical writes.
+
+**This section is based on read-only catalog and SELECT queries. No database object, grant, role, evidence classification or canonical row was changed.**
