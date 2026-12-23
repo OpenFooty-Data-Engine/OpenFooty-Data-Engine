@@ -47,7 +47,7 @@ function validatePacket(packet) {
   return null;
 }
 
-export function createWorker({ connect = connectionString => postgres(connectionString, { max: 1, idle_timeout: 5, connect_timeout: 10, prepare: false }) } = {}) {
+export function createWorker({ connect = connectionString => postgres(connectionString, { max: 1, idle_timeout: 5, connect_timeout: 10, prepare: false }), logger = console } = {}) {
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
@@ -72,7 +72,13 @@ export function createWorker({ connect = connectionString => postgres(connection
         const result = rows[0];
         if (!result) return json({ error: "staging_returned_no_result" }, 502);
         return json({ batch_id: result.batch_id, staged_items: result.staged_items, batch_status: result.batch_status, evidence_classification: "provisional", canonical_promotion: false }, 202);
-      } catch {
+      } catch (error) {
+        // Log only PostgreSQL diagnostic metadata; never log SQL text, parameters, request bodies, or secrets.
+        const diagnostic = {};
+        for (const key of ["code", "severity", "constraint", "schema", "table", "column", "routine"]) {
+          if (typeof error?.[key] === "string" && error[key].length <= 200) diagnostic[key] = error[key];
+        }
+        logger.error("openfooty-neon-ingest staging database failure", diagnostic);
         return json({ error: "staging_failed", message: "The batch was not accepted. Check source registration, batch identity, and database availability." }, 502);
       } finally {
         if (sql) { try { await sql.end({ timeout: 1 }); } catch { /* Hyperdrive owns pooled connections. */ } }
