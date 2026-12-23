@@ -343,6 +343,6 @@ END
 $privilege_postflight$;
 
 INSERT INTO openfooty.schema_migrations(version,description)
-VALUES('043','Evidence quote validation, Cloudflare function-only access and fair retries');
+VALUES('043','Evidence quote and team binding, HTML normalization, function-only Cloudflare access and fair retries');
 
 COMMIT;
