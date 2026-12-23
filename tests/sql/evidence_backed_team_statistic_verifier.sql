@@ -28,6 +28,8 @@ DECLARE
     v_blocked BOOLEAN := false;
     v_result RECORD;
     v_source_key TEXT := 'test:verifier:' || txid_current()::text;
+    v_fixture_key TEXT := 'test:fixture:' || txid_current()::text;
+    v_lineage_fixture_key TEXT := 'test:lineage-fixture:' || txid_current()::text;
     v_stats_before BIGINT;
     v_content_a TEXT := 'Independent source A confirms team statistic value 12.';
     v_content_b TEXT := 'Independent source B confirms team statistic value 12.';
@@ -60,7 +62,7 @@ BEGIN
 
     v_items_a := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-a','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/fixture',
           'content',v_content_a,'method_version','verifier-test-v1',
@@ -68,7 +70,7 @@ BEGIN
     ));
     v_items_b := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-b','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/fixture',
           'content',v_content_b,'method_version','verifier-test-v1',
@@ -119,7 +121,7 @@ BEGIN
     -- A second value for the same business key must conflict, never qualify.
     v_items_conflict := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-conflict','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',13),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/conflict',
           'content',v_content_conflict,'method_version','verifier-test-v1',
@@ -142,7 +144,7 @@ BEGIN
     -- Two URLs/sources with the same upstream lineage count as one source.
     v_items_lineage_a := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-lineage-a','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:lineage-fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_lineage_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/lineage',
           'content',v_content_lineage_a,'method_version','verifier-test-v1',
@@ -150,7 +152,7 @@ BEGIN
     ));
     v_items_lineage_c := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-lineage-c','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:lineage-fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_lineage_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_c,'source_url','https://example.invalid/c/lineage',
           'content',v_content_lineage_c,'method_version','verifier-test-v1',
@@ -219,5 +221,74 @@ BEGIN
     END IF;
 END
 $test$;
+
+
+-- Paired team values must be attested independently even when both observations
+-- point to the same evidence record and one HTTP response.
+DO $paired_observation_test$
+DECLARE
+    v_source UUID;
+    v_batch UUID := gen_random_uuid();
+    v_items JSONB;
+    v_home_obs UUID;
+    v_away_obs UUID;
+    v_home_evidence UUID;
+    v_away_item UUID;
+    v_quote TEXT := 'Home recorded 3 and away recorded 8 yellow cards in this match.';
+    v_content TEXT := 'Home recorded 3 and away recorded 8 yellow cards in this match.';
+    v_payload JSONB;
+    v_natural_key JSONB;
+BEGIN
+    INSERT INTO openfooty.sources(source_key,display_name,source_type,source_family,base_url,active)
+    VALUES('test:paired-attestation:' || txid_current()::text,'Paired attestation test source','other','test','https://example.invalid/paired',true)
+    RETURNING source_id INTO v_source;
+
+    v_items := jsonb_build_array(jsonb_build_object(
+        'item_key','paired-home','perimeter','team_statistic',
+        'natural_key',jsonb_build_object('fixture_key','test:paired-fixture','team_key','home','metric_key','yellow_cards'),
+        'candidate_payload',jsonb_build_object('numeric_value',3),
+        'evidence',jsonb_build_object('source_id',v_source,'source_url','https://example.invalid/paired/match',
+          'content',v_content,'method_version','paired-attestation-test-v1',
+          'structured_claim',jsonb_build_object('numeric_value',3,'home_value',3,'away_value',8,
+            'home_team_key','home','away_team_key','away','quote',v_quote))
+    ));
+    PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch,v_items);
+    SELECT o.observation_id,o.evidence_id INTO v_home_obs,v_home_evidence
+      FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
+     WHERE i.batch_id=v_batch AND i.item_key='paired-home';
+
+    -- Create the paired away-side observation against the same immutable evidence record.
+    v_natural_key := jsonb_build_object('fixture_key','test:paired-fixture','team_key','away','metric_key','yellow_cards');
+    v_payload := jsonb_build_object('numeric_value',8);
+    INSERT INTO openfooty.ingestion_batch_items(batch_id,item_key,perimeter,natural_key,item_sha256,status)
+    VALUES(v_batch,'paired-away','team_statistic',v_natural_key,
+           encode(public.digest(convert_to('paired-away','UTF8'),'sha256'),'hex'),'provisional')
+    RETURNING batch_item_id INTO v_away_item;
+    INSERT INTO openfooty.ingestion_item_observations(
+        batch_item_id,evidence_id,perimeter,natural_key,candidate_payload,payload_sha256,promotion_status
+    )
+    VALUES(v_away_item,v_home_evidence,'team_statistic',v_natural_key,v_payload,
+           encode(public.digest(convert_to(v_payload::text,'UTF8'),'sha256'),'hex'),'provisional')
+    RETURNING observation_id INTO v_away_obs;
+
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_home_obs,'https://example.invalid/paired/match',200::smallint,'text/plain',v_content,'paired-test-v1'
+    );
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_away_obs,'https://example.invalid/paired/match',200::smallint,'text/plain',v_content,'paired-test-v1'
+    );
+
+    IF (SELECT count(*) FROM openfooty.evidence_observation_fetch_attestations
+         WHERE observation_id IN (v_home_obs,v_away_obs)) <> 2 THEN
+        RAISE EXCEPTION 'Expected two observation-scoped attestations for one evidence page';
+    END IF;
+    IF (SELECT attested_numeric_value FROM openfooty.evidence_observation_fetch_attestations
+         WHERE observation_id=v_home_obs) <> 3
+       OR (SELECT attested_numeric_value FROM openfooty.evidence_observation_fetch_attestations
+         WHERE observation_id=v_away_obs) <> 8 THEN
+        RAISE EXCEPTION 'Paired home/away numeric values were not attested independently';
+    END IF;
+END
+$paired_observation_test$;
 
 ROLLBACK;
