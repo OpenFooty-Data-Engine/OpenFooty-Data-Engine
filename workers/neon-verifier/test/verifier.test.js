@@ -1,0 +1,98 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createVerifierWorker } from "../src/index.js";
+
+function mockSql({ pending = [], groups = [], onUnsafe = () => [] } = {}) {
+  const calls = [];
+  return {
+    calls,
+    unsafe: async (query, params) => {
+      calls.push({ query, params });
+      return onUnsafe(query, params, calls) ?? [];
+    },
+    end: async () => {}
+  };
+}
+
+test("scheduled verifier fetches only same registered HTTPS host and attests source quote", async () => {
+  const sql = mockSql({
+    onUnsafe: (query) => {
+      if (query.includes("FROM openfooty.ingestion_item_observations")) return [{
+        observation_id: "obs-1", evidence_id: "ev-1",
+        candidate_payload: { numeric_value: 12 },
+        structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
+        source_url: "https://stats.example.test/match/1",
+        base_url: "https://stats.example.test",
+        is_attested: false, is_registered: false
+      }];
+      if (query.includes("attest_team_statistic_source_fetch")) return [{ attest_team_statistic_source_fetch: "ev-1" }];
+      if (query.includes("register_team_statistic_candidate")) return [{ candidate_group_id: "group-1" }];
+      if (query.includes("FROM openfooty.ingestion_candidate_groups")) return [];
+      if (query.includes("promote_verified_team_statistic_candidate_group")) return [{ promotion_status: "promoted" }];
+      return [];
+    }
+  });
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async url => new Response("The home side recorded 12 shots in the match.", {
+      status: 200, headers: { "content-type": "text/plain" }
+    }),
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  assert.equal(sql.calls.filter(x => x.query.includes("attest_team_statistic_source_fetch")).length, 1);
+  assert.equal(sql.calls.filter(x => x.query.includes("register_team_statistic_candidate")).length, 1);
+  assert.equal(sql.calls.filter(x => x.query.includes("promote_verified_team_statistic_candidate_group")).length, 1);
+});
+
+test("scheduled verifier refuses a source URL outside its registered base path", async () => {
+  const sql = mockSql({
+    onUnsafe: (query) => query.includes("FROM openfooty.ingestion_item_observations") ? [{
+      observation_id: "obs-2", evidence_id: "ev-2",
+      candidate_payload: { numeric_value: 12 },
+      structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
+      source_url: "https://other.example.test/match/1",
+      base_url: "https://stats.example.test",
+      is_attested: false, is_registered: false
+    }] : []
+  });
+  let fetchCount = 0;
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => { fetchCount += 1; return new Response("unused"); },
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  assert.equal(fetchCount, 0);
+  assert.equal(sql.calls.some(x => x.query.includes("attest_team_statistic_source_fetch")), false);
+});
+
+test("scheduled verifier rejects redirects and does not attest them", async () => {
+  const sql = mockSql({
+    onUnsafe: (query) => query.includes("FROM openfooty.ingestion_item_observations") ? [{
+      observation_id: "obs-3", evidence_id: "ev-3",
+      candidate_payload: { numeric_value: 12 },
+      structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
+      source_url: "https://stats.example.test/match/1",
+      base_url: "https://stats.example.test",
+      is_attested: false, is_registered: false
+    }] : []
+  });
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => new Response(null, { status: 302, headers: { location: "https://other.example.test/" } }),
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  assert.equal(sql.calls.some(x => x.query.includes("attest_team_statistic_source_fetch")), false);
+});
+
+test("missing verifier database binding performs no work", async () => {
+  let connectCount = 0;
+  const worker = createVerifierWorker({
+    connect: () => { connectCount += 1; throw new Error("should not connect"); },
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, {});
+  assert.equal(connectCount, 0);
+});
