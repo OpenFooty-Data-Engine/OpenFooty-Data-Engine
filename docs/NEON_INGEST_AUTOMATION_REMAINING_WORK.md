@@ -187,3 +187,53 @@ Do not:
 - enable scheduled ingestion before idempotency and independent promotion tests pass.
 
 **Definition of done:** automatic discovery, collection, AI preparation, idempotent Neon staging, independent verification, automatic promotion of qualifying data, quarantine of everything else, and verified prediction-app consumption—all demonstrated on development with repeatable tests and no manual batch entry.
+
+
+## Development database verifier design findings — 2026-12-23
+
+This section records a fresh, read-only inspection of the live development catalog and data. It is not authorization to change existing canonical rows.
+
+### Actual current data shape
+
+- `openfooty.sources` has only identity/display fields, publisher, source_type, source_family, base_url and active. There is no domain-scope authority, field scope, competition scope, validity interval, or independence-group contract.
+- `openfooty.source_lineage` currently has exactly one row and one source with lineage: `cornerflick → api-football-upstream` (`derived_from`). The inspected FotMob, PitchAPI and ESPN source records have no lineage rows. Source family strings are therefore not sufficient proof of independence.
+- `evidence_records` retains source URL, source ID, observed/retrieved timestamps, excerpt, structured claim, content SHA-256, method version and classification. It has no raw-response/object reference or content bytes. A hash of the submitted excerpt cannot independently prove that the URL returned that excerpt.
+- The evidence classification is mutable metadata and cannot be accepted as verifier input. A reviewer string is also not an attestation.
+- `ingestion_item_observations` stores one candidate payload and one evidence ID per observation; no first-class relation links multiple independent evidence records to one canonical candidate.
+
+### Canonical team-statistic duplication and prediction view behavior
+
+The development branch currently has 79,807 `fixture_team_statistics` rows across 75,333 distinct fixture/team/metric slots. There are 4,436 slots with multiple rows, accounting for 4,474 excess rows:
+- 4,066 duplicate slots have identical numeric values;
+- 370 duplicate slots contain multiple distinct numeric values.
+
+Statuses currently include 74,365 accepted, 1,540 provisional, one rejected and 3,901 superseded rows.
+
+The existing `v_prediction_team_statistics` includes only accepted rows with evidence classification `verified`. The qualified view further requires all accepted rows in a fixture/canonical-team/metric slot to agree exactly (`min(value)=max(value)`) and then selects one row by source-type/metadata ranking. Thus conflicting slots are withheld from the qualified view, but same-value duplicate rows still exist in canonical storage and are not a suitable evidence-to-candidate model.
+
+The lower-level `promote_ingestion_batch(uuid)` function builds canonical team-statistic identity using the evidence UUID. That means two corroborating sources can create two canonical rows for one business slot. The new verifier must not simply call the existing promoter once per evidence record and must not delete historical duplicates as a shortcut.
+
+### Current promoter contract that blocks a safe partial-batch verifier
+
+The existing `promote_verified_ingestion_batch(uuid)` wrapper checks only that every item in the batch has an observation and evidence classification exactly `verified`, then calls the lower-level promoter for the entire batch. The lower-level promoter iterates all provisional observations; it does not filter by evidence classification itself. It supports some item-level provisional/conflicted outcomes, but the wrapper's all-items gate means a single non-verified item blocks the whole batch.
+
+Therefore the future verifier must not set selected observations to `verified` and then call the wrapper while leaving other observations provisional. Nor should it mark corroborating evidence as rejected/superseded merely to suppress canonical insertion. The implementation needs a new database-owned orchestration contract that selects a single representative per business natural key, preserves all corroborating evidence, and promotes only explicitly eligible candidate groups in one transaction. The existing lower-level promoter is not safe to reuse for team statistics without a perimeter-specific identity/linkage repair.
+
+### Required next implementation sequence
+
+1. Reconcile all missing migration history (including 031 and 034) and compare the complete live function/catalog state before creating the verifier migration.
+2. Define source lineage as an explicit directed graph with transitive upstream resolution and cycle rejection. A shared upstream publisher means sources are not independent. Do not treat source family or URL hostname as independence.
+3. Add narrowly scoped source authority rules (domain, competition/season, metric/perimeter, validity window, source role) with no generic official-source bypass.
+4. Add immutable evidence capture references (content-addressed retained bytes or immutable object references) and validate the digest against retrieved content; submitted excerpts alone are insufficient.
+5. Add candidate-group/evidence-link records: one business natural key + normalized value + multiple evidence IDs. Conflicting candidate groups remain quarantined.
+6. Implement the first verifier perimeter narrowly (fixture results or team statistics only after the natural-key fix), with exact schema constraints, concurrency locks, append-only audit and item-level outcomes.
+7. Implement a new SECURITY DEFINER orchestrator owned by `openfooty_owner`, fixed search_path, no dynamic SQL, and grant EXECUTE only to a dedicated verifier login after tests. It must never expose owner credentials.
+8. Test on an isolated Neon branch (the project previously hit its branch limit; do not delete the preserved backup or dev branch to create space). Include concurrency, retry, source lineage, source authority, exact evidence digest, conflict, partial-batch and prediction-view assertions.
+9. Only then wire a request-driven verifier endpoint; scheduled collection is a separate phase after multiple successful controlled runs. Keep cron disabled until explicit operational readiness is demonstrated.
+
+### Important negative findings
+
+- The existence of 86 promoted FotMob xG rows from manual population does not establish independent corroboration.
+- The existing prediction view's conflict filter is a useful fail-closed consumer guard, not a substitute for a trustworthy verifier.
+- No source metadata or current table proves that two publishers are independent.
+- Do not use the current 79,807 canonical rows as evidence that the automated verification/promotion system is ready.
