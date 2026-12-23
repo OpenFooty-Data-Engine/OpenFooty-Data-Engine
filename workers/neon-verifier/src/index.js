@@ -32,7 +32,7 @@ function sameRegisteredOrigin(sourceUrl, baseUrl) {
 }
 
 function normalizeWhitespace(value) {
-  return String(value || "").replace(/[\t\n\r ]+/g, " ").trim();
+  return String(value || "").replace(/\s+/g, " ").trim();
 }
 
 function quoteContainsNumericToken(quote, expectedValue) {
