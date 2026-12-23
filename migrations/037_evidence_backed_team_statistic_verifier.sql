@@ -110,7 +110,7 @@ $anchor$;
     v_replacement TEXT := $replacement$
    NULLIF(v_evidence->>'confidence','')::numeric) RETURNING evidence_id INTO v_evidence_id;
   INSERT INTO openfooty.evidence_content_captures(evidence_id,raw_content,content_sha256)
-  VALUES(v_evidence_id,v_content,encode(digest(convert_to(v_content,'UTF8'),'sha256'),'hex'));
+  VALUES(v_evidence_id,v_content,encode(public.digest(convert_to(v_content,'UTF8'),'sha256'),'hex'));
 $replacement$;
 BEGIN
     IF to_regprocedure('openfooty.stage_ai_ingestion_batch(uuid,jsonb)') IS NULL THEN
@@ -267,9 +267,9 @@ BEGIN
         'team_key',v_observation.natural_key->>'team_key',
         'metric_key',v_observation.natural_key->>'metric_key'
     );
-    v_key_hash := encode(digest(convert_to(v_key::text,'UTF8'),'sha256'),'hex');
+    v_key_hash := encode(public.digest(convert_to(v_key::text,'UTF8'),'sha256'),'hex');
     v_value := (v_observation.candidate_payload->>'numeric_value')::numeric;
-    v_value_hash := encode(digest(convert_to(v_value::text,'UTF8'),'sha256'),'hex');
+    v_value_hash := encode(public.digest(convert_to(v_value::text,'UTF8'),'sha256'),'hex');
 
     INSERT INTO openfooty.ingestion_candidate_groups(
         perimeter,natural_key,natural_key_sha256,candidate_payload,
@@ -342,7 +342,7 @@ BEGIN
     LOOP
         IF v_link.raw_content IS NULL
            OR v_link.capture_sha256 IS DISTINCT FROM v_link.content_sha256
-           OR encode(digest(convert_to(v_link.raw_content,'UTF8'),'sha256'),'hex') IS DISTINCT FROM v_link.content_sha256 THEN
+           OR encode(public.digest(convert_to(v_link.raw_content,'UTF8'),'sha256'),'hex') IS DISTINCT FROM v_link.content_sha256 THEN
             v_reason := 'EVIDENCE_CAPTURE_MISSING_OR_DIGEST_MISMATCH';
             EXIT;
         END IF;
