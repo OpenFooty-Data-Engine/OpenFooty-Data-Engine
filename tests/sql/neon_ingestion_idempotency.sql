@@ -59,6 +59,7 @@ BEGIN
     SELECT count(*) INTO v_evidence_rows
       FROM openfooty.ingestion_batch_items i
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
+      JOIN openfooty.evidence_records e USING(evidence_id)
      WHERE i.batch_id=v_batch_id;
 
     IF v_batch_rows <> 1 OR v_item_rows <> 1
