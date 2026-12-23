@@ -37,7 +37,9 @@ Until migration 043 is applied on DEV, the 59 SELECT grants remain. The updated 
 
 The historical `openfooty_ingestion_worker` login has no active session in the checked snapshot and is not configured in the current Cloudflare Worker. It has legacy direct DML grants on evidence attestations, evidence records, ingestion tables, fixture reconciliation audit, team identity merges and team-statistic status audit. It has no execute privilege on the current staging or promotion functions.
 
-Those legacy grants are not changed by migration 043 because an external or operator-managed consumer has not been ruled out. Before retiring the role, inventory any external secrets or services that may still use it, then explicitly approve disabling the login and revoking its remaining privileges.
+The live grant inventory is more serious than a normal unused login: this role can INSERT/UPDATE/DELETE rows in `evidence_observation_fetch_attestations` directly, while the table has no non-internal triggers and the role cannot call the trusted attestation function. It can also create staging evidence/observations and has direct DML on reconciliation/identity audit tables. Its default privileges grant `arwd` on future tables and `rU` on future sequences in `openfooty`. The current verifier Worker trusts existing attestation rows when registering groups, so a still-usable legacy credential could bypass the source-fetch attestation function and poison the promotion path.
+
+The role had no active session in the inspected DEV snapshot and is not the user configured by either current Cloudflare Worker. These legacy grants are not changed by migration 043 because an external or operator-managed consumer has not been ruled out. Before retiring the role, inventory external secrets/services, then explicitly approve disabling its LOGIN and revoking its direct and default privileges.
 
 ## Evidence verifier boundary
 
