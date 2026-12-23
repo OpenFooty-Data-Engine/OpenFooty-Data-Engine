@@ -375,3 +375,10 @@ Results:
 - After rollback, `schema_migrations` had no persistent 035 row and the original wrapper grants were restored for the non-owner roles. This confirms the rehearsal left no permission or migration-ledger changes behind.
 
 This is a successful transactional rehearsal of the SQL and database permission assertions on the actual development schema, not a committed migration. Migration 035 remains unapplied. The Python unit suite still has no observed CI run, and the migration still needs independent review plus a durable backup/rollback checkpoint before application.
+
+
+### Additional in-organization consumer trace
+
+A further organization-wide code search for the deployed Worker name/hostname and `OPENFOOTY_INGEST_TOKEN` found only the Worker source, its deployment workflow and the manual staging smoke-test workflow. The smoke test calls the Worker with the staging token and expects HTTP 202; it does not call the verified-promotion wrapper. Searches for `OPENFOOTY_CANONICAL_DATABASE_URL` found only the Python service and documentation examples, with no checked-in GitHub Actions workflow reference. No other visible organization repository references the legacy role or the verified-promotion wrapper.
+
+This establishes that no additional in-organization code consumer was found. It still cannot inspect hidden secret values, external deployments, operator-managed connection strings or private repositories. Keep that caveat in the migration approval gate.
