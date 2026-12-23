@@ -39,7 +39,7 @@ $replacement$;
        OR position(v_value::text in v_quote)=0 THEN
         RAISE EXCEPTION 'source quote does not support the candidate numeric value';
     END IF;
-$value_anchor$;
+$anchor$;
     v_value_replacement TEXT := $replacement$
     -- Claims may be represented as one team value or as a home/away pair.
     -- For paired claims, bind the candidate to its explicit team key; never
