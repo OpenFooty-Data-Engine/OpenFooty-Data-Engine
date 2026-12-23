@@ -18,6 +18,17 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_evidence_verifier') THEN
         RAISE EXCEPTION 'Expected least-privilege evidence verifier role is missing';
     END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker') THEN
+        RAISE EXCEPTION 'Expected Cloudflare ingestion login is missing';
+    END IF;
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_proc p
+         WHERE p.oid='openfooty.stage_ai_ingestion_batch(uuid,jsonb)'::regprocedure
+           AND p.prosecdef
+           AND pg_get_userbyid(p.proowner)='openfooty_owner'
+    ) THEN
+        RAISE EXCEPTION 'Staging function must remain SECURITY DEFINER and owned by openfooty_owner before table grants are revoked';
+    END IF;
 END
 $preflight$;
 
@@ -222,6 +233,14 @@ BEGIN
           'openfooty.stage_ai_ingestion_batch(uuid,jsonb)','EXECUTE') THEN
         RAISE EXCEPTION 'Cloudflare ingestion role lost its required staging capability';
     END IF;
+    IF has_function_privilege('openfooty_cloudflare_worker',
+          'openfooty.promote_ingestion_batch(uuid)','EXECUTE')
+       OR has_function_privilege('openfooty_cloudflare_worker',
+          'openfooty.promote_verified_ingestion_batch(uuid)','EXECUTE')
+       OR has_function_privilege('openfooty_cloudflare_worker',
+          'openfooty.promote_verified_team_statistic_candidate_group(uuid)','EXECUTE') THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role must remain staging-only';
+    END IF;
     IF EXISTS (
         SELECT 1
           FROM pg_class c
@@ -247,6 +266,6 @@ END
 $privilege_postflight$;
 
 INSERT INTO openfooty.schema_migrations(version,description)
-VALUES('043','Exact numeric quote tokens, consistent HTML entities and 24-hour retry backoff');
+VALUES('043','Evidence quote validation, Cloudflare function-only access and fair retries');
 
 COMMIT;
