@@ -116,7 +116,7 @@ test("rejects team statistic claims without a quote or with a mismatched value",
   mismatched.items[0].evidence.structured_claim = { numeric_value: 13, quote: "The home team recorded 13 total shots." };
   const mismatchResponse = await worker.fetch(req(mismatched), env);
   assert.equal(mismatchResponse.status, 400);
-  assert.match((await mismatchResponse.json()).detail, /must match/);
+  assert.match((await mismatchResponse.json()).detail, /candidate value for this team/);
 });
 
 
