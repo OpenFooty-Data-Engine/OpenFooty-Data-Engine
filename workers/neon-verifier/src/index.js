@@ -106,16 +106,43 @@ async function fetchEvidence(row, fetchImpl, logger) {
     if (response.status >= 300 && response.status < 400) {
       const location = response.headers.get("location");
       if (!location || redirectCount === 3) throw new Error("redirect_not_followed");
-      let nextUrl;
-      try { nextUrl = safeHttpsUrl(new URL(location, currentUrl).toString()); } catch { nextUrl = null; }
+      let resolvedUrl = null;
+      let nextUrl = null;
+      let redirectRejectionReason = null;
+      try {
+        resolvedUrl = new URL(location, currentUrl);
+        nextUrl = safeHttpsUrl(resolvedUrl.toString());
+        if (!nextUrl) {
+          if (resolvedUrl.protocol !== "https:") redirectRejectionReason = "non_https_scheme";
+          else if (resolvedUrl.username || resolvedUrl.password) redirectRejectionReason = "embedded_credentials";
+          else if (resolvedUrl.port && resolvedUrl.port !== "443") redirectRejectionReason = "non_standard_port";
+          else if (resolvedUrl.hostname === "localhost" || resolvedUrl.hostname.endsWith(".local") || /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(resolvedUrl.hostname)) {
+            redirectRejectionReason = "blocked_destination_host";
+          } else redirectRejectionReason = "destination_url_rejected";
+        }
+      } catch {
+        redirectRejectionReason = "malformed_location";
+      }
       const allowed = Boolean(nextUrl && sameRegisteredOrigin(nextUrl.toString(), row.base_url));
+      if (nextUrl && !allowed) redirectRejectionReason = "origin_or_path_not_registered";
+      const locationKind = /^[a-z][a-z0-9+.-]*:/i.test(location)
+        ? "absolute"
+        : location.startsWith("//") ? "protocol_relative"
+          : location.startsWith("/") ? "root_relative"
+            : location.startsWith("?") ? "query_relative"
+              : location.startsWith("#") ? "fragment_relative" : "path_relative";
       logger.info("openfooty source redirect observed", {
         evidence_id: row.evidence_id,
         redirect_count: redirectCount + 1,
         http_status: response.status,
         from_host: currentUrl.hostname,
-        to_host: nextUrl?.hostname || "invalid",
+        to_host: resolvedUrl?.hostname || "invalid",
         registered_host: registeredUrl.hostname,
+        destination_scheme: resolvedUrl?.protocol.replace(/:$/, "") || "unparseable",
+        destination_port_present: Boolean(resolvedUrl?.port),
+        location_kind: locationKind,
+        location_length: location.length,
+        rejection_reason: redirectRejectionReason,
         allowed
       });
       if (!allowed) throw new Error("redirect_origin_mismatch");
