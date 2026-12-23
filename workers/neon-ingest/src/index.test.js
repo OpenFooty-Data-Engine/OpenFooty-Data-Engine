@@ -37,13 +37,15 @@ test("rejects non-HTTPS evidence", async () => {
   assert.equal((await worker.fetch(req(body), env)).status, 400);
 });
 test("calls staging only and reports provisional status", async () => {
-  let query, params;
-  const worker = createWorker({ connect: () => ({ unsafe: async (q, p) => { query = q; params = p; return [{ batch_id: packet.batch_id, staged_items: 1, batch_status: "partial" }]; }, end: async () => {} }) });
+  let query, params, jsonValue;
+  const worker = createWorker({ connect: () => ({ json: value => { jsonValue = structuredClone(value); return { __jsonb: value }; }, unsafe: async (q, p) => { query = q; params = p; return [{ batch_id: packet.batch_id, staged_items: 1, batch_status: "partial" }]; }, end: async () => {} }) });
   const response = await worker.fetch(req(), env);
   assert.equal(response.status, 202);
   assert.match(query, /stage_ai_ingestion_batch/);
   assert.doesNotMatch(query, /promote_/);
   assert.equal(params[0], packet.batch_id);
+  assert.deepEqual(jsonValue, packet.items);
+  assert.deepEqual(params[1], { __jsonb: packet.items });
   const body = await response.json();
   assert.equal(body.evidence_classification, "provisional");
   assert.equal(body.canonical_promotion, false);
@@ -58,7 +60,7 @@ test("logs safe database diagnostic metadata without exposing error messages", a
   });
   const worker = createWorker({
     logger,
-    connect: () => ({ unsafe: async () => { throw dbError; }, end: async () => {} })
+    connect: () => ({ json: value => ({ __jsonb: value }), unsafe: async () => { throw dbError; }, end: async () => {} })
   });
   const response = await worker.fetch(req(), env);
   assert.equal(response.status, 502);
@@ -77,7 +79,7 @@ test("maps known staging function failures to safe reason categories", async () 
   const logger = { error: (...args) => entries.push(args) };
   const worker = createWorker({
     logger,
-    connect: () => ({ unsafe: async () => { throw new Error("unknown or inactive evidence source"); }, end: async () => {} })
+    connect: () => ({ json: value => ({ __jsonb: value }), unsafe: async () => { throw new Error("unknown or inactive evidence source"); }, end: async () => {} })
   });
   const response = await worker.fetch(req(), env);
   assert.equal(response.status, 502);
