@@ -1,9 +1,10 @@
-"""Evidence-bound ingestion service for the Neon canonical store.
+"""Evidence-bound, staging-only ingestion service for the Neon canonical store.
 
-This module validates structured AI research submissions, stages evidence-bound
-observations, and invokes the controlled database promotion function in the same
-transaction. It never executes submitted SQL or exposes database credentials to
-the AI caller.
+This module validates structured AI research submissions and stages provisional
+evidence-bound observations. It does not invoke canonical-promotion functions.
+Caller-supplied verified classifications are rejected until an independent,
+database-owned verification path is implemented and reviewed. It never executes
+submitted SQL or exposes database credentials to the AI caller.
 """
 from __future__ import annotations
 
