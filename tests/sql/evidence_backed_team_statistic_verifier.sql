@@ -88,10 +88,10 @@ BEGIN
      WHERE i.batch_id=v_batch_b;
 
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_a,'https://example.invalid/a/fixture',200,'text/plain',v_content_a,'verifier-test-v1'
+        v_obs_a,'https://example.invalid/a/fixture',200::smallint,'text/plain',v_content_a,'verifier-test-v1'
     );
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_b,'https://example.invalid/b/fixture',200,'text/plain',v_content_b,'verifier-test-v1'
+        v_obs_b,'https://example.invalid/b/fixture',200::smallint,'text/plain',v_content_b,'verifier-test-v1'
     );
 
     v_group := openfooty.register_team_statistic_candidate(v_obs_a);
@@ -165,10 +165,10 @@ BEGIN
       FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id)
      WHERE i.batch_id=v_batch_lineage_c;
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_lineage_a,'https://example.invalid/a/lineage',200,'text/plain',v_content_lineage_a,'verifier-test-v1'
+        v_obs_lineage_a,'https://example.invalid/a/lineage',200::smallint,'text/plain',v_content_lineage_a,'verifier-test-v1'
     );
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_lineage_c,'https://example.invalid/c/lineage',200,'text/plain',v_content_lineage_c,'verifier-test-v1'
+        v_obs_lineage_c,'https://example.invalid/c/lineage',200::smallint,'text/plain',v_content_lineage_c,'verifier-test-v1'
     );
     v_lineage_group := openfooty.register_team_statistic_candidate(v_obs_lineage_a);
     PERFORM openfooty.register_team_statistic_candidate(v_obs_lineage_c);
