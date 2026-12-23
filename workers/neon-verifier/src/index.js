@@ -352,7 +352,8 @@ export function createVerifierWorker({
             WHERE (
                   (verification_status IN ('collecting','eligible')
                    AND (verified_at IS NULL OR verified_at <= now()-interval '6 hours'))
-                  OR (verification_status='quarantined' AND verified_at < now()-interval '6 hours')
+                  OR (verification_status='quarantined'
+                      AND (verified_at IS NULL OR verified_at < now()-interval '6 hours'))
               )
             ORDER BY COALESCE(verified_at,created_at),created_at,candidate_group_id
             LIMIT $1`,
