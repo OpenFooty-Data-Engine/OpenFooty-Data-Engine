@@ -162,3 +162,35 @@ The exact staging function inserts `ingestion_batches` directly using the suppli
 The existing lineage relation stores `source_id`, `upstream_source_id`, `relationship` and notes. This is sufficient to represent known derivation edges such as Cornerflick → API-Football, but independence resolution must traverse transitive lineage and handle multiple upstreams/cycles safely. A single direct-edge lookup is insufficient.
 
 **All additional queries in this section were read-only. No grants, function definitions, source rows or canonical records were changed.**
+
+
+## 11. Correction after inspecting the repository's migration-recovery artifacts
+
+The earlier finding that all migrations 011–030 were simply missing needs precision.
+
+The repository already contains a recovery ledger and reconstruction artifacts under `docs/migrations/recovery/`, discoverable on the `simple-flow-cleanup` branch associated with open PR #1423:
+- `NEON_MIGRATION_LEDGER_002_TO_030.md` documents the recovery history and exact limits of what is known.
+- Migration 013 has an original SQL artifact recovered from orphaned commit `8abeacff3917d0a9ee94422a9fce32da896e9d2b`, plus a replayable copy.
+- 011–012 and 014–020 have reconstructed candidate SQL, explicitly not original sources.
+- 021–030 have a consolidated reconstructed final-state SQL candidate, not the original individual migration sequence.
+- The ledger says the consolidated 021–030 candidate was replayed and schema-compared to the development branch with only documented exceptions. This is useful validation, but it does not establish the original migration sequence or reproduce data migrations/rows.
+- The ledger also records a recovery snapshot and test branches, including `recovery-pre-delete-2026-12-21T1100Z`, `phase1-migration-010-baseline-recovery`, `phase1-migrations-011-012-replay`, `phase1-migration-013-replay`, `phase1-migrations-014-020-replay-v2` and `phase1-migrations-014-020-replay`. Their existence does not by itself make any one branch disposable or safe to repurpose.
+
+Migration 033 is also recoverable as an exact SQL candidate from the open PR #1423 branch:
+`migrations/033_simple_flow_cleanup.sql`.
+It drops `openfooty.source_model_eligibility` and the three retired public operational metadata tables, then records migration 033. The PR is still open; do not merge it automatically as part of this repair. The live DB ledger records 033, so verify that the SQL actually applied to the live branch matches this candidate before relying on it.
+
+Migration 034 remains the unresolved file: its live ledger description is known, but no matching migration file was found in the current main migrations directory or the inspected PR #1423 changes. Recover its exact SQL from the operator execution record, relevant Neon query history, deployment artifact or authoritative commit before attempting a replay. Do not reconstruct 034 solely from its description.
+
+### Revised migration-recovery status
+
+| Versions | Evidence | Status |
+|---|---|---|
+| 011–012 | Reconstructed SQL candidates; replayed from 010 baseline with documented schema validation | Reconstructed, not original |
+| 013 | Original SQL recovered from orphaned commit; replayable copy tested | Original recovered |
+| 014–020 | Reconstructed individual candidates with targeted function/schema validation | Reconstructed, not original |
+| 021–030 | Consolidated final-state reconstruction, replayed/schema-compared with documented exceptions | Reconstructed final state, not original sequence |
+| 033 | Exact candidate exists on open PR #1423 branch | Recoverable; verify applied bytes before use |
+| 034 | Only live ledger description confirmed so far | Unresolved |
+
+Do not claim that the database is unrecoverable: substantial recovery work already exists. Equally, do not treat reconstructed candidates as original migration files or replay them against the live branch without a deliberate baseline comparison and independent review.
