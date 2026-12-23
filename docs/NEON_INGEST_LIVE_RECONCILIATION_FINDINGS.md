@@ -233,3 +233,26 @@ The current lineage graph has one recorded edge: Cornerflick `derived_from` API-
 The full promoter's team-statistic branch and the table constraint were inspected. The unique key includes `evidence_id`, so multiple evidence rows for the same fixture/team/statistic/value are permitted. A future verifier must select exactly one canonical representative for each natural-key claim and retain corroborating evidence without passing every corroborator through the current promoter as a separate canonical write. The qualified prediction view can detect value disagreement, but it is not a substitute for preventing duplicate canonical writes.
 
 **This section is based on read-only catalog and SELECT queries. No database object, grant, role, evidence classification or canonical row was changed.**
+
+
+## 13. Additional recovery and consumer-tracing pass (2026-12-23)
+
+### Legacy-role consumer search
+
+A GitHub code search for `openfooty_ingestion_worker` across the visible OpenFooty-Data-Engine organization returned only four matches, all in migration-recovery documentation or schema-diff/reconstruction artifacts. No executable source file, workflow, deployment manifest or application consumer was returned. A second search for the migration description and the actor marker did not locate an authoritative migration file or implementation.
+
+This narrows the public-repository search but does **not** prove that the legacy LOGIN role has no consumers: GitHub code search cannot establish whether private/external repositories, manually configured clients, environment secrets, or operator scripts use its credentials. Do not revoke its grants or reset its password on this evidence alone. The next authoritative consumer check must inspect connection-secret *names and references* in all connected deployments/workflows and operator-managed clients without exposing secret values.
+
+### Neon query-history availability
+
+The Neon branch query-log endpoint returned no PostgreSQL endpoint log records for the seven-day lookback when filtered for `team_statistic_status_audit`. The inspected database also does not have `pg_stat_statements` or `pgaudit` installed, and no query/history/audit table was found in the checked application schemas. Therefore the original 034 statement was not recoverable through the available query-history surface in this pass. This is an observability limitation, not evidence that the migration was never run.
+
+### Current branch inventory and isolation constraint
+
+A fresh inventory returned ten branches: the default `main`, the active `rebuild-schema-dev` branch, a pre-delete recovery snapshot, the 010 baseline, and six migration replay/backup branches. Their parent relationships and recent update timestamps confirm that these are working or recovery artifacts, not obviously disposable scratch branches. The previous attempt to create an isolated no-compute branch was rejected by Neon because the project branch limit was reached. No branch was deleted, reset, repurposed or otherwise modified.
+
+### Resulting gate
+
+The exact 034 SQL and legacy-role consumer identity remain unresolved. The public code search and available Neon query telemetry do not close either gap. Continue to keep PR #1431 as a draft and the Worker in staging-only mode; do not widen the promotion path, revoke legacy grants, or consume a recovery branch as a test environment without a verified recovery point and explicit owner decision.
+
+**This follow-up was read-only apart from this documentation update. No database records, roles, grants, branches, Worker code, or deployments were changed.**
