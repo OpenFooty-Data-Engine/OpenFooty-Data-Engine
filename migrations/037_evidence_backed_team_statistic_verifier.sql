@@ -133,6 +133,7 @@ CREATE TABLE openfooty.evidence_fetch_attestations (
     http_status SMALLINT NOT NULL CHECK (http_status=200),
     content_type TEXT NOT NULL,
     raw_response TEXT NOT NULL,
+    response_text TEXT NOT NULL,
     raw_response_sha256 CHAR(64) NOT NULL CHECK (raw_response_sha256 ~ '^[0-9a-f]{64}$'),
     matched_quote TEXT NOT NULL,
     attested_numeric_value NUMERIC NOT NULL,
@@ -220,7 +221,22 @@ BEGIN
         RAISE EXCEPTION 'source quote does not support the candidate numeric value';
     END IF;
 
-    v_response_normalized := regexp_replace(p_raw_response,'[[:space:]]+',' ','g');
+    IF lower(p_content_type) LIKE 'text/html%' THEN
+        v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<!--[\\s\\S]*?-->',' ','g');
+        v_response_normalized := regexp_replace(v_response_normalized,'<[^>]+>',' ','g');
+        v_response_normalized := replace(v_response_normalized,'&nbsp;',' ');
+        v_response_normalized := replace(v_response_normalized,'&amp;','&');
+        v_response_normalized := replace(v_response_normalized,'&quot;','"');
+        v_response_normalized := replace(v_response_normalized,'&#39;', '''');
+        v_response_normalized := replace(v_response_normalized,'&apos;', '''');
+        v_response_normalized := replace(v_response_normalized,'&lt;','<');
+        v_response_normalized := replace(v_response_normalized,'&gt;','>');
+    ELSE
+        v_response_normalized := p_raw_response;
+    END IF;
+    v_response_normalized := regexp_replace(v_response_normalized,'[[:space:]]+',' ','g');
     v_quote_normalized := regexp_replace(v_quote,'[[:space:]]+',' ','g');
     IF position(v_quote_normalized in v_response_normalized)=0 THEN
         RAISE EXCEPTION 'source quote was not found in fetched response';
@@ -228,11 +244,11 @@ BEGIN
 
     v_response_hash := encode(public.digest(convert_to(p_raw_response,'UTF8'),'sha256'),'hex');
     INSERT INTO openfooty.evidence_fetch_attestations(
-        evidence_id,requested_url,final_url,http_status,content_type,raw_response,
+        evidence_id,requested_url,final_url,http_status,content_type,raw_response,response_text,
         raw_response_sha256,matched_quote,attested_numeric_value,fetcher_version
     )
     VALUES(v_observation.evidence_id,v_observation.source_url,p_final_url,p_http_status,
-           p_content_type,p_raw_response,v_response_hash,v_quote,v_value,p_fetcher_version)
+           p_content_type,p_raw_response,v_response_normalized,v_response_hash,v_quote,v_value,p_fetcher_version)
     ON CONFLICT(evidence_id) DO NOTHING;
 
     SELECT * INTO v_existing FROM openfooty.evidence_fetch_attestations
@@ -457,7 +473,7 @@ BEGIN
         SELECT l.evidence_id,l.source_id,l.natural_key,e.structured_claim,e.content_sha256,e.classification,
                COALESCE(e.observed_at,e.retrieved_at) AS evidence_time,
                c.content_sha256 AS capture_sha256,c.raw_content,
-               a.raw_response,a.raw_response_sha256,a.requested_url,a.final_url,
+               a.raw_response,a.response_text,a.raw_response_sha256,a.requested_url,a.final_url,
                a.matched_quote,a.attested_numeric_value
           FROM openfooty.ingestion_candidate_group_evidence l
           JOIN openfooty.evidence_records e ON e.evidence_id=l.evidence_id
@@ -488,8 +504,7 @@ BEGIN
            OR v_link.raw_response_sha256 IS DISTINCT FROM encode(public.digest(convert_to(v_link.raw_response,'UTF8'),'sha256'),'hex')
            OR v_link.matched_quote IS DISTINCT FROM v_link.structured_claim->>'quote'
            OR v_link.attested_numeric_value IS DISTINCT FROM v_group.normalized_numeric_value
-           OR position(regexp_replace(v_link.matched_quote,'[[:space:]]+',' ','g') in
-                       regexp_replace(v_link.raw_response,'[[:space:]]+',' ','g'))=0 THEN
+           OR position(regexp_replace(v_link.matched_quote,'[[:space:]]+',' ','g') in v_link.response_text)=0 THEN
             v_reason := 'SOURCE_FETCH_ATTESTATION_INVALID';
             EXIT;
         END IF;
