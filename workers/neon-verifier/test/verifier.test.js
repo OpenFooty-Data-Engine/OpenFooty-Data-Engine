@@ -98,3 +98,30 @@ test("missing verifier database binding performs no work", async () => {
   await worker.scheduled({}, {});
   assert.equal(connectCount, 0);
 });
+
+test("scheduled verifier retains raw HTML for database attestation after visible-text matching", async () => {
+  const sql = mockSql({
+    onUnsafe: (query) => {
+      if (query.includes("FROM openfooty.ingestion_item_observations")) return [{
+        observation_id: "obs-html", evidence_id: "ev-html",
+        candidate_payload: { numeric_value: 12 },
+        structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
+        source_url: "https://stats.example.test/match/2",
+        base_url: "https://stats.example.test",
+        is_attested: false, is_registered: false
+      }];
+      if (query.includes("register_team_statistic_candidate")) return [{ candidate_group_id: "group-html" }];
+      if (query.includes("promote_verified_team_statistic_candidate_group")) return [{ promotion_status: "promoted" }];
+      return [];
+    }
+  });
+  const html = "<html><body><p>The home side recorded 12 shots in the match.</p></body></html>";
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }),
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  const attest = sql.calls.find(x => x.query.includes("attest_team_statistic_source_fetch"));
+  assert.equal(attest.params[3], html);
+});
