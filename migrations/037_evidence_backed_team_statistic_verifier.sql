@@ -448,7 +448,8 @@ FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_wor
 
 REVOKE ALL ON FUNCTION openfooty.resolve_source_lineage_root(UUID),
               openfooty.register_team_statistic_candidate(UUID),
-              openfooty.verify_team_statistic_candidate_group(UUID)
+              openfooty.verify_team_statistic_candidate_group(UUID),
+              openfooty.attest_team_statistic_source_fetch(UUID,TEXT,SMALLINT,TEXT,TEXT,TEXT)
 FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker;
 
 GRANT SELECT,INSERT,UPDATE ON openfooty.source_authority_scopes TO openfooty_owner;
@@ -463,7 +464,7 @@ GRANT EXECUTE ON FUNCTION openfooty.resolve_source_lineage_root(UUID),
 TO openfooty_owner;
 
 INSERT INTO openfooty.schema_migrations(version,description)
-VALUES('037','Add immutable evidence capture and fail-closed team statistic verifier foundation');
+VALUES('037','Add source-fetch attestations and fail-closed team statistic verifier foundation');
 
 COMMIT;
 ),
