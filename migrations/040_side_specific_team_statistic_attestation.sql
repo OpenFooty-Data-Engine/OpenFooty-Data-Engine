@@ -62,7 +62,7 @@ $anchor$;
        OR position(v_value::text in v_quote)=0 THEN
         RAISE EXCEPTION 'source quote does not support the candidate numeric value';
     END IF;
-$value_replacement$;
+$replacement$;
 BEGIN
     SELECT pg_get_functiondef(
         'openfooty.attest_team_statistic_source_fetch(uuid,text,smallint,text,text,text)'::regprocedure
