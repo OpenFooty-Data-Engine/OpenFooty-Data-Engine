@@ -81,17 +81,33 @@ async function readLimited(response, maxBytes) {
 
 async function fetchEvidence(row, fetchImpl) {
   if (!sameRegisteredOrigin(row.source_url, row.base_url)) throw new Error("source_host_not_registered");
-  const requested = safeHttpsUrl(row.source_url);
-  const response = await fetchImpl(requested.toString(), {
-    method: "GET",
-    redirect: "manual",
-    headers: {
-      accept: "text/html,application/json,text/plain;q=0.9",
-      "user-agent": "OpenFootyEvidenceFetcher/1.0"
-    },
-    signal: AbortSignal.timeout(15000)
-  });
-  if (response.status !== 200) throw new Error(response.status >= 300 && response.status < 400 ? "redirect_not_followed" : "source_http_not_200");
+  let currentUrl = safeHttpsUrl(row.source_url);
+  if (!currentUrl) throw new Error("source_host_not_registered");
+  let response;
+  for (let redirectCount = 0; redirectCount <= 3; redirectCount += 1) {
+    response = await fetchImpl(currentUrl.toString(), {
+      method: "GET",
+      redirect: "manual",
+      headers: {
+        accept: "text/html,application/json,text/plain;q=0.9",
+        "user-agent": "OpenFootyEvidenceFetcher/1.0"
+      },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (response.status >= 300 && response.status < 400) {
+      const location = response.headers.get("location");
+      if (!location || redirectCount === 3) throw new Error("redirect_not_followed");
+      let nextUrl;
+      try { nextUrl = safeHttpsUrl(new URL(location, currentUrl).toString()); } catch { nextUrl = null; }
+      if (!nextUrl || !sameRegisteredOrigin(nextUrl.toString(), row.base_url)) {
+        throw new Error("redirect_origin_mismatch");
+      }
+      currentUrl = nextUrl;
+      continue;
+    }
+    break;
+  }
+  if (!response || response.status !== 200) throw new Error("source_http_not_200");
   const contentType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   if (!SUPPORTED_CONTENT_TYPES.some(type => contentType === type || (type === "application/json" && contentType.endsWith("+json")))) {
     throw new Error("unsupported_content_type");
@@ -105,7 +121,7 @@ async function fetchEvidence(row, fetchImpl) {
     throw new Error("source_quote_not_found");
   }
   if (!numericValue || !quote.includes(numericValue)) throw new Error("quote_does_not_contain_candidate_value");
-  const finalUrl = response.url || requested.toString();
+  const finalUrl = currentUrl.toString();
   if (!sameRegisteredOrigin(finalUrl, row.base_url)) throw new Error("redirect_origin_mismatch");
   return { finalUrl, contentType, rawResponse: body };
 }
@@ -122,7 +138,7 @@ export function createVerifierWorker({
         return;
       }
       let sql;
-      const summary = { examined: 0, fetched: 0, attested: 0, fetch_failed: 0, registered: 0, promoted: 0, unchanged: 0, quarantined: 0, conflicted: 0, provisional: 0 };
+      const summary = { examined: 0, fetched: 0, attested: 0, fetch_failed: 0, registered: 0, promoted: 0, unchanged: 0, quarantined: 0, conflicted: 0, provisional: 0, promotion_failed: 0 };
       try {
         sql = connect(env.VERIFIER_DB.connectionString);
         const pending = await sql.unsafe(
@@ -174,16 +190,23 @@ export function createVerifierWorker({
         );
 
         const groupIds = new Set();
+        const fetchCache = new Map();
+        const failedEvidenceIds = new Set();
         for (const row of pending) {
           summary.examined += 1;
           if (!row.is_attested) {
+            let cached = fetchCache.get(row.evidence_id);
+            if (cached?.error) continue;
             try {
-              const fetched = await fetchEvidence(row, fetchImpl);
+              if (!cached) {
+                cached = { fetched: await fetchEvidence(row, fetchImpl) };
+                fetchCache.set(row.evidence_id, cached);
+                summary.fetched += 1;
+              }
               await sql.unsafe(
                 "SELECT openfooty.attest_team_statistic_source_fetch($1::uuid,$2::text,200::smallint,$3::text,$4::text,$5::text)",
-                [row.observation_id, fetched.finalUrl, fetched.contentType, fetched.rawResponse, FETCHER_VERSION]
+                [row.observation_id, cached.fetched.finalUrl, cached.fetched.contentType, cached.fetched.rawResponse, FETCHER_VERSION]
               );
-              summary.fetched += 1;
               summary.attested += 1;
             } catch (error) {
               const safeReasons = [
@@ -194,13 +217,17 @@ export function createVerifierWorker({
               const failureCode = safeReasons.includes(error?.message)
                 ? error.message
                 : "source_fetch_or_database_failed";
-              try {
-                await sql.unsafe(
-                  "SELECT openfooty.record_source_fetch_failure($1::uuid,$2::text)",
-                  [row.observation_id, failureCode]
-                );
-              } catch { /* Keep the fetch failure bounded even if retry-state persistence is unavailable. */ }
-              summary.fetch_failed += 1;
+              if (!cached) fetchCache.set(row.evidence_id, { error: true });
+              if (!failedEvidenceIds.has(row.evidence_id)) {
+                try {
+                  await sql.unsafe(
+                    "SELECT openfooty.record_source_fetch_failure($1::uuid,$2::text)",
+                    [row.observation_id, failureCode]
+                  );
+                } catch { /* Keep the fetch failure bounded even if retry-state persistence is unavailable. */ }
+                failedEvidenceIds.add(row.evidence_id);
+                summary.fetch_failed += 1;
+              }
               const databaseCode = typeof error?.code === "string" && /^[0-9A-Z]{5}$/.test(error.code)
                 ? error.code
                 : "unknown";
@@ -221,8 +248,15 @@ export function createVerifierWorker({
               groupIds.add(registered[0].candidate_group_id);
               summary.registered += row.is_registered ? 0 : 1;
             }
-          } catch {
-            logger.warn("openfooty candidate registration deferred", { reason: "candidate_registration_failed" });
+          } catch (error) {
+            const databaseCode = typeof error?.code === "string" && /^[0-9A-Z]{5}$/.test(error.code)
+              ? error.code
+              : "unknown";
+            logger.warn("openfooty candidate registration deferred", {
+              reason: "candidate_registration_failed",
+              error_class: typeof error?.name === "string" ? error.name : "unknown",
+              database_code: databaseCode
+            });
           }
         }
 
@@ -241,16 +275,25 @@ export function createVerifierWorker({
         for (const row of retryable) groupIds.add(row.candidate_group_id);
 
         for (const groupId of groupIds) {
-          const result = await sql.unsafe(
-            "SELECT * FROM openfooty.promote_verified_team_statistic_candidate_group($1::uuid)",
-            [groupId]
-          );
-          const status = result[0]?.promotion_status;
-          if (status === "promoted") summary.promoted += 1;
-          else if (status === "unchanged") summary.unchanged += 1;
-          else if (status === "conflicted") summary.conflicted += 1;
-          else if (status === "quarantined") summary.quarantined += 1;
-          else summary.provisional += 1;
+          try {
+            const result = await sql.unsafe(
+              "SELECT * FROM openfooty.promote_verified_team_statistic_candidate_group($1::uuid)",
+              [groupId]
+            );
+            const status = result[0]?.promotion_status;
+            if (status === "promoted") summary.promoted += 1;
+            else if (status === "unchanged") summary.unchanged += 1;
+            else if (status === "conflicted") summary.conflicted += 1;
+            else if (status === "quarantined") summary.quarantined += 1;
+            else summary.provisional += 1;
+          } catch (error) {
+            summary.promotion_failed += 1;
+            logger.error("openfooty candidate promotion deferred", {
+              reason: "candidate_promotion_failed",
+              error_class: typeof error?.name === "string" ? error.name : "unknown",
+              database_code: typeof error?.code === "string" && /^[0-9A-Z]{5}$/.test(error.code) ? error.code : "unknown"
+            });
+          }
         }
       } catch (error) {
         logger.error("openfooty source verifier run failed", {
