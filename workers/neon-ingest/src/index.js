@@ -73,11 +73,21 @@ export function createWorker({ connect = connectionString => postgres(connection
         if (!result) return json({ error: "staging_returned_no_result" }, 502);
         return json({ batch_id: result.batch_id, staged_items: result.staged_items, batch_status: result.batch_status, evidence_classification: "provisional", canonical_promotion: false }, 202);
       } catch (error) {
-        // Log only PostgreSQL diagnostic metadata; never log SQL text, parameters, request bodies, or secrets.
+        // Log only allowlisted PostgreSQL metadata and known, static function reasons.
+        // Never log SQL text, parameters, request bodies, raw error messages, or secrets.
         const diagnostic = {};
         for (const key of ["code", "severity", "constraint", "schema", "table", "column", "routine"]) {
           if (typeof error?.[key] === "string" && error[key].length <= 200) diagnostic[key] = error[key];
         }
+        const safeReasons = new Map([
+          ["batch id and JSON array required", "invalid_batch_envelope"],
+          ["batch must contain between 1 and 10 items", "invalid_batch_size"],
+          ["each item must contain item_key, perimeter, natural_key, candidate_payload and evidence", "invalid_item_contract"],
+          ["unsupported perimeter or malformed item", "invalid_perimeter_or_payload"],
+          ["evidence requires source_id, HTTPS URL, content (20+ chars), and method_version", "invalid_evidence_requirements"],
+          ["unknown or inactive evidence source", "unknown_or_inactive_source"]
+        ]);
+        diagnostic.reason = safeReasons.get(typeof error?.message === "string" ? error.message : "") || "database_rejected_batch";
         logger.error("openfooty-neon-ingest staging database failure", diagnostic);
         return json({ error: "staging_failed", message: "The batch was not accepted. Check source registration, batch identity, and database availability." }, 502);
       } finally {

@@ -66,7 +66,21 @@ test("logs safe database diagnostic metadata without exposing error messages", a
   assert.equal(entries.length, 1);
   assert.equal(entries[0][0], "openfooty-neon-ingest staging database failure");
   assert.deepEqual(entries[0][1], {
-    code: "23505", severity: "ERROR", constraint: "evidence_records_unique", table: "evidence_records"
+    code: "23505", severity: "ERROR", constraint: "evidence_records_unique", table: "evidence_records",
+    reason: "database_rejected_batch"
   });
   assert.doesNotMatch(JSON.stringify(entries), /sensitive parameter|private detail/);
+});
+
+test("maps known staging function failures to safe reason categories", async () => {
+  const entries = [];
+  const logger = { error: (...args) => entries.push(args) };
+  const worker = createWorker({
+    logger,
+    connect: () => ({ unsafe: async () => { throw new Error("unknown or inactive evidence source"); }, end: async () => {} })
+  });
+  const response = await worker.fetch(req(), env);
+  assert.equal(response.status, 502);
+  assert.equal(entries[0][1].reason, "unknown_or_inactive_source");
+  assert.doesNotMatch(JSON.stringify(entries), /unknown or inactive evidence source/);
 });
