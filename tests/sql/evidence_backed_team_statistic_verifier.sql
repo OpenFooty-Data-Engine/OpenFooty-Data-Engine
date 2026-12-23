@@ -28,6 +28,8 @@ DECLARE
     v_blocked BOOLEAN := false;
     v_result RECORD;
     v_source_key TEXT := 'test:verifier:' || txid_current()::text;
+    v_fixture_key TEXT := 'test:fixture:' || txid_current()::text;
+    v_lineage_fixture_key TEXT := 'test:lineage-fixture:' || txid_current()::text;
     v_stats_before BIGINT;
     v_content_a TEXT := 'Independent source A confirms team statistic value 12.';
     v_content_b TEXT := 'Independent source B confirms team statistic value 12.';
@@ -60,7 +62,7 @@ BEGIN
 
     v_items_a := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-a','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/fixture',
           'content',v_content_a,'method_version','verifier-test-v1',
@@ -142,7 +144,7 @@ BEGIN
     -- Two URLs/sources with the same upstream lineage count as one source.
     v_items_lineage_a := jsonb_build_array(jsonb_build_object(
         'item_key','verifier-lineage-a','perimeter','team_statistic',
-        'natural_key',jsonb_build_object('fixture_key','test:lineage-fixture','team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
+        'natural_key',jsonb_build_object('fixture_key',v_lineage_fixture_key,'team_key','test:team','metric_key','shots','competition_key','test:competition','season_key','test:season'),
         'candidate_payload',jsonb_build_object('numeric_value',12),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/lineage',
           'content',v_content_lineage_a,'method_version','verifier-test-v1',
