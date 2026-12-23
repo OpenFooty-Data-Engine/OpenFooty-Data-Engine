@@ -270,6 +270,14 @@ BEGIN
     ) THEN
         RAISE EXCEPTION 'Cloudflare ingestion role still has effective sequence privileges';
     END IF;
+    IF EXISTS (
+        SELECT 1
+          FROM pg_default_acl d
+          CROSS JOIN LATERAL aclexplode(d.defaclacl) acl
+         WHERE acl.grantee='openfooty_cloudflare_worker'::regrole
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role still has default privileges on future objects';
+    END IF;
 END
 $privilege_postflight$;
 
