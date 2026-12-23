@@ -103,7 +103,8 @@ Automatic population and automatic verified promotion are required end-state out
 
 ### Phase B — make staging safe for automation
 
-- Add database-enforced idempotent batch replay semantics.
+- Merge and apply the reviewed migration 036 candidate from PR #1435 after its exact-head CI and independent review pass.
+- Keep database-enforced idempotent batch replay semantics.
 - Reject same-ID/different-payload submissions deterministically.
 - Make partial item outcomes and batch-level outcomes explicit.
 - Ensure every worker retry is safe after timeout or process interruption.
