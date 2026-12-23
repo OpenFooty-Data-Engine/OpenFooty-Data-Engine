@@ -229,9 +229,19 @@ ALTER DEFAULT PRIVILEGES FOR ROLE openfooty_owner IN SCHEMA openfooty
 DO $privilege_postflight$
 BEGIN
     IF NOT has_schema_privilege('openfooty_cloudflare_worker','openfooty','USAGE')
+       OR has_schema_privilege('openfooty_cloudflare_worker','openfooty','CREATE')
        OR NOT has_function_privilege('openfooty_cloudflare_worker',
           'openfooty.stage_ai_ingestion_batch(uuid,jsonb)','EXECUTE') THEN
-        RAISE EXCEPTION 'Cloudflare ingestion role lost its required staging capability';
+        RAISE EXCEPTION 'Cloudflare ingestion role has an invalid schema or staging capability';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM pg_proc p
+        JOIN pg_namespace n ON n.oid=p.pronamespace
+        WHERE n.nspname='openfooty' AND p.prosecdef
+          AND p.oid <> 'openfooty.stage_ai_ingestion_batch(uuid,jsonb)'::regprocedure
+          AND has_function_privilege('openfooty_cloudflare_worker',p.oid,'EXECUTE')
+    ) THEN
+        RAISE EXCEPTION 'Cloudflare ingestion role can execute an unexpected SECURITY DEFINER function';
     END IF;
     IF has_function_privilege('openfooty_cloudflare_worker',
           'openfooty.promote_ingestion_batch(uuid)','EXECUTE')
