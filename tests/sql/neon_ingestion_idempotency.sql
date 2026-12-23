@@ -85,6 +85,11 @@ BEGIN
     IF NOT v_conflict_seen THEN
         RAISE EXCEPTION 'Different payload reuse was not rejected';
     END IF;
+    IF (SELECT count(*) FROM openfooty.ingestion_batches WHERE batch_id=v_batch_id) <> 1
+       OR (SELECT count(*) FROM openfooty.ingestion_batch_items WHERE batch_id=v_batch_id) <> 1
+       OR (SELECT count(*) FROM openfooty.ingestion_batch_items i JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_id) <> 1 THEN
+        RAISE EXCEPTION 'Payload-conflict attempt changed the original batch';
+    END IF;
 
     BEGIN
         PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_id,NULL::jsonb);
