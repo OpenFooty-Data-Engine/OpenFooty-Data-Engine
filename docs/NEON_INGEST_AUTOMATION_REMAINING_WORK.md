@@ -25,7 +25,7 @@ This document supersedes earlier status snapshots where they conflict with the v
 - Backup branch `rebuild-schema-dev-backup-2026-12-23` (`br-autumn-shape-bi1y6n03`) must be preserved.
 - Production/main Neon was not modified.
 - Live `openfooty.schema_migrations` contains versions 002–035 in order. Migration 035 was applied on 2026-12-23 and its permission test passed.
-- Migration 035 removes execute rights for `openfooty_ingest`, `openfooty_ingestion_worker`, and `openfooty_cloudflare_worker` on both promotion functions. Those roles can no longer invoke either promotion function; `openfooty_owner` retains the functions. Staging remains available.
+- Migration 035 removes execute rights for `openfooty_ingest`, `openfooty_ingestion_worker`, and `openfooty_cloudflare_worker` on both promotion functions. Those roles can no longer invoke either promotion function; `openfooty_owner` retains execution and remains able to invoke the SECURITY DEFINER promoter. Staging remains available. This is why 035 did not prevent a separate owner-level caller from promoting batches.
 - Live counts at audit time: 904 accepted batches, 11 partial batches, 2 rejected batches; 53,853 promoted observations, 98 conflicted observations, 61 provisional observations, and 225 rejected observations. These are aggregate historical counts, not proof that the current Worker is automatically promoting anything.
 - The development Worker smoke test successfully staged a standings snapshot. It did not write canonical standings.
 
@@ -108,6 +108,7 @@ Automatic population and automatic verified promotion are required end-state out
 - Make partial item outcomes and batch-level outcomes explicit.
 - Ensure every worker retry is safe after timeout or process interruption.
 - Keep the Worker unable to write canonical tables or execute promotion.
+- Identify and pause or re-scope the separate owner-level automation that promoted batches #379/#380; the current audit trail is insufficient to attribute its caller. Do not continue treating those writes as verified until their source and process are identified.
 
 **Exit:** repeat and concurrent submission tests pass without duplicate evidence, batch, or canonical rows.
 
@@ -176,6 +177,7 @@ Do not:
 - run the GOAL API live probe until PR #1432 is independently approved and merged;
 - activate GOAL API as a canonical or prediction source based on endpoint success alone;
 - re-enable any old promotion grants;
+- treat the FotMob xG rows from batches #379/#380 as prediction-approved or independently corroborated until the source-use decision and owner-level promotion path are resolved;
 - call either existing promotion function from the Worker;
 - run the proposed migration 033 from closed PR #1428;
 - replay reconstructed migrations on the existing dev branch;
