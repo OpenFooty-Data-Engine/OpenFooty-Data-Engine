@@ -1,0 +1,32 @@
+name: Neon source verifier worker
+
+on:
+  pull_request:
+    paths:
+      - "workers/neon-verifier/**"
+      - ".github/workflows/neon-source-verifier-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install verifier worker dependencies
+        working-directory: workers/neon-verifier
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run verifier worker tests
+        working-directory: workers/neon-verifier
+        run: npm test
+      - name: Install ingestion worker dependencies
+        working-directory: workers/neon-ingest
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run ingestion worker tests
+        working-directory: workers/neon-ingest
+        run: npm test
