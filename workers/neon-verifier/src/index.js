@@ -139,6 +139,26 @@ export function createVerifierWorker({
              LEFT JOIN openfooty.ingestion_candidate_group_evidence g ON g.observation_id=o.observation_id
             WHERE o.perimeter='team_statistic'
               AND o.promotion_status='provisional'
+              -- Do not fetch observations outside an explicitly approved competition/season/metric/source scope.
+              -- This keeps unrelated provisional records from consuming the bounded fetch queue.
+              AND EXISTS (
+                  SELECT 1
+                    FROM openfooty.source_authority_scopes scope
+                   WHERE scope.source_id=e.source_id
+                     AND scope.perimeter='team_statistic'
+                     AND scope.approval_status='approved'
+                     AND scope.competition_key IN ('*',COALESCE(o.natural_key->>'competition_key','*'))
+                     AND scope.season_key IN ('*',COALESCE(o.natural_key->>'season_key','*'))
+                     AND scope.metric_key IN ('*',COALESCE(o.natural_key->>'metric_key','*'))
+                     AND scope.valid_from <= COALESCE(e.observed_at,e.retrieved_at)
+                     AND (scope.valid_to IS NULL OR scope.valid_to >= COALESCE(e.observed_at,e.retrieved_at))
+              )
+              -- Apply the same quote-shape checks as fetchEvidence before spending a network request.
+              AND length(btrim(COALESCE(e.structured_claim->>'quote',''))) BETWEEN 20 AND 4000
+              AND COALESCE(o.candidate_payload->>'numeric_value','') <> ''
+              AND position(
+                    (o.candidate_payload->>'numeric_value') in (e.structured_claim->>'quote')
+                  ) > 0
               AND (
                   (a.evidence_id IS NULL AND (r.next_attempt_at IS NULL OR r.next_attempt_at<=now()))
                   OR (a.evidence_id IS NOT NULL AND g.observation_id IS NULL)
