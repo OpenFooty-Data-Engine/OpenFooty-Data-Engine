@@ -48,3 +48,25 @@ test("calls staging only and reports provisional status", async () => {
   assert.equal(body.evidence_classification, "provisional");
   assert.equal(body.canonical_promotion, false);
 });
+
+test("logs safe database diagnostic metadata without exposing error messages", async () => {
+  const entries = [];
+  const logger = { error: (...args) => entries.push(args) };
+  const dbError = Object.assign(new Error("sensitive parameter value must not be logged"), {
+    code: "23505", severity: "ERROR", constraint: "evidence_records_unique",
+    table: "evidence_records", detail: "private detail must not be logged"
+  });
+  const worker = createWorker({
+    logger,
+    connect: () => ({ unsafe: async () => { throw dbError; }, end: async () => {} })
+  });
+  const response = await worker.fetch(req(), env);
+  assert.equal(response.status, 502);
+  assert.equal((await response.json()).error, "staging_failed");
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0][0], "openfooty-neon-ingest staging database failure");
+  assert.deepEqual(entries[0][1], {
+    code: "23505", severity: "ERROR", constraint: "evidence_records_unique", table: "evidence_records"
+  });
+  assert.doesNotMatch(JSON.stringify(entries), /sensitive parameter|private detail/);
+});
