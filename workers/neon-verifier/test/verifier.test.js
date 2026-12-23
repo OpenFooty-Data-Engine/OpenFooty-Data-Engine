@@ -272,7 +272,7 @@ test("scheduled verifier retains raw HTML for database attestation after visible
       return [];
     }
   });
-  const html = "<html><body><p>The home side recorded 12 shots in the match.</p></body></html>";
+  const html = "<html><body><p>The home side recorded &#49;2 shots in the match.</p></body></html>";
   const worker = createVerifierWorker({
     connect: () => sql,
     fetchImpl: async () => new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }),
