@@ -99,22 +99,20 @@ $anchor$;
 $replacement$;
 
     v_html_anchor TEXT := $html_anchor$    IF lower(p_content_type) LIKE 'text/html%' THEN
-        -- The Worker checks the quote against visible text. SQL strips markup
-        -- deterministically and decodes the common entities without a greedy
-        -- cross-script regular expression.
-        v_response_normalized := regexp_replace(p_raw_response,'<[^>]+>',' ','g');
+        v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<!--.*?-->',' ','gs');
+        v_response_normalized := regexp_replace(v_response_normalized,'<[^>]+>',' ','g');
         v_response_normalized := replace(v_response_normalized,'&nbsp;',' ');
         v_response_normalized := replace(v_response_normalized,'&amp;','&');
-        v_response_normalized := replace(v_response_normalized,'&quot;',chr(34));
-        v_response_normalized := replace(v_response_normalized,'&#39;',chr(39));
-        v_response_normalized := replace(v_response_normalized,'&apos;',chr(39));
+        v_response_normalized := replace(v_response_normalized,'&quot;','"');
+        v_response_normalized := replace(v_response_normalized,'&#39;', '''');
+        v_response_normalized := replace(v_response_normalized,'&apos;', '''');
         v_response_normalized := replace(v_response_normalized,'&lt;','<');
         v_response_normalized := replace(v_response_normalized,'&gt;','>');
     ELSE
         v_response_normalized := p_raw_response;
-    END IF;
-
-$html_anchor$;
+    END IF;$html_anchor$;
     v_html_replacement TEXT := $html_replacement$    IF lower(p_content_type) LIKE 'text/html%' THEN
         -- The Worker checks the quote against visible text. SQL strips markup
         -- deterministically and decodes common entities without a greedy regex.
