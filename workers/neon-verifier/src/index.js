@@ -128,7 +128,12 @@ export function createVerifierWorker({
         const pending = await sql.unsafe(
           `SELECT o.observation_id,o.evidence_id,o.candidate_payload,e.structured_claim,
                   e.source_url,s.base_url,
-                  (a.evidence_id IS NOT NULL) AS is_attested,
+                  (a.evidence_id IS NOT NULL AND a.attested_numeric_value =
+                    CASE
+                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^[0-9]+([.][0-9]+)?$'
+                        THEN (o.candidate_payload->>'numeric_value')::numeric
+                      ELSE NULL
+                    END) AS is_attested,
                   (g.observation_id IS NOT NULL) AS is_registered
              FROM openfooty.ingestion_item_observations o
              JOIN openfooty.evidence_records e ON e.evidence_id=o.evidence_id
@@ -196,7 +201,14 @@ export function createVerifierWorker({
                 );
               } catch { /* Keep the fetch failure bounded even if retry-state persistence is unavailable. */ }
               summary.fetch_failed += 1;
-              logger.warn("openfooty source evidence item deferred", { reason: failureCode });
+              const databaseCode = typeof error?.code === "string" && /^[0-9A-Z]{5}$/.test(error.code)
+                ? error.code
+                : "unknown";
+              logger.warn("openfooty source evidence item deferred", {
+                reason: failureCode,
+                error_class: typeof error?.name === "string" ? error.name : "unknown",
+                database_code: databaseCode
+              });
               continue;
             }
           }
