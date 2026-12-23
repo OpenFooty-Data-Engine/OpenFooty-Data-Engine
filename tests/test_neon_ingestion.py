@@ -156,6 +156,13 @@ def test_valid_submission_is_normalized_and_hashed():
     assert batch["items"][0]["evidence"]["classification"] == "provisional"
 
 
+def test_submission_rejects_caller_claimed_verified_evidence():
+    batch = sample_batch()
+    batch["items"][0]["evidence"]["classification"] = "verified"
+    with pytest.raises(IngestionError, match="must be provisional"):
+        validate_submission(batch, now=NOW)
+
+
 @pytest.mark.parametrize("url", [
     "http://example.org/source", "javascript:alert(1)", "https://",
 ])
@@ -210,6 +217,7 @@ class FakeCursor:
         self.state = state
         self.row = None
         self.rows = []
+        self.queries = []
 
     def __enter__(self):
         return self
@@ -218,6 +226,7 @@ class FakeCursor:
         return False
 
     def execute(self, query, params=()):
+        self.queries.append(query)
         normalized = " ".join(query.lower().split())
         self.row = None
         if "pg_advisory_xact_lock" in normalized:
@@ -235,9 +244,6 @@ class FakeCursor:
             self.row = ("batch-item-id",)
         elif "insert into openfooty.ingestion_item_observations" in normalized:
             self.row = ("observation-id",)
-        elif "from openfooty.promote_ingestion_batch" in normalized:
-            self.rows = [("fixture-001", "fixture", "promoted",
-                          "AUTO_PROMOTED", None)]
         elif "update openfooty.ingestion_batches" in normalized:
             prior = self.state["batch"]
             self.state["batch"] = (prior[0], "partial", prior[2])
@@ -265,7 +271,9 @@ class FakeConnection:
         return False
 
     def cursor(self):
-        return FakeCursor(self.state)
+        cursor = FakeCursor(self.state)
+        self.last_cursor = cursor
+        return cursor
 
 
 def test_service_submit_and_same_payload_replay_are_idempotent():
@@ -277,10 +285,10 @@ def test_service_submit_and_same_payload_replay_are_idempotent():
     first = service.submit(raw)
     second = service.submit(raw)
 
-    assert first["status"] == "accepted"
+    assert first["status"] == "partial"
     assert first["replayed"] is False
-    assert first["items"][0]["status"] == "promoted"
-    assert first["items"][0]["outcome_code"] == "AUTO_PROMOTED"
+    assert first["items"][0]["status"] == "provisional"
+    assert "No canonical promotion was attempted" in first["note"]
     assert second["replayed"] is True
     assert second["batch_id"] == first["batch_id"]
 
@@ -327,5 +335,6 @@ def test_service_automatically_attributes_unregistered_research_source():
     result = service.submit(sample_batch())
 
     assert result["status"] == "accepted"
+    assert result["status"] == "partial"
     assert connection.state["source_auto_registered"] is True
 
