@@ -66,6 +66,38 @@ CREATE TRIGGER evidence_content_captures_immutable
 BEFORE UPDATE OR DELETE ON openfooty.evidence_content_captures
 FOR EACH ROW EXECUTE FUNCTION openfooty.reject_evidence_capture_mutation();
 
+
+-- Evidence identity and claims are immutable after capture. Classification and
+-- reviewer metadata remain mutable for the existing evidence-review workflow.
+CREATE FUNCTION openfooty.reject_evidence_claim_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'pg_catalog','openfooty'
+AS $function$
+BEGIN
+    IF NEW.source_id IS DISTINCT FROM OLD.source_id
+       OR NEW.source_url IS DISTINCT FROM OLD.source_url
+       OR NEW.source_native_id IS DISTINCT FROM OLD.source_native_id
+       OR NEW.published_at IS DISTINCT FROM OLD.published_at
+       OR NEW.observed_at IS DISTINCT FROM OLD.observed_at
+       OR NEW.excerpt IS DISTINCT FROM OLD.excerpt
+       OR NEW.structured_claim IS DISTINCT FROM OLD.structured_claim
+       OR NEW.content_sha256 IS DISTINCT FROM OLD.content_sha256
+       OR NEW.method_version IS DISTINCT FROM OLD.method_version THEN
+        RAISE EXCEPTION 'captured evidence claims are immutable; create a new evidence record';
+    END IF;
+    RETURN NEW;
+END;
+$function$;
+
+CREATE TRIGGER evidence_records_claim_immutable
+BEFORE UPDATE ON openfooty.evidence_records
+FOR EACH ROW EXECUTE FUNCTION openfooty.reject_evidence_claim_mutation();
+
+CREATE TRIGGER evidence_content_captures_no_truncate
+BEFORE TRUNCATE ON openfooty.evidence_content_captures
+FOR EACH STATEMENT EXECUTE FUNCTION openfooty.reject_evidence_capture_mutation();
+
 -- Preserve the complete evidence body as well as the existing short excerpt.
 -- The hash is recomputed from the exact same input that stage_ai_ingestion_batch
 -- already hashes into evidence_records.content_sha256.
@@ -205,9 +237,11 @@ DECLARE
     v_value_hash TEXT;
     v_group_id UUID;
 BEGIN
-    SELECT o.observation_id,o.evidence_id,o.perimeter,o.natural_key,o.candidate_payload,e.source_id
+    SELECT o.observation_id,o.evidence_id,o.perimeter,o.natural_key,o.candidate_payload,
+           o.promotion_status,i.status AS item_status,e.source_id
       INTO v_observation
       FROM openfooty.ingestion_item_observations o
+      JOIN openfooty.ingestion_batch_items i ON i.batch_item_id=o.batch_item_id
       JOIN openfooty.evidence_records e ON e.evidence_id=o.evidence_id
      WHERE o.observation_id=p_observation_id
      FOR UPDATE OF o;
@@ -215,6 +249,9 @@ BEGIN
     IF NOT FOUND THEN RAISE EXCEPTION 'candidate observation not found'; END IF;
     IF v_observation.perimeter <> 'team_statistic' THEN
         RAISE EXCEPTION 'only team_statistic candidates are supported by verifier v1';
+    END IF;
+    IF v_observation.promotion_status <> 'provisional' OR v_observation.item_status <> 'provisional' THEN
+        RAISE EXCEPTION 'only provisional observations can enter candidate verification';
     END IF;
     IF COALESCE(v_observation.natural_key->>'fixture_key','')=''
        OR COALESCE(v_observation.natural_key->>'team_key','')=''
