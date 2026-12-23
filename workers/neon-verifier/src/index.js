@@ -130,7 +130,10 @@ export function createVerifierWorker({
                   e.source_url,s.base_url,
                   (a.evidence_id IS NOT NULL AND a.attested_numeric_value =
                     CASE
-                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?
+                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+                        THEN (o.candidate_payload->>'numeric_value')::numeric
+                      ELSE NULL
+                    END) AS is_attested,
                   (g.observation_id IS NOT NULL) AS is_registered
              FROM openfooty.ingestion_item_observations o
              JOIN openfooty.evidence_records e ON e.evidence_id=o.evidence_id
