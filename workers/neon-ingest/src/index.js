@@ -21,7 +21,7 @@ async function tokenMatches(candidate, expected) {
 
 function isBlockedSourceHost(hostname) {
   const host = String(hostname || "").toLowerCase().replace(/\.$/, "");
-  return host === "localhost" || host.endsWith(".local") || host.startsWith("[") ||
+  return host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.startsWith("[") ||
     /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
 }
 
