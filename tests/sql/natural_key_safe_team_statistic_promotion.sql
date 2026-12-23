@@ -78,10 +78,10 @@ BEGIN
     SELECT o.observation_id INTO v_obs_b FROM openfooty.ingestion_batch_items i
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_missing_b;
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_a,'https://example.invalid/a/missing',200,'text/plain',v_content_a,'promotion-test-v1'
+        v_obs_a,'https://example.invalid/a/missing',200::smallint,'text/plain',v_content_a,'promotion-test-v1'
     );
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_b,'https://example.invalid/b/missing',200,'text/plain',v_content_b,'promotion-test-v1'
+        v_obs_b,'https://example.invalid/b/missing',200::smallint,'text/plain',v_content_b,'promotion-test-v1'
     );
     v_group := openfooty.register_team_statistic_candidate(v_obs_a);
     PERFORM openfooty.register_team_statistic_candidate(v_obs_b);
@@ -155,10 +155,10 @@ BEGIN
     SELECT o.observation_id INTO v_success_obs_b FROM openfooty.ingestion_batch_items i
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_success_b;
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_success_obs_a,'https://example.invalid/a/success',200,'text/plain',v_content_a,'promotion-test-v1'
+        v_success_obs_a,'https://example.invalid/a/success',200::smallint,'text/plain',v_content_a,'promotion-test-v1'
     );
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_success_obs_b,'https://example.invalid/b/success',200,'text/plain',v_content_b,'promotion-test-v1'
+        v_success_obs_b,'https://example.invalid/b/success',200::smallint,'text/plain',v_content_b,'promotion-test-v1'
     );
     v_success_group := openfooty.register_team_statistic_candidate(v_success_obs_a);
     PERFORM openfooty.register_team_statistic_candidate(v_success_obs_b);
