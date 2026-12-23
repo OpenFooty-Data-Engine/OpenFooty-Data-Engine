@@ -61,7 +61,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',7),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/missing',
           'content',v_content_a,'method_version','promotion-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',7))
+          'structured_claim',jsonb_build_object('numeric_value',7,'quote',v_content_a))
     ));
     v_items_b := jsonb_build_array(jsonb_build_object(
         'item_key','promotion-missing-b','perimeter','team_statistic',
@@ -69,7 +69,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',7),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/missing',
           'content',v_content_b,'method_version','promotion-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',7))
+          'structured_claim',jsonb_build_object('numeric_value',7,'quote',v_content_b))
     ));
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_missing_a,v_items_a);
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_missing_b,v_items_b);
@@ -77,6 +77,12 @@ BEGIN
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_missing_a;
     SELECT o.observation_id INTO v_obs_b FROM openfooty.ingestion_batch_items i
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_missing_b;
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_obs_a,'https://example.invalid/a/missing',200,'text/plain',v_content_a,'promotion-test-v1'
+    );
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_obs_b,'https://example.invalid/b/missing',200,'text/plain',v_content_b,'promotion-test-v1'
+    );
     v_group := openfooty.register_team_statistic_candidate(v_obs_a);
     PERFORM openfooty.register_team_statistic_candidate(v_obs_b);
     SELECT * INTO v_result FROM openfooty.promote_verified_team_statistic_candidate_group(v_group);
@@ -132,7 +138,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',7),
         'evidence',jsonb_build_object('source_id',v_source_a,'source_url','https://example.invalid/a/success',
           'content',v_content_a,'method_version','promotion-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',7))
+          'structured_claim',jsonb_build_object('numeric_value',7,'quote',v_content_a))
     ));
     v_items_b := jsonb_build_array(jsonb_build_object(
         'item_key','promotion-success-b','perimeter','team_statistic',
@@ -140,7 +146,7 @@ BEGIN
         'candidate_payload',jsonb_build_object('numeric_value',7),
         'evidence',jsonb_build_object('source_id',v_source_b,'source_url','https://example.invalid/b/success',
           'content',v_content_b,'method_version','promotion-test-v1',
-          'structured_claim',jsonb_build_object('numeric_value',7))
+          'structured_claim',jsonb_build_object('numeric_value',7,'quote',v_content_b))
     ));
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_success_a,v_items_a);
     PERFORM * FROM openfooty.stage_ai_ingestion_batch(v_batch_success_b,v_items_b);
@@ -148,6 +154,12 @@ BEGIN
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_success_a;
     SELECT o.observation_id INTO v_success_obs_b FROM openfooty.ingestion_batch_items i
       JOIN openfooty.ingestion_item_observations o USING(batch_item_id) WHERE i.batch_id=v_batch_success_b;
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_success_obs_a,'https://example.invalid/a/success',200,'text/plain',v_content_a,'promotion-test-v1'
+    );
+    PERFORM openfooty.attest_team_statistic_source_fetch(
+        v_success_obs_b,'https://example.invalid/b/success',200,'text/plain',v_content_b,'promotion-test-v1'
+    );
     v_success_group := openfooty.register_team_statistic_candidate(v_success_obs_a);
     PERFORM openfooty.register_team_statistic_candidate(v_success_obs_b);
 
