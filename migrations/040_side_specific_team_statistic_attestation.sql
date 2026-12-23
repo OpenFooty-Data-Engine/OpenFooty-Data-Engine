@@ -66,13 +66,13 @@ $replacement$;
 
     v_html_anchor TEXT := $html_anchor$
     IF lower(p_content_type) LIKE 'text/html%' THEN
-        -- The Worker validates the quote against visible text. Strip tags here
-        -- without PostgreSQL's greedy cross-block .*? expression, then decode
-        -- the common entities also decoded by the Worker.
-        v_response_normalized := regexp_replace(p_raw_response,'<[^>]+>',' ','g');
+        v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
+        v_response_normalized := regexp_replace(v_response_normalized,'<!--.*?-->',' ','gs');
+        v_response_normalized := regexp_replace(v_response_normalized,'<[^>]+>',' ','g');
         v_response_normalized := replace(v_response_normalized,'&nbsp;',' ');
         v_response_normalized := replace(v_response_normalized,'&amp;','&');
-        v_response_normalized := replace(v_response_normalized,'&quot;','"');
+        v_response_normalized := replace(v_response_normalized,'&quot;','\"');
         v_response_normalized := replace(v_response_normalized,'&#39;', '''');
         v_response_normalized := replace(v_response_normalized,'&apos;', '''');
         v_response_normalized := replace(v_response_normalized,'&lt;','<');
@@ -83,9 +83,17 @@ $replacement$;
 $html_anchor$;
     v_html_replacement TEXT := $html_replacement$
     IF lower(p_content_type) LIKE 'text/html%' THEN
-        -- The Worker already verifies the quote against visible page text.
-        -- PostgreSQL's .*? expression can span script blocks and erase visible content.
+        -- The Worker validates the quote against visible text. Strip tags here
+        -- without PostgreSQL's greedy cross-block .*? expression, then decode
+        -- the common entities also decoded by the Worker.
         v_response_normalized := regexp_replace(p_raw_response,'<[^>]+>',' ','g');
+        v_response_normalized := replace(v_response_normalized,'&nbsp;',' ');
+        v_response_normalized := replace(v_response_normalized,'&amp;','&');
+        v_response_normalized := replace(v_response_normalized,'&quot;','\"');
+        v_response_normalized := replace(v_response_normalized,'&#39;', '''');
+        v_response_normalized := replace(v_response_normalized,'&apos;', '''');
+        v_response_normalized := replace(v_response_normalized,'&lt;','<');
+        v_response_normalized := replace(v_response_normalized,'&gt;','>');
     ELSE
         v_response_normalized := p_raw_response;
     END IF;
