@@ -223,7 +223,7 @@ export function createVerifierWorker({
                   e.source_url,s.base_url,
                   (a.observation_id IS NOT NULL AND a.attested_numeric_value =
                     CASE
-                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+([.][0-9]+)?
+                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+([.][0-9]+)?$'
                         THEN (o.candidate_payload->>'numeric_value')::numeric
                       ELSE NULL
                     END) AS is_attested,
@@ -255,7 +255,14 @@ export function createVerifierWorker({
               AND length(btrim(COALESCE(e.structured_claim->>'quote',''))) BETWEEN 12 AND 4000
               AND COALESCE(o.candidate_payload->>'numeric_value','') <> ''
               AND CASE
-                    WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+([.][0-9]+)?
+                    WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+([.][0-9]+)?$'
+                    THEN openfooty.quote_contains_numeric_token(
+                      e.structured_claim->>'quote',
+                      (o.candidate_payload->>'numeric_value')::numeric
+                    )
+                    ELSE false
+                  END
+              AND (
                   (a.observation_id IS NULL AND (r.next_attempt_at IS NULL OR r.next_attempt_at<=now()))
                   OR (a.observation_id IS NOT NULL AND g.observation_id IS NULL)
               )
