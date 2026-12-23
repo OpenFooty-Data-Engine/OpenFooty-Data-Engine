@@ -11,7 +11,8 @@ function mockSql({ pending = [], groups = [], schemaReady = true, onUnsafe = () 
       if (query.includes("FROM openfooty.schema_migrations")) return [{
         migration_applied: schemaReady,
         attestation_table_exists: schemaReady,
-        numeric_token_function_exists: schemaReady
+        numeric_token_function_exists: schemaReady,
+        numeric_token_function_executable: schemaReady
       }];
       return onUnsafe(query, params, calls) ?? [];
     },
