@@ -41,8 +41,14 @@ function htmlToText(value) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+    .replace(/&#(\d+);/g, (_, n) => {
+      const point = Number(n);
+      return point <= 0x10ffff ? String.fromCodePoint(point) : " ";
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => {
+      const point = parseInt(n, 16);
+      return point <= 0x10ffff ? String.fromCodePoint(point) : " ";
+    });
 }
 
 async function readLimited(response, maxBytes) {
