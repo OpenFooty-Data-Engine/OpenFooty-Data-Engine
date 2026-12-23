@@ -14,9 +14,11 @@ DECLARE
     v_group UUID;
     v_result RECORD;
     v_source_key TEXT := 'test:verifier:' || txid_current()::text;
+    v_stats_before BIGINT;
     v_content_a TEXT := 'Independent source A confirms team statistic value 12.';
     v_content_b TEXT := 'Independent source B confirms team statistic value 12.';
 BEGIN
+    SELECT count(*) INTO v_stats_before FROM openfooty.fixture_team_statistics;
     INSERT INTO openfooty.sources(source_key,display_name,source_type,source_family,base_url,active)
     VALUES(v_source_key || ':a','Verifier test source A','other','test','https://example.invalid/a',true)
     RETURNING source_id INTO v_source_a;
@@ -82,8 +84,7 @@ BEGIN
         RAISE EXCEPTION 'Full raw evidence content was not retained for both observations';
     END IF;
 
-    IF (SELECT count(*) FROM openfooty.fixture_team_statistics
-         WHERE fixture_id IN (SELECT fixture_id FROM openfooty.fixtures WHERE fixture_key='test:fixture')) <> 0 THEN
+    IF (SELECT count(*) FROM openfooty.fixture_team_statistics) <> v_stats_before THEN
         RAISE EXCEPTION 'Verifier test must not write canonical statistics';
     END IF;
 END
