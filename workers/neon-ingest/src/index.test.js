@@ -118,3 +118,85 @@ test("rejects team statistic claims without a quote or with a mismatched value",
   assert.equal(mismatchResponse.status, 400);
   assert.match((await mismatchResponse.json()).detail, /must match/);
 });
+
+
+test("accepts concise tabular quotes and resolves the value for the matching team side", async () => {
+  const body = structuredClone(packet);
+  body.items[0].perimeter = "team_statistic";
+  body.items[0].natural_key = { fixture_key: "fixture-1", team_key: "middlesbrough", metric_key: "yellow_cards" };
+  body.items[0].candidate_payload = { numeric_value: 1 };
+  body.items[0].evidence.structured_claim = {
+    home_team_key: "middlesbrough", away_team_key: "millwall",
+    home_value: 1, away_value: 1, numeric_value: 1,
+    quote: "1 Yellow cards 1"
+  };
+  const worker = createWorker({ connect: () => ({
+    json: value => ({ __jsonb: value }),
+    unsafe: async () => [{ batch_id: body.batch_id, staged_items: 1, batch_status: "partial" }],
+    end: async () => {}
+  }) });
+  const response = await worker.fetch(req(body), env);
+  assert.equal(response.status, 202);
+
+  const away = structuredClone(body);
+  away.batch_id = "123e4567-e89b-42d3-a456-426614174002";
+  away.items[0].natural_key.team_key = "away";
+  away.items[0].candidate_payload.numeric_value = 8;
+  away.items[0].evidence.structured_claim = {
+    home_team_key: "home", away_team_key: "away",
+    home_value: 3, away_value: 8, numeric_value: 3,
+    quote: "Home recorded 3 and away recorded 8 yellow cards in this match."
+  };
+  const awayResponse = await worker.fetch(req(away), env);
+  assert.equal(awayResponse.status, 202, "the away-side value must be selected from away_value");
+});
+
+test("rejects a numeric substring instead of an exact numeric token", async () => {
+  const body = structuredClone(packet);
+  body.items[0].perimeter = "team_statistic";
+  body.items[0].natural_key = { fixture_key: "fixture-1", team_key: "team-1", metric_key: "shots" };
+  body.items[0].candidate_payload = { numeric_value: 1 };
+  body.items[0].evidence.structured_claim = {
+    numeric_value: 1,
+    quote: "The home team recorded 10 total shots."
+  };
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  const response = await worker.fetch(req(body), env);
+  assert.equal(response.status, 400);
+  assert.match((await response.json()).detail, /exact numeric token/);
+});
+
+test("rejects source URLs that the verifier cannot safely fetch", async () => {
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  for (const sourceUrl of [
+    "https://example.org:8443/match/1",
+    "https://127.0.0.1/match/1",
+    "https://[::1]/match/1",
+    "https://localhost/match/1"
+  ]) {
+    const body = structuredClone(packet);
+    body.items[0].evidence.source_url = sourceUrl;
+    const response = await worker.fetch(req(body), env);
+    assert.equal(response.status, 400, sourceUrl);
+    assert.match((await response.json()).detail, /source_url/);
+  }
+});
+
+test("bounds streamed request bodies before buffering the complete payload", async () => {
+  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(1_000_001));
+      controller.close();
+    }
+  });
+  const request = new Request("https://worker.test/v1/ingest/batches", {
+    method: "POST",
+    headers: { authorization: "Bearer test-secret", "content-type": "application/json" },
+    body: stream,
+    duplex: "half"
+  });
+  const response = await worker.fetch(request, env);
+  assert.equal(response.status, 413);
+  assert.equal((await response.json()).error, "request_too_large");
+});
