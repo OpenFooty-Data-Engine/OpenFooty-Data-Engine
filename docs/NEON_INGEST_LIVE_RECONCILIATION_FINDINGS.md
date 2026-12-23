@@ -382,3 +382,19 @@ This is a successful transactional rehearsal of the SQL and database permission 
 A further organization-wide code search for the deployed Worker name/hostname and `OPENFOOTY_INGEST_TOKEN` found only the Worker source, its deployment workflow and the manual staging smoke-test workflow. The smoke test calls the Worker with the staging token and expects HTTP 202; it does not call the verified-promotion wrapper. Searches for `OPENFOOTY_CANONICAL_DATABASE_URL` found only the Python service and documentation examples, with no checked-in GitHub Actions workflow reference. No other visible organization repository references the legacy role or the verified-promotion wrapper.
 
 This establishes that no additional in-organization code consumer was found. It still cannot inspect hidden secret values, external deployments, operator-managed connection strings or private repositories. Keep that caveat in the migration approval gate.
+
+
+## 19. CI and live Worker recheck (2026-12-23)
+
+The latest PR head `10317230b0ad36f3a50a39d7b4dbd5c38aad83f2` now has successful GitHub Actions checks:
+- `Tests`: passed. The test job's install, test, formatting/lint, CI report and enforcement steps all succeeded.
+- `Shared Agent Runtime Contract`: passed.
+- `Read-only PR audit`: passed.
+- `validate-handoff`: passed.
+- The two live-source smoke-test workflow jobs reported success but recorded their collection steps as skipped/not applicable; they are not evidence of new source data being collected.
+
+The latest PR has no review objects submitted yet; the independent audit workflow succeeded, but that is not the same as a human/maintainer approval. The PR remains draft.
+
+A live request to the deployed Worker's `/healthz` endpoint returned `ok:true`, service `openfooty-neon-ingest`, mode `staging-only`. Cloudflare's current architecture read shows the deployed version at 100% traffic, with Hyperdrive bound and workers.dev enabled; no schedule/Cron Trigger is configured. This confirms current health/configuration, not continuous ingestion or proof of recent request volume.
+
+No Worker deployment or Neon mutation was performed during this recheck.
