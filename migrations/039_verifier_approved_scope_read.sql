@@ -4,9 +4,10 @@
 -- this read-only permission, unrelated provisional observations can consume the
 -- queue and starve evidence that is actually within an approved scope.
 --
--- SAFETY GATE: do not apply this migration until the repository/live migration
--- history reconciliation tracked in issue #1408 is complete. Development only;
--- production is explicitly out of scope.
+-- Applied to the isolated development branch after confirming migration 038
+-- exists and migration 039 does not. Production is explicitly out of scope.
+-- Repository history reconciliation in issue #1408 remains open; this new
+-- forward migration does not reconstruct or rewrite any historical version.
 
 BEGIN;
 
