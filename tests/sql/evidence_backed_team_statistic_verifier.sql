@@ -170,6 +170,16 @@ BEGIN
     PERFORM openfooty.attest_team_statistic_source_fetch(
         v_obs_lineage_c,'https://example.invalid/c/lineage',200::smallint,'text/plain',v_content_lineage_c,'verifier-test-v1'
     );
+
+    BEGIN
+        PERFORM openfooty.attest_team_statistic_source_fetch(
+            v_obs_lineage_c,'https://example.invalid/escaped/lineage',200::smallint,
+            'text/plain',v_content_lineage_c,'verifier-test-v1'
+        );
+        RAISE EXCEPTION 'Expected registered source base-path guard did not fire';
+    EXCEPTION WHEN raise_exception THEN
+        IF SQLERRM <> 'final source URL is outside the registered base path' THEN RAISE; END IF;
+    END;
     v_lineage_group := openfooty.register_team_statistic_candidate(v_obs_lineage_a);
     PERFORM openfooty.register_team_statistic_candidate(v_obs_lineage_c);
     SELECT * INTO v_result FROM openfooty.verify_team_statistic_candidate_group(v_lineage_group);
