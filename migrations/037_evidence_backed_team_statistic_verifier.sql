@@ -325,7 +325,8 @@ BEGIN
         UPDATE openfooty.ingestion_candidate_groups
            SET verification_status='conflicted',verification_code='MULTIPLE_VALUES_FOR_NATURAL_KEY',
                verified_at=now(),independent_source_count=0
-         WHERE perimeter=v_group.perimeter AND natural_key_sha256=v_group.natural_key_sha256;
+         WHERE perimeter=v_group.perimeter AND natural_key_sha256=v_group.natural_key_sha256
+           AND verification_status <> 'promoted';
         RETURN QUERY SELECT 'conflicted'::text,'MULTIPLE_VALUES_FOR_NATURAL_KEY'::text,0;
         RETURN;
     END IF;
