@@ -185,16 +185,16 @@ BEGIN
      WHERE observation_id=p_observation_id AND promotion_status='provisional';
     IF v_evidence_id IS NULL THEN RAISE EXCEPTION 'provisional statistic observation not found'; END IF;
 
-    INSERT INTO openfooty.evidence_fetch_retry_state(
+    INSERT INTO openfooty.evidence_fetch_retry_state AS current_retry(
         evidence_id,attempts,last_failure_code,last_attempt_at,next_attempt_at
     )
     VALUES(v_evidence_id,1,p_failure_code,now(),now()+interval '15 minutes')
     ON CONFLICT(evidence_id) DO UPDATE
-       SET attempts=LEAST(openfooty.evidence_fetch_retry_state.attempts+1,16),
+       SET attempts=LEAST(current_retry.attempts+1,16),
            last_failure_code=EXCLUDED.last_failure_code,
            last_attempt_at=now(),
            next_attempt_at=now()+make_interval(secs =>
-               LEAST(86400,900*power(2,LEAST(openfooty.evidence_fetch_retry_state.attempts,6)))::double precision),
+               LEAST(86400,900*power(2,LEAST(current_retry.attempts,6)))::double precision),
            updated_at=now()
     RETURNING next_attempt_at INTO v_next_attempt;
 
