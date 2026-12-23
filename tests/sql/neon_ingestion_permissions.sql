@@ -78,7 +78,15 @@ BEGIN
           JOIN pg_namespace n ON n.oid=c.relnamespace
          WHERE n.nspname='openfooty'
            AND c.relkind IN ('r','p','v','m','f')
-           AND has_table_privilege('openfooty_cloudflare_worker',c.oid,'SELECT')
+           AND (
+                has_table_privilege('openfooty_cloudflare_worker',c.oid,'SELECT')
+             OR has_table_privilege('openfooty_cloudflare_worker',c.oid,'INSERT')
+             OR has_table_privilege('openfooty_cloudflare_worker',c.oid,'UPDATE')
+             OR has_table_privilege('openfooty_cloudflare_worker',c.oid,'DELETE')
+             OR has_table_privilege('openfooty_cloudflare_worker',c.oid,'TRUNCATE')
+             OR has_table_privilege('openfooty_cloudflare_worker',c.oid,'REFERENCES')
+             OR has_table_privilege('openfooty_cloudflare_worker',c.oid,'TRIGGER')
+           )
     ) THEN
         RAISE EXCEPTION 'Cloudflare Worker has effective direct table read access';
     END IF;
