@@ -51,6 +51,9 @@ test("scheduled verifier fetches only same registered HTTPS host and attests sou
   assert.equal(sql.calls.filter(x => x.query.includes("promote_verified_team_statistic_candidate_group")).length, 1);
   const retryQuery = sql.calls.find(x => x.query.includes("FROM openfooty.ingestion_candidate_groups"));
   assert.equal(retryQuery.params[0], 39, "retry work should fit inside the 40-group total run cap");
+  assert.match(retryQuery.query, /verified_at IS NULL OR verified_at <= now\(\)-interval '6 hours'/);
+  assert.match(retryQuery.query, /ORDER BY COALESCE\(verified_at,created_at\)/);
+  assert.doesNotMatch(retryQuery.query, /14 days/);
 });
 
 test("scheduled verifier rejects a numeric substring that is not the claimed value", async () => {
