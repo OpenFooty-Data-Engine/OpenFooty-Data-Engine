@@ -3,7 +3,7 @@
 -- Substring checks such as position('1' in '10 shots') can attest a value
 -- that the source never reported. This migration centralizes numeric-token
 -- matching in PostgreSQL so the queue filter and immutable attestation agree.
--- It also aligns the retry backoff ceiling with the documented 24-hour maximum.
+-- It also aligns HTML entity normalization and the 24-hour retry ceiling.
 
 BEGIN;
 
@@ -44,6 +44,61 @@ REVOKE ALL ON FUNCTION openfooty.quote_contains_numeric_token(text,numeric) FROM
 GRANT EXECUTE ON FUNCTION openfooty.quote_contains_numeric_token(text,numeric)
     TO openfooty_evidence_verifier;
 
+CREATE FUNCTION openfooty.decode_html_numeric_entities(p_text text)
+RETURNS text
+LANGUAGE plpgsql
+IMMUTABLE
+STRICT
+PARALLEL SAFE
+SET search_path TO 'pg_catalog', 'openfooty'
+AS $function$
+DECLARE
+    v_result text := p_text;
+    v_match text[];
+    v_codepoint numeric;
+    v_hex text;
+    v_index integer;
+    v_digit integer;
+    v_character text;
+BEGIN
+    FOR v_match IN
+        SELECT regexp_matches(p_text, '&#([0-9]{1,10});|&#x([0-9a-f]{1,8});', 'gi')
+    LOOP
+        IF v_match[1] IS NOT NULL THEN
+            v_codepoint := v_match[1]::numeric;
+        ELSE
+            v_hex := lower(v_match[2]);
+            v_codepoint := 0;
+            FOR v_index IN 1..length(v_hex) LOOP
+                v_digit := strpos('0123456789abcdef', substr(v_hex,v_index,1))-1;
+                v_codepoint := v_codepoint*16+v_digit;
+            END LOOP;
+        END IF;
+
+        IF v_codepoint = 160 THEN
+            -- Match the Worker's explicit &#160; -> ordinary-space handling.
+            v_character := ' ';
+        ELSIF v_codepoint BETWEEN 1 AND 1114111
+              AND NOT (v_codepoint BETWEEN 55296 AND 57343) THEN
+            v_character := chr(v_codepoint::integer);
+        ELSE
+            v_character := ' ';
+        END IF;
+
+        IF v_match[1] IS NOT NULL THEN
+            v_result := replace(v_result, '&#'||v_match[1]||';', v_character);
+        ELSE
+            v_result := replace(v_result, '&#x'||v_match[2]||';', v_character);
+            v_result := replace(v_result, '&#X'||v_match[2]||';', v_character);
+        END IF;
+    END LOOP;
+
+    RETURN v_result;
+END
+$function$;
+
+REVOKE ALL ON FUNCTION openfooty.decode_html_numeric_entities(text) FROM PUBLIC;
+
 DO $attestation_patch$
 DECLARE
     v_definition text;
@@ -62,6 +117,26 @@ BEGIN
     EXECUTE v_definition;
 END
 $attestation_patch$;
+
+DO $html_entity_normalization_patch$
+DECLARE
+    v_definition text;
+    v_anchor text := $anchor$v_response_normalized := replace(v_response_normalized,'&gt;','>');$anchor$;
+    v_replacement text := $replacement$v_response_normalized := replace(v_response_normalized,'&gt;','>');
+        v_response_normalized := openfooty.decode_html_numeric_entities(v_response_normalized);$replacement$;
+BEGIN
+    SELECT pg_get_functiondef(
+        'openfooty.attest_team_statistic_source_fetch(uuid,text,smallint,text,text,text)'::regprocedure
+    ) INTO v_definition;
+
+    IF position(v_anchor IN v_definition)=0 THEN
+        RAISE EXCEPTION 'Could not locate the HTML entity normalization anchor';
+    END IF;
+
+    v_definition := replace(v_definition,v_anchor,v_replacement);
+    EXECUTE v_definition;
+END
+$html_entity_normalization_patch$;
 
 DO $retry_backoff_patch$
 DECLARE
@@ -102,12 +177,23 @@ BEGIN
         RAISE EXCEPTION 'Numeric-token check rejected grouped integer token';
     END IF;
 
+    IF openfooty.decode_html_numeric_entities('Home &#49;') <> 'Home 1' THEN
+        RAISE EXCEPTION 'Decimal HTML numeric entity decoding failed';
+    END IF;
+    IF openfooty.decode_html_numeric_entities('Home &#x31;') <> 'Home 1' THEN
+        RAISE EXCEPTION 'Hexadecimal HTML numeric entity decoding failed';
+    END IF;
+    IF openfooty.decode_html_numeric_entities('Home&#160;team') <> 'Home team' THEN
+        RAISE EXCEPTION 'Non-breaking-space HTML entity decoding failed';
+    END IF;
+
     SELECT pg_get_functiondef(
         'openfooty.attest_team_statistic_source_fetch(uuid,text,smallint,text,text,text)'::regprocedure
     ) INTO v_definition;
     IF position('quote_contains_numeric_token' IN v_definition)=0
+       OR position('decode_html_numeric_entities' IN v_definition)=0
        OR position('position(v_value::text in v_quote)' IN v_definition)>0 THEN
-        RAISE EXCEPTION 'Attestation function still uses substring-only numeric validation';
+        RAISE EXCEPTION 'Attestation function does not use the hardened quote checks';
     END IF;
 
     SELECT pg_get_functiondef(
@@ -120,6 +206,6 @@ END
 $postflight$;
 
 INSERT INTO openfooty.schema_migrations(version,description)
-VALUES('043','Require exact numeric tokens in source quotes and align retry backoff ceiling');
+VALUES('043','Exact numeric quote tokens, consistent HTML entities and 24-hour retry backoff');
 
 COMMIT;
