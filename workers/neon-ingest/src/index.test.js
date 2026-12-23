@@ -93,7 +93,11 @@ test("requires a source quote and matching numeric claim for team statistics", a
   body.items[0].natural_key = { fixture_key: "fixture-1", team_key: "team-1", metric_key: "shots" };
   body.items[0].candidate_payload = { numeric_value: 12 };
   body.items[0].evidence.structured_claim = { numeric_value: 12, quote: "The home team recorded 12 total shots." };
-  const worker = createWorker({ connect: () => { throw Error("must not connect"); } });
+  const worker = createWorker({ connect: () => ({
+    json: value => ({ __jsonb: value }),
+    unsafe: async () => [{ batch_id: body.batch_id, staged_items: 1, batch_status: "partial" }],
+    end: async () => {}
+  }) });
   assert.equal((await worker.fetch(req(body), env)).status, 202);
 });
 
