@@ -3,11 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-12-23"
 compatibility_flags = ["nodejs_compat"]
 
-# Create a dedicated least-privilege Hyperdrive after migrations 037/038
-# are approved and the openfooty_evidence_verifier DB role is provisioned.
-# [[hyperdrive]]
-# binding = "VERIFIER_DB"
-# id = "REPLACE_AFTER_PROVISIONING"
+# Development-only Hyperdrive; connects as openfooty_evidence_verifier.
+[[hyperdrive]]
+binding = "VERIFIER_DB"
+id = "f4921ea3366e4777930a10737d81d99e"
 
 [triggers]
 crons = ["*/15 * * * *"]
