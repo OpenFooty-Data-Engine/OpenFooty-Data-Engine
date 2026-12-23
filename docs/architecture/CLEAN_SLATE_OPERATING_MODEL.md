@@ -32,9 +32,9 @@ There is no pre-approved provider list, source qualification, or manual source o
 
 ## Validation and promotion
 
-The ingestion service validates the packet shape, HTTPS evidence URL, timestamps, field types and perimeter-specific requirements. It then stages each item and calls the controlled `openfooty.promote_ingestion_batch(UUID)` function in the same database transaction.
+The ingestion service validates the packet shape, HTTPS evidence URL, timestamps, field types and perimeter-specific requirements, then stages each item as provisional. It does not call either canonical-promotion function. Caller-supplied `verified` classifications are rejected.
 
-The promotion function processes the 16 supported perimeters in dependency order. It resolves natural keys, checks implemented relational/domain constraints, and writes valid rows to canonical tables. Missing dependencies and conflicting identities remain provisional/conflicted with machine-readable outcomes. The ingestion login can execute the function but cannot directly write canonical domain tables.
+Canonical promotion is disabled while the independent database-owned verifier is designed and tested. The existing promoter's perimeter handlers are not independent evidence validation. Ingestion roles must not execute either promotion function or write canonical domain tables directly. Proposed migration 035 revokes the remaining non-owner promotion grants; it has not been applied.
 
 This is automatic structural and relational promotion, not an independent fact-checking or prediction-readiness guarantee. AI research must still avoid fabrication; prediction views and readiness checks determine whether data is usable downstream.
 

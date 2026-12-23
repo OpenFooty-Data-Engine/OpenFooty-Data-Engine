@@ -220,14 +220,15 @@
 ## Neon canonical data path (2026-12-20)
 
 - The clean-slate architecture is AI research -> evidence-bound JSON packet ->
-  Neon staging -> controlled promotion -> read-only prediction views -> app.
-  Do not add a second canonical store or a CSV write path.
+  Neon staging -> future independent verification/promotion -> read-only
+  prediction views -> app. Do not add a second canonical store or CSV write path.
 - `openfooty neon-submit --file packet.json` and `openfooty neon-verify
   --batch-id <uuid>` use `OPENFOOTY_CANONICAL_DATABASE_URL` and
-  `src/openfooty/neon_ingestion.py`. The AI never receives the database URL.
-- Only `openfooty.promote_ingestion_batch(UUID)` writes canonical tables, and
-  the ingestion role cannot write them directly. Unresolved dependencies and
-  conflicts stay provisional.
+  `src/openfooty/neon_ingestion.py`. The submit path stages provisional
+  evidence only and rejects caller-supplied `verified` classifications.
+- Canonical promotion is disabled until an independently verified,
+  database-owned orchestrator is implemented and tested. Ingestion roles must
+  not execute either promotion function or write canonical tables directly.
 - The prediction app reads only `openfooty.v_prediction_*` views through
   `OPENFOOTY_APP_READONLY_DATABASE_URL`. It never reads staging or writes.
 - The legacy CSV ChatGPT interface, `csv_exchange` package, `chatgpt-data` CLI,

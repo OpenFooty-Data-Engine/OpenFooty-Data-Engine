@@ -1,4 +1,4 @@
--- Read-only assertions for migration 003/004 on an isolated Neon branch.
+-- Read-only assertions for the current staging-only ingestion security model.
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'openfooty_ingest') THEN
@@ -20,37 +20,57 @@ BEGIN
     IF NOT has_schema_privilege('openfooty_ingest', 'openfooty', 'USAGE') THEN
         RAISE EXCEPTION 'Ingestion role lacks schema USAGE';
     END IF;
-    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'SELECT') THEN
-        RAISE EXCEPTION 'Ingestion role cannot read the source registry';
+    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'SELECT')
+       OR NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'INSERT') THEN
+        RAISE EXCEPTION 'Ingestion role cannot stage source attribution';
     END IF;
-    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'INSERT') THEN
-        RAISE EXCEPTION 'Ingestion role cannot create automatic source attribution';
-    END IF;
-    IF NOT has_function_privilege('openfooty_ingest', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE') THEN
-        RAISE EXCEPTION 'Ingestion role cannot execute the controlled promotion function';
+    IF has_function_privilege('openfooty_ingest', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE')
+       OR has_function_privilege('openfooty_ingest', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Ingestion group must not execute a canonical promotion function';
     END IF;
     IF has_table_privilege('openfooty_ingest', 'openfooty.canonical_entity_keys', 'INSERT')
        OR has_table_privilege('openfooty_ingest', 'openfooty.fixtures', 'INSERT')
        OR has_table_privilege('openfooty_ingest', 'openfooty.fixtures', 'UPDATE') THEN
         RAISE EXCEPTION 'Ingestion role has direct canonical write privileges';
     END IF;
-    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.evidence_records', 'INSERT') THEN
-        RAISE EXCEPTION 'Ingestion role cannot insert evidence';
-    END IF;
-    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.ingestion_item_observations', 'INSERT') THEN
-        RAISE EXCEPTION 'Ingestion role cannot stage observations';
+    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.evidence_records', 'INSERT')
+       OR NOT has_table_privilege('openfooty_ingest', 'openfooty.ingestion_item_observations', 'INSERT') THEN
+        RAISE EXCEPTION 'Ingestion role cannot stage evidence and observations';
     END IF;
     IF NOT has_column_privilege('openfooty_ingest', 'openfooty.ingestion_batches', 'status', 'UPDATE') THEN
-        RAISE EXCEPTION 'Ingestion role cannot set batch status';
-    END IF;
-    IF NOT has_column_privilege('openfooty_ingest', 'openfooty.evidence_records', 'content_sha256', 'UPDATE') THEN
-        RAISE EXCEPTION 'Ingestion role lacks evidence upsert privilege';
+        RAISE EXCEPTION 'Ingestion role cannot mark a batch staged';
     END IF;
     IF has_table_privilege('openfooty_ingest', 'openfooty.fixtures', 'SELECT')
-       OR has_table_privilege('openfooty_ingest', 'openfooty.fixtures', 'INSERT')
        OR has_table_privilege('openfooty_ingest', 'openfooty.ingestion_item_observations', 'DELETE')
        OR has_column_privilege('openfooty_ingest', 'openfooty.evidence_records', 'classification', 'UPDATE') THEN
         RAISE EXCEPTION 'Ingestion role has an excessive privilege';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_ingest_runtime')
+       AND (has_function_privilege('openfooty_ingest_runtime', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE')
+         OR has_function_privilege('openfooty_ingest_runtime', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE')) THEN
+        RAISE EXCEPTION 'Python runtime still has a promotion capability';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_ingestion_worker')
+       AND has_function_privilege('openfooty_ingestion_worker', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Legacy ingestion login still has verified-promotion capability';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
+       AND has_function_privilege('openfooty_cloudflare_worker', 'openfooty.promote_verified_ingestion_batch(uuid)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Cloudflare Worker still has verified-promotion capability';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
+       AND NOT has_function_privilege('openfooty_cloudflare_worker', 'openfooty.stage_ai_ingestion_batch(uuid,jsonb)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Cloudflare Worker lost its staging-only function';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='openfooty_cloudflare_worker')
+       AND (has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixtures', 'INSERT')
+         OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixtures', 'UPDATE')
+         OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'INSERT')
+         OR has_table_privilege('openfooty_cloudflare_worker', 'openfooty.fixture_team_statistics', 'UPDATE')) THEN
+        RAISE EXCEPTION 'Cloudflare Worker has direct canonical write privileges';
+    END IF;
+    IF NOT has_function_privilege('openfooty_owner', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Owner promotion capability unexpectedly removed';
     END IF;
 END
 $$;

@@ -38,10 +38,10 @@ The three completion commands are offline; they make no provider requests and do
 The clean-slate path is:
 
 ```text
-AI research -> evidence-bound JSON packet -> Neon staging -> controlled promotion -> read-only prediction views -> Football Prediction App
+AI research -> evidence-bound JSON packet -> Neon staging -> future independent verification/promotion -> read-only prediction views -> Football Prediction App
 ```
 
-The AI supplies exact HTTPS evidence URLs, retrieval/observation times, a structured claim, a short excerpt and a method version. Neon records the URL host for attribution, stages the observation, and calls the controlled `openfooty.promote_ingestion_batch(UUID)` function in the same transaction. Unresolved dependencies and conflicts stay provisional; missing values are never zero-filled or invented.
+The AI supplies exact HTTPS evidence URLs, retrieval/observation times, a structured claim, a short excerpt and a method version. Neon records the URL host for attribution and stages the observation as provisional. Canonical promotion is currently disabled; missing values are never zero-filled or invented.
 
 ```bash
 export OPENFOOTY_CANONICAL_DATABASE_URL='postgresql://...'
@@ -49,7 +49,7 @@ openfooty neon-submit --file packet.json
 openfooty neon-verify --batch-id 0b6e4d5c-6f1a-4a3e-9f6b-2f6d0f1c9a11
 ```
 
-The service uses parameterized SQL, a UUID batch identity, deterministic payload hashing, idempotent replay and a least-privilege ingestion role. The AI never receives a database URL, password, arbitrary SQL access or a direct database role. See [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md), [the AI packet contract](docs/architecture/AI_DATA_PACKET_V1.md) and [the Neon ingestion contract](docs/architecture/NEON_AI_INGESTION_CONTRACT_V1.md).
+The service uses parameterized SQL, a UUID batch identity, deterministic payload hashing and idempotent replay. It rejects caller-supplied verified classifications and stages provisional evidence only. The AI never receives a database URL, password, arbitrary SQL access or a direct database role. See [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md), [the AI packet contract](docs/architecture/AI_DATA_PACKET_V1.md) and [the Neon ingestion contract](docs/architecture/NEON_AI_INGESTION_CONTRACT_V1.md).
 
 The prediction application reads only `openfooty.v_prediction_*` views through a separate read-only role. CSV is an optional export/import/backup format, not the canonical source of truth. The legacy CSV ChatGPT interface and CSV exchange package have been removed.
 
@@ -66,7 +66,7 @@ The prediction application reads only `openfooty.v_prediction_*` views through a
 
 ## Architecture
 
-AI research → evidence-bound JSON packets → Neon staging → controlled promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
+AI research → evidence-bound JSON packets → Neon staging → future independent verification/promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
 
 Core datasets: competitions, seasons, teams, team aliases, players, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 

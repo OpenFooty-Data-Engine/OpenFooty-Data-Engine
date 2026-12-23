@@ -1,9 +1,10 @@
-"""Evidence-bound ingestion service for the Neon canonical store.
+"""Evidence-bound, staging-only ingestion service for the Neon canonical store.
 
-This module validates structured AI research submissions, stages evidence-bound
-observations, and invokes the controlled database promotion function in the same
-transaction. It never executes submitted SQL or exposes database credentials to
-the AI caller.
+This module validates structured AI research submissions and stages provisional
+evidence-bound observations. It does not invoke canonical-promotion functions.
+Caller-supplied verified classifications are rejected until an independent,
+database-owned verification path is implemented and reviewed. It never executes
+submitted SQL or exposes database credentials to the AI caller.
 """
 from __future__ import annotations
 
@@ -25,9 +26,6 @@ ALLOWED_PERIMETERS = frozenset({
     "player_team_spell", "fixture", "fixture_schedule", "result",
     "team_statistic", "player_statistic", "standing_snapshot",
     "tactical_assessment", "tactical_profile", "availability",
-})
-EVIDENCE_CLASSIFICATIONS = frozenset({
-    "verified", "provisional", "conflicted", "rejected", "unknown",
 })
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -252,8 +250,10 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
         classification = _text(
             evidence.get("classification"), "evidence.classification", 20
         ).lower()
-        if classification not in EVIDENCE_CLASSIFICATIONS:
-            raise IngestionError("unsupported evidence classification")
+        if classification != "provisional":
+            raise IngestionError(
+                "new submissions must be provisional; verification is database-owned"
+            )
         retrieved_at = _aware_timestamp(evidence.get("retrieved_at"), "evidence.retrieved_at")
         observed_at = _aware_timestamp(
             evidence.get("observed_at"), "evidence.observed_at", optional=True
@@ -378,7 +378,7 @@ class NeonIngestionService:
                        VALUES (%s, %s, %s, %s, 'received', TRUE, %s, %s::jsonb)""",
                     (batch["batch_id"], batch["contract_version"], payload_hash,
                      batch["submitted_by"], len(batch["items"]),
-                     _canonical_json({"promotion_policy": "automatic_structural_relational"})),
+                     _canonical_json({"promotion_policy": "staging_only"})),
                 )
                 outcomes = []
                 for item in batch["items"]:
@@ -456,35 +456,22 @@ class NeonIngestionService:
                         "observation_id": str(observation_id),
                         "status": "provisional",
                     })
+                # Staging is deliberately the terminal action until an
+                # independently verified database-owned promotion path exists.
+                # Never trust caller-supplied "verified" classifications or
+                # invoke either SECURITY DEFINER promotion function here.
                 cursor.execute(
-                    "SELECT item_key, perimeter, promotion_status, outcome_code, outcome_detail "
-                    "FROM openfooty.promote_ingestion_batch(%s)",
+                    "UPDATE openfooty.ingestion_batches SET status = 'partial' "
+                    "WHERE batch_id = %s",
                     (batch["batch_id"],),
                 )
-                promoted_rows = cursor.fetchall()
-                if promoted_rows:
-                    outcomes = [
-                        {
-                            "item_key": row[0],
-                            "perimeter": row[1],
-                            "status": row[2],
-                            "outcome_code": row[3],
-                            "detail": row[4],
-                        }
-                        for row in promoted_rows
-                    ]
-                all_promoted = bool(outcomes) and all(
-                    item["status"] in {"promoted", "unchanged"} for item in outcomes
-                )
-                batch_status = "accepted" if all_promoted else "partial"
+                batch_status = "partial"
         return {
             "batch_id": batch["batch_id"], "status": batch_status,
             "item_count": len(outcomes), "replayed": False, "items": outcomes,
             "note": (
-                "Validated records were automatically promoted to canonical tables. "
-                "Unresolved dependencies, unsupported perimeters, and conflicts remain staged."
-                if batch_status == "partial" else
-                "All submitted records were automatically promoted or already present."
+                "Evidence-bound observations were staged as provisional. "
+                "No canonical promotion was attempted; independent verification is not yet enabled."
             ),
         }
 

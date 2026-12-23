@@ -10,8 +10,8 @@ ChatGPT research
   -> evidence-bound JSON packet
   -> openfooty neon-submit
   -> Neon staging (openfooty.ingestion_*)
-  -> openfooty.promote_ingestion_batch(UUID)
-  -> typed canonical tables
+  -> independent verification (not yet enabled)
+  -> future reviewed canonical promotion
   -> openfooty.v_prediction_* read views
   -> Football Prediction App (read-only)
 ```
@@ -27,10 +27,11 @@ openfooty neon-submit --file packet.json
 openfooty neon-verify --batch-id 0b6e4d5c-6f1a-4a3e-9f6b-2f6d0f1c9a11
 ```
 
-`NeonIngestionService` validates the packet, stages each item with evidence,
-and invokes the controlled promotion function in the same transaction. A
-repeated batch ID with the same payload is an idempotent replay. A repeated ID
-with a different payload is rejected.
+`NeonIngestionService` validates the packet and stages each item as provisional
+evidence. It does **not** invoke either canonical-promotion function. Caller-
+supplied `verified` classifications are rejected. A repeated batch ID with the
+same payload is an idempotent replay. A repeated ID with a different payload
+is rejected.
 
 ## Evidence and promotion
 
@@ -40,10 +41,11 @@ with a different payload is rejected.
   approve, certify or restrict the publisher.
 - The service hashes the captured evidence packet. It does not claim to hash
   the entire remote page.
-- Items whose dependencies resolve and whose implemented checks pass are
-  promoted. Unresolved dependencies and conflicts remain provisional.
-- Automatic promotion is structural/relational validation, not independent
-  fact-checking and not prediction readiness.
+- Every new Python submission remains provisional; this path does not promote
+  canonical rows.
+- The deployed Cloudflare Worker also stages provisional observations only.
+- Automatic promotion is disabled until an independent database-owned verifier,
+  representative-selection logic and isolated test coverage are implemented.
 
 ## Security boundary
 
@@ -51,8 +53,10 @@ with a different payload is rejected.
   `OPENFOOTY_CANONICAL_DATABASE_URL`.
 - The AI caller never receives the database URL, a password, arbitrary SQL
   access or a database role.
-- `openfooty_ingest` cannot write canonical domain tables directly. It stages
-  observations and executes the reviewed promotion function.
+- `openfooty_ingest` cannot write canonical domain tables directly and must not
+  execute either promotion function. Proposed migration 035 removes the
+  remaining wrapper grants from non-owner ingestion roles; it has not been
+  applied to Neon.
 - `openfooty_app_readonly` can select the prediction views and nothing else.
 - No public endpoint is enabled. Authentication, rate limits, request
   redaction, a runtime login and deployment review are still required.
