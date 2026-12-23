@@ -148,6 +148,7 @@ test("scheduled verifier fetch queue is limited to approved source scopes and ve
   assert.match(pendingQuery, /scope\.season_key IN/);
   assert.match(pendingQuery, /scope\.metric_key IN/);
   assert.match(pendingQuery, /scope\.valid_from <= COALESCE/);
+  assert.match(pendingQuery, /evidence_observation_fetch_attestations a ON a\.observation_id=o\.observation_id/);
   assert.match(pendingQuery, /a\.attested_numeric_value/);
   assert.match(pendingQuery, /AS is_attested/);
   assert.match(pendingQuery, /length\(btrim\(COALESCE\(e\.structured_claim->>'quote'/);
@@ -186,8 +187,8 @@ test("scheduled verifier fetches a shared evidence URL once for paired team obse
   const sql = mockSql({
     onUnsafe: query => {
       if (query.includes("FROM openfooty.ingestion_item_observations")) return [
-        { observation_id:"obs-home", evidence_id:"ev-shared", candidate_payload:{numeric_value:1}, structured_claim:{numeric_value:1,quote:"Both teams recorded 1 yellow card in this match."}, source_url:"https://stats.example.test/match/3", base_url:"https://stats.example.test", is_attested:false, is_registered:false },
-        { observation_id:"obs-away", evidence_id:"ev-shared", candidate_payload:{numeric_value:1}, structured_claim:{numeric_value:1,quote:"Both teams recorded 1 yellow card in this match."}, source_url:"https://stats.example.test/match/3", base_url:"https://stats.example.test", is_attested:false, is_registered:false }
+        { observation_id:"obs-home", evidence_id:"ev-shared", natural_key:{team_key:"home"}, candidate_payload:{numeric_value:3}, structured_claim:{home_team_key:"home",away_team_key:"away",home_value:3,away_value:8,numeric_value:3,quote:"Home recorded 3 and away recorded 8 yellow cards in this match."}, source_url:"https://stats.example.test/match/3", base_url:"https://stats.example.test", is_attested:false, is_registered:false },
+        { observation_id:"obs-away", evidence_id:"ev-shared", natural_key:{team_key:"away"}, candidate_payload:{numeric_value:8}, structured_claim:{home_team_key:"home",away_team_key:"away",home_value:3,away_value:8,numeric_value:3,quote:"Home recorded 3 and away recorded 8 yellow cards in this match."}, source_url:"https://stats.example.test/match/3", base_url:"https://stats.example.test", is_attested:false, is_registered:false }
       ];
       if (query.includes("attest_team_statistic_source_fetch")) return [{attest_team_statistic_source_fetch:"ev-shared"}];
       if (query.includes("register_team_statistic_candidate")) return [{candidate_group_id:"group-shared"}];
@@ -198,7 +199,7 @@ test("scheduled verifier fetches a shared evidence URL once for paired team obse
   let fetchCount=0;
   const worker=createVerifierWorker({
     connect:()=>sql,
-    fetchImpl:async()=>{fetchCount+=1;return new Response("Both teams recorded 1 yellow card in this match.",{status:200,headers:{"content-type":"text/plain"}});},
+    fetchImpl:async()=>{fetchCount+=1;return new Response("Home recorded 3 and away recorded 8 yellow cards in this match.",{status:200,headers:{"content-type":"text/plain"}});},
     logger:{info(){},warn(){},error(){}}
   });
   await worker.scheduled({}, {VERIFIER_DB:{connectionString:"postgres://test"}});
