@@ -120,6 +120,11 @@ BEGIN
     IF v_fixture_key IS NULL OR v_team_key IS NULL THEN
         RAISE EXCEPTION 'Test database has no unused canonical fixture/team/corners slot';
     END IF;
+    SELECT COALESCE((
+        SELECT m.canonical_team_id FROM openfooty.team_identity_merges m
+         WHERE m.old_team_id=v_team_id AND m.approval_status='approved'
+         LIMIT 1
+    ),v_team_id) INTO v_team_id;
 
     v_items_a := jsonb_build_array(jsonb_build_object(
         'item_key','promotion-success-a','perimeter','team_statistic',
