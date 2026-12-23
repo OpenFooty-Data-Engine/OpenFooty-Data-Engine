@@ -130,7 +130,7 @@ Neon performs basic automatic checks:
 5. Natural-key uniqueness and duplicate/replay detection.
 6. Evidence linkage and batch/item integrity.
 
-Migration 006 contains promotion handlers for all 16 listed perimeters. The ingestion service invokes this function automatically within the submission transaction. A record is written to canonical tables only when its perimeter handler can resolve dependencies and satisfy its implemented database checks. Unresolved dependencies and conflicts remain provisional/conflicted; they are not silently filled. Promotion is not the same as prediction readiness: the prediction views apply their own input-presence checks. No human provider approval is required.
+Migration 006 contains legacy promotion handlers for the listed perimeters, but the ingestion service no longer invokes them. Every new packet is staged as provisional; caller-supplied `verified` classifications are rejected. Canonical promotion remains disabled until an independent database-owned verifier and representative-selection path is implemented and tested. The legacy promoter's structural checks are not independent source corroboration or prediction readiness.
 
 The prediction app reads only versioned prediction views through a read-only database role. It does not read provisional ingestion tables or write to Neon.
 
