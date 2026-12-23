@@ -12,6 +12,7 @@ Isolated Cloudflare Worker entry point for evidence-backed AI submissions to the
 - Request bodies are streamed and capped at 1 MB before the complete payload is buffered.
 - The Worker calls only `openfooty.stage_ai_ingestion_batch(uuid,jsonb)`. The database function stores evidence as provisional.
 - The Worker never calls promotion, never marks evidence verified and has no direct table or sequence privileges; its database login can execute only the bounded staging function.
+Migration 043 is required to revoke the DEV login's existing legacy SELECT grants and future default grants. Until it is applied, the function-only boundary is not yet effective at the database role level.
 
 ## Cloudflare setup
 
