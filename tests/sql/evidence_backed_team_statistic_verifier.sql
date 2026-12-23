@@ -176,7 +176,8 @@ BEGIN
         v_obs_lineage_a,'https://example.invalid/a/lineage',200::smallint,'text/plain',v_content_lineage_a,'verifier-test-v1'
     );
     PERFORM openfooty.attest_team_statistic_source_fetch(
-        v_obs_lineage_c,'https://example.invalid/c/lineage',200::smallint,'text/plain',v_content_lineage_c,'verifier-test-v1'
+        v_obs_lineage_c,'https://example.invalid/c/lineage',200::smallint,'text/html',
+        '<html><body><p>' || v_content_lineage_c || '</p></body></html>','verifier-test-v1'
     );
 
     BEGIN
