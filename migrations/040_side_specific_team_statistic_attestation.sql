@@ -1,13 +1,11 @@
 -- OpenFooty migration 040: attest side-specific team-statistic claims safely.
 --
--- The verifier previously required structured_claim.numeric_value to equal the
--- observation value. Some valid source captures instead store home_value and
--- away_value with their corresponding team keys. The source quote and fetched
--- response were valid, but the SQL attestation rejected those observations.
+-- Some valid source captures store home_value and away_value with their
+-- corresponding team keys rather than a single numeric_value. The previous
+-- attestation function rejected these otherwise verifiable observations.
 --
 -- This migration changes only the attestation validation function. It does not
 -- edit evidence, retry state, candidate groups, canonical statistics, or data.
--- It is safe to apply after 039 and remains promotion-neutral.
 
 BEGIN;
 
@@ -47,15 +45,15 @@ $value_anchor$;
     -- For paired claims, bind the candidate to its explicit team key; never
     -- accept the other side's value merely because it appears in the quote.
     v_claimed_value := CASE
-        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'numeric_value')::numeric
-        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'team_value')::numeric
         WHEN v_observation.structured_claim->>'home_team_key' = v_observation.natural_key->>'team_key'
-             AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+             AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'home_value')::numeric
         WHEN v_observation.structured_claim->>'away_team_key' = v_observation.natural_key->>'team_key'
-             AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+             AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'away_value')::numeric
         ELSE NULL
     END;
@@ -80,12 +78,15 @@ BEGIN
     v_definition := replace(v_definition,v_select_anchor,v_select_replacement);
     v_definition := replace(v_definition,v_value_anchor,v_value_replacement);
 
-    -- Add the local numeric variable without altering any other declarations.
     IF position('    v_claimed_value NUMERIC;' IN v_definition)=0 THEN
         IF position('    v_value NUMERIC;' IN v_definition)=0 THEN
             RAISE EXCEPTION 'Could not locate the expected numeric variable declaration';
         END IF;
-        v_definition := replace(v_definition,'    v_value NUMERIC;','    v_value NUMERIC;\n    v_claimed_value NUMERIC;');
+        v_definition := replace(
+            v_definition,
+            '    v_value NUMERIC;',
+            '    v_value NUMERIC;' || chr(10) || '    v_claimed_value NUMERIC;'
+        );
     END IF;
 
     EXECUTE v_definition;
