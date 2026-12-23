@@ -135,10 +135,14 @@ export function createVerifierWorker({
              JOIN openfooty.sources s ON s.source_id=e.source_id
              JOIN openfooty.ingestion_batch_items i ON i.batch_item_id=o.batch_item_id
              LEFT JOIN openfooty.evidence_fetch_attestations a ON a.evidence_id=o.evidence_id
+             LEFT JOIN openfooty.evidence_fetch_retry_state r ON r.evidence_id=o.evidence_id
              LEFT JOIN openfooty.ingestion_candidate_group_evidence g ON g.observation_id=o.observation_id
             WHERE o.perimeter='team_statistic'
               AND o.promotion_status='provisional'
-              AND (a.evidence_id IS NULL OR g.observation_id IS NULL)
+              AND (
+                  (a.evidence_id IS NULL AND (r.next_attempt_at IS NULL OR r.next_attempt_at<=now()))
+                  OR (a.evidence_id IS NOT NULL AND g.observation_id IS NULL)
+              )
             ORDER BY o.created_at,o.observation_id
             LIMIT $1`,
           [MAX_OBSERVATIONS_PER_RUN]
@@ -147,8 +151,8 @@ export function createVerifierWorker({
         const groupIds = new Set();
         for (const row of pending) {
           summary.examined += 1;
-          try {
-            if (!row.is_attested) {
+          if (!row.is_attested) {
+            try {
               const fetched = await fetchEvidence(row, fetchImpl);
               await sql.unsafe(
                 "SELECT openfooty.attest_team_statistic_source_fetch($1::uuid,$2::text,200::smallint,$3::text,$4::text,$5::text)",
@@ -156,7 +160,27 @@ export function createVerifierWorker({
               );
               summary.fetched += 1;
               summary.attested += 1;
+            } catch (error) {
+              const safeReasons = [
+                "source_host_not_registered","redirect_not_followed","source_http_not_200",
+                "unsupported_content_type","response_too_large","source_quote_not_found",
+                "quote_does_not_contain_candidate_value","redirect_origin_mismatch"
+              ];
+              const failureCode = safeReasons.includes(error?.message)
+                ? error.message
+                : "source_fetch_or_database_failed";
+              try {
+                await sql.unsafe(
+                  "SELECT openfooty.record_source_fetch_failure($1::uuid,$2::text)",
+                  [row.observation_id, failureCode]
+                );
+              } catch { /* Keep the fetch failure bounded even if retry-state persistence is unavailable. */ }
+              summary.fetch_failed += 1;
+              logger.warn("openfooty source evidence item deferred", { reason: failureCode });
+              continue;
             }
+          }
+          try {
             const registered = await sql.unsafe(
               "SELECT openfooty.register_team_statistic_candidate($1::uuid) AS candidate_group_id",
               [row.observation_id]
@@ -165,19 +189,19 @@ export function createVerifierWorker({
               groupIds.add(registered[0].candidate_group_id);
               summary.registered += row.is_registered ? 0 : 1;
             }
-          } catch (error) {
-            summary.fetch_failed += 1;
-            logger.warn("openfooty source evidence item deferred", {
-              reason: ["source_host_not_registered","redirect_not_followed","source_http_not_200","unsupported_content_type","response_too_large","source_quote_not_found","quote_does_not_contain_candidate_value","redirect_origin_mismatch"].includes(error?.message) ? error.message : "source_fetch_or_database_failed"
-            });
+          } catch {
+            logger.warn("openfooty candidate registration deferred", { reason: "candidate_registration_failed" });
           }
         }
 
         const retryable = await sql.unsafe(
           `SELECT candidate_group_id
              FROM openfooty.ingestion_candidate_groups
-            WHERE verification_status IN ('collecting','eligible','quarantined')
-              AND created_at >= now() - interval '14 days'
+            WHERE created_at >= now() - interval '14 days'
+              AND (
+                  verification_status IN ('collecting','eligible')
+                  OR (verification_status='quarantined' AND verified_at < now()-interval '6 hours')
+              )
             ORDER BY created_at,candidate_group_id
             LIMIT $1`,
           [MAX_GROUPS_PER_RUN]
