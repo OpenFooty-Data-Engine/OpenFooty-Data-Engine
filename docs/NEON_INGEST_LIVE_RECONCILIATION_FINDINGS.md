@@ -1,0 +1,137 @@
+# Live Neon ingestion reconciliation — verified findings
+
+**Date:** 2026-12-23  
+**Target inspected:** Neon project `red-pond-93820022`, branch `br-polished-block-biwg82yd`, database `openfooty`  
+**Access mode:** SQL transaction explicitly set to READ ONLY.  
+**Scope:** findings that must be resolved before any canonical-promotion implementation.
+
+## 1. Migration history mismatch is larger than first suspected
+
+The live `openfooty.schema_migrations` table contains versions 002 through 034 inclusive.
+
+The GitHub `main` branch `migrations/` directory currently contains:
+- 001 through 010;
+- 031 and 032.
+
+It does not contain the live-applied migration files 011 through 030, 033 or 034. Migration 001 exists in GitHub but is not listed in the live `schema_migrations` table. This may be intentional for 001; confirm its exact semantics.
+
+Descriptions recorded in Neon for 011–030 are:
+- 011 Count cross-season history and require three stat-bearing matches
+- 012 Add reversible team identity aliases for cross-season readiness
+- 013 Compare fixture identity independently of mutable schedule and lifecycle fields
+- 014 Add evidence-backed controlled supersession for incorrect accepted fixture results
+- 015 Add controlled evidence-backed fixture result conflict resolution
+- 016 Add evidence-backed quarantine for unscored Serie B placeholder results
+- 017 Add controlled evidence-backed fixture lifecycle updates
+- 018 Ignore provider-specific round labels when matching existing league fixture identity
+- 019 Auditable approved duplicate fixture reconciliation
+- 020 Add auditable registration for pre-existing fixtures without canonical keys
+- 021 Phase 1 identity evidence, canonical prediction IDs and review manifests
+- 022 Phase 1 identity review prioritization with provider alias crosswalk metadata
+- 023 Fail closed on pending team identity mappings and distinguish date-only schedule placeholders
+- 024 Require approved identity merges across prediction and reconciliation views
+- 025 Include fixtures with no current schedule observation in Phase 1 schedule gap review
+- 026 Align statistics readiness with four available core match metrics; keep xG optional
+- 027 Allow current-season tactical profiles across competitions for cross-competition fixtures
+- 028 Expose season scope for team-season tactical assessments in prediction view
+- 029 Expose season labels for cross-competition team tactical assessments and exclude test assessment
+- 030 Fail-closed source-scoped prediction eligibility for team statistics
+- 031 Remove provider approval gate from prediction team statistics
+- 032 Allow team-statistic promotion through approved team identity merges
+- 033 Remove retired source eligibility and operational metadata objects
+- 034 Fail closed on provisional team-statistic evidence; audit supersessions; protect prediction views
+
+**Consequence:** the migration history cannot currently be reproduced from the repository. No new migration should be applied until the exact SQL and effects for 011–030 and 033–034 are recovered from authoritative commit/artifact sources or reconstructed from a complete, reviewed schema diff. Do not fabricate migration files from descriptions.
+
+## 2. Current function security metadata
+
+Read-only catalog inspection returned:
+
+| Function | Owner | SECURITY DEFINER | search_path | Definition length |
+|---|---|---:|---|---:|
+| `stage_ai_ingestion_batch(uuid,jsonb)` | openfooty_owner | yes | `pg_catalog, openfooty, public` | 4,251 chars |
+| `promote_verified_ingestion_batch(uuid)` | openfooty_owner | yes | `pg_catalog, openfooty` | 1,205 chars |
+| `promote_ingestion_batch(uuid)` | openfooty_owner | yes | `pg_catalog, openfooty` | 54,832 chars |
+
+The staging function's SECURITY DEFINER search path includes `public`, unlike the other two functions. This must be reviewed. Any new SECURITY DEFINER function must use a fixed, trusted search_path and schema-qualified references. Do not change the existing function until all dependencies and compatibility effects are understood.
+
+## 3. Existing execute grants
+
+The live routine-privilege catalog shows:
+- `openfooty_cloudflare_worker` can execute `stage_ai_ingestion_batch` and `promote_verified_ingestion_batch`;
+- `openfooty_ingest` can execute `promote_verified_ingestion_batch`;
+- `openfooty_ingestion_worker` can execute `promote_verified_ingestion_batch`;
+- `openfooty_owner` can execute all three functions.
+
+The Worker source currently calls only the staging function. The verified wrapper's execute grant means the Worker role has the capability to invoke the SECURITY DEFINER verified-promotion wrapper directly. The wrapper currently requires every batch item to have an observation and an evidence record classified exactly `verified`, otherwise it returns no promotion rows. The Worker role's effective privileges, membership and visibility must be audited as a security boundary; do not assume that "no direct canonical table write" alone means there is no privileged promotion capability.
+
+## 4. Verified verified-promotion wrapper behaviour
+
+The exact live definition of `promote_verified_ingestion_batch(uuid)`:
+- checks that the batch contains at least one item;
+- left joins every item to its observation and evidence;
+- requires every item to have both and evidence classification exactly `verified`;
+- only if the entire batch passes, calls `promote_ingestion_batch(batch_id)`;
+- otherwise returns zero rows.
+
+It does not itself verify independent sources, source authority, evidence URL/content correspondence, fixture identity, payload correctness, or source agreement. It is an evidence-classification gate, not an independent verifier.
+
+## 5. Staging function details
+
+The exact live staging function:
+- computes a SHA-256 batch payload hash;
+- inserts a batch with `atomic_mode=true`;
+- loops through items;
+- checks supported perimeter, non-empty object natural key/payload/evidence, active source, HTTPS-prefixed URL, 20+ character content and method version;
+- inserts evidence with classification hardcoded to `provisional`;
+- inserts batch item and observation with promotion status `provisional`;
+- sets batch status to `partial`;
+- has no visible idempotent retry branch: it inserts the batch row and will encounter a uniqueness/constraint error on a repeated batch ID rather than return the original outcome.
+
+Worker validation is stricter than the database in some fields, but the database function remains the authoritative boundary. The database URL check only verifies a string prefix `https://`; it does not parse the URL or prove the captured content belongs to it.
+
+## 6. Prediction-facing team-statistic view behaviour
+
+The exact live `v_prediction_team_statistics` view:
+- selects only canonical team-statistic rows with status `accepted`;
+- joins evidence;
+- requires evidence classification exactly `verified`;
+- maps approved team identity merges to canonical team IDs.
+
+The `v_prediction_qualified_team_statistics` view:
+- groups by fixture, canonical team and metric;
+- computes minimum and maximum accepted values;
+- only returns a slot when minimum equals maximum;
+- chooses one representative row using evidence classification, source type, confidence and timestamps.
+
+This is a useful fail-closed conflict guard. Preserve it. Do not replace it with "latest row wins" or an averaging rule.
+
+## 7. Canonical and ingestion objects confirmed
+
+The live schema includes canonical tables for fixtures, results, schedules, team/player statistics, standings, tactical assessments/profiles, availability, teams, players and venues. It also includes ingestion batches/items/observations, evidence records, ingestion conflicts, canonical change log, team statistic status audit, source lineage and prediction-facing views.
+
+Relevant tables and columns observed:
+- `evidence_records`: source_id, source_url, source_native_id, published_at, observed_at, retrieved_at, excerpt, structured_claim, content_sha256, method_version, classification, confidence, reviewer, reviewed_at.
+- `ingestion_batches`: batch_id, contract_version, payload_sha256, submitted_by, submitted_at, status, atomic_mode, item_count, metadata.
+- `ingestion_batch_items`: batch_item_id, batch_id, item_key, perimeter, natural_key, item_sha256, status, outcome_code, outcome_detail.
+- `ingestion_item_observations`: observation_id, batch_item_id, evidence_id, perimeter, natural_key, candidate_payload, payload_sha256, promotion_status, reviewed_at, reviewed_by, review_note.
+- `ingestion_conflicts`: batch_item_id, perimeter, natural_key, existing_value, candidate_value, reason_code, status, resolution_note, resolved_by, resolved_at.
+- `fixture_team_statistics`: fixture_id, team_id, statistic_id, evidence_id, numeric_value, recorded_at, valid_at, status.
+
+## 8. Neon isolated-branch blocker
+
+A new child branch with `no_compute=true` was requested from the inspected development branch. Neon rejected creation with HTTP 422: `branches limit exceeded`. No branch was deleted, no existing branch was repurposed, and no test migration was run.
+
+Before isolated tests, identify an explicitly disposable branch with a verified parent and snapshot or obtain a branch slot. Do not choose a branch based on its name alone.
+
+## 9. Immediate next actions
+
+1. Recover the missing SQL files 011–030 and 033–034 from authoritative sources; if not recoverable, produce a carefully reviewed baseline reconstruction with explicit acknowledgement that it is not the original migration history.
+2. Compare the complete live schema/function/view/trigger/constraint/grant state against repository state.
+3. Inspect the full 54 KB promoter function branch by branch and map each perimeter's canonical keys and state transitions.
+4. Audit Worker role memberships and every EXECUTE grant, especially the currently granted SECURITY DEFINER promotion wrapper.
+5. Audit source lineage and source registry before defining independence or authority exceptions.
+6. Resolve the Neon branch-limit blocker without deleting an unverified branch.
+7. Only then author SQL/Worker changes and tests.
+
+**No data mutation was performed during this inspection.**
