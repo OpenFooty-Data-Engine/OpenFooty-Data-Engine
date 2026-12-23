@@ -9,6 +9,7 @@ This Worker is a scheduled, fail-closed verifier for staged team-statistic obser
 - Maximum candidate groups retried per run: 40.
 - Maximum fetched response size: 1 MB.
 - Only HTTPS URLs under the registered source host and base path are fetched.
+- The bounded queue includes only observations covered by an approved source/competition/season/metric scope and carrying a 20–4,000 character quote that contains the candidate value. Other provisional records are left untouched and cannot starve eligible observations.
 - Redirects, unsupported content types, invalid quotes and candidate values not present in the quoted text are rejected.
 - A successful fetch is recorded by the database-owned immutable attestation function.
 - Fetch failures are recorded with database-backed exponential backoff (15 minutes initially, up to 24 hours).
@@ -25,7 +26,7 @@ The following development-only prerequisites have already been provisioned:
 - Cloudflare Hyperdrive `openfooty-neon-verifier-dev` (ID `f4921ea3366e4777930a10737d81d99e`), using the verifier role, TLS required, caching disabled, and a five-connection limit.
 - `wrangler.toml` binds this Hyperdrive as `VERIFIER_DB`.
 
-The verifier role has only the required schema usage, SELECT access to its eight evidence/staging tables, and EXECUTE access to the four verifier functions. It has no direct write privileges on canonical or staging tables, no staging-function execution, and no owner membership. These permissions must be rechecked after any privilege migration.
+The verifier role has only the required schema usage, SELECT access to its evidence/staging tables and (after migration 039) read-only SELECT access to `source_authority_scopes`, plus EXECUTE access to the verifier functions. It has no direct write privileges on canonical, staging or scope tables, no staging-function execution, and no owner membership. These permissions must be rechecked after any privilege migration. Migration 039 must not be applied until the repository/live migration-history reconciliation is complete.
 
 ## Source authority
 
@@ -42,4 +43,4 @@ Approval is separate from fetching and verification. The database currently cont
 
 ## Current status
 
-The development database role, Hyperdrive and Cron configuration are prepared. The Worker has not yet been deployed; the deployment workflow must pass before the schedule becomes active.
+The development Worker is deployed and its 15-minute Cron schedule is active. A manual execution confirmed database connectivity and retry-state writes, but the test produced zero source-fetch attestations and zero canonical promotions: the queue selected out-of-scope UEFA Conference League records, including records without verifiable quotes. This change prefilters the queue to approved scopes and valid quote shapes. It is not deployed yet; first reconcile migration history, apply migration 039 on development only, then deploy and verify at least one real attestation. Production remains untouched.
