@@ -171,6 +171,9 @@ DECLARE
     v_source_host TEXT;
     v_requested_host TEXT;
     v_final_host TEXT;
+    v_base_path TEXT;
+    v_requested_path TEXT;
+    v_final_path TEXT;
     v_response_normalized TEXT;
     v_quote_normalized TEXT;
     v_response_hash TEXT;
@@ -203,9 +206,20 @@ BEGIN
     v_source_host := lower(substring(v_observation.base_url from '^https://([^/:?#]+)'));
     v_requested_host := lower(substring(v_observation.source_url from '^https://([^/:?#]+)'));
     v_final_host := lower(substring(COALESCE(p_final_url,'') from '^https://([^/:?#]+)'));
+    v_base_path := COALESCE(NULLIF(substring(v_observation.base_url from '^https://[^/]+(/[^?#]*)'),''),'/');
+    v_requested_path := COALESCE(NULLIF(substring(v_observation.source_url from '^https://[^/]+(/[^?#]*)'),''),'/');
+    v_final_path := COALESCE(NULLIF(substring(COALESCE(p_final_url,'') from '^https://[^/]+(/[^?#]*)'),''),'/');
     IF v_source_host IS NULL OR v_requested_host IS NULL OR v_final_host IS NULL
        OR v_source_host<>v_requested_host OR v_source_host<>v_final_host THEN
         RAISE EXCEPTION 'source fetch URL does not match registered source host';
+    END IF;
+    IF v_base_path <> '/'
+       AND NOT (v_requested_path=v_base_path OR v_requested_path LIKE v_base_path || '/%') THEN
+        RAISE EXCEPTION 'requested source URL is outside the registered base path';
+    END IF;
+    IF v_base_path <> '/'
+       AND NOT (v_final_path=v_base_path OR v_final_path LIKE v_base_path || '/%') THEN
+        RAISE EXCEPTION 'final source URL is outside the registered base path';
     END IF;
 
     v_quote := v_observation.structured_claim->>'quote';
