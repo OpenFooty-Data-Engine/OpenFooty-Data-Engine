@@ -58,6 +58,9 @@ BEGIN
         'IF p_batch_id IS NULL OR jsonb_typeof(p_items) <> ''array'' THEN',
         'IF p_batch_id IS NULL OR p_items IS NULL OR jsonb_typeof(p_items) IS DISTINCT FROM ''array'' THEN'
     );
+    IF position($check$IF p_batch_id IS NULL OR p_items IS NULL OR jsonb_typeof(p_items) IS DISTINCT FROM 'array' THEN$check$ IN v_definition) = 0 THEN
+        RAISE EXCEPTION 'Migration 036 could not install the null-array guard';
+    END IF;
 
     EXECUTE v_definition;
 END
