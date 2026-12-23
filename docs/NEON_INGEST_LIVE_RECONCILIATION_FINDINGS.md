@@ -135,3 +135,30 @@ Before isolated tests, identify an explicitly disposable branch with a verified 
 7. Only then author SQL/Worker changes and tests.
 
 **No data mutation was performed during this inspection.**
+
+
+## 10. Further security and source-lineage findings
+
+### Public schema and SECURITY DEFINER search path
+The `public` schema is owned by `pg_database_owner`; its ACL does not grant CREATE to PUBLIC. The inspected `openfooty_cloudflare_worker` and `openfooty_ingestion_worker` roles also do not have CREATE on `public` or `openfooty`. This reduces the immediate schema-object injection risk from the staging function's `public` search-path entry, but the entry is still unnecessary ambient resolution and should be removed in a reviewed change by explicitly qualifying extension functions (the live `digest` function is in `public`). Do not change the function until its exact dependencies are accounted for.
+
+### Distinguish the Worker role from a legacy ingestion login
+The inspected roles are distinct login roles with no inherited role membership rows:
+- `openfooty_cloudflare_worker`: no direct canonical-table INSERT/UPDATE/DELETE grants in the inspected grant listing; SELECT on canonical/ingestion tables and EXECUTE on staging plus verified-promotion functions.
+- `openfooty_ingestion_worker`: a separate login role with direct INSERT on evidence/batch/item tables and direct write privileges on `fixture_reconciliation_audit`, `team_identity_merges`, `team_statistic_status_audit`, and multiple views. It has DELETE on at least `fixture_reconciliation_audit`, `team_identity_merges` and `team_statistic_status_audit`.
+- `openfooty_ingest`: NOLOGIN role with staging-oriented grants, including INSERT on `sources`.
+
+The legacy `openfooty_ingestion_worker` permissions are materially broader than the Cloudflare Worker role and must be treated as a separate security review. Do not revoke or alter them until the actual consumers and their purpose are identified. They are not evidence that the Cloudflare Worker itself has those privileges.
+
+### Source lineage is present and already useful
+The live `source_lineage` table has an explicit Cornerflick `derived_from` API-Football relationship. The notes identify the archived raw-data metadata supporting this relationship and explicitly require treating Cornerflick and API-Football as one lineage for independence checks. API-Football's source record is inactive. This is a concrete existing model to preserve and extend, not a reason to invent a parallel lineage system.
+
+The source registry also contains broad and inconsistent `source_family` values (including `official-league-results`, `official_league_results`, `official-club-match-reports`, `sports_results`, `match_statistics`, `fbref`, and `openfootball`). Therefore, `source_family` is not sufficiently normalized or authoritative to serve alone as an independence key.
+
+### Batch retry behaviour
+The exact staging function inserts `ingestion_batches` directly using the supplied `batch_id`, computes a payload SHA-256, and has no existing-duplicate lookup/return path. A repeated batch ID therefore does not currently behave as an idempotent replay; it will hit a database uniqueness/constraint failure. The planned implementation must preserve the payload hash and distinguish exact replay from ID reuse with different content.
+
+### Current source registry model limitation
+The existing lineage relation stores `source_id`, `upstream_source_id`, `relationship` and notes. This is sufficient to represent known derivation edges such as Cornerflick → API-Football, but independence resolution must traverse transitive lineage and handle multiple upstreams/cycles safely. A single direct-edge lookup is insufficient.
+
+**All additional queries in this section were read-only. No grants, function definitions, source rows or canonical records were changed.**
