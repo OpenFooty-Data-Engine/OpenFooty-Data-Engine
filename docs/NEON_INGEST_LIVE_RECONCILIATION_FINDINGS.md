@@ -256,3 +256,40 @@ A fresh inventory returned ten branches: the default `main`, the active `rebuild
 The exact 034 SQL and legacy-role consumer identity remain unresolved. The public code search and available Neon query telemetry do not close either gap. Continue to keep PR #1431 as a draft and the Worker in staging-only mode; do not widen the promotion path, revoke legacy grants, or consume a recovery branch as a test environment without a verified recovery point and explicit owner decision.
 
 **This follow-up was read-only apart from this documentation update. No database records, roles, grants, branches, Worker code, or deployments were changed.**
+
+
+## 14. Promoter perimeter and key mapping pass
+
+The live `promote_ingestion_batch(uuid)` definition was re-read from the development database and its `CASE v_item.perimeter` branches were enumerated. The function currently has explicit branches for:
+
+| Perimeter | Internal lookup / key shape | Canonical write path |
+|---|---|---|
+| `competition` | `competition_key` | `competitions`, `canonical_entity_keys` |
+| `season` | `season_key`, depends on competition | `competition_seasons`, `canonical_entity_keys` |
+| `team` | `team_key` | `teams`, `canonical_entity_keys` |
+| `venue` | `venue_key` | `venues`, `canonical_entity_keys` |
+| `player` | `player_key` | `players`, `canonical_entity_keys` |
+| `fixture` | `fixture_key`; season/home/away dependencies and fixture identity checks | `fixtures`, team-season memberships, optional external IDs, `canonical_entity_keys` |
+| `fixture_schedule` | `fixture_key + evidence_id` | `fixture_schedule_observations` |
+| `result` | `fixture_key + result_basis + evidence_id` | `fixture_results` |
+| `team_key_link` | `team_key` | Adds/validates a canonical team entity-key link; requires verified evidence |
+| `fixture_key_link` | `fixture_key` | Adds/validates a canonical fixture entity-key link; requires verified evidence and identity/dependency checks |
+| `team_alias` | `team_key + lower(alias)` | `team_aliases`, `canonical_entity_keys` |
+| `player_team_spell` | `player_key + team_key` | `player_team_spells`, `canonical_entity_keys` |
+| `team_statistic` | `fixture_key + team_key + metric_key + evidence_id` | `fixture_team_statistics`, statistic definition, `canonical_entity_keys` |
+| `player_statistic` | `fixture_key + player_key + metric_key + evidence_id` | `fixture_player_statistics`, statistic definition, `canonical_entity_keys` |
+| `standing_snapshot` | `season_key + as_of_at + snapshot_kind` | `standings_snapshots`, child `standing_rows`, `canonical_entity_keys` |
+| `tactical_assessment` | `team_key + dimension_key + optional fixture_key` | `tactical_dimensions`, `tactical_assessments`, `canonical_entity_keys` |
+| `tactical_profile` | `team_key + optional season_key + profile_version` | `team_tactical_profiles`, `canonical_entity_keys` |
+| `availability` | `player_key + event_type` | `availability_events`, `canonical_entity_keys` |
+
+Important implications from the live code:
+- Schedule and result keys explicitly include `evidence_id`; statistic keys include it too. Those are evidence-row identity keys, not safe business natural keys for corroboration. A verifier must separately group on the true perimeter natural key and normalized candidate value.
+- The schedule/result branches compare candidate evidence against existing canonical facts and can return `conflicted`; they must not be treated as a generic upsert.
+- Team/player statistics create statistic definitions if absent (with `ON CONFLICT DO NOTHING`) and then write one row per evidence ID. Team statistics derive accepted/provisional/rejected row status from the evidence classification at promotion time. This makes classification and evidence validation prerequisites, not optional metadata.
+- Standing snapshots create a parent snapshot and child rows. Validation must be batch-atomic across the entire snapshot; partial child-row promotion would create an incomplete canonical table.
+- Tactical assessment/profile and availability branches have distinct dependency checks and natural keys; a generic cross-perimeter hash comparison is insufficient.
+- `team_key_link` and `fixture_key_link` are special identity-link operations, not ordinary facts. Both require verified evidence and perform explicit existing-identity checks.
+- The function has a default branch that leaves unknown/unimplemented perimeters provisional with `AUTO_PROMOTION_NOT_YET_IMPLEMENTED_FOR_PERIMETER`. Therefore, staging support must never be mistaken for canonical promotion support.
+
+This is a mapping of the current implementation, not approval to invoke it. The verifier must validate each perimeter against its actual canonical semantics, and tests must prove one canonical representative with retained corroborating evidence. The function definition was inspected read-only; no data or database object was changed.
