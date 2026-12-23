@@ -68,7 +68,9 @@ export function createWorker({ connect = connectionString => postgres(connection
       let sql;
       try {
         sql = connect(env.HYPERDRIVE.connectionString);
-        const rows = await sql.unsafe("SELECT * FROM openfooty.stage_ai_ingestion_batch($1::uuid, $2::jsonb)", [packet.batch_id, JSON.stringify(packet.items)]);
+        // Bind the item array as a native PostgreSQL JSONB parameter. Do not pre-stringify it:
+        // postgres.js sql.json tags the value with the JSONB OID for unambiguous binding.
+        const rows = await sql.unsafe("SELECT * FROM openfooty.stage_ai_ingestion_batch($1::uuid, $2::jsonb)", [packet.batch_id, sql.json(packet.items)]);
         const result = rows[0];
         if (!result) return json({ error: "staging_returned_no_result" }, 502);
         return json({ batch_id: result.batch_id, staged_items: result.staged_items, batch_status: result.batch_status, evidence_classification: "provisional", canonical_promotion: false }, 202);
