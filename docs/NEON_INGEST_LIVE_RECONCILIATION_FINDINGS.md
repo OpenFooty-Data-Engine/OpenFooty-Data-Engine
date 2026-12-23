@@ -434,3 +434,16 @@ The records use source family `ai_research`, have no explicit FotMob lineage row
 - PRs #1432–#1435 are awaiting independent reviewer action. Passing CI is not equivalent to reviewer approval or merge.
 
 No canonical records, evidence classifications, roles, grants, migration ledger rows, Worker configuration, or production resources were changed during this read-only reconciliation.
+
+
+## 2026-12-23 follow-on engineering: verified team-statistic pipeline
+
+The following work is now implemented as stacked, review-pending code candidates:
+
+- PR #1437 adds full submitted-evidence capture, immutable claim/capture records, a separate trusted HTTP source-fetch attestation, source authority scopes, transitive `derived_from` lineage resolution, and evidence-linked candidate groups. It requires the fetcher to retrieve the registered HTTPS source itself and match the quoted numeric claim in the fetched response. Fetch failures use database-backed exponential backoff (initially 15 minutes, capped at 24 hours).
+- PR #1438 disables the legacy per-evidence team-statistic promoter, adds an advisory-lock-backed active natural-key guard (including approved team aliases), and adds an owner-only candidate-group promoter. Existing duplicate rows are preserved; populated, conflicting, unverified or ambiguous slots fail closed.
+- PR #1439 adds a Cron-only source-fetch verifier Worker. It fetches source URLs itself, rejects redirects/cross-host URLs/unsupported types/oversized responses, attests the response, registers evidence groups and calls the verified promoter. The ingestion Worker now requires a quoted numeric claim for team-statistic batches.
+
+Validation: migrations 036–038 and both transactional SQL test blocks were executed together on the development branch inside a savepoint. The tests passed, including a real promotion into an unused fixture/team/metric slot, idempotent retry, conflict handling, shared-lineage rejection, source-host/base-path validation, fetch retry backoff, legacy-promoter blocking and direct duplicate-insert rejection. The savepoint was rolled back; the migration ledger and all verifier tables/indexes remained absent afterward.
+
+Current state: these PRs are not merged; no migration has been applied; the scheduled verifier Worker is not deployed; no verifier Hyperdrive binding or dedicated verifier DB role has been provisioned; no source authority scopes have been pre-approved. The existing ingestion Worker remains request-driven and staging-only. Automatic population and verified promotion remain the required destination, but are not yet live.
