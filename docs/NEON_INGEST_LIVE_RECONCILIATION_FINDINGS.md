@@ -447,3 +447,79 @@ The following work is now implemented as stacked, review-pending code candidates
 Validation: migrations 036–038 and both transactional SQL test blocks were executed together on the development branch inside a savepoint. The tests passed, including a real promotion into an unused fixture/team/metric slot, idempotent retry, conflict handling, shared-lineage rejection, source-host/base-path validation, fetch retry backoff, legacy-promoter blocking and direct duplicate-insert rejection. The savepoint was rolled back; the migration ledger and all verifier tables/indexes remained absent afterward.
 
 Current state: these PRs are not merged; no migration has been applied; the scheduled verifier Worker is not deployed; no verifier Hyperdrive binding or dedicated verifier DB role has been provisioned; no source authority scopes have been pre-approved. The existing ingestion Worker remains request-driven and staging-only. Automatic population and verified promotion remain the required destination, but are not yet live.
+
+
+## 21. Superseding migration-history and 034 reconciliation update — 2026-12-23
+
+This section supersedes earlier statements in this document about migration 033 being absent from `main`, and updates the read-only catalog and audit findings. Earlier sections remain historical snapshots.
+
+### Migration 033 source recovery is complete
+
+The exact file `migrations/033_simple_flow_cleanup.sql` is present on current `main` and was independently found on the preserved `recovery/restore-applied-migrations-031-033` branch. Both copies have Git blob SHA `e4ef61deaad724d8fb1b3856dbc68b9234a26a6d`.
+
+The SQL drops:
+- `openfooty.source_model_eligibility`;
+- `public.diagnostic_reports`;
+- `public.collection_runs`;
+- `public.backup_archives`.
+
+Read-only inspection of the live development branch confirms all four objects are absent. This is consistent with migration 033's effect. No replay is required or authorized.
+
+### 021–030 and 034 source status
+
+The two preserved `recovery/phase1-migrations-021-030*` branches do not contain ten original executable migration files. They contain only the early baseline files and selected 031/032 files; the consolidated 021–030 final-state reconstruction remains a reconstruction, not the original sequence.
+
+No authoritative 034 SQL was found in the inspected GitHub migration paths, commit-path history, PR list, or recovery branches. The live ledger description is not sufficient to recreate its original SQL. Migration 034 remains unrecovered.
+
+### Live schema comparison: development vs 030 recovery baseline
+
+Read-only object-definition comparison returned:
+
+| Object type | Development | 030 recovery |
+|---|---:|---:|
+| Constraints | 232 | 204 |
+| Triggers | 8 | 0 |
+| Views | 19 | 16 |
+| Routines | 21 | 9 |
+
+The diff contains 33 constraints added in development, seven removed, and one changed. Development has eight triggers absent from the 030 baseline. Three views are added and two existing prediction-facing views differ. Twelve routines are added and `promote_ingestion_batch(uuid)` differs.
+
+The differences include later changes from 031–039 and cannot be attributed to 034 alone. Migrations 031, 032 and 035–039 are present on `main`; their source files were inspected. Migration 031 replaces the qualified-statistics view to remove provider eligibility gating. Migration 032 patches the legacy promoter to allow approved team identity merges. Migrations 035–039 add promotion permission containment, idempotent staging, evidence capture/fetch verification, natural-key-safe team-statistic promotion and verifier scope read access. Migration 040 remains unapplied on development.
+
+### Audit data effects: distinguish 034 from later corrections
+
+The live `team_statistic_status_audit` table currently contains 1,022 rows, not 996. The 996 rows recorded at `2026-12-22 17:26:56.942Z` under actor `openfooty-evidence-integrity-repair` are:
+
+- 988 `accepted → provisional`, with evidence classification `provisional`, reason: supporting evidence was not verified;
+- eight `accepted → superseded`, with evidence classification `provisional`, reason: partial 0–1 snapshot superseded by completed 1–1 result and separately evidenced statistics.
+
+The additional 26 audit rows were recorded later by `fotmob-optax-source-model-correction`: 22 accepted and four provisional xG observations were superseded in favour of the verified FotMob/Opta xG pair. These later rows must not be attributed to migration 034.
+
+Current team-statistic status/evidence-classification counts:
+
+| Canonical status | Evidence classification | Rows |
+|---|---|---:|
+| accepted | verified | 75,351 |
+| accepted | conflicted | 2 |
+| provisional | provisional | 1,500 |
+| provisional | verified | 40 |
+| rejected | verified | 1 |
+| superseded | provisional | 18 |
+| superseded | unknown | 6 |
+| superseded | verified | 3,877 |
+
+These are current-state counts, not a complete reconstruction of the 034 transaction.
+
+### Current prediction-view protections observed
+
+The live `v_prediction_team_statistics` definition filters to canonical rows with `status='accepted'` and evidence `classification='verified'`. The live `v_prediction_qualified_team_statistics` additionally groups by fixture/canonical-team/metric and only emits a slot when the minimum and maximum candidate values agree, selecting one ranked representative. This is the current definition; the exact historical SQL that first introduced the protections in 034 remains unknown because later migrations also changed the views.
+
+### Safety state rechecked
+
+The live development ledger has 033–039 applied and 040 absent. The Worker and verifier role checks still show:
+- Worker cannot execute either generic or team-statistic promotion;
+- verifier cannot execute generic promotion and can execute only the dedicated team-statistic promoter;
+- 69 provisional team-statistic observations, zero candidate groups and six approved source scopes;
+- migration 040's observation-scoped attestation table is absent.
+
+No migration, canonical data, role, grant, branch, Worker or production change was made during this reconciliation. Do not apply 040 or widen promotion permissions until the 021–030 reconstruction and 034 baseline effects have an independently reviewed reconciliation record.
