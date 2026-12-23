@@ -45,16 +45,16 @@ $anchor$;
     -- For paired claims, bind the candidate to its explicit team key; never
     -- accept the other side's value merely because it appears in the quote.
     v_claimed_value := CASE
-        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
-            THEN (v_observation.structured_claim->>'numeric_value')::numeric
-        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
-            THEN (v_observation.structured_claim->>'team_value')::numeric
         WHEN v_observation.structured_claim->>'home_team_key' = v_observation.natural_key->>'team_key'
              AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'home_value')::numeric
         WHEN v_observation.structured_claim->>'away_team_key' = v_observation.natural_key->>'team_key'
              AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'away_value')::numeric
+        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'team_value')::numeric
+        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
+            THEN (v_observation.structured_claim->>'numeric_value')::numeric
         ELSE NULL
     END;
 
@@ -66,10 +66,17 @@ $replacement$;
 
     v_html_anchor TEXT := $html_anchor$
     IF lower(p_content_type) LIKE 'text/html%' THEN
-        v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
-        v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
-        v_response_normalized := regexp_replace(v_response_normalized,'<!--.*?-->',' ','gs');
-        v_response_normalized := regexp_replace(v_response_normalized,'<[^>]+>',' ','g');
+        -- The Worker validates the quote against visible text. Strip tags here
+        -- without PostgreSQL's greedy cross-block .*? expression, then decode
+        -- the common entities also decoded by the Worker.
+        v_response_normalized := regexp_replace(p_raw_response,'<[^>]+>',' ','g');
+        v_response_normalized := replace(v_response_normalized,'&nbsp;',' ');
+        v_response_normalized := replace(v_response_normalized,'&amp;','&');
+        v_response_normalized := replace(v_response_normalized,'&quot;','"');
+        v_response_normalized := replace(v_response_normalized,'&#39;', '''');
+        v_response_normalized := replace(v_response_normalized,'&apos;', '''');
+        v_response_normalized := replace(v_response_normalized,'&lt;','<');
+        v_response_normalized := replace(v_response_normalized,'&gt;','>');
     ELSE
         v_response_normalized := p_raw_response;
     END IF;
