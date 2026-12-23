@@ -144,7 +144,7 @@ export function createVerifierWorker({
         const pending = await sql.unsafe(
           `SELECT o.observation_id,o.evidence_id,o.candidate_payload,e.structured_claim,
                   e.source_url,s.base_url,
-                  (a.evidence_id IS NOT NULL AND a.attested_numeric_value =
+                  (a.observation_id IS NOT NULL AND a.attested_numeric_value =
                     CASE
                       WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^[0-9]+([.][0-9]+)?$'
                         THEN (o.candidate_payload->>'numeric_value')::numeric
@@ -155,7 +155,7 @@ export function createVerifierWorker({
              JOIN openfooty.evidence_records e ON e.evidence_id=o.evidence_id
              JOIN openfooty.sources s ON s.source_id=e.source_id
              JOIN openfooty.ingestion_batch_items i ON i.batch_item_id=o.batch_item_id
-             LEFT JOIN openfooty.evidence_fetch_attestations a ON a.evidence_id=o.evidence_id
+             LEFT JOIN openfooty.evidence_observation_fetch_attestations a ON a.observation_id=o.observation_id
              LEFT JOIN openfooty.evidence_fetch_retry_state r ON r.evidence_id=o.evidence_id
              LEFT JOIN openfooty.ingestion_candidate_group_evidence g ON g.observation_id=o.observation_id
             WHERE o.perimeter='team_statistic'
@@ -181,8 +181,8 @@ export function createVerifierWorker({
                     (o.candidate_payload->>'numeric_value') in (e.structured_claim->>'quote')
                   ) > 0
               AND (
-                  (a.evidence_id IS NULL AND (r.next_attempt_at IS NULL OR r.next_attempt_at<=now()))
-                  OR (a.evidence_id IS NOT NULL AND g.observation_id IS NULL)
+                  (a.observation_id IS NULL AND (r.next_attempt_at IS NULL OR r.next_attempt_at<=now()))
+                  OR (a.observation_id IS NOT NULL AND g.observation_id IS NULL)
               )
             ORDER BY o.created_at,o.observation_id
             LIMIT $1`,
