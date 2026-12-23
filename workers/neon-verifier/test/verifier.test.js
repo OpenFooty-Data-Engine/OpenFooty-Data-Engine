@@ -127,6 +127,59 @@ test("scheduled verifier follows bounded same-origin redirects and refuses cross
   assert.equal(crossSql.calls.some(x => x.query.includes("record_source_fetch_failure") && x.params[1] === "redirect_origin_mismatch"), true);
 });
 
+test("redirect diagnostics classify rejected destinations without logging full URLs", async () => {
+  for (const scenario of [
+    {
+      location: "http://stats.example.test/match/1/",
+      expectedReason: "non_https_scheme",
+      expectedHost: "stats.example.test",
+      expectedScheme: "http"
+    },
+    {
+      location: "https://",
+      expectedReason: "malformed_location",
+      expectedHost: "invalid",
+      expectedScheme: "unparseable"
+    }
+  ]) {
+    const sql = mockSql({
+      onUnsafe: query => query.includes("FROM openfooty.ingestion_item_observations") ? [{
+        observation_id: "obs-redirect-diagnostic",
+        evidence_id: "ev-redirect-diagnostic",
+        candidate_payload: { numeric_value: 12 },
+        structured_claim: { numeric_value: 12, quote: "The home side recorded 12 shots in the match." },
+        source_url: "https://stats.example.test/match/1",
+        base_url: "https://stats.example.test",
+        is_attested: false,
+        is_registered: false
+      }] : []
+    });
+    const events = [];
+    const worker = createVerifierWorker({
+      connect: () => sql,
+      fetchImpl: async () => new Response(null, {
+        status: 308,
+        headers: { location: scenario.location }
+      }),
+      logger: { info: (...args) => events.push(args), warn() {}, error() {} }
+    });
+    await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+    const event = events.find(([message]) => message === "openfooty source redirect observed");
+    assert.ok(event, "redirect should emit a diagnostic event");
+    assert.equal(event[1].to_host, scenario.expectedHost);
+    assert.equal(event[1].destination_scheme, scenario.expectedScheme);
+    assert.equal(event[1].rejection_reason, scenario.expectedReason);
+    assert.equal(event[1].allowed, false);
+    assert.equal("location" in event[1], false);
+    assert.equal("to_url" in event[1], false);
+    assert.equal(sql.calls.some(call =>
+      call.query.includes("record_source_fetch_failure") &&
+      call.params[1] === "redirect_origin_mismatch"
+    ), true);
+    assert.equal(sql.calls.some(call => call.query.includes("attest_team_statistic_source_fetch")), false);
+  }
+});
+
 test("missing verifier database binding performs no work", async () => {
   let connectCount = 0;
   const worker = createVerifierWorker({
