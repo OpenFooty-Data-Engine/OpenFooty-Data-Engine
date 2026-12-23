@@ -134,14 +134,14 @@ DECLARE
     v_definition text;
     v_anchor text := $anchor$v_claimed_value := CASE
         WHEN v_observation.structured_claim->>'home_team_key' = v_observation.natural_key->>'team_key'
-             AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+             AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'home_value')::numeric
         WHEN v_observation.structured_claim->>'away_team_key' = v_observation.natural_key->>'team_key'
-             AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+             AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'away_value')::numeric
-        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'team_value')::numeric
-        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'numeric_value')::numeric
         ELSE NULL
     END;$anchor$;
@@ -152,16 +152,16 @@ DECLARE
           OR v_observation.structured_claim->>'away_value' IS NOT NULL
         THEN CASE
             WHEN v_observation.structured_claim->>'home_team_key' = v_observation.natural_key->>'team_key'
-                 AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+                 AND COALESCE(v_observation.structured_claim->>'home_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
                 THEN (v_observation.structured_claim->>'home_value')::numeric
             WHEN v_observation.structured_claim->>'away_team_key' = v_observation.natural_key->>'team_key'
-                 AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+                 AND COALESCE(v_observation.structured_claim->>'away_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
                 THEN (v_observation.structured_claim->>'away_value')::numeric
             ELSE NULL
         END
-        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+        WHEN COALESCE(v_observation.structured_claim->>'team_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'team_value')::numeric
-        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\\.[0-9]+)?$'
+        WHEN COALESCE(v_observation.structured_claim->>'numeric_value','') ~ '^-?[0-9]+(\.[0-9]+)?$'
             THEN (v_observation.structured_claim->>'numeric_value')::numeric
         ELSE NULL
     END;$replacement$;
