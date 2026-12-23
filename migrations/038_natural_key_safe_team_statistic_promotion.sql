@@ -347,6 +347,7 @@ BEGIN
          SELECT DISTINCT o.batch_id
            FROM openfooty.ingestion_candidate_group_evidence l
            JOIN openfooty.ingestion_item_observations o ON o.observation_id=l.observation_id
+           JOIN openfooty.ingestion_batch_items i ON i.batch_item_id=o.batch_item_id
           WHERE l.candidate_group_id=p_candidate_group_id
      );
 
