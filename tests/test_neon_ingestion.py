@@ -217,7 +217,6 @@ class FakeCursor:
         self.state = state
         self.row = None
         self.rows = []
-        self.queries = []
 
     def __enter__(self):
         return self
@@ -226,7 +225,7 @@ class FakeCursor:
         return False
 
     def execute(self, query, params=()):
-        self.queries.append(query)
+        self.state.setdefault("queries", []).append(query)
         normalized = " ".join(query.lower().split())
         self.row = None
         if "pg_advisory_xact_lock" in normalized:
@@ -289,6 +288,7 @@ def test_service_submit_and_same_payload_replay_are_idempotent():
     assert first["replayed"] is False
     assert first["items"][0]["status"] == "provisional"
     assert "No canonical promotion was attempted" in first["note"]
+    assert not any("promote_ingestion_batch" in q for q in connection.state["queries"])
     assert second["replayed"] is True
     assert second["batch_id"] == first["batch_id"]
 
