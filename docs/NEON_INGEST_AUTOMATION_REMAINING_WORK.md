@@ -237,3 +237,21 @@ Therefore the future verifier must not set selected observations to `verified` a
 - The existing prediction view's conflict filter is a useful fail-closed consumer guard, not a substitute for a trustworthy verifier.
 - No source metadata or current table proves that two publishers are independent.
 - Do not use the current 79,807 canonical rows as evidence that the automated verification/promotion system is ready.
+
+
+## Full migration directory versus live ledger — 2026-12-23
+
+A fresh comparison of the Git `main` migration directory with the live development `openfooty.schema_migrations` ledger found:
+
+| Live ledger version | Git `main` executable SQL | Current disposition |
+|---|---|---|
+| 002–012 | Present | Source files exist; migration 001 is present in Git but absent from the live ledger |
+| 013–020 | Missing | Recovery branches contain fragments/source candidates; replay and exact reconciliation still required |
+| 021–030 | Missing | A consolidated reconstructed final-state SQL exists under `docs/migrations/recovery/`; it is not a proven byte-for-byte record of each applied migration |
+| 031 | Present | Exact migration source exists on `main` |
+| 032 | Present | Exact migration source exists on `main` |
+| 033 | Missing on current `main` | Exact source restoration is pending PR #1434 |
+| 034 | Missing | Original SQL remains unrecovered; observed audit effects are not sufficient to reconstruct the exact routine/view/trigger changes |
+| 035 | Present | Applied on development and permissions verified |
+
+The live ledger contains versions 002 through 035 continuously. This is not yet a fully reconciled migration history. Do not apply or replay any of 013–034 based solely on this table, a reconstructed final-state file, or matching descriptions. The next migration must wait until the recovery plan has a deterministic baseline for the current live schema and all migration effects are represented in source control. Preserve the existing dev and backup branches; the Neon project branch limit must not be worked around by deleting them.
