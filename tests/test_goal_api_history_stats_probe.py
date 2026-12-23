@@ -5,7 +5,7 @@ import urllib.error
 from io import BytesIO
 from pathlib import Path
 
-from openfooty.goal_api_history_stats_probe import ProbeClient, probe, summarize_payload
+from openfooty.goal_api_history_stats_probe import probe, summarize_payload
 
 
 class FakeResponse:
