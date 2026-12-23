@@ -64,8 +64,7 @@ $anchor$;
     END IF;
 $replacement$;
 
-    v_html_anchor TEXT := $html_anchor$
-    IF lower(p_content_type) LIKE 'text/html%' THEN
+    v_html_anchor TEXT := $html_anchor$    IF lower(p_content_type) LIKE 'text/html%' THEN
         v_response_normalized := regexp_replace(p_raw_response,'<script[^>]*>.*?</script>',' ','gis');
         v_response_normalized := regexp_replace(v_response_normalized,'<style[^>]*>.*?</style>',' ','gis');
         v_response_normalized := regexp_replace(v_response_normalized,'<!--.*?-->',' ','gs');
@@ -79,8 +78,7 @@ $replacement$;
         v_response_normalized := replace(v_response_normalized,'&gt;','>');
     ELSE
         v_response_normalized := p_raw_response;
-    END IF;
-$html_anchor$;
+    END IF;$html_anchor$;
     v_html_replacement TEXT := $html_replacement$
     IF lower(p_content_type) LIKE 'text/html%' THEN
         -- The Worker validates the quote against visible text. Strip tags here
