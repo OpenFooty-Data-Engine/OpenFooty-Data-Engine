@@ -49,8 +49,13 @@ function quoteContainsNumericToken(quote, expectedValue) {
 
 function teamStatisticClaimValue(claim, teamKey) {
   const numeric = value => /^-?[0-9]+(\.[0-9]+)?$/.test(String(value ?? ""));
-  if (claim.home_team_key === teamKey && numeric(claim.home_value)) return String(claim.home_value);
-  if (claim.away_team_key === teamKey && numeric(claim.away_value)) return String(claim.away_value);
+  const hasPairedFields = claim.home_team_key != null || claim.away_team_key != null ||
+    claim.home_value != null || claim.away_value != null;
+  if (hasPairedFields) {
+    if (claim.home_team_key === teamKey && numeric(claim.home_value)) return String(claim.home_value);
+    if (claim.away_team_key === teamKey && numeric(claim.away_value)) return String(claim.away_value);
+    return null;
+  }
   if (numeric(claim.team_value)) return String(claim.team_value);
   if (numeric(claim.numeric_value)) return String(claim.numeric_value);
   return null;
