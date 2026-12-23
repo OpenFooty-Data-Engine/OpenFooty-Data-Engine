@@ -331,7 +331,7 @@ BEGIN
     END IF;
 
     FOR v_link IN
-        SELECT l.evidence_id,l.source_id,l.natural_key,e.structured_claim,e.content_sha256,
+        SELECT l.evidence_id,l.source_id,l.natural_key,e.structured_claim,e.content_sha256,e.classification,
                COALESCE(e.observed_at,e.retrieved_at) AS evidence_time,
                c.content_sha256 AS capture_sha256,c.raw_content
           FROM openfooty.ingestion_candidate_group_evidence l
@@ -340,6 +340,11 @@ BEGIN
          WHERE l.candidate_group_id=p_candidate_group_id
          ORDER BY l.evidence_id
     LOOP
+        IF v_link.classification NOT IN ('provisional','unknown','verified') THEN
+            v_reason := 'EVIDENCE_CLASSIFICATION_BLOCKS_AUTOMATION';
+            EXIT;
+        END IF;
+
         IF v_link.raw_content IS NULL
            OR v_link.capture_sha256 IS DISTINCT FROM v_link.content_sha256
            OR encode(public.digest(convert_to(v_link.raw_content,'UTF8'),'sha256'),'hex') IS DISTINCT FROM v_link.content_sha256 THEN
