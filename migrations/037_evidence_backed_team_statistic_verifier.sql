@@ -151,6 +151,57 @@ CREATE TRIGGER evidence_fetch_attestations_no_truncate
 BEFORE TRUNCATE ON openfooty.evidence_fetch_attestations
 FOR EACH STATEMENT EXECUTE FUNCTION openfooty.reject_evidence_capture_mutation();
 
+
+CREATE TABLE openfooty.evidence_fetch_retry_state (
+    evidence_id UUID PRIMARY KEY REFERENCES openfooty.evidence_records(evidence_id),
+    attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+    last_failure_code TEXT NOT NULL,
+    last_attempt_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    next_attempt_at TIMESTAMPTZ NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE FUNCTION openfooty.record_source_fetch_failure(p_observation_id UUID,p_failure_code TEXT)
+RETURNS TIMESTAMPTZ
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'pg_catalog','openfooty'
+AS $function$
+DECLARE
+    v_evidence_id UUID;
+    v_next_attempt TIMESTAMPTZ;
+BEGIN
+    IF p_failure_code NOT IN (
+        'source_host_not_registered','redirect_not_followed','source_http_not_200',
+        'unsupported_content_type','response_too_large','source_quote_not_found',
+        'quote_does_not_contain_candidate_value','redirect_origin_mismatch',
+        'source_fetch_attestation_rejected','source_fetch_or_database_failed'
+    ) THEN
+        RAISE EXCEPTION 'unsupported source fetch failure code';
+    END IF;
+
+    SELECT evidence_id INTO v_evidence_id
+      FROM openfooty.ingestion_item_observations
+     WHERE observation_id=p_observation_id AND promotion_status='provisional';
+    IF v_evidence_id IS NULL THEN RAISE EXCEPTION 'provisional statistic observation not found'; END IF;
+
+    INSERT INTO openfooty.evidence_fetch_retry_state(
+        evidence_id,attempts,last_failure_code,last_attempt_at,next_attempt_at
+    )
+    VALUES(v_evidence_id,1,p_failure_code,now(),now()+interval '15 minutes')
+    ON CONFLICT(evidence_id) DO UPDATE
+       SET attempts=LEAST(openfooty.evidence_fetch_retry_state.attempts+1,16),
+           last_failure_code=EXCLUDED.last_failure_code,
+           last_attempt_at=now(),
+           next_attempt_at=now()+make_interval(secs =>
+               LEAST(86400,900*power(2,LEAST(openfooty.evidence_fetch_retry_state.attempts,6)))::double precision),
+           updated_at=now()
+    RETURNING next_attempt_at INTO v_next_attempt;
+
+    RETURN v_next_attempt;
+END;
+$function$;
+
 CREATE FUNCTION openfooty.attest_team_statistic_source_fetch(
     p_observation_id UUID,
     p_final_url TEXT,
@@ -273,6 +324,7 @@ BEGIN
         RAISE EXCEPTION 'evidence already has a different source fetch attestation';
     END IF;
 
+    DELETE FROM openfooty.evidence_fetch_retry_state WHERE evidence_id=v_observation.evidence_id;
     RETURN v_observation.evidence_id;
 END;
 $function$;
@@ -585,6 +637,7 @@ $function$;
 REVOKE ALL ON openfooty.source_authority_scopes,
               openfooty.evidence_content_captures,
               openfooty.evidence_fetch_attestations,
+              openfooty.evidence_fetch_retry_state,
               openfooty.ingestion_candidate_groups,
               openfooty.ingestion_candidate_group_evidence
 FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker;
@@ -592,18 +645,21 @@ FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_wor
 REVOKE ALL ON FUNCTION openfooty.resolve_source_lineage_root(UUID),
               openfooty.register_team_statistic_candidate(UUID),
               openfooty.verify_team_statistic_candidate_group(UUID),
-              openfooty.attest_team_statistic_source_fetch(UUID,TEXT,SMALLINT,TEXT,TEXT,TEXT)
+              openfooty.attest_team_statistic_source_fetch(UUID,TEXT,SMALLINT,TEXT,TEXT,TEXT),
+              openfooty.record_source_fetch_failure(UUID,TEXT)
 FROM PUBLIC,openfooty_ingest,openfooty_ingestion_worker,openfooty_cloudflare_worker;
 
 GRANT SELECT,INSERT,UPDATE ON openfooty.source_authority_scopes TO openfooty_owner;
 GRANT SELECT ON openfooty.evidence_content_captures,
                 openfooty.evidence_fetch_attestations,
+                openfooty.evidence_fetch_retry_state,
                 openfooty.ingestion_candidate_groups,
                 openfooty.ingestion_candidate_group_evidence TO openfooty_owner;
 GRANT EXECUTE ON FUNCTION openfooty.resolve_source_lineage_root(UUID),
                           openfooty.register_team_statistic_candidate(UUID),
                           openfooty.verify_team_statistic_candidate_group(UUID),
-                          openfooty.attest_team_statistic_source_fetch(UUID,TEXT,SMALLINT,TEXT,TEXT,TEXT)
+                          openfooty.attest_team_statistic_source_fetch(UUID,TEXT,SMALLINT,TEXT,TEXT,TEXT),
+                          openfooty.record_source_fetch_failure(UUID,TEXT)
 TO openfooty_owner;
 
 INSERT INTO openfooty.schema_migrations(version,description)
