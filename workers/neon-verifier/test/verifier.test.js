@@ -99,6 +99,30 @@ test("missing verifier database binding performs no work", async () => {
   assert.equal(connectCount, 0);
 });
 
+test("scheduled verifier fetch queue is limited to approved source scopes and verifiable quotes", async () => {
+  const sql = mockSql({
+    onUnsafe: query => query.includes("FROM openfooty.ingestion_item_observations") ? [] : []
+  });
+  let fetchCount = 0;
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => { fetchCount += 1; return new Response("unused"); },
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+
+  const pendingQuery = sql.calls.find(call => call.query.includes("FROM openfooty.ingestion_item_observations"))?.query;
+  assert.ok(pendingQuery, "pending observation query should execute");
+  assert.match(pendingQuery, /FROM openfooty\.source_authority_scopes scope/);
+  assert.match(pendingQuery, /scope\.approval_status='approved'/);
+  assert.match(pendingQuery, /scope\.competition_key IN/);
+  assert.match(pendingQuery, /scope\.season_key IN/);
+  assert.match(pendingQuery, /scope\.metric_key IN/);
+  assert.match(pendingQuery, /scope\.valid_from <= COALESCE/);
+  assert.match(pendingQuery, /length\(btrim\(COALESCE\(e\.structured_claim->>'quote'/);
+  assert.equal(fetchCount, 0);
+});
+
 test("scheduled verifier retains raw HTML for database attestation after visible-text matching", async () => {
   const sql = mockSql({
     onUnsafe: (query) => {
