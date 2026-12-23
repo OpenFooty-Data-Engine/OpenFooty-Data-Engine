@@ -66,7 +66,7 @@ The prediction application reads only `openfooty.v_prediction_*` views through a
 
 ## Architecture
 
-AI research → evidence-bound JSON packets → Neon staging → controlled promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
+AI research → evidence-bound JSON packets → Neon staging → future independent verification/promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
 
 Core datasets: competitions, seasons, teams, team aliases, players, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 
