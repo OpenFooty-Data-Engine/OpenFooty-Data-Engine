@@ -552,6 +552,12 @@ def build_items(
     return items, unmatched, differences, skipped, stats_blocked
 
 
+
+def ensure_first_attempt() -> None:
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true" and os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
+        raise RuntimeError("Workflow reruns are disabled for this source; a rerun could exceed the two-download weekly limit.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--league", required=True, help="Football-Data.co.uk code, e.g. SP2")
@@ -565,6 +571,7 @@ def main() -> int:
     parser.set_defaults(dry_run=True)
     args = parser.parse_args()
 
+    ensure_first_attempt()
     if os.getenv("CONFIRM_BRANCH") != EXPECTED_BRANCH:
         raise SystemExit(f"Refusing to run: CONFIRM_BRANCH must equal {EXPECTED_BRANCH}.")
     database_url = os.getenv("NEON_DATABASE_URL") or os.getenv("OPENFOOTY_CANONICAL_DATABASE_URL")
