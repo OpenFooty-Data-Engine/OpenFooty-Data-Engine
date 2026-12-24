@@ -173,6 +173,44 @@ def check_download_window(database_url: str) -> dict[str, Any]:
     return {"source_id": source_id, "retrieval_days_used": int(used_days or 0), "last_retrieval_day": str(last_day or "")}
 
 
+
+def check_github_run_limit() -> dict[str, Any]:
+    """Count manual FDC workflow runs, including dry runs, in the last seven days."""
+    repository = os.getenv("GITHUB_REPOSITORY", "").strip()
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+    current_run_id = os.getenv("GITHUB_RUN_ID", "").strip()
+    if not repository or not token or not current_run_id:
+        return {"mode": "local_execution", "recent_runs": None}
+    url = f"https://api.github.com/repos/{repository}/actions/workflows/load-football-data-co-uk.yml/runs?event=workflow_dispatch&per_page=100"
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "OpenFooty-Data-Engine/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Could not verify the two-runs-per-week source limit from GitHub Actions history: {exc}") from exc
+    cutoff = datetime.now(timezone.utc).timestamp() - 7 * 24 * 60 * 60
+    recent = [
+        run for run in payload.get("workflow_runs", [])
+        if datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")).timestamp() >= cutoff
+    ]
+    if current_run_id not in {str(run.get("id")) for run in recent}:
+        recent.append({"id": current_run_id})
+    if len(recent) > 2:
+        raise RuntimeError(
+            f"Two football-data.co.uk workflow runs already occurred in the rolling 7-day window "
+            f"(including this run: {len(recent)}); no download was made."
+        )
+    return {"mode": "github_actions", "recent_runs": len(recent)}
+
+
 def load_team_suggestions(database_url: str, names: set[str], country_code: str) -> list[dict[str, str]]:
     """Suggest only exact canonical-name/alias matches; never fuzzy-match."""
     with psycopg.connect(database_url) as connection:
@@ -473,9 +511,10 @@ def main() -> int:
     source_url = f"{config['base_url']}/mmz4281/{args.season}/{args.league}.csv"
 
     cadence = check_download_window(database_url)
+    workflow_cadence = check_github_run_limit()
     print(f"Target database host: {urllib.parse.urlparse(database_url).hostname or 'unknown'}")
     print(f"Required Neon branch confirmation: {EXPECTED_BRANCH}")
-    print(f"Source: {SOURCE_KEY}; collection days used in rolling week: {cadence['retrieval_days_used']}")
+    print(f"Source: {SOURCE_KEY}; collection days used in rolling week: {cadence['retrieval_days_used']}; workflow runs: {workflow_cadence}")
     print(f"League/season: {args.league} / {season_key}")
 
     raw, rows, retrieved_at = fetch_csv(source_url)
@@ -563,6 +602,7 @@ def main() -> int:
         "database_size_before_bytes": database_size_before,
         "database_size_after_bytes": database_size_after,
         "collection_days_used_before_run": cadence["retrieval_days_used"],
+        "workflow_cadence": workflow_cadence,
         "submission": result,
         "dry_run": args.dry_run,
         "promote": args.promote,
