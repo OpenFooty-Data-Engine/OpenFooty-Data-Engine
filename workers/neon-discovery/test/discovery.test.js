@@ -184,3 +184,19 @@ test("builds direct ESPN scoreboard URLs only for supported league scopes and ex
 test("uses the canonical regulation result basis instead of an unsupported full_time enum",()=>{
  assert.equal(RESULT_BASIS,"regulation");
 });
+
+test("does not store extra-time or penalty scores as regulation results",()=>{
+ const target={home_team:"Team A",away_team:"Team B",kickoff_utc:"2025-02-19T20:00:00Z",
+  need_result:true,need_kickoff:false,lifecycle_status:"completed"};
+ const event={events:[{id:"extra-time-1",date:"2025-02-19T20:00:00Z",competitions:[{
+  status:{period:4,type:{description:"After Extra Time",detail:"AET"}},
+  format:{regulation:{periods:2}},
+  competitors:[
+   {homeAway:"home",score:"2",team:{displayName:"Team A"}},
+   {homeAway:"away",score:"1",team:{displayName:"Team B"}}
+  ]
+ }]}]};
+ assert.equal(extractEvent(JSON.stringify(event),target),null);
+ const page="<p>Team A 2 - 1 Team B Full Time after extra time 19.02.2025</p>";
+ assert.equal(extractEvent(page,target),null);
+});
