@@ -347,9 +347,12 @@ class NeonIngestionService:
             raise RuntimeError("OPENFOOTY_CANONICAL_DATABASE_URL is not configured")
         return psycopg.connect(database_url)
 
-    def submit(self, raw: object) -> dict[str, Any]:
+    def submit(self, raw: object, *, promote: bool = False, dry_run: bool = False) -> dict[str, Any]:
+        """Submit a batch and optionally promote it in the same transaction."""
         batch = validate_submission(raw)
         payload_hash = batch["payload_sha256"]
+        skipped: list[dict[str, Any]] = []
+        promotion_outcomes: list[dict[str, Any]] = []
         with self._connect() as connection:
             with connection.cursor() as cursor:
                 # Serialize concurrent submissions sharing a batch UUID, including
@@ -371,32 +374,110 @@ class NeonIngestionService:
                         "batch_id": batch["batch_id"], "status": prior[1],
                         "item_count": prior[2], "replayed": True,
                     }
+                # Refuse to race another worker currently handling the same season.
+                season_keys = sorted({
+                    item["natural_key"].get("season_key")
+                    for item in batch["items"]
+                    if item["natural_key"].get("season_key")
+                })
+                if season_keys:
+                    cursor.execute(
+                        """SELECT b.batch_id, b.submitted_by, b.status
+                           FROM openfooty.ingestion_batches b
+                           JOIN openfooty.ingestion_batch_items i ON i.batch_id = b.batch_id
+                           WHERE b.status IN ('received', 'validating')
+                             AND b.batch_id <> %s
+                             AND i.natural_key->>'season_key' = ANY(%s)
+                           ORDER BY b.submitted_at DESC LIMIT 1""",
+                        (batch["batch_id"], season_keys),
+                    )
+                    active_batch = cursor.fetchone()
+                    if active_batch:
+                        raise IngestionError(
+                            "Another ingestion batch is active for this season: "
+                            + _canonical_json({
+                                "batch_id": str(active_batch[0]),
+                                "submitted_by": active_batch[1],
+                                "status": active_batch[2],
+                            })
+                        )
+                eligible_items = []
+                for candidate in batch["items"]:
+                    if candidate["perimeter"] == "result":
+                        cursor.execute(
+                            """SELECT fr.home_score, fr.away_score
+                               FROM openfooty.canonical_entity_keys fk
+                               JOIN openfooty.fixture_results fr ON fr.fixture_id = fk.entity_id
+                               WHERE fk.entity_type = 'fixture' AND fk.entity_key = %s
+                                 AND fr.status = 'accepted' LIMIT 1""",
+                            (candidate["natural_key"]["fixture_key"],),
+                        )
+                        existing_result = cursor.fetchone()
+                        if existing_result:
+                            incoming = (candidate["payload"]["home_score"], candidate["payload"]["away_score"])
+                            existing = (int(existing_result[0]), int(existing_result[1]))
+                            skipped.append({"item_key": candidate["item_key"],
+                                "reason": "accepted_result_already_exists",
+                                "existing_score": list(existing), "incoming_score": list(incoming),
+                                "different": existing != incoming})
+                            continue
+                    if candidate["perimeter"] == "fixture_schedule":
+                        cursor.execute(
+                            """SELECT 1 FROM openfooty.canonical_entity_keys fk
+                               JOIN openfooty.fixture_schedule_observations fs ON fs.fixture_id = fk.entity_id
+                               WHERE fk.entity_type = 'fixture' AND fk.entity_key = %s
+                                 AND fs.is_current = TRUE LIMIT 1""",
+                            (candidate["natural_key"]["fixture_key"],),
+                        )
+                        if cursor.fetchone():
+                            skipped.append({"item_key": candidate["item_key"],
+                                            "reason": "current_schedule_already_exists"})
+                            continue
+                    eligible_items.append(candidate)
+                if not eligible_items:
+                    if dry_run:
+                        connection.rollback()
+                    return {"batch_id": batch["batch_id"],
+                            "status": "dry_run" if dry_run else "skipped",
+                            "item_count": 0, "replayed": False, "items": [],
+                            "skipped": skipped}
                 cursor.execute(
                     """INSERT INTO openfooty.ingestion_batches
                        (batch_id, contract_version, payload_sha256, submitted_by,
                         status, atomic_mode, item_count, metadata)
                        VALUES (%s, %s, %s, %s, 'received', TRUE, %s, %s::jsonb)""",
                     (batch["batch_id"], batch["contract_version"], payload_hash,
-                     batch["submitted_by"], len(batch["items"]),
-                     _canonical_json({"promotion_policy": "staging_only"})),
+                     batch["submitted_by"], len(eligible_items),
+                     _canonical_json({"promotion_policy": "database_function" if promote else "staging_only",
+                                      "preflight_skipped": skipped})),
                 )
                 outcomes = []
-                for item in batch["items"]:
+                for item in eligible_items:
                     evidence = item["evidence"]
                     # Automatically create/reuse lightweight source attribution.
                     parsed_source_url = urlparse(evidence["source_url"])
                     host = parsed_source_url.hostname.lower()
                     base_url = f"{parsed_source_url.scheme}://{host}"
+                    # Reuse an existing source registry entry for this exact base URL
+                    # before creating a lightweight host-derived attribution row.
                     cursor.execute(
-                        """INSERT INTO openfooty.sources
-                           (source_key, display_name, publisher, source_type,
-                            source_family, base_url, active)
-                           VALUES (%s, %s, %s, 'other', 'ai_research', %s, TRUE)
-                           ON CONFLICT (source_key) DO NOTHING
-                           RETURNING source_id""",
-                        (evidence["source_key"], host, host, base_url),
+                        """SELECT source_id FROM openfooty.sources
+                           WHERE lower(rtrim(base_url, '/')) = lower(rtrim(%s, '/'))
+                           ORDER BY active DESC, created_at LIMIT 1""",
+                        (base_url,),
                     )
                     source_row = cursor.fetchone()
+                    if source_row is None:
+                        cursor.execute(
+                            """INSERT INTO openfooty.sources
+                               (source_key, display_name, publisher, source_type,
+                                source_family, base_url, active)
+                               VALUES (%s, %s, %s, 'other', 'ai_research', %s, TRUE)
+                               ON CONFLICT (source_key) DO NOTHING
+                               RETURNING source_id""",
+                            (evidence["source_key"], host, host, base_url),
+                        )
+                        source_row = cursor.fetchone()
                     if source_row is None:
                         cursor.execute(
                             "SELECT source_id FROM openfooty.sources WHERE source_key = %s",
@@ -456,23 +537,43 @@ class NeonIngestionService:
                         "observation_id": str(observation_id),
                         "status": "provisional",
                     })
-                # Staging is deliberately the terminal action until an
-                # independently verified database-owned promotion path exists.
-                # Never trust caller-supplied "verified" classifications or
-                # invoke either SECURITY DEFINER promotion function here.
-                cursor.execute(
-                    "UPDATE openfooty.ingestion_batches SET status = 'partial' "
-                    "WHERE batch_id = %s",
-                    (batch["batch_id"],),
-                )
-                batch_status = "partial"
+                if promote:
+                    cursor.execute(
+                        """SELECT item_key, perimeter, promotion_status, outcome_code, outcome_detail
+                           FROM openfooty.promote_ingestion_batch(%s)""",
+                        (batch["batch_id"],),
+                    )
+                    promotion_outcomes = [
+                        {"item_key": row[0], "perimeter": row[1], "promotion_status": row[2],
+                         "outcome_code": row[3], "outcome_detail": row[4]}
+                        for row in cursor.fetchall()
+                    ]
+                    blocked = [row for row in promotion_outcomes
+                               if row["promotion_status"] not in {"promoted", "unchanged"}]
+                    if blocked:
+                        raise IngestionError(
+                            "Promotion did not fully succeed; the transaction was rolled back: "
+                            + _canonical_json(blocked)
+                        )
+                    batch_status = "accepted"
+                else:
+                    cursor.execute(
+                        "UPDATE openfooty.ingestion_batches SET status = 'partial' "
+                        "WHERE batch_id = %s",
+                        (batch["batch_id"],),
+                    )
+                    batch_status = "partial"
+                if dry_run:
+                    connection.rollback()
+                    batch_status = "dry_run"
         return {
             "batch_id": batch["batch_id"], "status": batch_status,
             "item_count": len(outcomes), "replayed": False, "items": outcomes,
-            "note": (
-                "Evidence-bound observations were staged as provisional. "
-                "No canonical promotion was attempted; independent verification is not yet enabled."
-            ),
+            "skipped": skipped, "promotion_outcomes": promotion_outcomes,
+            "dry_run": dry_run,
+            "note": ("Dry-run transaction rolled back." if dry_run else
+                     "Evidence-bound observations staged; promotion not requested."
+                     if not promote else "Canonical promotion completed successfully."),
         }
 
     def verify(self, batch_id: str) -> dict[str, Any]:
