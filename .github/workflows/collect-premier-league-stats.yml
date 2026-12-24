@@ -7,26 +7,7 @@ on:
     paths:
       - .github/workflows/collect-premier-league-stats.yml
       - src/openfooty/adapters/premier_league_pulselive.py
-  schedule:
-    - cron: "45 7 * * *"
-  workflow_dispatch:
-    inputs:
-      days:
-        description: Completed-match lookback in days (1-365)
-        required: false
-        default: "45"
-      page:
-        description: Fixture API page (0 newest; 1-9 older)
-        required: false
-        default: "0"
-      max_fixtures:
-        description: Maximum completed fixtures to enrich (1-40)
-        required: false
-        default: "40"
-      max_requests:
-        description: Request cap (2-41)
-        required: false
-        default: "41"
+  # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
 
 permissions:
   contents: read
