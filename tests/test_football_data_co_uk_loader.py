@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from datetime import date
 
+import pytest
+
 from loader import football_data_co_uk_loader as loader
 
 
@@ -172,3 +174,8 @@ def test_duplicate_source_rows_with_conflicting_scores_are_reported():
     items, _, differences, _, _ = build(rows)
     assert len(items) == 1
     assert any(row["reason"] == "duplicate_source_fixture_rows_conflict" for row in differences)
+
+def test_loader_source_scope_is_exactly_owner_approved():
+    loader.check_approved_scope("SP2", "2526", "es-segunda-division")
+    with pytest.raises(RuntimeError, match="not in the explicit"):
+        loader.check_approved_scope("SP2", "2627", "es-segunda-division")
