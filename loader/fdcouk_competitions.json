@@ -1,7 +1,6 @@
 {
   "source_key": "football-data-co-uk",
   "base_url": "https://www.football-data.co.uk",
-  "max_collection_days_per_rolling_7_days": 2,
   "collection_mode": "manual_periodic_only",
   "competitions": [
     {
@@ -167,5 +166,6 @@
       "season": "2526",
       "competition_key": "eng-premier-league"
     }
-  ]
+  ],
+  "max_collection_sessions_per_rolling_7_days": 2
 }
