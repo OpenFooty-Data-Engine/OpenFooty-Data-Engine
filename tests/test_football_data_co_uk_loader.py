@@ -179,3 +179,12 @@ def test_loader_source_scope_is_exactly_owner_approved():
     loader.check_approved_scope("SP2", "2526", "es-segunda-division")
     with pytest.raises(RuntimeError, match="not in the explicit"):
         loader.check_approved_scope("SP2", "2627", "es-segunda-division")
+
+def test_github_cadence_guard_has_safe_local_fallback(monkeypatch):
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    assert loader.check_github_run_limit() == {
+        "mode": "local_execution",
+        "recent_runs": None,
+    }
