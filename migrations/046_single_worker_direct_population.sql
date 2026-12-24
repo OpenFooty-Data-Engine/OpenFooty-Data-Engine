@@ -32,6 +32,29 @@ AS $function$
    LIMIT LEAST(GREATEST(COALESCE(p_limit,20),1),30);
 $function$;
 
+
+CREATE OR REPLACE FUNCTION openfooty.get_worker_new_fixture_targets(p_limit integer DEFAULT 8)
+RETURNS TABLE(competition_name text,competition_key text,season_key text,display_name text,teams jsonb)
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path TO 'pg_catalog','openfooty'
+AS $function$
+  SELECT c.name,c.slug,cs.season_key,cs.display_name,
+         (SELECT jsonb_agg(jsonb_build_object('team_key',k.entity_key,'team_name',t.canonical_name)
+                           ORDER BY t.canonical_name)
+            FROM openfooty.team_season_memberships m
+            JOIN openfooty.teams t ON t.team_id=m.team_id
+            JOIN openfooty.canonical_entity_keys k ON k.entity_type='team' AND k.entity_id=t.team_id
+           WHERE m.season_id=cs.season_id
+             AND m.membership_status IN ('participant','qualified')) AS teams
+    FROM openfooty.competition_seasons cs
+    JOIN openfooty.competitions c ON c.competition_id=cs.competition_id
+   WHERE cs.status='active'
+     AND (SELECT count(DISTINCT m.team_id) FROM openfooty.team_season_memberships m
+           WHERE m.season_id=cs.season_id AND m.membership_status IN ('participant','qualified')) >= 2
+   ORDER BY md5(cs.season_key || date_trunc('hour',now())::text),c.slug
+   LIMIT LEAST(GREATEST(COALESCE(p_limit,8),1),8);
+$function$;
+
 DROP FUNCTION IF EXISTS openfooty.get_worker_discovery_sources();
 CREATE FUNCTION openfooty.get_worker_discovery_sources()
 RETURNS TABLE(source_id uuid,source_key text,source_family text,publisher text,base_url text,trust_rank integer)
@@ -68,9 +91,11 @@ $function$;
 
 REVOKE ALL ON FUNCTION openfooty.get_worker_discovery_targets(integer) FROM PUBLIC;
 REVOKE ALL ON FUNCTION openfooty.get_worker_discovery_sources() FROM PUBLIC;
+REVOKE ALL ON FUNCTION openfooty.get_worker_new_fixture_targets(integer) FROM PUBLIC;
 REVOKE ALL ON FUNCTION openfooty.save_worker_discovery_batch(uuid,jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION openfooty.get_worker_discovery_targets(integer) TO openfooty_evidence_verifier;
 GRANT EXECUTE ON FUNCTION openfooty.get_worker_discovery_sources() TO openfooty_evidence_verifier;
+GRANT EXECUTE ON FUNCTION openfooty.get_worker_new_fixture_targets(integer) TO openfooty_evidence_verifier;
 GRANT EXECUTE ON FUNCTION openfooty.save_worker_discovery_batch(uuid,jsonb) TO openfooty_evidence_verifier;
 
 -- Remove direct staging/promotion permissions: the Worker uses the single save operation above.
@@ -82,7 +107,8 @@ DO $check$
 BEGIN
   IF NOT has_function_privilege('openfooty_evidence_verifier','openfooty.get_worker_discovery_targets(integer)','EXECUTE')
      OR NOT has_function_privilege('openfooty_evidence_verifier','openfooty.get_worker_discovery_sources()','EXECUTE')
-     OR NOT has_function_privilege('openfooty_evidence_verifier','openfooty.save_worker_discovery_batch(uuid,jsonb)','EXECUTE') THEN
+     OR NOT has_function_privilege('openfooty_evidence_verifier','openfooty.save_worker_discovery_batch(uuid,jsonb)','EXECUTE')
+     OR NOT has_function_privilege('openfooty_evidence_verifier','openfooty.get_worker_new_fixture_targets(integer)','EXECUTE') THEN
     RAISE EXCEPTION 'Single Worker discovery permissions are incomplete';
   END IF;
   IF has_function_privilege('openfooty_evidence_verifier','openfooty.stage_ai_ingestion_batch(uuid,jsonb)','EXECUTE')
