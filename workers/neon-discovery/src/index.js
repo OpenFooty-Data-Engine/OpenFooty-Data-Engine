@@ -230,7 +230,7 @@ function scoreFromVisibleText(html,target){
  if(!target.need_result||target.lifecycle_status!=="completed"||!target.kickoff_utc)return null;
  const plain=htmlText(html),text=normalize(plain);
  if(!/(full time|fulltime|match ends|finalizado|finalizada|end of match)/.test(text))return null;
- if(/(after extra time|extra time|\\baet\\b|penalt|shoot.?out)/.test(text))return null;
+ if(/(after extra time|extra time|\baet\b|penalt|shoot.?out)/.test(text))return null;
  if(!targetDateInText(text,target))return null;
  const escape=value=>value.replace(/[.*+?^$()|[\]\\]/g,"\\$&");
  for(const home of teamVariants(target,"home"))for(const away of teamVariants(target,"away")){
@@ -250,7 +250,7 @@ function scoreFromVisibleText(html,target){
 function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
 function isRegulationResult(event){
  const detail=normalize([event.status?.type?.detail,event.status?.type?.description,event.status?.type?.shortDetail,event.altGameNote].filter(Boolean).join(" "));
- if(/(extra time|\\baet\\b|penalt|shoot.?out)/.test(detail))return false;
+ if(/(extra time|\baet\b|penalt|shoot.?out)/.test(detail))return false;
  const period=Number(event.status?.period||0);
  const regulationPeriods=Number(event.format?.regulation?.periods||2);
  return !period||period<=regulationPeriods;
