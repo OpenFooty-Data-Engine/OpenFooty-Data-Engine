@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+from datetime import date
+
+from loader import football_data_co_uk_loader as loader
+
+
+def fixture_row(**overrides):
+    row = {
+        "fixture_id": "00000000-0000-0000-0000-000000000001",
+        "fixture_key": "es-segunda-division:2025-26:home-away",
+        "home_team_id": "home-id",
+        "away_team_id": "away-id",
+        "fixture_date": date(2025, 8, 16),
+        "kickoff_utc": None,
+        "local_kickoff": None,
+        "timezone_name": None,
+        "accepted_result_count": 0,
+        "accepted_home_score": None,
+        "accepted_away_score": None,
+    }
+    row.update(overrides)
+    return row
+
+
+def team_map():
+    return {
+        "home fc": {"team_id": "home-id", "team_key": "home-fc"},
+        "away fc": {"team_id": "away-id", "team_key": "away-fc"},
+    }
+
+
+def build(rows, fixture=None, perimeters=None, authorized_metrics=None, existing_stats=None):
+    return loader.build_items(
+        rows,
+        team_map(),
+        [fixture or fixture_row()],
+        league="SP2",
+        season_code="2526",
+        season_key="es-segunda-division:2025-26",
+        competition_key="es-segunda-division",
+        source_url="https://www.football-data.co.uk/mmz4281/2526/SP2.csv",
+        file_sha256="a" * 64,
+        retrieved_at="2026-12-24T10:00:00Z",
+        perimeters=perimeters or {"result"},
+        authorized_metrics=authorized_metrics or set(),
+        existing_stats=existing_stats or {},
+    )
+
+
+def source_row(**overrides):
+    row = {
+        "Date": "16/08/25",
+        "Time": "15:00",
+        "HomeTeam": "Home FC",
+        "AwayTeam": "Away FC",
+        "FTHG": "2",
+        "FTAG": "1",
+        "HS": "12",
+        "AS": "8",
+        "HST": "5",
+        "AST": "3",
+        "HC": "6",
+        "AC": "4",
+        "HF": "9",
+        "AF": "11",
+        "HY": "1",
+        "AY": "2",
+        "HR": "0",
+        "AR": "0",
+    }
+    row.update(overrides)
+    return row
+
+
+def test_season_code_and_csv_values_parse():
+    assert loader.season_suffix_to_label("2526") == "2025-26"
+    assert loader.parse_date("16/08/25") == "2025-08-16"
+    assert loader.parse_int("2") == 2
+    assert loader.parse_int("") is None
+    assert loader.parse_int("2.5") is None
+
+
+def test_missing_result_builds_evidence_bound_item():
+    items, unmatched, differences, skipped, blocked = build([source_row()])
+    assert len(items) == 1
+    assert items[0]["perimeter"] == "result"
+    assert items[0]["natural_key"]["result_basis"] == "regulation"
+    assert items[0]["payload"] == {"home_score": 2, "away_score": 1}
+    assert items[0]["evidence"]["source_key"] == "football-data-co-uk"
+    assert items[0]["evidence"]["content_sha256"] == "a" * 64
+    assert items[0]["evidence"]["claim"]["hash_scope"] == "whole_file"
+    assert unmatched == []
+    assert differences == []
+    assert skipped == []
+    assert blocked == []
+
+
+def test_existing_accepted_result_is_not_overwritten():
+    items, _, differences, skipped, _ = build(
+        [source_row()],
+        fixture_row(accepted_result_count=1, accepted_home_score=2, accepted_away_score=1),
+    )
+    assert items == []
+    assert differences == []
+    assert skipped[0]["reason"] == "accepted_result_already_matches"
+
+
+def test_conflicting_accepted_result_is_reported():
+    items, _, differences, _, _ = build(
+        [source_row()],
+        fixture_row(accepted_result_count=1, accepted_home_score=1, accepted_away_score=1),
+    )
+    assert items == []
+    assert differences[0]["reason"] == "accepted_result_conflict_no_overwrite"
+    assert differences[0]["database_value"] == "1-1"
+    assert differences[0]["source_value"] == "2-1"
+
+
+def test_unmapped_team_is_not_guessed():
+    items, unmatched, _, _, _ = loader.build_items(
+        [source_row()],
+        {"home fc": team_map()["home fc"]},
+        [fixture_row()],
+        league="SP2",
+        season_code="2526",
+        season_key="es-segunda-division:2025-26",
+        competition_key="es-segunda-division",
+        source_url="https://www.football-data.co.uk/mmz4281/2526/SP2.csv",
+        file_sha256="a" * 64,
+        retrieved_at="2026-12-24T10:00:00Z",
+        perimeters={"result"},
+        authorized_metrics=set(),
+        existing_stats={},
+    )
+    assert items == []
+    assert unmatched[0]["reason"] == "team_name_not_in_verified_map"
+
+
+def test_statistics_are_blocked_without_database_authority():
+    items, _, _, _, blocked = build(
+        [source_row()],
+        perimeters={"team_statistic"},
+        authorized_metrics=set(),
+    )
+    assert items == []
+    assert {row["metric_key"] for row in blocked} == set(loader.METRIC_COLUMNS)
+    assert all("source_authority_scopes" in row["reason"] for row in blocked)
+
+
+def test_authorized_statistics_use_existing_team_keys():
+    items, _, _, _, blocked = build(
+        [source_row()],
+        perimeters={"team_statistic"},
+        authorized_metrics={"shots"},
+    )
+    assert blocked == []
+    assert len(items) == 2
+    assert {item["natural_key"]["team_key"] for item in items} == {"home-fc", "away-fc"}
+    assert {item["natural_key"]["metric_key"] for item in items} == {"shots"}
+    assert all(item["payload"]["semantics"] == "full_time_team_total" for item in items)
