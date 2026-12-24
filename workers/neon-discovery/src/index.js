@@ -74,9 +74,9 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
     let urls=[];try{const r=await fetchImpl("https://html.duckduckgo.com/html/?q="+encodeURIComponent(q),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(12000)});if(r.status===200)urls=searchLinks(await readLimited(r,MAX_PAGE_BYTES));}
     catch(e){m.errors++;logger.warn("discovery_search_failed",{reason:e?.message||"search_failed"});continue;}
     m.search_results+=urls.length;
-    for(const url of urls){
+    const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
+    for(const {url,source} of rankedUrls){
      if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
-     const source=sourceFor(url);if(!source)continue;
      try{
       const r=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
       if(r.status!==200||!(r.headers.get("content-type")||"").includes("text/html"))continue;
