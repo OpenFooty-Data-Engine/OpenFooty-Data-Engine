@@ -80,3 +80,8 @@ test("searchWeb uses the Worker's injected fetch implementation",async()=>{
  assert.deepEqual(found.links,["https://www.uefa.com/match/123"]);
  assert.ok(calls.length>0);
 });
+
+test("unwraps Bing tracking URLs from RSS to trusted destination URLs",()=>{
+ const xml='<rss><channel><item><link>https://www.bing.com/ck/a?u=a1aHR0cHM6Ly93d3cudWVmYS5jb20vbWF0Y2gvMTIz</link></item></channel></rss>';
+ assert.deepEqual(searchRssLinks(xml),["https://www.uefa.com/match/123"]);
+});

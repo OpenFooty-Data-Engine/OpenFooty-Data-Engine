@@ -33,11 +33,23 @@ export function searchLinks(html,base="https://lite.duckduckgo.com"){
  }
  return out;
 }
+function unwrapBingResult(value){
+ try{
+  const u=new URL(value);
+  if(!/(^|\.)bing\.com$/i.test(u.hostname)||u.pathname!=="/ck/a")return safeHttps(value);
+  const token=u.searchParams.get("u")||"";
+  if(!token.startsWith("a1"))return null;
+  let encoded=token.slice(2).replace(/-/g,"+").replace(/_/g,"/");
+  while(encoded.length%4)encoded+="=";
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  return safeHttps(new TextDecoder().decode(bytes));
+ }catch{return null;}
+}
 export function searchRssLinks(xml){
  const out=[];
  for(const m of String(xml).matchAll(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/gi)){
   const raw=m[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/&amp;/g,"&").trim();
-  const u=safeHttps(raw);
+  const u=unwrapBingResult(raw);
   if(!u||/(^|\.)(bing|microsoft)\.com$/i.test(u.hostname))continue;
   if(!out.includes(u.toString()))out.push(u.toString());
   if(out.length>=5)break;
@@ -53,8 +65,8 @@ export async function searchWeb(query,isTrustedUrl=()=>true,fetchImpl=fetch){
   {name:"duckduckgo-html",base:"https://html.duckduckgo.com",url:"https://html.duckduckgo.com/html/?q="}
  ];
  const attempts=engines.map(async engine=>{
-  const r=await fetchImpl(engine.url+encodeURIComponent(query),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(6000)});
-  if(r.status!==200)throw Error(engine.name+"_http_"+r.status);
+  const r=await fetchImpl(engine.url+encodeURIComponent(query),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"follow",signal:AbortSignal.timeout(6000)});
+  if(r.status!==200&&r.status!==202)throw Error(engine.name+"_http_"+r.status);
   const responseBody=await readLimited(r,MAX_PAGE_BYTES);
   const links=(engine.rss?searchRssLinks(responseBody):searchLinks(responseBody,engine.base)).filter(isTrustedUrl);
   if(!links.length)throw Error(engine.name+"_no_trusted_source_results");
