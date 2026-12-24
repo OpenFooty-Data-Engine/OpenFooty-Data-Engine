@@ -195,6 +195,7 @@ def build_items(
     token: str,
     max_detail_requests: int = MAX_DETAIL_REQUESTS,
     initial_last_request: float | None = None,
+    raw_dir: Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     items: list[dict[str, Any]] = []
     unmatched: list[dict[str, Any]] = []
@@ -261,6 +262,9 @@ def build_items(
         detail_url = f"{API_ROOT}/matches/{urllib.parse.quote(match_id, safe='')}"
         raw, detail, retrieved_at, last_request = request_json(detail_url, token, last_request=last_request)
         detail_requests += 1
+        if raw_dir is not None:
+            raw_dir.mkdir(parents=True, exist_ok=True)
+            (raw_dir / f"match_{match_id}.json").write_bytes(raw)
         detail_row = detail.get("match") if isinstance(detail.get("match"), dict) else detail
         detail_home = (detail_row.get("homeTeam") or {}).get("name")
         detail_away = (detail_row.get("awayTeam") or {}).get("name")
@@ -386,10 +390,16 @@ def main() -> int:
         if isinstance(row, dict):
             row["_openfooty_season_key"] = season_key
 
+    args.out.mkdir(parents=True, exist_ok=True)
+    raw_dir = args.out / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / f"{args.competition}_{args.season}_matches.json").write_bytes(raw_list)
+
     items, unmatched, differences, skipped, detail_evidence = build_items(
         matches, team_map, fixture_index, token=token,
         max_detail_requests=args.max_detail_requests,
         initial_last_request=last_request,
+        raw_dir=raw_dir,
     )
 
     batch_id = str(uuid.uuid5(
@@ -425,9 +435,14 @@ def main() -> int:
     proposed = []
     with TEAM_MAP.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            if (row.get("status") or "").strip().lower() == "needs_key":
-                proposed.append(row)
-    write_csv(args.out / "proposed_keys.csv", proposed, ["source_name", "country_code", "existing_team_id", "existing_team_key", "status"])
+            if (row.get("status") or "").strip().lower() == "needs_key" and row.get("existing_team_id"):
+                proposed.append({
+                    "entity_type": "team",
+                    "entity_key": "",
+                    "entity_id": row["existing_team_id"],
+                    "reason": f"{row.get('source_name', '')} exists in Neon but has no registered lookup key; owner review required.",
+                })
+    write_csv(args.out / "proposed_keys.csv", proposed, ["entity_type", "entity_key", "entity_id", "reason"])
     report = {
         "source": "football-data.org",
         "competition": args.competition,
@@ -439,7 +454,11 @@ def main() -> int:
         "fixture_index_rows": len(fixture_index),
         "detail_requests": len(detail_evidence),
         "detail_evidence": detail_evidence,
+        "files_downloaded": [{"url": list_url, "sha256": sha256_bytes(raw_list), "bytes": len(raw_list)}] + [{"url": row["url"], "sha256": row["sha256"]} for row in detail_evidence],
         "matched_candidates": len(items) + len(skipped) + len(differences),
+        "items_submitted_by_perimeter": {"result": len(items)},
+        "skipped_by_reason": {reason: sum(1 for row in skipped if row["reason"] == reason) for reason in sorted({row["reason"] for row in skipped})},
+        "promotion_outcome_counts": {status: sum(1 for row in result.get("promotion_outcomes", []) if row["promotion_status"] == status) for status in sorted({row["promotion_status"] for row in result.get("promotion_outcomes", [])})},
         "items_submitted": len(items),
         "unmatched_count": len(unmatched),
         "difference_count": len(differences),
@@ -455,11 +474,14 @@ def main() -> int:
         "OpenFooty football-data.org loader report",
         f"Source URL: {list_url}",
         f"List SHA-256: {sha256_bytes(raw_list)}",
+        f"Downloaded files: {1 + len(detail_evidence)} (raw copies in loader/out/raw/)",
+        *[f"Detail file: {row['url']} SHA-256={row['sha256']}" for row in detail_evidence],
         f"Competition/season: {args.competition} / {season_key}",
         f"Rows read: {len(matches)}",
         f"Fixture index rows: {len(fixture_index)}",
         f"Detail requests: {len(detail_evidence)}",
-        f"Items submitted: {len(items)}",
+        f"Items submitted by perimeter: result={len(items)}",
+        f"Matched candidates: {len(items) + len(skipped) + len(differences)}",
         f"Unmatched: {len(unmatched)}",
         f"Differences: {len(differences)}",
         f"Skipped: {len(skipped)}",
