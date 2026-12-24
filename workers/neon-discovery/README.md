@@ -14,7 +14,7 @@ Each run follows the same five-stage population loop:
 
 The parser handles schema.org `SportsEvent` JSON-LD, ESPN scoreboard JSON and ordinary official match pages with visible full-time score text. It uses canonical, date-valid team aliases from DEV Neon and requires the match date to agree with the target kickoff before accepting a text-extracted result. It searches all successful search engines and combines trusted URLs instead of accepting only the first engine response. Result queries include both ISO and day-month-year kickoff dates, and the Worker logs candidate URLs for diagnosis. It permits up to 1.5 MB of direct source content. If a registered public page itself returns successfully but exceeds that limit, the Worker may use Jina Reader's direct-render mode to convert that already-accessible page to bounded text; it does not use Reader to bypass a source block or access control.
 
-The Worker currently auto-populates fixture schedules, full-time results, and newly discovered fixtures. When search engines return no match-specific page, it also tries a bounded direct ESPN scoreboard lookup for the seven league scopes already qualified by the repository's ESPN adapter (Premier League, Ligue 1, Primeira Liga, Segunda División, Serie B, Bundesliga and UEFA Champions League). This is a fallback, not a replacement for a more authoritative official match page. It does not yet claim that team statistics, player statistics, availability or tactical profiles are collected. Those remain explicit uncompleted data perimeters and require schema-aware source adapters before they can count as complete.
+The Worker stores ordinary 90-minute full-time scores using the canonical `regulation` result basis; `full_time` is not a valid database enum. It currently auto-populates fixture schedules, full-time results, and newly discovered fixtures. When search engines return no match-specific page, it also tries a bounded direct ESPN scoreboard lookup for the seven league scopes already qualified by the repository's ESPN adapter (Premier League, Ligue 1, Primeira Liga, Segunda División, Serie B, Bundesliga and UEFA Champions League). This is a fallback, not a replacement for a more authoritative official match page. It does not yet claim that team statistics, player statistics, availability or tactical profiles are collected. Those remain explicit uncompleted data perimeters and require schema-aware source adapters before they can count as complete.
 
 ## Search and evidence safeguards
 
@@ -30,7 +30,7 @@ The Worker currently auto-populates fixture schedules, full-time results, and ne
 ## DEV setup
 
 - Hyperdrive binding uses the existing DEV-only verifier connection.
-- Ensure migrations 044 and 050 are applied to the DEV branch before deploying (044 provides discovery/write helpers; 050 provides canonical read-back verification).
+- Ensure migrations 044, 050, 051 and 052 are applied to the DEV branch before deploying (044 provides discovery/write helpers; 050/052 provide canonical read-back verification; 051 provides kickoff dates and unambiguous team aliases).
 - Deploy only to the DEV Cloudflare account/Worker.
 - Add `DISCOVERY_RUN_TOKEN` only if authenticated manual diagnostics are needed. Cron does not depend on it.
 - Do not configure production credentials or deploy to production as part of this change.
