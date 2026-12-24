@@ -39,7 +39,6 @@ AS $function$
          CASE
            WHEN lower(concat_ws(' ',s.source_family,s.publisher,s.source_key)) ~ '(internal|derived|ai_research|web-results)' THEN 90
            WHEN lower(COALESCE(s.source_family,'')) ~ 'official.*(league|federation|competition)'
-             OR lower(COALESCE(s.source_key,'')) LIKE 'official:%'
              OR lower(COALESCE(s.publisher,'')) IN ('uefa','fifa') THEN 1
            WHEN lower(concat_ws(' ',s.source_family,s.publisher,s.source_key)) LIKE '%official%' THEN 2
            WHEN lower(concat_ws(' ',s.source_family,s.publisher,s.source_key)) ~ '(espn|fbref|fotmob|sofascore|football-data|match_statistics|sports_results)' THEN 3
