@@ -238,7 +238,7 @@ export function extractEspnTeamStatistics(body,target,teamIds){
    const mapping=ESPN_TEAM_STAT_METRICS[stat.name];
    if(!mapping)continue;
    const raw=String(stat.displayValue??"").replace(/[%,$]/g,"").trim();
-   if(!raw||!/^\\d+(?:\\.\\d+)?$/.test(raw))continue;
+   if(!raw||!/^\d+(?:\.\d+)?$/.test(raw))continue;
    const value=Number(raw);
    if(!Number.isFinite(value)||value<0)continue;
    if(mapping.value_type==="integer"&&!Number.isInteger(value))continue;
