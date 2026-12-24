@@ -53,13 +53,15 @@ def read_config(path: Path = CONFIG) -> dict[str, Any]:
     return payload
 
 
-def read_team_map(path: Path = TEAM_MAP) -> dict[str, dict[str, str]]:
+def read_team_map(path: Path = TEAM_MAP, *, country_code: str | None = None) -> dict[str, dict[str, str]]:
     result: dict[str, dict[str, str]] = {}
     with path.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
             name = (row.get("source_name") or "").strip()
             status = (row.get("status") or "").strip().lower()
             if not name:
+                continue
+            if country_code and (row.get("country_code") or "").strip().upper() != country_code.upper():
                 continue
             if status == "matched" and row.get("existing_team_id") and row.get("existing_team_key"):
                 value = {
@@ -361,7 +363,10 @@ def main() -> int:
         raise SystemExit(f"Competition {args.competition} has no canonical_competition_key mapping.")
     season_key = f"{canonical_competition_key}:{args.season}"
     season_year = int(args.season.split("-", 1)[0])
-    team_map = read_team_map()
+    country_code = str(competition.get("country_code") or "").strip()
+    if not country_code:
+        raise SystemExit(f"Competition {args.competition} has no country_code mapping.")
+    team_map = read_team_map(country_code=country_code)
 
     parsed = urllib.parse.urlparse(database_url)
     print(f"Target database host: {parsed.hostname or 'unknown'}")
