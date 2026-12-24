@@ -276,6 +276,27 @@ def load_team_suggestions(database_url: str, names: set[str], country_code: str)
     return suggestions
 
 
+
+def merge_exact_team_suggestions(
+    team_map: dict[str, dict[str, str]],
+    suggestions: list[dict[str, str]],
+) -> dict[str, dict[str, str]]:
+    """Use only unique exact canonical-name/alias matches with existing keys."""
+    merged = dict(team_map)
+    for suggestion in suggestions:
+        if suggestion.get("status") != "matched":
+            continue
+        team_id = suggestion.get("existing_team_id", "")
+        team_key = suggestion.get("existing_team_key", "")
+        source_name = suggestion.get("source_name", "")
+        if team_id and team_key and source_name:
+            merged.setdefault(
+                source_name.casefold(),
+                {"team_id": team_id, "team_key": team_key},
+            )
+    return merged
+
+
 def load_source_authorized_metrics(database_url: str, competition_key: str, season_key: str) -> set[str]:
     import psycopg
     with psycopg.connect(database_url) as connection:
@@ -561,6 +582,7 @@ def main() -> int:
     suggestions = load_team_suggestions(database_url, source_names, country_code)
     suggestions_by_name = {row["source_name"].casefold(): row for row in suggestions}
     write_csv(args.out / "team_map_suggestions.csv", list(suggestions_by_name.values()), ["source_name", "country_code", "existing_team_id", "existing_team_key", "status"])
+    team_map = merge_exact_team_suggestions(team_map, suggestions)
 
     authorized_metrics = load_source_authorized_metrics(database_url, competition_key, season_key)
     fixture_ids = [str(row["fixture_id"]) for row in fixture_index]
