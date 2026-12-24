@@ -177,7 +177,18 @@ test("builds direct ESPN scoreboard URLs only for supported league scopes and ex
   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20260221");
  assert.equal(buildEspnScoreboardUrl({need_result:true,season_key:"uefa-champions-league:2024-25",kickoff_utc:"2024-12-10T20:00:00Z"}),
   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20241210");
- assert.equal(buildEspnScoreboardUrl({need_result:true,season_key:"sco-premiership:2025-26",kickoff_utc:"2025-12-30T20:00:00Z"}),null);
+ const supported=[
+  ["sco-premiership:2025-26","2025-12-30T20:00:00Z","sco.1","20251230"],
+  ["tr-super-lig:2025-26","2025-11-23T13:00:00Z","tur.1","20251123"],
+  ["fr-ligue-2:2025-26","2026-02-06T19:00:00Z","fra.2","20260206"],
+  ["it-serie-a:2025-26","2025-05-18T18:00:00Z","ita.1","20250518"],
+  ["uefa-europa-league:2024-25","2025-04-10T19:00:00Z","uefa.europa","20250410"],
+  ["uefa-conference-league:2024-25","2025-05-28T19:00:00Z","uefa.europa.conf","20250528"]
+ ];
+ for(const [season_key,kickoff_utc,league,date] of supported){
+  assert.equal(buildEspnScoreboardUrl({need_result:true,season_key,kickoff_utc}),
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/scoreboard?dates="+date);
+ }
  assert.equal(buildEspnScoreboardUrl({need_result:false,season_key:"de-bundesliga:2025-26",kickoff_utc:"2025-12-30T20:00:00Z"}),null);
 });
 
