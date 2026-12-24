@@ -3,10 +3,10 @@ import postgres from "postgres";
 const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=12, MAX_PAGE_BYTES=350000, MAX_BATCH_ITEMS=10;
 const METHOD_VERSION="openfooty-worker-web-discovery-v2";
 
-export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 export function safeHttps(value){
   try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||(u.port&&u.port!=="443"))return null;
-    const h=u.hostname.toLowerCase();if(h==="localhost"||h.endsWith(".localhost")||h.endsWith(".local")||h.startsWith("[")||/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(h))return null;return u;
+    const h=u.hostname.toLowerCase();if(h==="localhost"||h.endsWith(".localhost")||h.endsWith(".local")||h.startsWith("[")||/^\d{1,3}(\.\d{1,3}){3}$/.test(h))return null;return u;
   }catch{return null;}
 }
 async function readLimited(response,max){
@@ -14,14 +14,14 @@ async function readLimited(response,max){
   const chunks=[];let size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("page_too_large");}chunks.push(value);}
   const all=new Uint8Array(size);let off=0;for(const c of chunks){all.set(c,off);off+=c.length;}return new TextDecoder().decode(all);
 }
-function htmlText(html){return String(html).replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\\s+/g," ").trim();}
+function htmlText(html){return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim();}
 export function searchLinks(html){
-  const out=[];for(const m of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi)){
+  const out=[];for(const m of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
     try{const p=new URL(m[1].replace(/&amp;/g,"&"),"https://duckduckgo.com");const u=safeHttps(p.searchParams.get("uddg")||p.toString());if(u&&!out.includes(u.toString()))out.push(u.toString());}catch{}if(out.length>=5)break;
   }return out;
 }
 export function jsonLdEvents(html){
-  const out=[];for(const m of String(html).matchAll(/<script[^>]+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)){
+  const out=[];for(const m of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
     try{const root=JSON.parse(m[1].trim()),q=Array.isArray(root)?[...root]:[root];while(q.length){const n=q.shift();if(!n||typeof n!=="object")continue;if(Array.isArray(n)){q.push(...n);continue;}if(n["@graph"])q.push(...(Array.isArray(n["@graph"])?n["@graph"]:[n["@graph"]]));const t=[].concat(n["@type"]||[]).map(x=>String(x).toLowerCase());if(t.includes("sportsevent")||t.includes("event"))out.push(n);}}catch{}
   }return out;
 }
