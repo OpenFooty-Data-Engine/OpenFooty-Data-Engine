@@ -184,7 +184,8 @@ export function jsonLdEvents(html){
      if(home?.team&&away?.team){
       out.push({"@type":"SportsEvent",name:n.name||(home.team.displayName||"")+" vs "+(away.team.displayName||""),
        sourceEventId:String(n.id),homeTeam:{name:home.team.displayName||home.team.name||""},awayTeam:{name:away.team.displayName||away.team.name||""},
-       startDate:n.date,homeTeamScore:home.score,awayTeamScore:away.score,_sourceQuote:JSON.stringify(n).slice(0,4000)});
+       startDate:n.date,status:competition.status,format:competition.format,altGameNote:n.altGameNote,
+       homeTeamScore:home.score,awayTeamScore:away.score,_sourceQuote:JSON.stringify(n).slice(0,4000)});
      }
     }
    }
@@ -229,6 +230,7 @@ function scoreFromVisibleText(html,target){
  if(!target.need_result||target.lifecycle_status!=="completed"||!target.kickoff_utc)return null;
  const plain=htmlText(html),text=normalize(plain);
  if(!/(full time|fulltime|match ends|finalizado|finalizada|end of match)/.test(text))return null;
+ if(/(after extra time|extra time|\\baet\\b|penalt|shoot.?out)/.test(text))return null;
  if(!targetDateInText(text,target))return null;
  const escape=value=>value.replace(/[.*+?^$()|[\]\\]/g,"\\$&");
  for(const home of teamVariants(target,"home"))for(const away of teamVariants(target,"away")){
@@ -246,11 +248,19 @@ function scoreFromVisibleText(html,target){
  return null;
 }
 function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
+function isRegulationResult(event){
+ const detail=normalize([event.status?.type?.detail,event.status?.type?.description,event.status?.type?.shortDetail,event.altGameNote].filter(Boolean).join(" "));
+ if(/(extra time|\\baet\\b|penalt|shoot.?out)/.test(detail))return false;
+ const period=Number(event.status?.period||0);
+ const regulationPeriods=Number(event.format?.regulation?.periods||2);
+ return !period||period<=regulationPeriods;
+}
 export function extractEvent(html,target){
  const body=htmlText(html);
  for(const e of jsonLdEvents(html)){
   if(!teamNameMatches(teamName(e.homeTeam),target,"home")||!teamNameMatches(teamName(e.awayTeam),target,"away"))continue;
   if(!eventMatches(e,target))continue;
+  if(target.need_result&&!isRegulationResult(e))continue;
   const start=e.startDate||e.startTime,date=start?new Date(start):null;
   if(target.need_result&&target.kickoff_utc&&(!date||Number.isNaN(date.getTime())||!targetKickoffMatches(start,target)))continue;
   const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
