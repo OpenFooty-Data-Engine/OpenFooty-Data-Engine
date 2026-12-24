@@ -158,22 +158,22 @@ def check_download_window(database_url: str) -> dict[str, Any]:
             source_id = str(row[0])
             cursor.execute(
                 """
-                SELECT
-                    count(DISTINCT (retrieved_at AT TIME ZONE 'UTC')::date),
-                    max((retrieved_at AT TIME ZONE 'UTC')::date)
-                FROM openfooty.evidence_records
-                WHERE source_id = %s
-                  AND retrieved_at >= now() - interval '7 days'
+                SELECT array_agg(day ORDER BY day), max(day)
+                FROM (
+                    SELECT DISTINCT (retrieved_at AT TIME ZONE 'UTC')::date AS day
+                    FROM openfooty.evidence_records
+                    WHERE source_id = %s
+                      AND retrieved_at >= now() - interval '7 days'
+                ) recent_days
                 """,
                 (source_id,),
             )
-            used_days, last_day = cursor.fetchone()
-    today = datetime.now(timezone.utc).date()
-    if last_day == today:
-        raise RuntimeError("This source has already been downloaded today; respect the two-days-per-week limit.")
-    if int(used_days or 0) >= 2:
-        raise RuntimeError("Two football-data.co.uk retrieval days are already recorded in the rolling 7-day window.")
-    return {"source_id": source_id, "retrieval_days_used": int(used_days or 0), "last_retrieval_day": str(last_day or "")}
+            days, last_day = cursor.fetchone()
+    retrieval_days = sorted(day.isoformat() for day in (days or []))
+    today = datetime.now(timezone.utc).date().isoformat()
+    if last_day == datetime.now(timezone.utc).date():
+        raise RuntimeError("This source already has a committed download today; respect the two-download weekly limit.")
+    return {"source_id": source_id, "retrieval_days_used": len(retrieval_days), "retrieval_days": retrieval_days, "last_retrieval_day": str(last_day or "")}
 
 
 
@@ -205,13 +205,17 @@ def check_github_run_limit() -> dict[str, Any]:
         if datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")).timestamp() >= cutoff
     ]
     if current_run_id not in {str(run.get("id")) for run in recent}:
-        recent.append({"id": current_run_id})
+        recent.append({"id": current_run_id, "created_at": datetime.now(timezone.utc).isoformat()})
     if len(recent) > 2:
         raise RuntimeError(
             f"Two football-data.co.uk workflow runs already occurred in the rolling 7-day window "
             f"(including this run: {len(recent)}); no download was made."
         )
-    return {"mode": "github_actions", "recent_runs": len(recent)}
+    recent_days = sorted({
+        datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")).date().isoformat()
+        for run in recent if run.get("created_at")
+    })
+    return {"mode": "github_actions", "recent_runs": len(recent), "retrieval_days": recent_days}
 
 
 def load_team_suggestions(database_url: str, names: set[str], country_code: str) -> list[dict[str, str]]:
@@ -529,6 +533,11 @@ def main() -> int:
 
     cadence = check_download_window(database_url)
     workflow_cadence = check_github_run_limit()
+    combined_collection_days = sorted(set(cadence["retrieval_days"]) | set(workflow_cadence.get("retrieval_days", [])))
+    if len(combined_collection_days) > 2:
+        raise RuntimeError(
+            f"Two collection days per rolling seven-day window would be exceeded: {combined_collection_days}"
+        )
     print(f"Target database host: {urllib.parse.urlparse(database_url).hostname or 'unknown'}")
     print(f"Required Neon branch confirmation: {EXPECTED_BRANCH}")
     print(f"Source: {SOURCE_KEY}; collection days used in rolling week: {cadence['retrieval_days_used']}; workflow runs: {workflow_cadence}")
@@ -620,6 +629,7 @@ def main() -> int:
         "database_size_after_bytes": database_size_after,
         "collection_days_used_before_run": cadence["retrieval_days_used"],
         "workflow_cadence": workflow_cadence,
+        "combined_collection_days": combined_collection_days,
         "submission": result,
         "dry_run": args.dry_run,
         "promote": args.promote,
