@@ -7,11 +7,11 @@ const MAX_PAGE_BYTES = 350_000;
 const MAX_BATCH_ITEMS = 10;
 const METHOD_VERSION = "openfooty-worker-web-discovery-v1";
 
-function normalize(value) {
+export function normalize(value) {
   return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
     .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
-function safeHttps(value) {
+export function safeHttps(value) {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return null;
@@ -43,7 +43,7 @@ function htmlText(html) {
     .replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
     .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim();
 }
-function searchLinks(html) {
+export function searchLinks(html) {
   const links=[];
   for(const match of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     try {
@@ -57,7 +57,7 @@ function searchLinks(html) {
   }
   return links;
 }
-function jsonLdEvents(html) {
+export function jsonLdEvents(html) {
   const events=[];
   for(const match of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
@@ -85,7 +85,7 @@ function eventForTarget(event,target) {
   const hasAway=names.some(n=>n===away || n.includes(away) || away.includes(n)) || eventName.includes(away);
   return hasHome && hasAway;
 }
-function extractEvent(html,target) {
+export function extractEvent(html,target) {
   for(const event of jsonLdEvents(html)) {
     if(!eventForTarget(event,target)) continue;
     const start=event.startDate || event.startTime;
@@ -119,10 +119,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
       const batch=[];
       for(const target of targets) {
         if(batch.length>=MAX_BATCH_ITEMS) break;
-        const needs=[];
-        if(target.need_kickoff) needs.push("kickoff date time");
-        if(target.need_result) needs.push("final score result");
-        if(!needs.length) continue;
+        if(!target.need_kickoff) continue; // Score extraction is a separate, fail-closed adapter.
         const query='"'+target.home_team+'" "'+target.away_team+'" '+target.competition_name+' '+target.season_key+' football '+needs.join(" ");
         if(metrics.search_queries>=MAX_SEARCHES) break;
         metrics.search_queries++;
