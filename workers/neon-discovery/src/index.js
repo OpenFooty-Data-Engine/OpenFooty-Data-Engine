@@ -228,7 +228,7 @@ function scoreFromVisibleText(html,target){
  if(!target.need_result||target.lifecycle_status!=="completed"||!target.kickoff_utc)return null;
  const plain=htmlText(html),text=normalize(plain);
  if(!/(full time|fulltime|match ends|finalizado|finalizada|end of match)/.test(text))return null;
- if(/(after extra time|extra time|\\baet\\b|penalt|shoot.?out)/.test(text))return null;
+ if(/(after extra time|extra time|aet|penalt|shoot.?out)/.test(text))return null;
  if(!targetDateInText(text,target))return null;
  const escape=value=>value.replace(/[.*+?^$()|[\]\\]/g,"\\$&");
  for(const home of teamVariants(target,"home"))for(const away of teamVariants(target,"away")){
