@@ -2,27 +2,34 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalize, safeHttps, searchLinks, extractEvent } from "../src/index.js";
 
-test("normalizes accented team names without punctuation noise",()=>{
-  assert.equal(normalize("Atlético-Madrid"),"atletico madrid");
-});
-test("rejects non-HTTPS, credentials, IP literals and non-standard ports",()=>{
-  assert.equal(safeHttps("http://example.com"),null);
-  assert.equal(safeHttps("https://user:pass@example.com"),null);
-  assert.equal(safeHttps("https://127.0.0.1/path"),null);
-  assert.equal(safeHttps("https://example.com:8443/path"),null);
-  assert.equal(safeHttps("https://example.com/path").hostname,"example.com");
+test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
+test("rejects unsafe URL shapes",()=>{
+ assert.equal(safeHttps("http://example.com"),null);
+ assert.equal(safeHttps("https://user:pass@example.com"),null);
+ assert.equal(safeHttps("https://127.0.0.1/path"),null);
+ assert.equal(safeHttps("https://example.com:8443/path"),null);
+ assert.equal(safeHttps("https://example.com/path").hostname,"example.com");
 });
 test("extracts only HTTPS DuckDuckGo result destinations",()=>{
-  const html='<a class="result__a" href="https://example.com/match">Match report</a><a class="result__a" href="http://bad.example/">bad</a>';
-  assert.deepEqual(searchLinks(html),["https://example.com/match"]);
+ const html='<a class="result__a" href="https://example.com/match">Match report</a><a class="result__a" href="http://bad.example/">bad</a>';
+ assert.deepEqual(searchLinks(html),["https://example.com/match"]);
 });
-test("extracts kickoff only when JSON-LD event teams match both target teams",()=>{
-  const html='<html><body><script type="application/ld+json">'+JSON.stringify({
-    "@context":"https://schema.org","@type":"SportsEvent","name":"Arsenal vs Chelsea",
-    "startDate":"2026-12-24T18:00:00Z",
-    "competitor":[{"@type":"SportsTeam","name":"Arsenal"},{"@type":"SportsTeam","name":"Chelsea"}]
-  })+'</script><p>Arsenal host Chelsea on matchday</p></body></html>';
-  const result=extractEvent(html,{home_team:"Arsenal",away_team:"Chelsea"});
-  assert.equal(result.kickoff_utc,"2026-12-24T18:00:00.000Z");
-  assert.equal(extractEvent(html,{home_team:"Arsenal",away_team:"Liverpool"}),null);
+const event={ "@context":"https://schema.org","@type":"SportsEvent","name":"Arsenal vs Chelsea",
+ "homeTeam":{"@type":"SportsTeam","name":"Arsenal"},"awayTeam":{"@type":"SportsTeam","name":"Chelsea"},
+ "startDate":"2026-12-24T18:00:00Z","homeTeamScore":2,"awayTeamScore":1};
+function page(e=event){return '<html><body><script type="application/ld+json">'+JSON.stringify(e)+'</script><p>Arsenal beat Chelsea 2-1 in the Premier League match report.</p></body></html>';}
+test("extracts a result only for exact home/away team identities",()=>{
+ const result=extractEvent(page(),{home_team:"Arsenal",away_team:"Chelsea",need_result:true,lifecycle_status:"completed"});
+ assert.equal(result.kind,"result");assert.equal(result.home_score,2);assert.equal(result.away_score,1);
+ assert.equal(extractEvent(page(),{home_team:"Arsenal",away_team:"Liverpool",need_result:true,lifecycle_status:"completed"}),null);
+});
+test("does not treat incomplete or out-of-range score markup as a result",()=>{
+ const noAway={...event,awayTeamScore:null};
+ const huge={...event,homeTeamScore:88};
+ assert.equal(extractEvent(page(noAway),{home_team:"Arsenal",away_team:"Chelsea",need_result:true,lifecycle_status:"completed"}),null);
+ assert.equal(extractEvent(page(huge),{home_team:"Arsenal",away_team:"Chelsea",need_result:true,lifecycle_status:"completed"}),null);
+});
+test("extracts kickoff timestamps for scheduled fixture targets",()=>{
+ const result=extractEvent(page(),{home_team:"Arsenal",away_team:"Chelsea",need_kickoff:true,lifecycle_status:"scheduled"});
+ assert.equal(result.kind,"fixture_schedule");assert.equal(result.kickoff_utc,"2026-12-24T18:00:00.000Z");
 });
