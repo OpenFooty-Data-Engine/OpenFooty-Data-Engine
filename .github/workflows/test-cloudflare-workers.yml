@@ -13,6 +13,7 @@ on:
       - "migrations/046_single_worker_direct_population.sql"
       - "migrations/047_backfill_existing_fixture_keys.sql"
       - "migrations/048_discovery_rotation_and_source_rank.sql"
+      - "migrations/049_gate_new_fixtures_on_core_readiness.sql"
       - ".github/workflows/test-cloudflare-workers.yml"
 
 permissions:
