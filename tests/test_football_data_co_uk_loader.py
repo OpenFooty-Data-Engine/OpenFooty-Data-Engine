@@ -156,7 +156,7 @@ def test_authorized_statistics_use_existing_team_keys():
         perimeters={"team_statistic"},
         authorized_metrics={"shots"},
     )
-    assert blocked == []
+    assert {row["metric_key"] for row in blocked} == set(loader.METRIC_COLUMNS) - {"shots"}
     assert len(items) == 2
     assert {item["natural_key"]["team_key"] for item in items} == {"home-fc", "away-fc"}
     assert {item["natural_key"]["metric_key"] for item in items} == {"shots"}
