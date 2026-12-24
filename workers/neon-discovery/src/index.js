@@ -168,7 +168,8 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      }catch(e){m.errors++;logger.warn("discovery_page_failed",{reason:e?.message||"fetch_failed"});}
     }
    }
-   if(!targets.length){
+   const otherGapRows=targets.length?[]:await sql.unsafe("SELECT openfooty.get_worker_has_other_gaps() AS has_gaps");
+   if(!targets.length&&!otherGapRows[0]?.has_gaps){
     const seasons=await sql.unsafe("SELECT * FROM openfooty.get_worker_new_fixture_targets($1::integer)",[MAX_SEARCHES]);
     m.new_fixture_seasons=seasons.length;
     for(const season of seasons){
@@ -207,6 +208,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      }
     }
    }
+   if(!targets.length&&otherGapRows[0]?.has_gaps)m.other_core_gaps_remaining=true;
    if(batch.length){
     const saved=await sql.unsafe("SELECT * FROM openfooty.save_worker_discovery_batch($1::uuid,$2::jsonb)",[crypto.randomUUID(),sql.json(batch)]);
     for(const row of saved){
