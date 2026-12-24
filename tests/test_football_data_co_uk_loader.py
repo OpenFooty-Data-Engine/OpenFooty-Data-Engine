@@ -187,6 +187,7 @@ def test_github_cadence_guard_has_safe_local_fallback(monkeypatch):
     assert loader.check_github_run_limit() == {
         "mode": "local_execution",
         "recent_runs": None,
+        "run_times": [],
     }
 
 def test_exact_database_alias_suggestions_are_safe_and_never_overwrite_reviewed_map():
@@ -226,3 +227,27 @@ def test_exact_database_alias_suggestions_are_safe_and_never_overwrite_reviewed_
     assert merged["away fc"] == {"team_id": "away-id", "team_key": "away-key"}
     assert "unknown fc" not in merged
     assert "needs key fc" not in merged
+
+def test_effective_session_count_deduplicates_committed_workflow_evidence():
+    database_sessions = [
+        "2026-12-21T15:56:00+00:00",
+        "2026-12-24T13:40:00+00:00",
+    ]
+    workflow_runs = ["2026-12-24T13:35:00+00:00"]
+    assert loader.effective_collection_session_count(database_sessions, workflow_runs) == 2
+
+
+def test_effective_session_count_blocks_two_workflow_runs_plus_prior_source_session():
+    database_sessions = ["2026-12-21T15:56:00+00:00"]
+    workflow_runs = [
+        "2026-12-24T13:35:00+00:00",
+        "2026-12-25T13:35:00+00:00",
+    ]
+    assert loader.effective_collection_session_count(database_sessions, workflow_runs) == 3
+
+
+def test_effective_session_count_counts_dry_run_without_database_evidence():
+    assert loader.effective_collection_session_count(
+        [],
+        ["2026-12-24T13:35:00+00:00"],
+    ) == 1
