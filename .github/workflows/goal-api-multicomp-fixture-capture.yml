@@ -1,9 +1,7 @@
 name: GOAL API multi-competition fixture quarantine capture
 
 on:
-  schedule:
-    - cron: "47 3 * * *"
-  workflow_dispatch:
+  # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
 
 permissions:
   contents: read
