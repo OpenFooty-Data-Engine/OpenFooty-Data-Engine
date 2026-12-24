@@ -23,7 +23,7 @@ The Worker currently auto-populates fixture schedules, full-time results, and ne
 - A page being found is not sufficient: the source page must be fetched and the correct home/away fixture identities must match.
 - A record is counted as saved only after a post-write read confirms it in its canonical table.
 - Conflicts, missing values, unsupported formats and unresolved identities remain unpopulated.
-- Eight target fixtures, eight search queries, twelve page fetches, ten staged items maximum per run; the 15-minute Cron continues with the next bounded batch.
+- Eight target fixtures, eight search queries across three search engines, eight page fetches, ten staged items maximum per run; the bounded budget leaves room for oversized-page rendering and database verification within Cloudflare's free subrequest ceiling.
 - When fixture/kickoff/result targets are exhausted, discovery of new fixtures may proceed even if separate statistics/tactics/player-data gaps remain. Those gaps are reported rather than used as a deadlock gate.
 
 `migrations/050_worker_canonical_write_verification.sql` adds the read-back verification function and must be applied to the DEV Neon branch before deploying this Worker version.
