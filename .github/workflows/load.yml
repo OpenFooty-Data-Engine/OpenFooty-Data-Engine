@@ -1,0 +1,67 @@
+name: OpenFooty Universal Bulk Loader
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_file:
+        description: "Repository path to a normalized JSON batch under loader/inbox/"
+        required: true
+        default: "loader/inbox/batch.json"
+        type: string
+      promote:
+        description: "Invoke canonical promotion"
+        required: true
+        default: false
+        type: boolean
+      dry_run:
+        description: "Roll back after executing the full transaction"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfooty-universal-loader
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install loader dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "psycopg[binary]>=3.2"
+      - name: Validate input path
+        env:
+          INPUT_FILE: ${{ inputs.input_file }}
+        run: |
+          case "$INPUT_FILE" in
+            loader/inbox/*.json) test -f "$INPUT_FILE" ;;
+            *) echo "Input must be a JSON file under loader/inbox/"; exit 1 ;;
+          esac
+      - name: Run loader
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          CONFIRM_BRANCH: ${{ vars.CONFIRM_BRANCH }}
+          INPUT_FILE: ${{ inputs.input_file }}
+          PROMOTE: ${{ inputs.promote }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=(--input "$INPUT_FILE")
+          if [ "$PROMOTE" = "true" ]; then ARGS+=(--promote); fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); else ARGS+=(--commit); fi
+          PYTHONPATH=src python loader/openfooty_loader.py "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openfooty-loader-report
+          path: loader/out/*
+          if-no-files-found: warn
