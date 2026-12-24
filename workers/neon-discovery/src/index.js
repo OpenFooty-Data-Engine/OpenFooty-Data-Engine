@@ -118,9 +118,12 @@ export function buildFixtureSearchQuery(target){
  return '"'+target.home_team+'" "'+target.away_team+'" '+dateClause+" "+target.competition_name+" football "+intent;
 }
 const ESPN_LEAGUE_BY_COMPETITION={
- "eng-premier-league":"eng.1","fr-ligue-1":"fra.1","pt-primeira-liga":"por.1",
- "es-segunda-division":"esp.2","it-serie-b":"ita.2","de-bundesliga":"ger.1",
- "uefa-champions-league":"uefa.champions"
+ "eng-premier-league":"eng.1","fr-ligue-1":"fra.1","fr-ligue-2":"fra.2",
+ "pt-primeira-liga":"por.1","es-segunda-division":"esp.2",
+ "it-serie-a":"ita.1","it-serie-b":"ita.2","de-bundesliga":"ger.1",
+ "sco-premiership":"sco.1","tr-super-lig":"tur.1",
+ "uefa-champions-league":"uefa.champions","uefa-europa-league":"uefa.europa",
+ "uefa-conference-league":"uefa.europa.conf"
 };
 export function buildEspnScoreboardUrl(target){
  if(!target?.need_result||!target.kickoff_utc)return null;
