@@ -33,7 +33,7 @@ export function searchLinks(html,base="https://lite.duckduckgo.com"){
  }
  return out;
 }
-async function searchWeb(query){
+async function searchWeb(query,isTrustedUrl=()=>true){
  const engines=[
   {name:"duckduckgo-lite",base:"https://lite.duckduckgo.com",url:"https://lite.duckduckgo.com/lite/?q="},
   {name:"google",base:"https://www.google.com",url:"https://www.google.com/search?gbv=1&q="},
@@ -42,8 +42,8 @@ async function searchWeb(query){
  const attempts=engines.map(async engine=>{
   const r=await fetchImpl(engine.url+encodeURIComponent(query),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(6000)});
   if(r.status!==200)throw Error(engine.name+"_http_"+r.status);
-  const links=searchLinks(await readLimited(r,MAX_PAGE_BYTES),engine.base);
-  if(!links.length)throw Error(engine.name+"_no_results");
+  const links=searchLinks(await readLimited(r,MAX_PAGE_BYTES),engine.base).filter(isTrustedUrl);
+  if(!links.length)throw Error(engine.name+"_no_trusted_source_results");
   return {engine:engine.name,links};
  });
  return await Promise.any(attempts);
@@ -113,7 +113,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
     const type=t.need_result?"result":"kickoff";
     const q='"'+t.home_team+'" "'+t.away_team+'" '+t.competition_name+' '+t.season_key+' football '+(type==="result"?"final score result":"kickoff date time");
     if(m.search_queries>=MAX_SEARCHES)break;m.search_queries++;
-    let urls=[];try{const found=await searchWeb(q);urls=found.links;m.search_engines_used??={};m.search_engines_used[found.engine]=(m.search_engines_used[found.engine]||0)+1;}
+    let urls=[];try{const found=await searchWeb(q,url=>Boolean(sourceFor(url)));urls=found.links;m.search_engines_used??={};m.search_engines_used[found.engine]=(m.search_engines_used[found.engine]||0)+1;}
     catch(e){m.errors++;logger.warn("discovery_search_failed",{reason:e?.message||"search_failed"});continue;}
     m.search_results+=urls.length;
     const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
@@ -145,7 +145,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      const q='"'+season.competition_name+'" "'+season.display_name+'" upcoming fixtures football official';
      m.search_queries++;
      let urls=[];
-     try{const found=await searchWeb(q);urls=found.links;m.search_engines_used??={};m.search_engines_used[found.engine]=(m.search_engines_used[found.engine]||0)+1;}
+     try{const found=await searchWeb(q,url=>Boolean(sourceFor(url)));urls=found.links;m.search_engines_used??={};m.search_engines_used[found.engine]=(m.search_engines_used[found.engine]||0)+1;}
      catch(e){m.errors++;logger.warn("new_fixture_search_failed",{reason:e?.message||"search_failed"});continue;}
      m.search_results+=urls.length;
      const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
