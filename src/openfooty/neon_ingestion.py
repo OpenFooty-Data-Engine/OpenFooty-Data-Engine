@@ -27,7 +27,8 @@ ALLOWED_PERIMETERS = frozenset({
     "team_statistic", "player_statistic", "standing_snapshot",
     "tactical_assessment", "tactical_profile", "availability",
 })
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")\nSOURCE_KEY_RE = re.compile(r"^[a-z0-9][a-z0-9._:-]{0,99}$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SOURCE_KEY_RE = re.compile(r"^[a-z0-9][a-z0-9._:-]{0,99}$")
 
 
 class IngestionError(ValueError):
