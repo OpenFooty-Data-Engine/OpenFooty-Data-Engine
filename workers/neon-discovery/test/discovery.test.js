@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -54,4 +54,14 @@ test("extracts direct result links from DuckDuckGo Lite",()=>{
 test("unwraps Google result redirects and rejects search-engine links",()=>{
  const html='<a href="/url?q=https%3A%2F%2Fwww.uefa.com%2Fmatch%2F123&sa=U">Match</a><a href="https://www.google.com/preferences">Preferences</a>';
  assert.deepEqual(searchLinks(html,"https://www.google.com"),["https://www.uefa.com/match/123"]);
+});
+
+test("extracts trusted direct URLs from Bing RSS results",()=>{
+ const xml='<rss><channel><item><title>Match</title><link>https://www.uefa.com/match/123</link></item><item><title>Search</title><link>https://www.bing.com/search?q=football</link></item></channel></rss>';
+ assert.deepEqual(searchRssLinks(xml),["https://www.uefa.com/match/123"]);
+});
+
+test("extracts trusted direct links from Brave search pages",()=>{
+ const html='<a href="https://www.laliga.com/match/123">Match report</a><a href="https://search.brave.com/settings">Settings</a>';
+ assert.deepEqual(searchLinks(html,"https://search.brave.com"),["https://www.laliga.com/match/123"]);
 });

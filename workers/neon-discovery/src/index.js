@@ -16,37 +16,51 @@ async function readLimited(response,max){
 }
 function htmlText(html){return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim();}
 export function searchLinks(html,base="https://lite.duckduckgo.com"){
- const out=[],google=/google\./i.test(new URL(base).hostname);
+ const out=[],google=/google\./i.test(new URL(base).hostname),broad=google||/search\.brave\.com/i.test(new URL(base).hostname);
  for(const m of String(html).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
   const attrs=m[1],href=attrs.match(/\bhref=["']([^"']+)["']/i)?.[1],klass=attrs.match(/\bclass=["']([^"']+)["']/i)?.[1]||"";
-  if(!href||(!google&&!/(?:result__a|result-link)/i.test(klass)))continue;
+  if(!href||(!broad&&!/(?:result__a|result-link)/i.test(klass)))continue;
   try{
    const p=new URL(href.replace(/&amp;/g,"&"),base);
    let raw=p.toString();
    if(/duckduckgo\.com$/i.test(p.hostname))raw=p.searchParams.get("uddg")||p.searchParams.get("url")||raw;
    if(google&&/google\./i.test(p.hostname)&&p.pathname==="/url")raw=p.searchParams.get("q")||p.searchParams.get("url")||raw;
    const u=safeHttps(raw);if(!u)continue;
-   if(/(^|\.)(google|duckduckgo|gstatic)\.com$/i.test(u.hostname))continue;
+   if(/(^|\.)(google|duckduckgo|gstatic|brave)\.com$/i.test(u.hostname))continue;
    if(!out.includes(u.toString()))out.push(u.toString());
   }catch{}
   if(out.length>=5)break;
  }
  return out;
 }
+export function searchRssLinks(xml){
+ const out=[];
+ for(const m of String(xml).matchAll(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/gi)){
+  const raw=m[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/&amp;/g,"&").trim();
+  const u=safeHttps(raw);
+  if(!u||/(^|\.)(bing|microsoft)\.com$/i.test(u.hostname))continue;
+  if(!out.includes(u.toString()))out.push(u.toString());
+  if(out.length>=5)break;
+ }
+ return out;
+}
 async function searchWeb(query,isTrustedUrl=()=>true){
  const engines=[
+  {name:"bing-rss",base:"https://www.bing.com",url:"https://www.bing.com/search?format=rss&q=",rss:true},
   {name:"duckduckgo-lite",base:"https://lite.duckduckgo.com",url:"https://lite.duckduckgo.com/lite/?q="},
+  {name:"brave",base:"https://search.brave.com",url:"https://search.brave.com/search?q="},
   {name:"google",base:"https://www.google.com",url:"https://www.google.com/search?gbv=1&q="},
   {name:"duckduckgo-html",base:"https://html.duckduckgo.com",url:"https://html.duckduckgo.com/html/?q="}
  ];
  const attempts=engines.map(async engine=>{
   const r=await fetchImpl(engine.url+encodeURIComponent(query),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(6000)});
   if(r.status!==200)throw Error(engine.name+"_http_"+r.status);
-  const links=searchLinks(await readLimited(r,MAX_PAGE_BYTES),engine.base).filter(isTrustedUrl);
+  const responseBody=await readLimited(r,MAX_PAGE_BYTES);
+  const links=(engine.rss?searchRssLinks(responseBody):searchLinks(responseBody,engine.base)).filter(isTrustedUrl);
   if(!links.length)throw Error(engine.name+"_no_trusted_source_results");
   return {engine:engine.name,links};
  });
- return await Promise.any(attempts);
+ try{return await Promise.any(attempts);}catch(e){const reasons=Array.isArray(e?.errors)?e.errors.map(x=>x?.message||String(x)).join(" | "):e?.message||"all_search_engines_failed";throw Error(reasons.slice(0,700));}
 }
 function jsonLdEvents(html){
  const out=[];
