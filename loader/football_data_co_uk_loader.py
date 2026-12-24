@@ -65,9 +65,7 @@ def read_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
 
 
 def check_approved_scope(league: str, season: str, competition_key: str) -> None:
-    controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
-    source = controls.get("sources", {}).get(SOURCE_KEY, {})
-    approved = source.get("source_register", {}).get("approved_loader_scopes", [])
+    approved = read_config().get("approved_scopes", [])
     if not any(
         item.get("league") == league
         and item.get("season") == season
