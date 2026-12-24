@@ -120,7 +120,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
       for(const target of targets) {
         if(batch.length>=MAX_BATCH_ITEMS) break;
         if(!target.need_kickoff) continue; // Score extraction is a separate, fail-closed adapter.
-        const query='"'+target.home_team+'" "'+target.away_team+'" '+target.competition_name+' '+target.season_key+' football '+needs.join(" ");
+        const query='"'+target.home_team+'" "'+target.away_team+'" '+target.competition_name+' '+target.season_key+' football kickoff date time';
         if(metrics.search_queries>=MAX_SEARCHES) break;
         metrics.search_queries++;
         let results=[];
