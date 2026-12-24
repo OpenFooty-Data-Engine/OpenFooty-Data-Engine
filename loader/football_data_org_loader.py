@@ -123,6 +123,7 @@ def load_fixture_index(database_url: str, season_key: str) -> tuple[list[dict[st
                     openfooty.canonical_team_id(f.away_team_id) AS away_team_id,
                     COALESCE(fs.local_kickoff::date, fs.kickoff_utc::date) AS fixture_date,
                     fs.kickoff_utc,
+                    fs.local_kickoff,
                     fs.timezone_name,
                     COALESCE(r.accepted_count, 0) AS accepted_result_count,
                     r.home_score AS accepted_home_score,
