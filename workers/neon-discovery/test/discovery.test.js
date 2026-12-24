@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl, resultBasis } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl, buildEspnSummaryUrl, resultBasis } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -202,4 +202,31 @@ test("does not infer a regulation result from ambiguous extra-time or penalty pa
   need_result:true,need_kickoff:false,lifecycle_status:"completed"};
  assert.equal(extractEvent("<p>Team A 2 - 1 Team B Full Time after extra time 19.02.2025</p>",target),null);
  assert.equal(extractEvent("<p>Team A 4 - 3 Team B Full Time after penalties 19.02.2025</p>",target),null);
+});
+
+test("builds event-specific ESPN summary URLs",()=>{
+ const target={season_key:"uefa-champions-league:2024-25"};
+ assert.equal(buildEspnSummaryUrl(target,"720362"),
+  "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=720362");
+ assert.equal(buildEspnSummaryUrl({season_key:"unknown-league:2024-25"},"720362"),null);
+});
+
+test("parses event-specific ESPN summary header as a match result",()=>{
+ const payload={header:{id:"720362",name:"Home FC vs Away FC",competitions:[{
+  id:"720362",date:"2024-11-06T20:00:00Z",status:{type:{description:"Final",detail:"Full Time"}},
+  competitors:[
+   {homeAway:"home",score:"2",team:{displayName:"Home FC"}},
+   {homeAway:"away",score:"1",team:{displayName:"Away FC"}}
+  ]
+ }]}};
+ const html=JSON.stringify(payload);
+ const events=jsonLdEvents(html);
+ assert.equal(events.length,1);
+ assert.equal(events[0].sourceEventId,"720362");
+ const result=extractEvent(html,{home_team:"Home FC",away_team:"Away FC",need_result:true,need_kickoff:false,
+  lifecycle_status:"completed",kickoff_utc:"2024-11-06T20:00:00Z"});
+ assert.equal(result.kind,"result");
+ assert.equal(result.home_score,2);
+ assert.equal(result.away_score,1);
+ assert.equal(result.event.sourceEventId,"720362");
 });
