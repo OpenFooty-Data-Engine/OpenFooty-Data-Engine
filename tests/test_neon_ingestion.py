@@ -292,7 +292,7 @@ def test_service_submit_and_same_payload_replay_are_idempotent():
     assert first["status"] == "partial"
     assert first["replayed"] is False
     assert first["items"][0]["status"] == "provisional"
-    assert "promotion was not requested" in first["note"]
+    assert "promotion not requested" in first["note"]
     assert not any("promote_ingestion_batch" in q for q in connection.state["queries"])
     assert second["replayed"] is True
     assert second["batch_id"] == first["batch_id"]
