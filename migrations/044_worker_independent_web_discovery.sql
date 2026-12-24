@@ -40,7 +40,12 @@ AS $function$
          NOT COALESCE(d.has_accepted_result,false)
     FROM openfooty.v_prediction_data_readiness_diagnostics d
    WHERE NOT COALESCE(d.has_exact_kickoff,false)
-      OR NOT COALESCE(d.has_accepted_result,false)
+     AND NOT EXISTS (
+       SELECT 1 FROM openfooty.ingestion_item_observations o
+        WHERE o.perimeter='fixture_schedule'
+          AND o.natural_key->>'fixture_id'=d.fixture_id::text
+          AND o.promotion_status IN ('provisional','eligible','promoted')
+     )
    ORDER BY
      CASE WHEN NOT COALESCE(d.has_exact_kickoff,false) THEN 0 ELSE 1 END,
      d.competition_key,d.season_key,d.fixture_id
