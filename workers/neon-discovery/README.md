@@ -30,7 +30,7 @@ The Worker currently auto-populates fixture schedules, full-time results, and ne
 ## DEV setup
 
 - Hyperdrive binding uses the existing DEV-only verifier connection.
-- Apply migration 044 to the DEV branch before deploying.
+- Ensure migrations 044 and 050 are applied to the DEV branch before deploying (044 provides discovery/write helpers; 050 provides canonical read-back verification).
 - Deploy only to the DEV Cloudflare account/Worker.
 - Add `DISCOVERY_RUN_TOKEN` only if authenticated manual diagnostics are needed. Cron does not depend on it.
 - Do not configure production credentials or deploy to production as part of this change.
