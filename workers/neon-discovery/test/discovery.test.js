@@ -55,3 +55,8 @@ test("unwraps Google result redirects and rejects search-engine links",()=>{
  const html='<a href="/url?q=https%3A%2F%2Fwww.uefa.com%2Fmatch%2F123&sa=U">Match</a><a href="https://www.google.com/preferences">Preferences</a>';
  assert.deepEqual(searchLinks(html,"https://www.google.com"),["https://www.uefa.com/match/123"]);
 });
+
+test("extracts trusted direct URLs from Bing RSS results",()=>{
+ const xml='<rss><channel><item><title>Match</title><link>https://www.uefa.com/match/123</link></item><item><title>Search</title><link>https://www.bing.com/search?q=football</link></item></channel></rss>';
+ assert.deepEqual(searchRssLinks(xml),["https://www.uefa.com/match/123"]);
+});
