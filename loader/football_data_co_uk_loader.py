@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import os
@@ -19,7 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -545,7 +544,7 @@ def main() -> int:
     fixture_index, database_size_before = load_fixture_index(database_url, season_key)
     if not fixture_index:
         raise SystemExit(f"No existing canonical fixtures found for {season_key}; refusing to create fixtures.")
-    team_map = read_team_map(country_code=country_code)
+    team_map = read_team_map(TEAM_MAP_PATH, country_code=country_code)
     source_names = {
         str(row.get(field) or "").strip()
         for row in rows
