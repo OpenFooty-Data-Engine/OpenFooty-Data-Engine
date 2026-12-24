@@ -124,3 +124,26 @@ test("combines trusted results from all successful search engines instead of sto
  assert.deepEqual(found.engines,["bing-rss","duckduckgo-lite"]);
  assert.deepEqual(found.links,["https://www.uefa.com/match/123","https://www.premierleague.com/match/456"]);
 });
+
+test("extracts a full-time score from a normal official match page using canonical aliases and kickoff date",()=>{
+ const html=`<html><body>
+  <h1>UD Las Palmas 1 - 1 CD Castellón</h1>
+  <span>Full Time</span><p>SAT 21.02.2026</p>
+  <p>Match ends, Las Palmas 1, Castellón 1.</p>
+ </body></html>`;
+ const target={home_team:"UD Las Palmas",away_team:"CD Castellón",home_team_aliases:["Las Palmas"],away_team_aliases:["Castellón"],
+  kickoff_utc:"2026-02-21T20:00:00Z",need_result:true,need_kickoff:false,lifecycle_status:"completed"};
+ const result=extractEvent(html,target);
+ assert.equal(result.kind,"result");
+ assert.equal(result.home_score,1);
+ assert.equal(result.away_score,1);
+});
+
+test("does not extract a score from a different date or reversed team order",()=>{
+ const target={home_team:"UD Las Palmas",away_team:"CD Castellón",home_team_aliases:["Las Palmas"],away_team_aliases:["Castellón"],
+  kickoff_utc:"2026-02-21T20:00:00Z",need_result:true,need_kickoff:false,lifecycle_status:"completed"};
+ const wrongDate="<p>UD Las Palmas 1 - 1 CD Castellón Full Time 23.02.2026</p>";
+ const reversed="<p>CD Castellón 1 - 1 UD Las Palmas Full Time 21.02.2026</p>";
+ assert.equal(extractEvent(wrongDate,target),null);
+ assert.equal(extractEvent(reversed,target),null);
+});

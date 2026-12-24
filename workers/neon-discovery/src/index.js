@@ -107,7 +107,7 @@ async function fetchTrustedPage(url,sourceFor,fetchImpl=fetch){
  if(contentType&&!/(text\/html|application\/json|application\/ld\+json|text\/plain)/i.test(contentType))return null;
  try{
   const body=await readLimited(response,MAX_PAGE_BYTES);
-  return {url:finalUrl,source,body,viaReader:false};
+  return {url:finalUrl,source,body,contentType,viaReader:false};
  }catch(error){
   if(error?.message!=="page_too_large")throw error;
   // The original public page was fetched successfully from a registered source.
@@ -116,7 +116,7 @@ async function fetchTrustedPage(url,sourceFor,fetchImpl=fetch){
   if(reader.status!==200)throw Error("reader_http_"+reader.status);
   const body=await readLimited(reader,MAX_PAGE_BYTES);
   if(body.length<20)throw Error("reader_empty_content");
-  return {url:finalUrl,source,body,viaReader:true};
+  return {url:finalUrl,source,body,contentType:"text/plain",viaReader:true};
  }
 }
 export function jsonLdEvents(html){
@@ -158,25 +158,74 @@ export function jsonLdEvents(html){
  return out;
 }
 function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.alternateName||"";return "";}
+function teamVariants(target,side){
+ const canonical=side==="home"?target.home_team:target.away_team;
+ const aliases=side==="home"?(target.home_team_aliases||[]):(target.away_team_aliases||[]);
+ return [...new Set([canonical,...aliases].map(normalize).filter(Boolean))].sort((a,b)=>b.length-a.length);
+}
+function teamNameMatches(value,target,side){return teamVariants(target,side).includes(normalize(value));}
 function eventMatches(e,t){
-  const home=normalize(t.home_team),away=normalize(t.away_team);
-  const eh=normalize(teamName(e.homeTeam)),ea=normalize(teamName(e.awayTeam));
-  if(eh&&ea)return eh===home&&ea===away;
-  const names=[].concat(e.competitor||[]).map(teamName).map(normalize).filter(Boolean);
-  const title=normalize(e.name);
-  return (names.some(n=>n===home)||title.includes(home))&&(names.some(n=>n===away)||title.includes(away));
+ const home=teamVariants(t,"home"),away=teamVariants(t,"away");
+ const eh=normalize(teamName(e.homeTeam)),ea=normalize(teamName(e.awayTeam));
+ if(eh&&ea)return home.includes(eh)&&away.includes(ea);
+ const names=[].concat(e.competitor||[]).map(teamName).map(normalize).filter(Boolean);
+ const title=normalize(e.name);
+ return home.some(n=>names.includes(n)||title.includes(n))&&away.some(n=>names.includes(n)||title.includes(n));
+}
+function targetKickoffMatches(value,target){
+ if(!target.kickoff_utc)return true;
+ const expected=Date.parse(target.kickoff_utc),actual=Date.parse(value||"");
+ return Number.isFinite(expected)&&Number.isFinite(actual)&&Math.abs(actual-expected)<=36*60*60*1000;
+}
+function targetDateInText(text,target){
+ if(!target.kickoff_utc)return false;
+ const expected=new Date(target.kickoff_utc);if(Number.isNaN(expected.getTime()))return false;
+ const months=["january","february","march","april","may","june","july","august","september","october","november","december"];
+ const short=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+ for(const offset of [-1,0,1]){
+  const d=new Date(Date.UTC(expected.getUTCFullYear(),expected.getUTCMonth(),expected.getUTCDate()+offset));
+  const day=String(d.getUTCDate()),dd=day.padStart(2,"0"),month=String(d.getUTCMonth()+1),mm=month.padStart(2,"0"),year=String(d.getUTCFullYear());
+  const tokens=[dd+" "+mm+" "+year,day+" "+month+" "+year,year+" "+mm+" "+dd,mm+" "+dd+" "+year,day+" "+months[d.getUTCMonth()]+" "+year,months[d.getUTCMonth()]+" "+day+" "+year,day+" "+short[d.getUTCMonth()]+" "+year,short[d.getUTCMonth()]+" "+day+" "+year];
+  if(tokens.some(token=>text.includes(normalize(token))))return true;
+ }
+ return false;
+}
+function scoreFromVisibleText(html,target){
+ if(!target.need_result||target.lifecycle_status!=="completed"||!target.kickoff_utc)return null;
+ const plain=htmlText(html),text=normalize(plain);
+ if(!/(full time|fulltime|match ends|finalizado|finalizada|end of match)/.test(text))return null;
+ if(!targetDateInText(text,target))return null;
+ const escape=value=>value.replace(/[.*+?^$()|[\]\\]/g,"\\$&");
+ for(const home of teamVariants(target,"home"))for(const away of teamVariants(target,"away")){
+  const h=escape(home).replace(/\s+/g,"\\s+"),a=escape(away).replace(/\s+/g,"\\s+");
+  const patterns=[
+   new RegExp("(?:^|\\s)"+h+"\\s+(\\d{1,2})\\s+(\\d{1,2})\\s+"+a+"(?:\\s|$)","i"),
+   new RegExp("match ends\\s+"+h+"\\s+(\\d{1,2})\\s+"+a+"\\s+(\\d{1,2})(?:\\s|$)","i")
+  ];
+  for(const pattern of patterns){
+   const match=text.match(pattern);if(!match)continue;
+   const homeScore=scoreNumber(match[1]),awayScore=scoreNumber(match[2]);
+   if(homeScore!==null&&awayScore!==null)return {home_score:homeScore,away_score:awayScore,quote:plain.slice(0,4000),event:{homeTeam:{name:target.home_team},awayTeam:{name:target.away_team}}};
+  }
+ }
+ return null;
 }
 function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
 export function extractEvent(html,target){
-  for(const e of jsonLdEvents(html)){const exactHome=normalize(teamName(e.homeTeam))===normalize(target.home_team);const exactAway=normalize(teamName(e.awayTeam))===normalize(target.away_team);if(target.need_result&&(!exactHome||!exactAway))continue;if(!eventMatches(e,target))continue;
-    const start=e.startDate||e.startTime;const date=start?new Date(start):null;
-    const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
-    const body=htmlText(html),quote=e._sourceQuote||body.slice(0,4000);
-    if(target.need_result&&target.lifecycle_status==="completed"&&hs!==null&&as!==null&&body.length>=20)
-      return {kind:"result",home_score:hs,away_score:as,quote,event:e};
-    if(target.need_kickoff&&date&&!Number.isNaN(date.getTime())&&body.length>=20)
-      return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote,event:e};
-  }return null;
+ const body=htmlText(html);
+ for(const e of jsonLdEvents(html)){
+  if(!teamNameMatches(teamName(e.homeTeam),target,"home")||!teamNameMatches(teamName(e.awayTeam),target,"away"))continue;
+  if(!eventMatches(e,target))continue;
+  const start=e.startDate||e.startTime,date=start?new Date(start):null;
+  if(target.need_result&&target.kickoff_utc&&(!date||Number.isNaN(date.getTime())||!targetKickoffMatches(start,target)))continue;
+  const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
+  const quote=e._sourceQuote||body.slice(0,4000);
+  if(target.need_result&&target.lifecycle_status==="completed"&&hs!==null&&as!==null&&body.length>=20)return {kind:"result",home_score:hs,away_score:as,quote,event:e};
+  if(target.need_kickoff&&date&&!Number.isNaN(date.getTime())&&body.length>=20)return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote,event:e};
+ }
+ const textScore=scoreFromVisibleText(html,target);
+ if(textScore)return {kind:"result",...textScore};
+ return null;
 }
 export function extractNewFixtures(html,target,now=Date.now()){
  const teams=Array.isArray(target.teams)?target.teams:[];
@@ -208,6 +257,11 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
   const sql=connect(env.DISCOVERY_DB.connectionString);
   try{
    const targets=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_targets($1::integer)",[MAX_TARGETS]);
+   if(targets.length){
+    const contexts=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_match_context($1::uuid[])",[targets.map(t=>t.fixture_id)]);
+    const byFixture=new Map(contexts.map(row=>[row.fixture_id,row]));
+    for(const target of targets){const context=byFixture.get(target.fixture_id);if(context)Object.assign(target,{kickoff_utc:context.kickoff_utc,home_team_aliases:context.home_aliases||[],away_team_aliases:context.away_aliases||[]});}
+   }
    const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources() ORDER BY trust_rank,source_key");
    m.targets=targets.length;
    const sourceFor=url=>findTrustedSource(url,sources);
@@ -226,7 +280,9 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      try{
       const page=await fetchTrustedPage(url,sourceFor,fetchImpl);if(!page)continue;
       const {body,source:pageSource,url:finalUrl}=page;m.pages_fetched++;
-      const x=extractEvent(body,t);if(!x)continue;m.events_matched++;
+      const x=extractEvent(body,t);
+      if(!x){logger.info("discovery_page_no_target_match",{fixture_id:t.fixture_id,source_url:finalUrl,content_type:page.contentType,content_chars:body.length,structured_events:jsonLdEvents(body).length,home_team:t.home_team,away_team:t.away_team,home_aliases:t.home_team_aliases||[],away_aliases:t.away_team_aliases||[],kickoff_utc:t.kickoff_utc||null});continue;}
+      m.events_matched++;
       const isResult=x.kind==="result";
       const item={item_key:"worker-web:"+t.fixture_id+":"+x.kind+":"+x.home_score+":"+x.away_score,
        perimeter:isResult?"result":"fixture_schedule",
