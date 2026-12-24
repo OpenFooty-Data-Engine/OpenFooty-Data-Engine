@@ -34,9 +34,9 @@ function eventMatches(e,t){
   const title=normalize(e.name);
   return (names.some(n=>n===home)||title.includes(home))&&(names.some(n=>n===away)||title.includes(away));
 }
-function scoreNumber(v){if(typeof v==="object"&&v!==null)v=v.value??v.name;const n=Number(String(v??"").trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
+function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
 export function extractEvent(html,target){
-  for(const e of jsonLdEvents(html)){if(!eventMatches(e,target))continue;
+  for(const e of jsonLdEvents(html)){const exactHome=normalize(teamName(e.homeTeam))===normalize(target.home_team);const exactAway=normalize(teamName(e.awayTeam))===normalize(target.away_team);if(target.need_result&&(!exactHome||!exactAway))continue;if(!eventMatches(e,target))continue;
     const start=e.startDate||e.startTime;const date=start?new Date(start):null;
     const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
     const body=htmlText(html);
@@ -53,12 +53,14 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
   const sql=connect(env.DISCOVERY_DB.connectionString);
   try{
    const targets=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_targets($1::integer)",[MAX_TARGETS]);
-   const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources()");
    m.targets=targets.length;
-   const sourceFor=url=>{const u=safeHttps(url);if(!u)return null;return sources.find(s=>{const b=safeHttps(s.base_url);return b&&b.origin===u.origin;})||null;};
+   const sourceFor=(url,sources)=>{const u=safeHttps(url);if(!u)return null;return sources.find(s=>{const b=safeHttps(s.base_url);return b&&b.origin===u.origin;})||null;};
    const batch=[];
    for(const t of targets){
     if(batch.length>=MAX_BATCH_ITEMS)break;
+    const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources($1::uuid)",[t.fixture_id]);
+    if(!sources.length)continue;
+    const seenFamilies=new Set();
     const type=t.need_result?"result":"kickoff";
     const q='"'+t.home_team+'" "'+t.away_team+'" '+t.competition_name+' '+t.season_key+' football '+(type==="result"?"final score result":"kickoff date time");
     if(m.search_queries>=MAX_SEARCHES)break;m.search_queries++;
@@ -67,7 +69,9 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
     m.search_results+=urls.length;
     for(const url of urls){
      if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
-     const source=sourceFor(url);if(!source)continue;
+     const source=sourceFor(url,sources);if(!source)continue;
+     const family=source.source_family||source.publisher||source.source_key;
+     if(seenFamilies.has(family))continue;
      try{
       const r=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
       if(r.status!==200||!(r.headers.get("content-type")||"").includes("text/html"))continue;
@@ -80,9 +84,10 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:new Date().toISOString()}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
        evidence:{source_id:source.source_id,source_url:url,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.55",
         structured_claim:{quote:isResult?JSON.stringify({homeTeam:t.home_team,awayTeam:t.away_team,homeTeamScore:x.home_score,awayTeamScore:x.away_score}):x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
-      batch.push(item);m.source_domains.push(new URL(url).hostname);
+      item.item_key+=":"+source.source_id;
+      batch.push(item);seenFamilies.add(family);m.source_domains.push(new URL(url).hostname);
       if(isResult)m.result_candidates++;else m.kickoff_candidates++;
-      break;
+      if(!isResult||seenFamilies.size>=2)break;
      }catch(e){m.errors++;logger.warn("discovery_page_failed",{reason:e?.message||"fetch_failed"});}
     }
    }
