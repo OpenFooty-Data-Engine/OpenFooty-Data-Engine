@@ -1,7 +1,7 @@
 import postgres from "postgres";
 
 const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=8, MAX_PAGE_BYTES=1500000, MAX_BATCH_ITEMS=10, MAX_DIRECT_SOURCE_REQUESTS=4;
-const RESULT_BASIS="regulation";
+export const RESULT_BASIS="regulation";
 const METHOD_VERSION="openfooty-single-worker-population-v1";
 
 export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
