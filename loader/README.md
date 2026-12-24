@@ -173,7 +173,7 @@ or AI model training is enabled. Its published guidance permits only light
 automation (no more than twice weekly), so this workflow has **no schedule**.
 The loader combines committed evidence timestamps with GitHub Actions workflow
 history and caps collection at two retrieval sessions in any rolling seven-day
-window. Do not trigger extra runs or use a daily schedule.
+window. Do not trigger extra runs or use a daily schedule. Workflow reruns are blocked. Use the GitHub Actions workflow for FDC collection; local dry-runs are not recorded in GitHub workflow history, so do not repeat local downloads within the same rolling-week limit.
 
 Current exact loader scopes are:
 - SP2 2526 — Spanish Segunda Division 2025-26
