@@ -113,13 +113,15 @@ prediction-data pipeline, this source is not used by the automated loader.
 Reassess only if the publisher provides explicit written permission or a
 license covering this use.
 
-The team_name_map.csv currently covers the 20 Premier League team names
-in OpenFootball's 2025-26 dataset. Each mapped ID is the result of
-openfooty.canonical_team_id() and has an existing canonical team key.
-This is pilot coverage, not a complete map for all competitions. Extend the
-map league-by-league from the corresponding public-domain OpenFootball data;
-ambiguous or missing identities remain unmatched. No team rows or keys are
-created by the mapping process.
+The team_name_map.csv now contains 156 source-name rows across the eight
+configured 2026-27 competitions. The 20 current Premier League teams have
+verified existing IDs and keys. Of the 136 names collected for the other
+seven competitions, 96 matched an existing canonical team with a key, 31
+identify existing teams that still need a lookup key, and 9 remain unmatched.
+Only rows marked matched are eligible for fixture reconciliation. The
+needs_key and unmatched rows are reported; no team rows or keys are created
+by the loader. Proposed keys are review-only and are never registered by the
+script.
 
 OpenFootball match data supplies fixtures, dates and scores, not the detailed
 team-statistic fields in the original brief. Statistics must come from a
@@ -152,6 +154,10 @@ The adapter:
 The free plan covers up to 12 competitions, has delayed scores and a 10
 requests/minute limit. This adapter currently uses eight configured
 competitions. It does not provide detailed team-match statistics. The
+live database's source_authority_scopes currently approves only yellow_cards
+and interceptions for Championship 2026-27 from three specific sources.
+This adapter therefore loads results only; it does not bypass the statistics
+authority requirement or create new authority scopes. The
 football-data.org terms require the attribution text
 "Football data provided by the Football-Data.org API" in the app or website.
 The source is approved for collection and canonical ingestion, but its current
