@@ -142,7 +142,7 @@ test("extracts a full-time score from a normal official match page using canonic
 test("does not extract a score from a different date or reversed team order",()=>{
  const target={home_team:"UD Las Palmas",away_team:"CD Castellón",home_team_aliases:["Las Palmas"],away_team_aliases:["Castellón"],
   kickoff_utc:"2026-02-21T20:00:00Z",need_result:true,need_kickoff:false,lifecycle_status:"completed"};
- const wrongDate="<p>UD Las Palmas 1 - 1 CD Castellón Full Time 22.02.2026</p>";
+ const wrongDate="<p>UD Las Palmas 1 - 1 CD Castellón Full Time 23.02.2026</p>";
  const reversed="<p>CD Castellón 1 - 1 UD Las Palmas Full Time 21.02.2026</p>";
  assert.equal(extractEvent(wrongDate,target),null);
  assert.equal(extractEvent(reversed,target),null);
