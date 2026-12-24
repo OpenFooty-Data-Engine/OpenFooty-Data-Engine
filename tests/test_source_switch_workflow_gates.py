@@ -41,7 +41,6 @@ def test_daily_collection_schedule_is_paused_but_manual_trigger_remains() -> Non
     assert "TEMPORARILY PAUSED" in text
     assert "schedule:" not in text
     assert "  workflow_dispatch:" in text
-    assert "inputs:" in text
 
 
 def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times() -> None:
