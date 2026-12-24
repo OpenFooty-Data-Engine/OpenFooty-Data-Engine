@@ -49,9 +49,25 @@ async function searchWeb(query,isTrustedUrl=()=>true){
  return await Promise.any(attempts);
 }
 function jsonLdEvents(html){
-  const out=[];for(const m of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
-    try{const root=JSON.parse(m[1].trim()),q=Array.isArray(root)?[...root]:[root];while(q.length){const n=q.shift();if(!n||typeof n!=="object")continue;if(Array.isArray(n)){q.push(...n);continue;}if(n["@graph"])q.push(...(Array.isArray(n["@graph"])?n["@graph"]:[n["@graph"]]));const t=[].concat(n["@type"]||[]).map(x=>String(x).toLowerCase());if(t.includes("sportsevent")||t.includes("event"))out.push(n);}}catch{}
-  }return out;
+ const out=[];
+ for(const m of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
+  const raw=m[1].trim();
+  try{
+   const root=JSON.parse(raw),q=Array.isArray(root)?[...root]:[root];
+   while(q.length){
+    const n=q.shift();if(!n||typeof n!=="object")continue;
+    if(Array.isArray(n)){q.push(...n);continue;}
+    if(n["@graph"])q.push(...(Array.isArray(n["@graph"])?n["@graph"]:[n["@graph"]]));
+    const t=[].concat(n["@type"]||[]).map(x=>String(x).toLowerCase());
+    if(t.includes("sportsevent")||t.includes("event")){
+     const anchors=["homeTeamScore","awayTeamScore","startDate","startTime"].map(k=>raw.indexOf(k)).filter(i=>i>=0);
+     const at=anchors.length?Math.min(...anchors):0,from=Math.max(0,at-1200);
+     n._sourceQuote=raw.slice(from,from+4000);out.push(n);
+    }
+   }
+  }catch{}
+ }
+ return out;
 }
 function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.alternateName||"";return "";}
 function eventMatches(e,t){
@@ -67,9 +83,9 @@ export function extractEvent(html,target){
   for(const e of jsonLdEvents(html)){const exactHome=normalize(teamName(e.homeTeam))===normalize(target.home_team);const exactAway=normalize(teamName(e.awayTeam))===normalize(target.away_team);if(target.need_result&&(!exactHome||!exactAway))continue;if(!eventMatches(e,target))continue;
     const start=e.startDate||e.startTime;const date=start?new Date(start):null;
     const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
-    const body=htmlText(html);
+    const body=htmlText(html),quote=e._sourceQuote||body.slice(0,4000);
     if(target.need_result&&target.lifecycle_status==="completed"&&hs!==null&&as!==null&&body.length>=20)
-      return {kind:"result",home_score:hs,away_score:as,quote:body.slice(0,4000),event:e};
+      return {kind:"result",home_score:hs,away_score:as,quote,event:e};
     if(target.need_kickoff&&date&&!Number.isNaN(date.getTime())&&body.length>=20)
       return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote:body.slice(0,4000),event:e};
   }return null;
@@ -83,7 +99,7 @@ export function extractNewFixtures(html,target,now=Date.now()){
   const home=byName.get(normalize(homeName)),away=byName.get(normalize(awayName));
   const start=e.startDate||e.startTime,date=start?new Date(start):null;
   if(!home||!away||home.team_key===away.team_key||!date||Number.isNaN(date.getTime())||date.getTime()<now-86400000)continue;
-  out.push({home_name:homeName,away_name:awayName,home_team_key:home.team_key,away_team_key:away.team_key,kickoff_utc:date.toISOString(),quote:htmlText(html).slice(0,4000),event:e});
+  out.push({home_name:homeName,away_name:awayName,home_team_key:home.team_key,away_team_key:away.team_key,kickoff_utc:date.toISOString(),quote:e._sourceQuote||htmlText(html).slice(0,4000),event:e});
  }
  return out;
 }
