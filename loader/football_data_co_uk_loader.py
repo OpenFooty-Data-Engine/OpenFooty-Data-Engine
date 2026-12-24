@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import os
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,7 +26,6 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import psycopg
 
 from openfooty.neon_ingestion import IngestionError, NeonIngestionService
 from openfooty.source_control import require_source_operation
@@ -148,6 +148,7 @@ def fetch_csv(url: str) -> tuple[bytes, list[dict[str, str]], str]:
 
 
 def check_download_window(database_url: str) -> dict[str, Any]:
+    import psycopg
     """Limit automated collection to two distinct UTC dates per rolling week."""
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
@@ -215,6 +216,7 @@ def check_github_run_limit() -> dict[str, Any]:
 
 
 def load_team_suggestions(database_url: str, names: set[str], country_code: str) -> list[dict[str, str]]:
+    import psycopg
     """Suggest only exact canonical-name/alias matches; never fuzzy-match."""
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
@@ -274,6 +276,7 @@ def load_team_suggestions(database_url: str, names: set[str], country_code: str)
 
 
 def load_source_authorized_metrics(database_url: str, competition_key: str, season_key: str) -> set[str]:
+    import psycopg
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
@@ -292,6 +295,7 @@ def load_source_authorized_metrics(database_url: str, competition_key: str, seas
 
 
 def load_existing_stats(database_url: str, fixture_ids: list[str]) -> dict[tuple[str, str, str], tuple[int, int]]:
+    import psycopg
     if not fixture_ids:
         return {}
     with psycopg.connect(database_url) as connection:
