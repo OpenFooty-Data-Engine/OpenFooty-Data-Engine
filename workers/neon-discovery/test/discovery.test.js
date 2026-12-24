@@ -46,3 +46,12 @@ test("discovers new scheduled fixtures only when both teams are already canonica
  assert.equal(fixtures[0].away_team_key,"chelsea");
  assert.equal(fixtures[0].kickoff_utc,"2026-12-24T18:00:00.000Z");
 });
+
+test("extracts direct result links from DuckDuckGo Lite",()=>{
+ const html='<a class="result-link" href="https://www.premierleague.com/match/123">Match report</a>';
+ assert.deepEqual(searchLinks(html,"https://lite.duckduckgo.com"),["https://www.premierleague.com/match/123"]);
+});
+test("unwraps Google result redirects and rejects search-engine links",()=>{
+ const html='<a href="/url?q=https%3A%2F%2Fwww.uefa.com%2Fmatch%2F123&sa=U">Match</a><a href="https://www.google.com/preferences">Preferences</a>';
+ assert.deepEqual(searchLinks(html,"https://www.google.com"),["https://www.uefa.com/match/123"]);
+});
