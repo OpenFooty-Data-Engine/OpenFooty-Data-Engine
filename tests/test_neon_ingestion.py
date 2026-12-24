@@ -243,6 +243,8 @@ class FakeCursor:
             self.row = ("batch-item-id",)
         elif "insert into openfooty.ingestion_item_observations" in normalized:
             self.row = ("observation-id",)
+        elif "from openfooty.promote_ingestion_batch" in normalized:
+            self.rows = [("fixture-001", "fixture", "promoted", "AUTO_PROMOTED", None)]
         elif "update openfooty.ingestion_batches" in normalized:
             prior = self.state["batch"]
             self.state["batch"] = (prior[0], "partial", prior[2])
@@ -269,6 +271,9 @@ class FakeConnection:
             self.state.update(self._snapshot)
         return False
 
+    def rollback(self):
+        self.state["rolled_back"] = True
+
     def cursor(self):
         cursor = FakeCursor(self.state)
         self.last_cursor = cursor
@@ -287,7 +292,7 @@ def test_service_submit_and_same_payload_replay_are_idempotent():
     assert first["status"] == "partial"
     assert first["replayed"] is False
     assert first["items"][0]["status"] == "provisional"
-    assert "No canonical promotion was attempted" in first["note"]
+    assert "promotion was not requested" in first["note"]
     assert not any("promote_ingestion_batch" in q for q in connection.state["queries"])
     assert second["replayed"] is True
     assert second["batch_id"] == first["batch_id"]
@@ -337,3 +342,31 @@ def test_service_automatically_attributes_unregistered_research_source():
     assert result["status"] == "partial"
     assert connection.state["source_auto_registered"] is True
 
+
+
+
+def test_service_can_promote_through_database_function():
+    from openfooty.neon_ingestion import NeonIngestionService
+
+    connection = FakeConnection()
+    result = NeonIngestionService(connect=lambda: connection).submit(
+        sample_batch(), promote=True
+    )
+    assert result["status"] == "accepted"
+    assert result["promotion_outcomes"][0]["promotion_status"] == "promoted"
+    assert any("openfooty.promote_ingestion_batch" in q
+               for q in connection.state["queries"])
+
+
+def test_promoting_dry_run_rolls_back_the_full_transaction():
+    from openfooty.neon_ingestion import NeonIngestionService
+
+    connection = FakeConnection()
+    result = NeonIngestionService(connect=lambda: connection).submit(
+        sample_batch(), promote=True, dry_run=True
+    )
+    assert result["status"] == "dry_run"
+    assert result["dry_run"] is True
+    assert connection.state["rolled_back"] is True
+    assert any("openfooty.promote_ingestion_batch" in q
+               for q in connection.state["queries"])
