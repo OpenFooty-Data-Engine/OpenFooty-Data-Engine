@@ -1,9 +1,10 @@
 # OpenFooty Universal Bulk Loader
 
-The loader accepts normalized, evidence-bound JSON batches from permitted HTTPS
-football-data sources. Every item needs a source URL, retrieval time, structured
-claim and evidence hash. Data is never fabricated. Do not interpret the lack of
-a code-level source allowlist as permission to disregard a publisher's terms.
+The generic loader accepts normalized, evidence-bound JSON batches from HTTPS
+sources. Source-specific adapters must enforce the repository's source switches,
+operation permissions, publisher terms, and record-level quality checks. Every
+item needs an exact source URL, retrieval time, structured claim and evidence
+hash. Data is never fabricated.
 
 ## Safety model
 
@@ -124,3 +125,54 @@ OpenFootball match data supplies fixtures, dates and scores, not the detailed
 team-statistic fields in the original brief. Statistics must come from a
 separately permitted source and must not be promoted until the database's
 specific source/competition/season/metric authority scope is approved.
+
+
+## Internet retrieval: free-tier football-data.org
+
+The manual workflow .github/workflows/load-football-data-org.yml runs the
+source-specific Internet adapter in loader/football_data_org_loader.py. It
+uses the existing free-tier football-data.org credential stored as the
+FOOTBALL_DATA_API_TOKEN GitHub secret. It does not call paid endpoints.
+
+The adapter:
+- reads the approved competition mapping in config/football_data_org_competitions.json;
+- fetches one competition-season match list and, only for missing results,
+  fetches individual match-detail records;
+- keeps below the published free-plan rate of 10 requests/minute (6.1 seconds
+  between requests; maximum 1 list + 8 detail requests per run);
+- reconciles teams through the reviewed team_name_map.csv and fixtures through
+  season, ordered team pair and date within +/- 1 day;
+- reports unmatched identities, ambiguous pairings, schedule differences and
+  conflicting accepted scores without overwriting anything;
+- stages only missing final regulation scores through the ingestion contract;
+- records the exact per-match detail URL and SHA-256 of the actual downloaded
+  response bytes; and
+- invokes openfooty.promote_ingestion_batch() only when explicitly requested.
+
+The free plan covers up to 12 competitions, has delayed scores and a 10
+requests/minute limit. This adapter currently uses eight configured
+competitions. It does not provide detailed team-match statistics. The
+football-data.org terms require the attribution text
+"Football data provided by the Football-Data.org API" in the app or website.
+The source is approved for collection and canonical ingestion, but its current
+source-control record excludes training and prediction; ingestion does not
+automatically make those rows model-eligible.
+
+The original brief preferred football-data.co.uk CSVs. That publisher's current
+terms restrict free data to private individual use and exclude commercial use
+and data-training products using automated bots/scrapers/AI. This automated
+prediction-data pipeline therefore does not use those CSVs without a separate
+written permission covering the intended use.
+
+## First dry run
+
+Configure these GitHub Actions values (never commit credentials):
+- Secret NEON_DATABASE_URL: a connection string for Neon branch
+  rebuild-schema-dev only.
+- Secret FOOTBALL_DATA_API_TOKEN: the existing free-tier API token.
+- Variable CONFIRM_BRANCH: br-polished-block-biwg82yd.
+
+Open the manual workflow and run competition PL, season 2026-27, promote=true,
+dry_run=true. This executes the database-owned promotion function and rolls
+back the complete transaction. Review loader/out/run_report.txt,
+run_report.json, unmatched.csv and differences.csv before any real commit.
