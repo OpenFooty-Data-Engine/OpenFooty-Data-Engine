@@ -145,8 +145,9 @@ def fetch_csv(url: str) -> tuple[bytes, list[dict[str, str]], str]:
 
 
 def check_download_window(database_url: str) -> dict[str, Any]:
-    """Limit automated collection to two distinct UTC dates per rolling week."""
+    """Cluster existing evidence retrievals into collection sessions."""
     import psycopg
+
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
             cursor.execute("SELECT source_id FROM openfooty.sources WHERE source_key = %s", (SOURCE_KEY,))
@@ -156,22 +157,45 @@ def check_download_window(database_url: str) -> dict[str, Any]:
             source_id = str(row[0])
             cursor.execute(
                 """
-                SELECT array_agg(day ORDER BY day), max(day)
-                FROM (
-                    SELECT DISTINCT (retrieved_at AT TIME ZONE 'UTC')::date AS day
+                WITH ordered AS (
+                    SELECT
+                        retrieved_at,
+                        lag(retrieved_at) OVER (ORDER BY retrieved_at) AS previous_retrieval
                     FROM openfooty.evidence_records
                     WHERE source_id = %s
                       AND retrieved_at >= now() - interval '7 days'
-                ) recent_days
+                ),
+                marked AS (
+                    SELECT
+                        retrieved_at,
+                        CASE
+                            WHEN previous_retrieval IS NULL
+                              OR retrieved_at - previous_retrieval > interval '30 minutes'
+                            THEN 1 ELSE 0
+                        END AS starts_session
+                    FROM ordered
+                ),
+                grouped AS (
+                    SELECT
+                        retrieved_at,
+                        sum(starts_session) OVER (
+                            ORDER BY retrieved_at ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                        ) AS session_id
+                    FROM marked
+                )
+                SELECT min(retrieved_at)
+                FROM grouped
+                GROUP BY session_id
+                ORDER BY min(retrieved_at)
                 """,
                 (source_id,),
             )
-            days, last_day = cursor.fetchone()
-    retrieval_days = sorted(day.isoformat() for day in (days or []))
-    if last_day == datetime.now(timezone.utc).date():
-        raise RuntimeError("This source already has a committed download today; respect the two-download weekly limit.")
-    return {"source_id": source_id, "retrieval_days_used": len(retrieval_days), "retrieval_days": retrieval_days, "last_retrieval_day": str(last_day or "")}
-
+            session_starts = [row[0].astimezone(timezone.utc).isoformat() for row in cursor.fetchall()]
+    return {
+        "source_id": source_id,
+        "session_starts": session_starts,
+        "sessions_found": len(session_starts),
+    }
 
 
 def check_github_run_limit() -> dict[str, Any]:
@@ -180,7 +204,7 @@ def check_github_run_limit() -> dict[str, Any]:
     token = os.getenv("GITHUB_TOKEN", "").strip()
     current_run_id = os.getenv("GITHUB_RUN_ID", "").strip()
     if not repository or not token or not current_run_id:
-        return {"mode": "local_execution", "recent_runs": None}
+        return {"mode": "local_execution", "recent_runs": None, "run_times": []}
     url = f"https://api.github.com/repos/{repository}/actions/workflows/load-football-data-co-uk.yml/runs?event=workflow_dispatch&per_page=100"
     request = urllib.request.Request(
         url,
@@ -208,11 +232,30 @@ def check_github_run_limit() -> dict[str, Any]:
             f"Two football-data.co.uk workflow runs already occurred in the rolling 7-day window "
             f"(including this run: {len(recent)}); no download was made."
         )
-    recent_days = sorted({
-        datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")).date().isoformat()
+    run_times = sorted({
+        datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+        .astimezone(timezone.utc).isoformat()
         for run in recent if run.get("created_at")
     })
-    return {"mode": "github_actions", "recent_runs": len(recent), "retrieval_days": recent_days}
+    return {"mode": "github_actions", "recent_runs": len(recent), "run_times": run_times}
+
+
+def effective_collection_session_count(
+    database_session_starts: list[str],
+    workflow_run_times: list[str],
+    overlap_seconds: int = 1800,
+) -> int:
+    """Count prior database sessions plus workflow runs without double-counting their evidence."""
+    parsed_runs = [
+        datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+        for value in workflow_run_times
+    ]
+    unmatched_database_sessions = 0
+    for value in database_session_starts:
+        database_time = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+        if not any(abs((database_time - run_time).total_seconds()) <= overlap_seconds for run_time in parsed_runs):
+            unmatched_database_sessions += 1
+    return len(parsed_runs) + unmatched_database_sessions
 
 
 def load_team_suggestions(database_url: str, names: set[str], country_code: str) -> list[dict[str, str]]:
@@ -551,14 +594,18 @@ def main() -> int:
 
     cadence = check_download_window(database_url)
     workflow_cadence = check_github_run_limit()
-    combined_collection_days = sorted(set(cadence["retrieval_days"]) | set(workflow_cadence.get("retrieval_days", [])))
-    if len(combined_collection_days) > 2:
+    effective_sessions = effective_collection_session_count(
+        cadence["session_starts"],
+        workflow_cadence.get("run_times", []),
+    )
+    if effective_sessions > 2:
         raise RuntimeError(
-            f"Two collection days per rolling seven-day window would be exceeded: {combined_collection_days}"
+            f"Two collection sessions per rolling seven-day window would be exceeded "
+            f"(database sessions={cadence['session_starts']}, workflow runs={workflow_cadence.get('run_times', [])})."
         )
     print(f"Target database host: {urllib.parse.urlparse(database_url).hostname or 'unknown'}")
     print(f"Required Neon branch confirmation: {EXPECTED_BRANCH}")
-    print(f"Source: {SOURCE_KEY}; collection days used in rolling week: {cadence['retrieval_days_used']}; workflow runs: {workflow_cadence}")
+    print(f"Source: {SOURCE_KEY}; prior database sessions: {cadence['sessions_found']}; workflow runs: {workflow_cadence}; effective sessions including this run: {effective_sessions}")
     print(f"League/season: {args.league} / {season_key}")
 
     raw, rows, retrieved_at = fetch_csv(source_url)
@@ -646,9 +693,9 @@ def main() -> int:
         "statistics_blocked": len(stats_blocked),
         "database_size_before_bytes": database_size_before,
         "database_size_after_bytes": database_size_after,
-        "collection_days_used_before_run": cadence["retrieval_days_used"],
+        "database_collection_session_starts": cadence["session_starts"],
         "workflow_cadence": workflow_cadence,
-        "combined_collection_days": combined_collection_days,
+        "effective_collection_sessions_including_this_run": effective_sessions,
         "submission": result,
         "dry_run": args.dry_run,
         "promote": args.promote,
