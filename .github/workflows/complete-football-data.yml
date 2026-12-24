@@ -1,40 +1,7 @@
 name: Complete Football Data (Evidence-Gated Candidates)
 
 on:
-  schedule:
-    # Daily after the nightly canonical collection and the morning provider
-    # collectors have settled, so the queue sees the same day's observations.
-    - cron: "0 9 * * *"
-  workflow_dispatch:
-    inputs:
-      max_items:
-        description: Maximum queue items to investigate in this run
-        required: false
-        default: "600"
-      discovery_max_items:
-        description: Maximum queue items to match against the source index (0 = all)
-        required: false
-        default: "0"
-      max_per_field:
-        description: Maximum queue items from any one field in this run (0 = no cap)
-        required: false
-        default: "100"
-      max_per_competition:
-        description: Maximum queue items from one field in one competition (0 = no cap)
-        required: false
-        default: "20"
-      max_requests:
-        description: Maximum investigation requests in this run
-        required: false
-        default: "1200"
-      max_tokens:
-        description: Maximum investigation tokens in this run
-        required: false
-        default: "2000000"
-      season:
-        description: Season used to build the completion queue
-        required: false
-        default: "2026-27"
+  # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
 
 permissions:
   actions: read
