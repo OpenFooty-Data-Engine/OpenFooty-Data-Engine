@@ -60,7 +60,7 @@ function jsonLdEvents(html){
     if(n["@graph"])q.push(...(Array.isArray(n["@graph"])?n["@graph"]:[n["@graph"]]));
     const t=[].concat(n["@type"]||[]).map(x=>String(x).toLowerCase());
     if(t.includes("sportsevent")||t.includes("event")){
-     const scoreAnchors=["homeTeamScore","awayTeamScore"].map(k=>raw.indexOf(k)).filter(i=>i>=0);
+     const scoreAnchors=["homeTeamScore","awayTeamScore","homeScore","awayScore"].map(k=>raw.indexOf(k)).filter(i=>i>=0);
      const anchors=scoreAnchors.length?scoreAnchors:["startDate","startTime"].map(k=>raw.indexOf(k)).filter(i=>i>=0);
      const at=anchors.length?Math.min(...anchors):0,from=Math.max(0,at-1200);
      n._sourceQuote=raw.slice(from,from+4000);out.push(n);
