@@ -1,10 +1,10 @@
-"""Evidence-bound, staging-only ingestion service for the Neon canonical store.
+"""Evidence-bound ingestion service for the Neon canonical store.
 
-This module validates structured AI research submissions and stages provisional
-evidence-bound observations. It does not invoke canonical-promotion functions.
-Caller-supplied verified classifications are rejected until an independent,
-database-owned verification path is implemented and reviewed. It never executes
-submitted SQL or exposes database credentials to the AI caller.
+This module validates structured evidence submissions and stages provisional
+observations. Canonical promotion is optional and, when requested, is performed
+only by the database-owned openfooty.promote_ingestion_batch() function in the
+same transaction. Caller-supplied verified classifications are rejected. The
+module never executes submitted SQL or exposes database credentials to callers.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ ALLOWED_PERIMETERS = frozenset({
     "team_statistic", "player_statistic", "standing_snapshot",
     "tactical_assessment", "tactical_profile", "availability",
 })
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")\nSOURCE_KEY_RE = re.compile(r"^[a-z0-9][a-z0-9._:-]{0,99}$")
 
 
 class IngestionError(ValueError):
@@ -245,8 +245,15 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
         parsed_url = urlparse(source_url)
         if parsed_url.scheme != "https" or not parsed_url.hostname:
             raise IngestionError("evidence.source_url must be an absolute HTTPS URL")
-        # Attribution is derived from the evidence URL; no provider approval gate.
-        source_key = f"web:{parsed_url.hostname.lower()}"
+        # Adapters may identify an already-registered source explicitly. Generic
+        # submissions fall back to a stable host-derived attribution key.
+        requested_source_key = evidence.get("source_key")
+        if requested_source_key is None:
+            source_key = f"web:{parsed_url.hostname.lower()}"
+        else:
+            source_key = _text(requested_source_key, "evidence.source_key", 100).lower()
+            if not SOURCE_KEY_RE.fullmatch(source_key):
+                raise IngestionError("evidence.source_key contains unsupported characters")
         classification = _text(
             evidence.get("classification"), "evidence.classification", 20
         ).lower()
@@ -303,6 +310,7 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
             "natural_key": normalized_key,
             "payload": dict(payload),
             "evidence": {
+                "source_key": source_key,
                 "source_key": source_key,
                 "source_url": source_url,
                 "source_native_id": evidence.get("source_native_id"),
