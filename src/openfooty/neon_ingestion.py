@@ -374,6 +374,33 @@ class NeonIngestionService:
                         "batch_id": batch["batch_id"], "status": prior[1],
                         "item_count": prior[2], "replayed": True,
                     }
+                # Refuse to race another worker currently handling the same season.
+                season_keys = sorted({
+                    item["natural_key"].get("season_key")
+                    for item in batch["items"]
+                    if item["natural_key"].get("season_key")
+                })
+                if season_keys:
+                    cursor.execute(
+                        """SELECT b.batch_id, b.submitted_by, b.status
+                           FROM openfooty.ingestion_batches b
+                           JOIN openfooty.ingestion_batch_items i ON i.batch_id = b.batch_id
+                           WHERE b.status IN ('received', 'validating')
+                             AND b.batch_id <> %s
+                             AND i.natural_key->>'season_key' = ANY(%s)
+                           ORDER BY b.submitted_at DESC LIMIT 1""",
+                        (batch["batch_id"], season_keys),
+                    )
+                    active_batch = cursor.fetchone()
+                    if active_batch:
+                        raise IngestionError(
+                            "Another ingestion batch is active for this season: "
+                            + _canonical_json({
+                                "batch_id": str(active_batch[0]),
+                                "submitted_by": active_batch[1],
+                                "status": active_batch[2],
+                            })
+                        )
                 eligible_items = []
                 for candidate in batch["items"]:
                     if candidate["perimeter"] == "result":
