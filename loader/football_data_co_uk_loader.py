@@ -198,7 +198,7 @@ def check_download_window(database_url: str) -> dict[str, Any]:
     }
 
 
-def check_github_run_limit() -> dict[str, Any]:
+def check_github_run_limit(max_runs: int = 2) -> dict[str, Any]:
     """Count manual FDC workflow runs, including dry runs, in the last seven days."""
     repository = os.getenv("GITHUB_REPOSITORY", "").strip()
     token = os.getenv("GITHUB_TOKEN", "").strip()
@@ -227,9 +227,9 @@ def check_github_run_limit() -> dict[str, Any]:
     ]
     if current_run_id not in {str(run.get("id")) for run in recent}:
         recent.append({"id": current_run_id, "created_at": datetime.now(timezone.utc).isoformat()})
-    if len(recent) > 2:
+    if len(recent) > max_runs:
         raise RuntimeError(
-            f"Two football-data.co.uk workflow runs already occurred in the rolling 7-day window "
+            f"{max_runs} football-data.co.uk workflow runs already occurred in the rolling 7-day window "
             f"(including this run: {len(recent)}); no download was made."
         )
     run_times = sorted({
@@ -592,15 +592,16 @@ def main() -> int:
     country_code = competition["country_code"]
     source_url = f"{config['base_url']}/mmz4281/{args.season}/{args.league}.csv"
 
+    max_sessions = int(config.get("max_collection_sessions_per_rolling_7_days", 2))
     cadence = check_download_window(database_url)
-    workflow_cadence = check_github_run_limit()
+    workflow_cadence = check_github_run_limit(max_sessions)
     effective_sessions = effective_collection_session_count(
         cadence["session_starts"],
         workflow_cadence.get("run_times", []),
     )
-    if effective_sessions > 2:
+    if effective_sessions > max_sessions:
         raise RuntimeError(
-            f"Two collection sessions per rolling seven-day window would be exceeded "
+            f"{max_sessions} collection sessions per rolling seven-day window would be exceeded "
             f"(database sessions={cadence['session_starts']}, workflow runs={workflow_cadence.get('run_times', [])})."
         )
     print(f"Target database host: {urllib.parse.urlparse(database_url).hostname or 'unknown'}")
