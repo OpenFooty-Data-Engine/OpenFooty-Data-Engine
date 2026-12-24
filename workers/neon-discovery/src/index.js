@@ -131,6 +131,13 @@ export function buildEspnScoreboardUrl(target){
  const ymd=date.toISOString().slice(0,10).replace(/-/g,"");
  return "https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/scoreboard?dates="+ymd;
 }
+export function buildEspnSummaryUrl(target,eventId){
+ if(!eventId)return null;
+ const competition=String(target?.season_key||"").split(":")[0];
+ const league=ESPN_LEAGUE_BY_COMPETITION[competition];
+ if(!league)return null;
+ return "https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/summary?event="+encodeURIComponent(String(eventId));
+}
 async function fetchTrustedPage(url,sourceFor,fetchImpl=fetch){
  const response=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json,application/json,text/plain"},redirect:"follow",signal:AbortSignal.timeout(12000)});
  const finalUrl=response.url||url;
@@ -175,15 +182,16 @@ export function jsonLdEvents(html){
     const at=anchors.length?Math.min(...anchors):0,from=Math.max(0,at-1200);
     out.push({...n,_sourceQuote:entry.raw.slice(from,from+4000)});
    }else{
-    const competition=Array.isArray(n.competitions)?n.competitions[0]:null;
+    const competition=Array.isArray(n.competitions)?n.competitions[0]:(Array.isArray(n.header?.competitions)?n.header.competitions[0]:null);
     const competitors=competition?.competitors;
-    if(n.id&&Array.isArray(competitors)){
+    const eventId=n.id||n.header?.id||competition?.id;
+    if(eventId&&Array.isArray(competitors)){
      const home=competitors.find(x=>String(x.homeAway||"").toLowerCase()==="home");
      const away=competitors.find(x=>String(x.homeAway||"").toLowerCase()==="away");
      if(home?.team&&away?.team){
-      out.push({"@type":"SportsEvent",name:n.name||(home.team.displayName||"")+" vs "+(away.team.displayName||""),
-       sourceEventId:String(n.id),homeTeam:{name:home.team.displayName||home.team.name||""},awayTeam:{name:away.team.displayName||away.team.name||""},
-       startDate:n.date,homeTeamScore:home.score,awayTeamScore:away.score,status:competition?.status,_sourceQuote:JSON.stringify(n).slice(0,4000)});
+      out.push({"@type":"SportsEvent",name:n.name||n.header?.name||(home.team.displayName||"")+" vs "+(away.team.displayName||""),
+       sourceEventId:String(eventId),homeTeam:{name:home.team.displayName||home.team.name||""},awayTeam:{name:away.team.displayName||away.team.name||""},
+       startDate:n.date||competition?.date||n.header?.competitionDate,homeTeamScore:home.score,awayTeamScore:away.score,status:competition?.status,_sourceQuote:JSON.stringify(n.header||n).slice(0,4000)});
      }
     }
    }
@@ -296,7 +304,7 @@ export function sourceTrustRank(source){
 }
 export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeout:5,connect_timeout:10,prepare:false}),fetchImpl=fetch,logger=console}={}){
  async function run(env){
-  const m={targets:0,search_queries:0,search_results:0,pages_fetched:0,events_matched:0,result_candidates:0,kickoff_candidates:0,direct_source_requests:0,direct_source_matches:0,records_saved:0,records_unchanged:0,records_conflicted:0,records_pending:0,errors:0,source_domains:[]};
+  const m={targets:0,search_queries:0,search_results:0,pages_fetched:0,events_matched:0,result_candidates:0,kickoff_candidates:0,direct_source_requests:0,espn_summary_requests:0,direct_source_matches:0,records_saved:0,records_unchanged:0,records_conflicted:0,records_pending:0,errors:0,source_domains:[]};
   if(!env.DISCOVERY_DB?.connectionString)throw Error("discovery_db_not_configured");
   const sql=connect(env.DISCOVERY_DB.connectionString);
   try{
@@ -310,6 +318,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
    m.targets=targets.length;
    const sourceFor=url=>findTrustedSource(url,sources);
    const batch=[];
+   const espnScoreboardCache=new Map();
    for(const t of targets){
     if(batch.length>=MAX_BATCH_ITEMS)break;
     let matched=false;
@@ -352,25 +361,48 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      }
     }
     const espnUrl=buildEspnScoreboardUrl(t);
-    if(!matched&&espnUrl&&m.direct_source_requests<MAX_DIRECT_SOURCE_REQUESTS&&m.pages_fetched<MAX_PAGES&&batch.length<MAX_BATCH_ITEMS){
-     m.direct_source_requests++;
+    const cachedScoreboard=espnUrl?espnScoreboardCache.get(espnUrl):null;
+    if(!matched&&espnUrl&&(cachedScoreboard||m.direct_source_requests<MAX_DIRECT_SOURCE_REQUESTS)&&m.pages_fetched<MAX_PAGES&&batch.length<MAX_BATCH_ITEMS){
      const competition=String(t.season_key||"").split(":")[0];
      const preferredKey=competition==="uefa-champions-league"?"espn-uefa-scoreboard":"espn";
      const preferred=sources.find(source=>source.source_key===preferredKey);
      const espnSourceFor=url=>findTrustedSource(url,preferred?[preferred]:sources);
      try{
-      const directPage=await fetchTrustedPage(espnUrl,espnSourceFor,fetchImpl);
+      let directPage=cachedScoreboard;
+      if(!directPage){
+       m.direct_source_requests++;
+       directPage=await fetchTrustedPage(espnUrl,espnSourceFor,fetchImpl);
+       if(directPage){espnScoreboardCache.set(espnUrl,directPage);m.pages_fetched++;}
+      }
       if(directPage){
-       m.pages_fetched++;
        const directEvent=extractEvent(directPage.body,t);
-       if(directEvent?.kind==="result"){
-        const item={item_key:"worker-espn:"+t.fixture_id+":result:"+directEvent.home_score+":"+directEvent.away_score,
-         perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:resultBasis(directEvent.event)},
-         candidate_payload:{home_score:directEvent.home_score,away_score:directEvent.away_score,valid_at:new Date().toISOString()},
-         evidence:{source_id:directPage.source.source_id,source_url:directPage.url,source_native_id:directEvent.event?.sourceEventId||null,observed_at:new Date().toISOString(),content:directPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.65",
-          structured_claim:{quote:directEvent.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,home_score:directEvent.home_score,away_score:directEvent.away_score}}};
-        batch.push(item);m.events_matched++;m.result_candidates++;m.direct_source_matches++;
-        m.source_domains.push(new URL(directPage.url).hostname);matched=true;
+       if(directEvent?.kind==="result"&&directEvent.event?.sourceEventId){
+        const summaryUrl=buildEspnSummaryUrl(t,directEvent.event.sourceEventId);
+        if(summaryUrl&&m.pages_fetched<MAX_PAGES){
+         m.espn_summary_requests++;
+         const summaryPage=await fetchTrustedPage(summaryUrl,espnSourceFor,fetchImpl);
+         if(summaryPage){
+          m.pages_fetched++;
+          const summaryEvent=extractEvent(summaryPage.body,t);
+          const sameResult=summaryEvent?.kind==="result"&&summaryEvent.home_score===directEvent.home_score&&summaryEvent.away_score===directEvent.away_score
+           &&String(summaryEvent.event?.sourceEventId||"")===String(directEvent.event.sourceEventId);
+          if(sameResult){
+           const item={item_key:"worker-espn:"+t.fixture_id+":result:"+summaryEvent.home_score+":"+summaryEvent.away_score,
+            perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:resultBasis(summaryEvent.event)},
+            candidate_payload:{home_score:summaryEvent.home_score,away_score:summaryEvent.away_score,valid_at:new Date().toISOString()},
+            evidence:{source_id:summaryPage.source.source_id,source_url:summaryPage.url,source_native_id:summaryEvent.event?.sourceEventId||null,observed_at:new Date().toISOString(),content:summaryPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.7",
+             structured_claim:{quote:summaryEvent.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,home_score:summaryEvent.home_score,away_score:summaryEvent.away_score,scoreboard_source_url:directPage.url}}};
+           batch.push(item);m.events_matched++;m.result_candidates++;m.direct_source_matches++;
+           m.source_domains.push(new URL(summaryPage.url).hostname);matched=true;
+          }else{
+           logger.info("espn_summary_no_target_match",{fixture_id:t.fixture_id,source_url:summaryPage.url,structured_events:jsonLdEvents(summaryPage.body).length,scoreboard_source_url:directPage.url});
+          }
+         }else{
+          logger.info("espn_summary_unavailable",{fixture_id:t.fixture_id,source_url:summaryUrl});
+         }
+        }else{
+         logger.info("espn_summary_budget_exhausted",{fixture_id:t.fixture_id,scoreboard_source_url:directPage.url});
+        }
        }else{
         logger.info("espn_direct_scoreboard_no_target_match",{fixture_id:t.fixture_id,source_url:directPage.url,structured_events:jsonLdEvents(directPage.body).length,home_team:t.home_team,away_team:t.away_team,kickoff_utc:t.kickoff_utc});
        }
