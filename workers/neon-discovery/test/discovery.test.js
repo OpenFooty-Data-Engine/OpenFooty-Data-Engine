@@ -1,8 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, sourceTrustRank } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
+test("prefers official competition sources over generic and derived sources",()=>{
+ assert.ok(sourceTrustRank({source_family:"official-league-results"})<sourceTrustRank({source_family:"sports_results"}));
+ assert.ok(sourceTrustRank({source_family:"sports_results"})<sourceTrustRank({source_family:"derived"}));
+});
 test("rejects unsafe URL shapes",()=>{
  assert.equal(safeHttps("http://example.com"),null);
  assert.equal(safeHttps("https://user:pass@example.com"),null);
