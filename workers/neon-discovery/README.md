@@ -4,20 +4,29 @@ This Worker is intended to perform its own public-web search and retrieval on a 
 
 ## Current implementation scope
 
-- Reads bounded fixture gaps from Neon using the SECURITY DEFINER function introduced in migration 044.
-- Searches the public web directly through DuckDuckGo HTML results.
-- Fetches result pages itself, only when the origin matches an active registered OpenFooty source.
-- Parses JSON-LD Event/SportsEvent markup and requires the target home/away teams to match before accepting a kickoff timestamp.
-- Stages discoveries through `stage_ai_ingestion_batch`; every observation remains provisional.
-- Does not write canonical tables or execute any promotion function.
-- Logs search, result, page, event-match, staging and error metrics.
+Each run follows the same five-stage population loop:
 
-This first vertical slice discovers exact kickoff timestamps from registered public sources. It does not yet extract final scores, match/team/player statistics, availability or tactical profiles. Those require their own schema-aware parsers and evidence verification; they must not be treated as completed by this slice.
+1. Read exact unfinished fixture targets and active source records from DEV Neon.
+2. Search multiple public search engines in parallel for the specific fixture/competition.
+3. Resolve result URLs to registered source records (including safe www aliases and path-scoped API hosts), fetch the source page, follow redirects only while the final URL remains a registered source, and extract structured match evidence.
+4. Stage and promote the evidence through the narrow `save_worker_discovery_batch` database function.
+5. Read the canonical result/schedule/fixture tables back through `verify_worker_discovery_batch`; count a row as saved only when the canonical table confirms the expected value.
 
-## Limits and safeguards
+The parser handles schema.org `SportsEvent` JSON-LD and ESPN scoreboard JSON, with exact ordered home/away identity checks. It searches all successful search engines and combines trusted URLs instead of accepting only the first engine response. It permits up to 1.5 MB of direct source content. If a registered public page itself returns successfully but exceeds that limit, the Worker may use Jina Reader's direct-render mode to convert that already-accessible page to bounded text; it does not use Reader to bypass a source block or access control.
 
-Eight target fixtures, eight search queries, twelve page fetches, 350 KB per page, HTTPS only, manual redirects (no redirect following), active registered source origins only, 15-minute Cron. Search-engine blocking or markup changes are reported as zero/failed search metrics; the Worker must never invent fallback data.
+The Worker currently auto-populates fixture schedules, full-time results, and newly discovered fixtures. It does not yet claim that team statistics, player statistics, availability or tactical profiles are collected. Those remain explicit uncompleted data perimeters and require schema-aware source adapters before they can count as complete.
 
+## Search and evidence safeguards
+
+- Only active registered HTTPS source origins/path scopes are eligible for evidence.
+- A redirect leaving a registered source is rejected.
+- A page being found is not sufficient: the source page must be fetched and the correct home/away fixture identities must match.
+- A record is counted as saved only after a post-write read confirms it in its canonical table.
+- Conflicts, missing values, unsupported formats and unresolved identities remain unpopulated.
+- Eight target fixtures, eight search queries, twelve page fetches, ten staged items maximum per run; the 15-minute Cron continues with the next bounded batch.
+- When fixture/kickoff/result targets are exhausted, discovery of new fixtures may proceed even if separate statistics/tactics/player-data gaps remain. Those gaps are reported rather than used as a deadlock gate.
+
+`migrations/050_worker_canonical_write_verification.sql` adds the read-back verification function and must be applied to the DEV Neon branch before deploying this Worker version.
 ## DEV setup
 
 - Hyperdrive binding uses the existing DEV-only verifier connection.
