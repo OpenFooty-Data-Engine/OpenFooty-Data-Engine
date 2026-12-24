@@ -79,7 +79,7 @@ AS $function$
          JOIN openfooty.canonical_entity_keys k
            ON k.entity_type='fixture'
           AND k.entity_id=p_fixture_id
-        WHERE o.perimeter IN ('fixture_schedule','result')
+        WHERE o.perimeter='result'
           AND COALESCE(o.natural_key->>'fixture_key',o.natural_key->>'fixture_id') IN (k.entity_key,p_fixture_id::text)
           AND e.source_id=s.source_id
           AND o.created_at > now()-interval '14 days'
