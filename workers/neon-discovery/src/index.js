@@ -228,6 +228,7 @@ function scoreFromVisibleText(html,target){
  if(!target.need_result||target.lifecycle_status!=="completed"||!target.kickoff_utc)return null;
  const plain=htmlText(html),text=normalize(plain);
  if(!/(full time|fulltime|match ends|finalizado|finalizada|end of match)/.test(text))return null;
+ if(/(after extra time|extra time|aet|penalt|shoot.?out)/.test(text))return null;
  if(!targetDateInText(text,target))return null;
  const escape=value=>value.replace(/[.*+?^$()|[\]\\]/g,"\\$&");
  for(const home of teamVariants(target,"home"))for(const away of teamVariants(target,"away")){
@@ -250,7 +251,7 @@ export function resultBasis(event){
   event?.status?.type?.name,event?.status?.detail,event?.status?.description
  ].filter(Boolean).join(" "));
  if(/penalt|shoot ?out|ft pens|penalties/.test(status))return "penalties";
- if(/after extra time|extra time|aet/.test(status))return "extra_time";
+ if(/after extra time|extra time|aet/.test(status)||Number(event?.status?.period||0)>2)return "extra_time";
  return "regulation";
 }
 function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
