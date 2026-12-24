@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "id": "cornerflick:match:millwall-vs-bolton-championship-2026-09-05",
+    "url": "https://cornerflick.com/football/championship/matches/millwall-vs-bolton-championship-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:58+00:00",
+    "last_updated_at": "2026-09-08T23:00:58+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:millwall-vs-bolton-championship-2026-09-05",
+    "slug": "millwall-vs-bolton-championship-2026-09-05",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-05T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "The Den",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Will Finnie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    },
+    "away": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-goal-caleb-taylor",
+      "anchor": "e-38-0-goal-caleb-taylor",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Caleb Taylor",
+      "assist": "Jenson Metcalfe",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-lyndon-dykes",
+      "anchor": "e-83-0-goal-lyndon-dykes",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "assist": "Zakariya Lovelace",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-lyndon-dykes",
+      "anchor": "e-88-0-goal-lyndon-dykes",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "assist": "Zak Sturge",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-camiel-neghli",
+      "anchor": "e-90-2-goal-camiel-neghli",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Camiel Neghli",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "38-0-goal-caleb-taylor",
+      "anchor": "e-38-0-goal-caleb-taylor",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Caleb Taylor",
+      "assist": "Jenson Metcalfe",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-john-mcatee",
+      "anchor": "e-45-0-substitution-john-mcatee",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "John Mcatee",
+      "detail": "On: Ruben Rodrigues"
+    },
+    {
+      "id": "55-0-substitution-derek-mazou-sacko",
+      "anchor": "e-55-0-substitution-derek-mazou-sacko",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Derek Mazou Sacko",
+      "detail": "On: D. Kelly"
+    },
+    {
+      "id": "60-0-substitution-sam-dalby",
+      "anchor": "e-60-0-substitution-sam-dalby",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "detail": "On: Thelonius Bair"
+    },
+    {
+      "id": "60-0-substitution-samuel-iling",
+      "anchor": "e-60-0-substitution-samuel-iling",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Samuel Iling",
+      "detail": "On: Kyliane Dong"
+    },
+    {
+      "id": "65-0-substitution-tairyk-arconte",
+      "anchor": "e-65-0-substitution-tairyk-arconte",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Taïryk Arconte",
+      "detail": "On: Yanis Ali Issoufou"
+    },
+    {
+      "id": "65-0-substitution-romain-esse",
+      "anchor": "e-65-0-substitution-romain-esse",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Romain Esse",
+      "detail": "On: Zakariya Lovelace"
+    },
+    {
+      "id": "75-0-yellow_card-akin-famewo",
+      "anchor": "e-75-0-yellow-card-akin-famewo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Akin Famewo"
+    },
+    {
+      "id": "75-0-substitution-akin-famewo",
+      "anchor": "e-75-0-substitution-akin-famewo",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Akin Famewo",
+      "detail": "On: Max Conway"
+    },
+    {
+      "id": "76-0-substitution-xavier-simons",
+      "anchor": "e-76-0-substitution-xavier-simons",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Xavier Simons",
+      "detail": "On: Ryan Hardie"
+    },
+    {
+      "id": "81-0-substitution-jordi-osei-tutu",
+      "anchor": "e-81-0-substitution-jordi-osei-tutu",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jordi Osei-Tutu",
+      "detail": "On: Elkan Baggott"
+    },
+    {
+      "id": "83-0-goal-lyndon-dykes",
+      "anchor": "e-83-0-goal-lyndon-dykes",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "assist": "Zakariya Lovelace",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-red_card-josh-sheehan",
+      "anchor": "e-86-0-red-card-josh-sheehan",
+      "minute": 86,
+      "clock": "86'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Josh Sheehan"
+    },
+    {
+      "id": "86-0-red_card-jenson-metcalfe",
+      "anchor": "e-86-0-red-card-jenson-metcalfe",
+      "minute": 86,
+      "clock": "86'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe"
+    },
+    {
+      "id": "88-0-goal-lyndon-dykes",
+      "anchor": "e-88-0-goal-lyndon-dykes",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "assist": "Zak Sturge",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-camiel-neghli",
+      "anchor": "e-90-2-goal-camiel-neghli",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Camiel Neghli",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Esse",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 51,
+          "name": "Sacha Tsugita Vieira",
+          "position": "MF"
+        },
+        {
+          "number": 55,
+          "name": "Tristan Parkes",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Alfie Massey",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "F. Marschall",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "Z. Lovelace",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Batth",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Famewo",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Dalby",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "E. Toal",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "J. Nelson",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "R. Hardie",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "E. Erhahon",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "K. Dong",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "G. Bazunu",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 8,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 249,
+      "away": 406,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "id": "cornerflick:match:arsenal-vs-chelsea-premier-league-2026-09-06",
+    "url": "https://cornerflick.com/football/premier-league/matches/arsenal-vs-chelsea-premier-league-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:51:25+00:00",
+    "last_updated_at": "2026-09-09T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:arsenal-vs-chelsea-premier-league-2026-09-06",
+    "slug": "arsenal-vs-chelsea-premier-league-2026-09-06",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-06T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Emirates Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Chris Kavanagh"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Arsenal",
+      "slug": "arsenal",
+      "code": "ARS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/arsenal"
+    },
+    "away": {
+      "name": "Chelsea",
+      "slug": "chelsea",
+      "code": "CHE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/chelsea"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-morgan-rogers",
+      "anchor": "e-2-0-goal-morgan-rogers",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Morgan Rogers",
+      "assist": "Jorrel Hato",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-goal-kai-havertz",
+      "anchor": "e-25-0-goal-kai-havertz",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "assist": "Declan Rice",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-goal-martin-odegaard",
+      "anchor": "e-50-0-goal-martin-odegaard",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "assist": "Christos Tzolis",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-morgan-rogers",
+      "anchor": "e-2-0-goal-morgan-rogers",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Morgan Rogers",
+      "assist": "Jorrel Hato",
+      "credited_side": "away"
+    },
+    {
+      "id": "13-0-var-riccardo-calafiori",
+      "anchor": "e-13-0-var-riccardo-calafiori",
+      "minute": 13,
+      "clock": "13'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Riccardo Calafiori",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "14-0-yellow_card-joao-pedro",
+      "anchor": "e-14-0-yellow-card-joao-pedro",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "João Pedro"
+    },
+    {
+      "id": "25-0-goal-kai-havertz",
+      "anchor": "e-25-0-goal-kai-havertz",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "assist": "Declan Rice",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-yellow_card-cole-palmer",
+      "anchor": "e-45-0-yellow-card-cole-palmer",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Cole Palmer"
+    },
+    {
+      "id": "50-0-goal-martin-odegaard",
+      "anchor": "e-50-0-goal-martin-odegaard",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "assist": "Christos Tzolis",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-yellow_card-christos-tzolis",
+      "anchor": "e-58-0-yellow-card-christos-tzolis",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Christos Tzolis"
+    },
+    {
+      "id": "58-0-yellow_card-maxence-lacroix",
+      "anchor": "e-58-0-yellow-card-maxence-lacroix",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Maxence Lacroix"
+    },
+    {
+      "id": "60-0-substitution-jorrel-hato",
+      "anchor": "e-60-0-substitution-jorrel-hato",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Jorrel Hato",
+      "detail": "On: Pep Chavarria"
+    },
+    {
+      "id": "60-0-substitution-romeo-lavia",
+      "anchor": "e-60-0-substitution-romeo-lavia",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Romeo Lavia",
+      "detail": "On: Malo Gusto"
+    },
+    {
+      "id": "67-0-substitution-riccardo-calafiori",
+      "anchor": "e-67-0-substitution-riccardo-calafiori",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Riccardo Calafiori",
+      "detail": "On: Piero Hincapié"
+    },
+    {
+      "id": "67-0-substitution-myles-lewis-skelly",
+      "anchor": "e-67-0-substitution-myles-lewis-skelly",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Myles Lewis-Skelly",
+      "detail": "On: Martín Zubimendi"
+    },
+    {
+      "id": "77-0-substitution-martin-odegaard",
+      "anchor": "e-77-0-substitution-martin-odegaard",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "detail": "On: Mikel Merino"
+    },
+    {
+      "id": "78-0-substitution-kai-havertz",
+      "anchor": "e-78-0-substitution-kai-havertz",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Kai Havertz",
+      "detail": "On: Viktor Gyökeres"
+    },
+    {
+      "id": "81-0-substitution-pedro-neto",
+      "anchor": "e-81-0-substitution-pedro-neto",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Pedro Neto",
+      "detail": "On: Estêvão Willian Almeida de Oliveira Gonçalves"
+    },
+    {
+      "id": "83-0-yellow_card-morgan-rogers",
+      "anchor": "e-83-0-yellow-card-morgan-rogers",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Morgan Rogers"
+    },
+    {
+      "id": "87-0-substitution-morgan-rogers",
+      "anchor": "e-87-0-substitution-morgan-rogers",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Chelsea",
+      "player": "Morgan Rogers",
+      "detail": "On: Danny Welbeck"
+    },
+    {
+      "id": "90-0-substitution-bukayo-saka",
+      "anchor": "e-90-0-substitution-bukayo-saka",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Bukayo Saka",
+      "detail": "On: Noni Madueke"
+    },
+    {
+      "id": "90-5-yellow_card-mikel-merino",
+      "anchor": "e-90-5-yellow-card-mikel-merino",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "Mikel Merino"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Arsenal",
+      "team_slug": "arsenal",
+      "formation": "4-2-3-1",
+      "coach": "Mikel Arteta",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "David Raya",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "B. White",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Konsa",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Gabriel Magalhães",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "R. Calafiori",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "D. Rice",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "M. Lewis-Skelly",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "B. Saka",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Ødegaard",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "C. Tzolis",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "K. Havertz",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Kepa",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "P. Hincapié",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "E. Eze",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Mikel Merino",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Martín Zubimendi",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Bruno Guimarães",
+          "position": "MF"
+        },
+        {
+          "number": 56,
+          "name": "M. Dowman",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "V. Gyökeres",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "N. Madueke",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Chelsea",
+      "team_slug": "chelsea",
+      "formation": "3-4-2-1",
+      "coach": "Xabi Alonso",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "W. Fofana",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Joshua Kofi Acheampong",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Lacroix",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Pedro Neto",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "R. James",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "R. Lavia",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "J. Hato",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Palmer",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Rogers",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "João Pedro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 41,
+          "name": "Estêvão",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "D. Welbeck",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "V. Barco",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Geovany Tcherno Quenda",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Pep Chavarría",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "J. Bynoe-Gittens",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "M. Gusto",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Colwill",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "M. Penders",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 457,
+      "away": 377,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

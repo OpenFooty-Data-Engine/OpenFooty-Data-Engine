@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "id": "cornerflick:match:birmingham-vs-southampton-championship-2026-09-01",
+    "url": "https://cornerflick.com/football/championship/matches/birmingham-vs-southampton-championship-2026-09-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:26+00:00",
+    "last_updated_at": "2026-09-04T23:01:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:birmingham-vs-southampton-championship-2026-09-01",
+    "slug": "birmingham-vs-southampton-championship-2026-09-01",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-09-01T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    },
+    "away": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-3-goal-k-schlotterbeck",
+      "anchor": "e-45-3-goal-k-schlotterbeck",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "K. Schlotterbeck",
+      "assist": "L. Scienza",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-a-priske",
+      "anchor": "e-55-0-goal-a-priske",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "A. Priske",
+      "assist": "P. Roberts",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-1-yellow_card-b-osayi-samuel",
+      "anchor": "e-45-1-yellow-card-b-osayi-samuel",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "B. Osayi-Samuel"
+    },
+    {
+      "id": "45-3-goal-k-schlotterbeck",
+      "anchor": "e-45-3-goal-k-schlotterbeck",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "K. Schlotterbeck",
+      "assist": "L. Scienza",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-a-priske",
+      "anchor": "e-55-0-goal-a-priske",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "A. Priske",
+      "assist": "P. Roberts",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-t-fellows",
+      "anchor": "e-61-0-substitution-t-fellows",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "T. Fellows",
+      "detail": "On: K. Matsuki"
+    },
+    {
+      "id": "61-0-substitution-c-bragg",
+      "anchor": "e-61-0-substitution-c-bragg",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "C. Bragg",
+      "detail": "On: J. Ward-Prowse"
+    },
+    {
+      "id": "69-0-substitution-c-larin",
+      "anchor": "e-69-0-substitution-c-larin",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "C. Larin",
+      "detail": "On: D. Mubama"
+    },
+    {
+      "id": "70-0-substitution-p-roberts",
+      "anchor": "e-70-0-substitution-p-roberts",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "P. Roberts",
+      "detail": "On: D. Gray"
+    },
+    {
+      "id": "72-0-yellow_card-d-mubama",
+      "anchor": "e-72-0-yellow-card-d-mubama",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "D. Mubama"
+    },
+    {
+      "id": "77-0-yellow_card-j-e-solis-romero",
+      "anchor": "e-77-0-yellow-card-j-e-solis-romero",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "J. E. Solis Romero"
+    },
+    {
+      "id": "81-0-substitution-l-scienza",
+      "anchor": "e-81-0-substitution-l-scienza",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "L. Scienza",
+      "detail": "On: L. Dobbin"
+    },
+    {
+      "id": "86-0-substitution-a-priske",
+      "anchor": "e-86-0-substitution-a-priske",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "A. Priske",
+      "detail": "On: L. Vazquez"
+    },
+    {
+      "id": "86-0-substitution-c-vicente",
+      "anchor": "e-86-0-substitution-c-vicente",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "C. Vicente",
+      "detail": "On: E. Laird"
+    },
+    {
+      "id": "87-0-substitution-j-stansfield",
+      "anchor": "e-87-0-substitution-j-stansfield",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "J. Stansfield",
+      "detail": "On: Paik Seung-Ho"
+    },
+    {
+      "id": "90-2-yellow_card-n-wood",
+      "anchor": "e-90-2-yellow-card-n-wood",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "N. Wood"
+    },
+    {
+      "id": "90-2-yellow_card-l-vazquez",
+      "anchor": "e-90-2-yellow-card-l-vazquez",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "L. Vazquez"
+    }
+  ],
+  "lineups": null,
+  "statistics": null
+}

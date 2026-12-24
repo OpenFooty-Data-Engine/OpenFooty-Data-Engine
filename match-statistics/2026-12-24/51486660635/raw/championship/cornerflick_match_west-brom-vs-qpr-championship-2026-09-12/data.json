@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-brom-vs-qpr-championship-2026-09-12",
+    "url": "https://cornerflick.com/football/championship/matches/west-brom-vs-qpr-championship-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:22+00:00",
+    "last_updated_at": "2026-09-15T23:00:53+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-brom-vs-qpr-championship-2026-09-12",
+    "slug": "west-brom-vs-qpr-championship-2026-09-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-12T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "The Hawthorns",
+      "city": "West Bromwich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "R. Ricardo"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Brom",
+      "slug": "west-brom",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-brom"
+    },
+    "away": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-own_goal-chris-mepham",
+      "anchor": "e-38-0-own-goal-chris-mepham",
+      "minute": 38,
+      "clock": "38'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Chris Mepham",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-callum-styles",
+      "anchor": "e-41-0-goal-callum-styles",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Callum Styles",
+      "assist": "Felix Horn Myhre",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "35-0-substitution-paul-smyth",
+      "anchor": "e-35-0-substitution-paul-smyth",
+      "minute": 35,
+      "clock": "35'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Leon Scarlett"
+    },
+    {
+      "id": "38-0-own_goal-chris-mepham",
+      "anchor": "e-38-0-own-goal-chris-mepham",
+      "minute": 38,
+      "clock": "38'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Chris Mepham",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-callum-styles",
+      "anchor": "e-41-0-goal-callum-styles",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Callum Styles",
+      "assist": "Felix Horn Myhre",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-nicolas-madsen",
+      "anchor": "e-45-0-substitution-nicolas-madsen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Nicolas Madsen",
+      "detail": "On: Glen Kamara"
+    },
+    {
+      "id": "51-0-yellow_card-glen-kamara",
+      "anchor": "e-51-0-yellow-card-glen-kamara",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Glen Kamara"
+    },
+    {
+      "id": "63-0-yellow_card-jake-clarke-salter",
+      "anchor": "e-63-0-yellow-card-jake-clarke-salter",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jake Clarke-Salter"
+    },
+    {
+      "id": "64-0-yellow_card-jonathan-varane",
+      "anchor": "e-64-0-yellow-card-jonathan-varane",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jonathan Varane"
+    },
+    {
+      "id": "68-0-substitution-toby-collyer",
+      "anchor": "e-68-0-substitution-toby-collyer",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Toby Collyer",
+      "detail": "On: Kareem Tunde"
+    },
+    {
+      "id": "71-0-substitution-dennis-cirkin",
+      "anchor": "e-71-0-substitution-dennis-cirkin",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Dennis Cirkin",
+      "detail": "On: Kealey Adamson"
+    },
+    {
+      "id": "74-0-substitution-felix-horn-myhre",
+      "anchor": "e-74-0-substitution-felix-horn-myhre",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Felix Horn Myhre",
+      "detail": "On: J. Morgan"
+    },
+    {
+      "id": "74-0-substitution-aune-heggebo",
+      "anchor": "e-74-0-substitution-aune-heggebo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "detail": "On: Barney Stewart"
+    },
+    {
+      "id": "75-0-substitution-rabby-nzingoula",
+      "anchor": "e-75-0-substitution-rabby-nzingoula",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Rabby Nzingoula",
+      "detail": "On: Ousmane·Diakite"
+    },
+    {
+      "id": "80-0-yellow_card-rumarn-burrell",
+      "anchor": "e-80-0-yellow-card-rumarn-burrell",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Rumarn Burrell"
+    },
+    {
+      "id": "81-0-substitution-kwame-poku",
+      "anchor": "e-81-0-substitution-kwame-poku",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Kwame Poku",
+      "detail": "On: Koki Saito"
+    },
+    {
+      "id": "82-0-substitution-leon-scarlett",
+      "anchor": "e-82-0-substitution-leon-scarlett",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Leon Scarlett",
+      "detail": "On: Alfie Lloyd"
+    },
+    {
+      "id": "90-2-substitution-nathaniel-phillips",
+      "anchor": "e-90-2-substitution-nathaniel-phillips",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Nathaniel Phillips",
+      "detail": "On: George Campbell"
+    },
+    {
+      "id": "90-3-yellow_card-ousmanediakite",
+      "anchor": "e-90-3-yellow-card-ousmanediakite",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Ousmane·Diakite"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Brom",
+      "team_slug": "west-brom",
+      "formation": "4-3-2-1",
+      "coach": "J. Morrison",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. O’Leary",
+          "position": "GK",
+          "slug": "m-oleary"
+        },
+        {
+          "number": 4,
+          "name": "C. Styles",
+          "position": "DF",
+          "slug": "c-styles"
+        },
+        {
+          "number": 2,
+          "name": "C. Mepham",
+          "position": "DF",
+          "slug": "c-mepham"
+        },
+        {
+          "number": 3,
+          "name": "N. Phillips",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "C. Townsend",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Nzingoula",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Molumby",
+          "position": "MF",
+          "slug": "j-molumby"
+        },
+        {
+          "number": 15,
+          "name": "Tobias Christopher Collyer",
+          "position": "MF",
+          "slug": "tobias-christopher-collyer"
+        },
+        {
+          "number": 21,
+          "name": "I. Price",
+          "position": "MF",
+          "slug": "i-price"
+        },
+        {
+          "number": 7,
+          "name": "F. Myhre",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Heggebø",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "Harry Whitwell",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "G. Campbell",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "O. Diakité",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "M. Ingram",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "J. Morgan",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "B. Stewart",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "K. Tunde",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "A. Maughan",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Crowther",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-2-3-1",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 19,
+          "name": "D. Cirkin",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Clarke-Salter",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "A. Mbengue",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "N. Madsen",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "MF",
+          "slug": "p-smyth"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 16,
+          "name": "R. Burrell",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "I. Alemayehu",
+          "position": "MF",
+          "slug": "i-alemayehu"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Lloyd",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "L. Morrison",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Justin Patrick Nnamdi Obikwu",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Leon Scarlett",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 624,
+      "away": 365,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

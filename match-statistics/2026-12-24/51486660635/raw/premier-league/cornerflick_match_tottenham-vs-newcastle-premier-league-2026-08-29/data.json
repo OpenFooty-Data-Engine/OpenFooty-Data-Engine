@@ -1,0 +1,517 @@
+{
+  "meta": {
+    "id": "cornerflick:match:tottenham-vs-newcastle-premier-league-2026-08-29",
+    "url": "https://cornerflick.com/football/premier-league/matches/tottenham-vs-newcastle-premier-league-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:14+00:00",
+    "last_updated_at": "2026-09-01T23:00:03+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:tottenham-vs-newcastle-premier-league-2026-08-29",
+    "slug": "tottenham-vs-newcastle-premier-league-2026-08-29",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Tottenham",
+      "slug": "tottenham",
+      "code": "TOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/tottenham"
+    },
+    "away": {
+      "name": "Newcastle",
+      "slug": "newcastle",
+      "code": "NEW",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/newcastle"
+    }
+  },
+  "goals": [
+    {
+      "id": "62-0-goal-anthony-elanga",
+      "anchor": "e-62-0-goal-anthony-elanga",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Anthony Elanga",
+      "assist": "Amar Dedić",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-yoane-wissa",
+      "anchor": "e-72-0-goal-yoane-wissa",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Yoane Wissa",
+      "assist": "Nick Woltemade",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-yellow_card-micky-van-de-ven",
+      "anchor": "e-3-0-yellow-card-micky-van-de-ven",
+      "minute": 3,
+      "clock": "3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Tottenham",
+      "player": "Micky van de Ven"
+    },
+    {
+      "id": "13-0-yellow_card-nico-gonzalez",
+      "anchor": "e-13-0-yellow-card-nico-gonzalez",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Nico González"
+    },
+    {
+      "id": "62-0-goal-anthony-elanga",
+      "anchor": "e-62-0-goal-anthony-elanga",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Anthony Elanga",
+      "assist": "Amar Dedić",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-substitution-archie-gray",
+      "anchor": "e-68-0-substitution-archie-gray",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Tottenham",
+      "player": "Archie Gray",
+      "detail": "On: Mikey Moore"
+    },
+    {
+      "id": "68-0-substitution-andrew-robertson",
+      "anchor": "e-68-0-substitution-andrew-robertson",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Tottenham",
+      "player": "Andrew Robertson",
+      "detail": "On: Destiny Udogie"
+    },
+    {
+      "id": "68-0-substitution-mathys-tel",
+      "anchor": "e-68-0-substitution-mathys-tel",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Tottenham",
+      "player": "Mathys Tel",
+      "detail": "On: Mohammed Kudus"
+    },
+    {
+      "id": "71-0-substitution-joe-willock",
+      "anchor": "e-71-0-substitution-joe-willock",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Joe Willock",
+      "detail": "On: Nick Woltemade"
+    },
+    {
+      "id": "71-0-substitution-nico-gonzalez",
+      "anchor": "e-71-0-substitution-nico-gonzalez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Nico González",
+      "detail": "On: Sean Steur"
+    },
+    {
+      "id": "72-0-goal-yoane-wissa",
+      "anchor": "e-72-0-goal-yoane-wissa",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Yoane Wissa",
+      "assist": "Nick Woltemade",
+      "credited_side": "away"
+    },
+    {
+      "id": "75-0-substitution-sandro-tonali",
+      "anchor": "e-75-0-substitution-sandro-tonali",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Tottenham",
+      "player": "Sandro Tonali",
+      "detail": "On: Dominic Solanke"
+    },
+    {
+      "id": "79-0-yellow_card-sven-botman",
+      "anchor": "e-79-0-yellow-card-sven-botman",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Sven Botman"
+    },
+    {
+      "id": "82-0-substitution-yoane-wissa",
+      "anchor": "e-82-0-substitution-yoane-wissa",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Yoane Wissa",
+      "detail": "On: Jacob Ramsey"
+    },
+    {
+      "id": "82-0-substitution-anthony-elanga",
+      "anchor": "e-82-0-substitution-anthony-elanga",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Anthony Elanga",
+      "detail": "On: Jacob Murphy"
+    },
+    {
+      "id": "90-3-substitution-harvey-barnes",
+      "anchor": "e-90-3-substitution-harvey-barnes",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Newcastle",
+      "player": "Harvey Barnes",
+      "detail": "On: Bazoumana Touré"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Tottenham",
+      "team_slug": "tottenham",
+      "formation": "4-2-3-1",
+      "coach": "R. De Zerbi",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "A. Kinský",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "A. Gray",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. van Hecke",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "M. van de Ven",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Robertson",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "S. Tonali",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "R. Bentancur",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Pedro Porro",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Mateus Fernandes",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Tel",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Omar Marmoush",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "D. Udogie",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "D. Solanke",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "M. Senesi",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "M. Moore",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "M. Kudus",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Gallagher",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "M. Dúbravka",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Bergvall",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Newcastle",
+      "team_slug": "newcastle",
+      "formation": "4-2-3-1",
+      "coach": "Matthias Jaissle",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "L. Horníček",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "A. Dedić",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Botman",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "M. Thiaw",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Hall",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Nico González",
+          "position": "MF"
+        },
+        {
+          "number": 67,
+          "name": "L. Miley",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Elanga",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "H. Barnes",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Wissa",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "N. Woltemade",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "B. Touré",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Sean Steur",
+          "position": "MF"
+        },
+        {
+          "number": 51,
+          "name": "L. Shahar",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "F. Schär",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "J. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "J. Murphy",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "E. Jaouen",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "A. Bamba",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 491,
+      "away": 366,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

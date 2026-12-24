@@ -1,0 +1,599 @@
+{
+  "meta": {
+    "id": "cornerflick:match:alverca-vs-sc-braga-primeira-liga-2026-09-05",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/alverca-vs-sc-braga-primeira-liga-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:38+00:00",
+    "last_updated_at": "2026-09-08T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:alverca-vs-sc-braga-primeira-liga-2026-09-05",
+    "slug": "alverca-vs-sc-braga-primeira-liga-2026-09-05",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-05T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Complexo Desportivo FC Alverca",
+      "city": "Alverca do Ribatejo"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luís Godinho"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Alverca",
+      "slug": "alverca",
+      "code": "ALV",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/alverca"
+    },
+    "away": {
+      "name": "SC Braga",
+      "slug": "sc-braga",
+      "code": "SCB",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-braga"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-penalty-francisco-chiquinho",
+      "anchor": "e-27-0-penalty-francisco-chiquinho",
+      "minute": 27,
+      "clock": "27'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Francisco Chiquinho",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-goal-pau-victor",
+      "anchor": "e-50-0-goal-pau-victor",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Pau Victor",
+      "assist": "Demir Ege Tıknaz",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-pau-victor",
+      "anchor": "e-57-0-goal-pau-victor",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Pau Victor",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-penalty-francisco-chiquinho",
+      "anchor": "e-27-0-penalty-francisco-chiquinho",
+      "minute": 27,
+      "clock": "27'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Francisco Chiquinho",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-adrian-bajrami",
+      "anchor": "e-40-0-yellow-card-adrian-bajrami",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Adrian Bajrami"
+    },
+    {
+      "id": "45-3-yellow_card-ian-luccas",
+      "anchor": "e-45-3-yellow-card-ian-luccas",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Ian Luccas"
+    },
+    {
+      "id": "45-0-substitution-diogo-martins-travassos",
+      "anchor": "e-45-0-substitution-diogo-martins-travassos",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Diogo Martins Travassos",
+      "detail": "On: Gabriel Martínez Aguilera"
+    },
+    {
+      "id": "45-0-substitution-adrian-bajrami",
+      "anchor": "e-45-0-substitution-adrian-bajrami",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Adrian Bajrami",
+      "detail": "On: Sergio Barcia"
+    },
+    {
+      "id": "45-0-substitution-diego-henrique",
+      "anchor": "e-45-0-substitution-diego-henrique",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Diego Henrique",
+      "detail": "On: Fra Navarro"
+    },
+    {
+      "id": "50-0-goal-pau-victor",
+      "anchor": "e-50-0-goal-pau-victor",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Pau Victor",
+      "assist": "Demir Ege Tıknaz",
+      "credited_side": "away"
+    },
+    {
+      "id": "53-0-substitution-rayan-lucas",
+      "anchor": "e-53-0-substitution-rayan-lucas",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Rayan Lucas",
+      "detail": "On: Davy Gui"
+    },
+    {
+      "id": "53-0-substitution-vivaldo-semedo",
+      "anchor": "e-53-0-substitution-vivaldo-semedo",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Vivaldo Semedo",
+      "detail": "On: Dawda Camara Sankharé"
+    },
+    {
+      "id": "57-0-goal-pau-victor",
+      "anchor": "e-57-0-goal-pau-victor",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Pau Victor",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-substitution-mario-dorgeles",
+      "anchor": "e-64-0-substitution-mario-dorgeles",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Mario Dorgeles",
+      "detail": "On: Tommy Marqués"
+    },
+    {
+      "id": "66-0-yellow_card-pau-victor",
+      "anchor": "e-66-0-yellow-card-pau-victor",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Pau Victor"
+    },
+    {
+      "id": "71-0-substitution-lucas-figueiredo-dos-santos",
+      "anchor": "e-71-0-substitution-lucas-figueiredo-dos-santos",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Lucas Figueiredo dos Santos",
+      "detail": "On: André Vidigal"
+    },
+    {
+      "id": "71-0-substitution-ian-luccas",
+      "anchor": "e-71-0-substitution-ian-luccas",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Ian Luccas",
+      "detail": "On: Zakaria Kassary"
+    },
+    {
+      "id": "83-0-substitution-sergi-gomez",
+      "anchor": "e-83-0-substitution-sergi-gomez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Alverca",
+      "player": "Sergi Gómez",
+      "detail": "On: Cedric Nuozzi"
+    },
+    {
+      "id": "83-0-substitution-demir-ege-tiknaz",
+      "anchor": "e-83-0-substitution-demir-ege-tiknaz",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Demir Ege Tıknaz",
+      "detail": "On: Jovan Milosevic"
+    },
+    {
+      "id": "87-0-yellow_card-gabriel-martinez-aguilera",
+      "anchor": "e-87-0-yellow-card-gabriel-martinez-aguilera",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Gabriel Martínez Aguilera"
+    },
+    {
+      "id": "90-1-yellow_card-gustaf-lagerbielke",
+      "anchor": "e-90-1-yellow-card-gustaf-lagerbielke",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Gustaf Lagerbielke"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Alverca",
+      "team_slug": "alverca",
+      "formation": "3-4-3",
+      "coach": "Sérgio Ferreira",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Matheus Mendes",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "S. Baseya",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Sergi Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Y. Bojang",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Toni Tamarit",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Rayan",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Ian Luccas",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "I. James",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Figueiredo",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Vivaldo Semedo",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Chiquinho",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "S. Merheg",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Diogo Filipe Spencer Marques",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "I. Julian",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Vasco Moreira",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "André Vidigal",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "D. Gui",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "Zé Rafael",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "D. Camara",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "C. Nuozzi",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "O. Torrellas",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Z. Kassary",
+          "position": "MF"
+        },
+        {
+          "number": 91,
+          "name": "Jhonatan",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "SC Braga",
+      "team_slug": "sc-braga",
+      "formation": "3-4-3",
+      "coach": "Carlos Vicens",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Bernardo Fontes",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "G. Lagerbielke",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Vitor Carvalho",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "A. Bajrami",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Víctor Gómez",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "João Moutinho",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "E. Tıknaz",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Diogo Travassos",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Dorgeles",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Pau Victor",
+          "position": "FW"
+        },
+        {
+          "number": 50,
+          "name": "Diego Rodrigues",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "J. Wind",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Fran Navarro",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "J. Milošević",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "Gabri Martínez",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Tomás Marqués",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "B. Arrey-Mbi",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "A. Barišić",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Sergio Barcia",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Tiago Sá",
+          "position": "GK"
+        },
+        {
+          "number": 78,
+          "name": "João Carvalho",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 32,
+      "away": 68,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 5,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 306,
+      "away": 690,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

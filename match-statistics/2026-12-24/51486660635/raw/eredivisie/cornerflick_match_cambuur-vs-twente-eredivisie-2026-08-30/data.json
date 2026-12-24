@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cambuur-vs-twente-eredivisie-2026-08-30",
+    "url": "https://cornerflick.com/football/eredivisie/matches/cambuur-vs-twente-eredivisie-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:45+00:00",
+    "last_updated_at": "2026-09-02T23:00:07+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cambuur-vs-twente-eredivisie-2026-08-30",
+    "slug": "cambuur-vs-twente-eredivisie-2026-08-30",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 4
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Cambuur",
+      "slug": "cambuur",
+      "code": "CAM",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/cambuur"
+    },
+    "away": {
+      "name": "Twente",
+      "slug": "twente",
+      "code": "TWE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/twente"
+    }
+  },
+  "goals": [
+    {
+      "id": "22-0-goal-r-nijstad",
+      "anchor": "e-22-0-goal-r-nijstad",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "R. Nijstad",
+      "assist": "B. van Rooij",
+      "credited_side": "away"
+    },
+    {
+      "id": "26-0-goal-w-weghorst",
+      "anchor": "e-26-0-goal-w-weghorst",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "W. Weghorst",
+      "assist": "J. Drommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "47-0-goal-m-pjaca",
+      "anchor": "e-47-0-goal-m-pjaca",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "M. Pjaca",
+      "assist": "S. Orjasaeter",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-goal-y-taha",
+      "anchor": "e-81-0-goal-y-taha",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Y. Taha",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-i-hamache",
+      "anchor": "e-88-0-goal-i-hamache",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "I. Hamache",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-goal-r-nijstad",
+      "anchor": "e-22-0-goal-r-nijstad",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "R. Nijstad",
+      "assist": "B. van Rooij",
+      "credited_side": "away"
+    },
+    {
+      "id": "26-0-goal-w-weghorst",
+      "anchor": "e-26-0-goal-w-weghorst",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "W. Weghorst",
+      "assist": "J. Drommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "39-0-yellow_card-n-souren",
+      "anchor": "e-39-0-yellow-card-n-souren",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "N. Souren"
+    },
+    {
+      "id": "40-0-yellow_card-s-orjasaeter",
+      "anchor": "e-40-0-yellow-card-s-orjasaeter",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "S. Orjasaeter"
+    },
+    {
+      "id": "46-0-substitution-s-bouhoudane",
+      "anchor": "e-46-0-substitution-s-bouhoudane",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "S. Bouhoudane",
+      "detail": "On: N. Binder"
+    },
+    {
+      "id": "46-0-substitution-m-costarelli",
+      "anchor": "e-46-0-substitution-m-costarelli",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "M. Costarelli",
+      "detail": "On: F. Kvam"
+    },
+    {
+      "id": "47-0-goal-m-pjaca",
+      "anchor": "e-47-0-goal-m-pjaca",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "M. Pjaca",
+      "assist": "S. Orjasaeter",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-s-orjasaeter",
+      "anchor": "e-60-0-substitution-s-orjasaeter",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "S. Orjasaeter",
+      "detail": "On: F. Thorvaldsen"
+    },
+    {
+      "id": "60-0-substitution-d-weidmann",
+      "anchor": "e-60-0-substitution-d-weidmann",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "D. Weidmann",
+      "detail": "On: T. van den Belt"
+    },
+    {
+      "id": "65-0-substitution-j-amofa",
+      "anchor": "e-65-0-substitution-j-amofa",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "J. Amofa",
+      "detail": "On: D. Bouah"
+    },
+    {
+      "id": "77-0-substitution-m-pjaca",
+      "anchor": "e-77-0-substitution-m-pjaca",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "M. Pjaca",
+      "detail": "On: K. Kurowski"
+    },
+    {
+      "id": "77-0-substitution-j-berkhout",
+      "anchor": "e-77-0-substitution-j-berkhout",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "J. Berkhout",
+      "detail": "On: S. Vink"
+    },
+    {
+      "id": "81-0-goal-y-taha",
+      "anchor": "e-81-0-goal-y-taha",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Y. Taha",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-b-van-rooij",
+      "anchor": "e-85-0-substitution-b-van-rooij",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "B. van Rooij",
+      "detail": "On: M. Bruns"
+    },
+    {
+      "id": "85-0-substitution-a-adelgaard",
+      "anchor": "e-85-0-substitution-a-adelgaard",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "A. Adelgaard",
+      "detail": "On: G. Peixoto"
+    },
+    {
+      "id": "85-0-substitution-i-henstra",
+      "anchor": "e-85-0-substitution-i-henstra",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "I. Henstra",
+      "detail": "On: I. Hamache"
+    },
+    {
+      "id": "88-0-goal-i-hamache",
+      "anchor": "e-88-0-goal-i-hamache",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "I. Hamache",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cambuur",
+      "team_slug": "cambuur",
+      "formation": "4-3-3",
+      "coach": "Johan Plat",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Thijs Jansen",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Billy van Duijl",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Ismaël Baouf",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Jamal Amofa",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Jetten",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Rafik El Arguioui",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Nicky Souren",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Jorn Berkhout",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Iwan Henstra",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Sami Bouhoudane",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Morgan Costarelli",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "Matthijs Kalisvaart",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Jasper Meijster",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Rik Mulders",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Ilyes Hamache",
+          "position": "FW"
+        },
+        {
+          "number": 48,
+          "name": "Damian Westerhof",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Fabian Kvam",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Ethan Apkakou",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Devid Bouah",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Wiebe Kooistra",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Skye Vink",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Mathieu Maertens",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Nicolas Binder",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Twente",
+      "team_slug": "twente",
+      "formation": "4-2-3-1",
+      "coach": "John van den Brom",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "Joël Drommel",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Bart van Rooij",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Robin Pröpper",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "Ruud Nijstad",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Aske Adelgaard",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Ramiz Zerrouki",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Daouda Weidmann",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Marko Pjaca",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Younes Taha",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Sondre Ørjasæter",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Wout Weghorst",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Lars Unnerstall",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Remko Pasveer",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Krzysztof Kurowski",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "Max Bruns",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Guilherme Peixoto",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Daan Rots",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Benjamin Nagel",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Filip Thorvaldsen",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Thomas Van den Belt",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Lucas Vennegoor of Hesselink",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.47,
+      "away": 1.73,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 334,
+      "away": 587,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 82,
+      "away": 89,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

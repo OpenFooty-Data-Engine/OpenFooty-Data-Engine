@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "id": "cornerflick:match:werder-bremen-vs-rb-leipzig-bundesliga-2026-09-05",
+    "url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-rb-leipzig-bundesliga-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:05+00:00",
+    "last_updated_at": "2026-09-08T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:werder-bremen-vs-rb-leipzig-bundesliga-2026-09-05",
+    "slug": "werder-bremen-vs-rb-leipzig-bundesliga-2026-09-05",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-09-05T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Weserstadion",
+      "city": "Bremen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Benjamin Brand"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Werder Bremen",
+      "slug": "werder-bremen",
+      "code": "WER",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/werder-bremen"
+    },
+    "away": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-eren-dinkci",
+      "anchor": "e-4-0-goal-eren-dinkci",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "assist": "Iván San José Cantalejo",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-niclas-fullkrug",
+      "anchor": "e-68-0-goal-niclas-fullkrug",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "assist": "Marco Grüll",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-goal-marco-grull",
+      "anchor": "e-80-0-goal-marco-grull",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Grüll",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-goal-ridle-baku",
+      "anchor": "e-90-5-goal-ridle-baku",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ridle Baku",
+      "assist": "Andrija Maksimović",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-goal-eren-dinkci",
+      "anchor": "e-4-0-goal-eren-dinkci",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "assist": "Iván San José Cantalejo",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-yellow_card-ivan-san-jose-cantalejo",
+      "anchor": "e-23-0-yellow-card-ivan-san-jose-cantalejo",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Iván San José Cantalejo"
+    },
+    {
+      "id": "24-0-var-christopher-nkunku",
+      "anchor": "e-24-0-var-christopher-nkunku",
+      "minute": 24,
+      "clock": "24'",
+      "type": "var",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "63-0-substitution-johan-bakayoko",
+      "anchor": "e-63-0-substitution-johan-bakayoko",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Johan Bakayoko",
+      "detail": "On: Tidiam Gomis"
+    },
+    {
+      "id": "67-0-substitution-arthur-augusto-de-matos-soares",
+      "anchor": "e-67-0-substitution-arthur-augusto-de-matos-soares",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Arthur Augusto De Matos Soares",
+      "detail": "On: Mick Schmetgens"
+    },
+    {
+      "id": "67-0-substitution-eren-dinkci",
+      "anchor": "e-67-0-substitution-eren-dinkci",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "detail": "On: Paul Erevbenagie"
+    },
+    {
+      "id": "68-0-goal-niclas-fullkrug",
+      "anchor": "e-68-0-goal-niclas-fullkrug",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "assist": "Marco Grüll",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-substitution-niclas-fullkrug",
+      "anchor": "e-74-0-substitution-niclas-fullkrug",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "detail": "On: Cédric Itten"
+    },
+    {
+      "id": "75-0-substitution-neil-el-aynaoui",
+      "anchor": "e-75-0-substitution-neil-el-aynaoui",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Neil El Aynaoui",
+      "detail": "On: Marc Guiu"
+    },
+    {
+      "id": "80-0-goal-marco-grull",
+      "anchor": "e-80-0-goal-marco-grull",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Grüll",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-substitution-youri-regeer",
+      "anchor": "e-83-0-substitution-youri-regeer",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Youri Regeer",
+      "detail": "On: Dariusz Stalmach"
+    },
+    {
+      "id": "83-0-substitution-ivan-san-jose-cantalejo",
+      "anchor": "e-83-0-substitution-ivan-san-jose-cantalejo",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Iván San José Cantalejo",
+      "detail": "On: Salim Amani Musah"
+    },
+    {
+      "id": "84-0-substitution-christopher-nkunku",
+      "anchor": "e-84-0-substitution-christopher-nkunku",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "detail": "On: Andrija Maksimović"
+    },
+    {
+      "id": "84-0-substitution-antonio-nusa",
+      "anchor": "e-84-0-substitution-antonio-nusa",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Antonio Nusa",
+      "detail": "On: Samba Konaté"
+    },
+    {
+      "id": "90-5-goal-ridle-baku",
+      "anchor": "e-90-5-goal-ridle-baku",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ridle Baku",
+      "assist": "Andrija Maksimović",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Werder Bremen",
+      "team_slug": "werder-bremen",
+      "formation": "4-1-4-1",
+      "coach": "D. Thioune",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Hein",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Arthur",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Pieper",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Friedl",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "O. Deman",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Y. Regeer",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Dinkçi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Chuky San José",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Reis",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Grüll",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Füllkrug",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "P. Erevbenagie",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "C. Itten",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Salim Amani Musah",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "M. N&apos;Diaye",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "A. Schlager",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Mick Schmetgens",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Dariusz Stalmach",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "N. Stark",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "O. Wójcik",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-3-3",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Estève",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "N. Seiwald",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Bakayoko",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "C. Nkunku",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "A. Koné",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "S. Konate",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "L. Klostermann",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Marc Guiu",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 29,
+      "away": 71,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 287,
+      "away": 689,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

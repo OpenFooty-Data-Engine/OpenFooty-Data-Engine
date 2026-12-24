@@ -1,0 +1,666 @@
+{
+  "meta": {
+    "id": "cornerflick:match:moreirense-vs-benfica-primeira-liga-2026-09-09",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/moreirense-vs-benfica-primeira-liga-2026-09-09",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:36+00:00",
+    "last_updated_at": "2026-09-12T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:moreirense-vs-benfica-primeira-liga-2026-09-09",
+    "slug": "moreirense-vs-benfica-primeira-liga-2026-09-09",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-09T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 4
+    },
+    "venue": {
+      "name": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+      "city": "Moreira de Cónegos"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Fabio Jose Costa Verissimo"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Moreirense",
+      "slug": "moreirense",
+      "code": "MOR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/moreirense"
+    },
+    "away": {
+      "name": "Benfica",
+      "slug": "benfica",
+      "code": "BEN",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/benfica"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-4-penalty-vangelis-pavlidis",
+      "anchor": "e-45-4-penalty-vangelis-pavlidis",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-andreas-schjelderup",
+      "anchor": "e-55-0-goal-andreas-schjelderup",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Andreas Schjelderup",
+      "assist": "Gianluca Prestianni",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-goal-gianluca-prestianni",
+      "anchor": "e-59-0-goal-gianluca-prestianni",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Gianluca Prestianni",
+      "assist": "Andreas Schjelderup",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-fredrik-aursnes",
+      "anchor": "e-72-0-goal-fredrik-aursnes",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Fredrik Aursnes",
+      "assist": "Andreas Schjelderup",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "42-0-yellow_card-gilberto-batista",
+      "anchor": "e-42-0-yellow-card-gilberto-batista",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Gilberto Batista"
+    },
+    {
+      "id": "45-0-var-clement-lenglet",
+      "anchor": "e-45-0-var-clement-lenglet",
+      "minute": 45,
+      "clock": "45'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Clément Lenglet",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "45-3-yellow_card-alexandre-parsemain",
+      "anchor": "e-45-3-yellow-card-alexandre-parsemain",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Alexandre Parsemain"
+    },
+    {
+      "id": "45-4-penalty-vangelis-pavlidis",
+      "anchor": "e-45-4-penalty-vangelis-pavlidis",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "credited_side": "away"
+    },
+    {
+      "id": "52-0-yellow_card-landerson-costa-araujo",
+      "anchor": "e-52-0-yellow-card-landerson-costa-araujo",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Landerson Costa Araújo"
+    },
+    {
+      "id": "55-0-goal-andreas-schjelderup",
+      "anchor": "e-55-0-goal-andreas-schjelderup",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Andreas Schjelderup",
+      "assist": "Gianluca Prestianni",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-substitution-alexandre-parsemain",
+      "anchor": "e-56-0-substitution-alexandre-parsemain",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Alexandre Parsemain",
+      "detail": "On: Yan Maranhão"
+    },
+    {
+      "id": "56-0-substitution-landerson-costa-araujo",
+      "anchor": "e-56-0-substitution-landerson-costa-araujo",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Landerson Costa Araújo",
+      "detail": "On: Tiago Andrade"
+    },
+    {
+      "id": "59-0-goal-gianluca-prestianni",
+      "anchor": "e-59-0-goal-gianluca-prestianni",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Gianluca Prestianni",
+      "assist": "Andreas Schjelderup",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-substitution-dinis-pinto",
+      "anchor": "e-66-0-substitution-dinis-pinto",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Dinis Pinto",
+      "detail": "On: Leandro Santos"
+    },
+    {
+      "id": "66-0-substitution-nile-john",
+      "anchor": "e-66-0-substitution-nile-john",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Nile John",
+      "detail": "On: Kiko Bondoso"
+    },
+    {
+      "id": "66-0-substitution-vangelis-pavlidis",
+      "anchor": "e-66-0-substitution-vangelis-pavlidis",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Vangelis Pavlidis",
+      "detail": "On: Jhon Durán"
+    },
+    {
+      "id": "66-0-substitution-leandro-barreiro",
+      "anchor": "e-66-0-substitution-leandro-barreiro",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Leandro Barreiro",
+      "detail": "On: Fredrik Aursnes"
+    },
+    {
+      "id": "66-0-substitution-gianluca-prestianni",
+      "anchor": "e-66-0-substitution-gianluca-prestianni",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Gianluca Prestianni",
+      "detail": "On: Dodi Lukebakio"
+    },
+    {
+      "id": "72-0-goal-fredrik-aursnes",
+      "anchor": "e-72-0-goal-fredrik-aursnes",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Fredrik Aursnes",
+      "assist": "Andreas Schjelderup",
+      "credited_side": "away"
+    },
+    {
+      "id": "75-0-yellow_card-joao-palhinha",
+      "anchor": "e-75-0-yellow-card-joao-palhinha",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "João Palhinha"
+    },
+    {
+      "id": "78-0-substitution-samuel-dahl",
+      "anchor": "e-78-0-substitution-samuel-dahl",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Samuel Dahl",
+      "detail": "On: Souffian El Karouani"
+    },
+    {
+      "id": "79-0-substitution-jobson-de-brito-gonzaga",
+      "anchor": "e-79-0-substitution-jobson-de-brito-gonzaga",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Jóbson de Brito Gonzaga",
+      "detail": "On: Kevyn Monteiro"
+    },
+    {
+      "id": "86-0-substitution-rafa-silva",
+      "anchor": "e-86-0-substitution-rafa-silva",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Rafa Silva",
+      "detail": "On: Heorhii Sudakov"
+    },
+    {
+      "id": "87-0-yellow_card-mateja-stjepanovic",
+      "anchor": "e-87-0-yellow-card-mateja-stjepanovic",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Moreirense",
+      "player": "Mateja Stjepanović"
+    },
+    {
+      "id": "90-1-yellow_card-jhon-duran",
+      "anchor": "e-90-1-yellow-card-jhon-duran",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Benfica",
+      "player": "Jhon Durán"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Moreirense",
+      "team_slug": "moreirense",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Costa",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "André Ferreira",
+          "position": "GK"
+        },
+        {
+          "number": 76,
+          "name": "Dinis Pinto",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Maracás",
+          "position": "DF"
+        },
+        {
+          "number": 66,
+          "name": "Gilberto Batista",
+          "position": "DF",
+          "slug": "gilberto-batista"
+        },
+        {
+          "number": 27,
+          "name": "Kiko",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Stjepanović",
+          "position": "MF",
+          "slug": "m-stjepanovic"
+        },
+        {
+          "number": 23,
+          "name": "N. John",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Manuel Ascenção Bebiano Mendonça",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Rodri Alonso",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Landerson",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Duville-Parsemain",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Aranha",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "Tiago Andrade",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Afonso Assis",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Maranhão",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Álvaro Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Kevyn Monteiro",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Kiko Bondoso",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Chipyoka Songa",
+          "position": "FW"
+        },
+        {
+          "number": 79,
+          "name": "L. Vonić",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "Janderson",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Leandro Henrique Sousa Santos",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Benfica",
+      "team_slug": "benfica",
+      "formation": "4-2-3-1",
+      "coach": "Marco Silva",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Samuel Soares",
+          "position": "GK"
+        },
+        {
+          "number": 58,
+          "name": "Daniel Banjaqui",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Tomás Araújo",
+          "position": "DF",
+          "slug": "tomas-araujo"
+        },
+        {
+          "number": 2,
+          "name": "C. Lenglet",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "S. Dahl",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "L. Barreiro",
+          "position": "MF",
+          "slug": "l-barreiro"
+        },
+        {
+          "number": 36,
+          "name": "João Palhinha",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Rafa",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Prestianni",
+          "position": "MF",
+          "slug": "g-prestianni"
+        },
+        {
+          "number": 21,
+          "name": "A. Schjelderup",
+          "position": "MF",
+          "slug": "andreas-schjelderup"
+        },
+        {
+          "number": 14,
+          "name": "V. Pavlidis",
+          "position": "FW",
+          "slug": "v-pavlidis"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "A. Circati",
+          "position": "DF",
+          "slug": "alessandro-circati"
+        },
+        {
+          "number": 5,
+          "name": "E. Barrenechea",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "J. Durán",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "C. Echeverri",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "S. El Karouani",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "A. Cabral",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "J. Kamiński",
+          "position": "MF",
+          "slug": "j-kaminski"
+        },
+        {
+          "number": 11,
+          "name": "D. Lukebakio",
+          "position": "FW",
+          "slug": "dodi-lukebakio"
+        },
+        {
+          "number": 16,
+          "name": "Manu",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Sudakov",
+          "position": "MF",
+          "slug": "h-sudakov"
+        },
+        {
+          "number": 1,
+          "name": "A. Trubin",
+          "position": "GK",
+          "slug": "a-trubin"
+        },
+        {
+          "number": 8,
+          "name": "F. Aursnes",
+          "position": "MF",
+          "slug": "fredrik-aursnes"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 26,
+      "away": 74,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 243,
+      "away": 697,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

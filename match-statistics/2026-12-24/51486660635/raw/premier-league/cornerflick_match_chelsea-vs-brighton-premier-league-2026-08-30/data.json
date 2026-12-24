@@ -1,0 +1,630 @@
+{
+  "meta": {
+    "id": "cornerflick:match:chelsea-vs-brighton-premier-league-2026-08-30",
+    "url": "https://cornerflick.com/football/premier-league/matches/chelsea-vs-brighton-premier-league-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:59+00:00",
+    "last_updated_at": "2026-09-02T23:00:03+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:chelsea-vs-brighton-premier-league-2026-08-30",
+    "slug": "chelsea-vs-brighton-premier-league-2026-08-30",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 3
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Chelsea",
+      "slug": "chelsea",
+      "code": "CHE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/chelsea"
+    },
+    "away": {
+      "name": "Brighton",
+      "slug": "brighton",
+      "code": "BRI",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/brighton"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-r-lavia",
+      "anchor": "e-4-0-goal-r-lavia",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "R. Lavia",
+      "credited_side": "home"
+    },
+    {
+      "id": "14-0-goal-p-neto",
+      "anchor": "e-14-0-goal-p-neto",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "P. Neto",
+      "assist": "M. Rogers",
+      "credited_side": "home"
+    },
+    {
+      "id": "32-0-goal-joao-pedro",
+      "anchor": "e-32-0-goal-joao-pedro",
+      "minute": 32,
+      "clock": "32'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Joao Pedro",
+      "assist": "J. Hato",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-goal-m-yalcouye",
+      "anchor": "e-35-0-goal-m-yalcouye",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "M. Yalcouye",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-own_goal-joao-pedro",
+      "anchor": "e-63-0-own-goal-joao-pedro",
+      "minute": 63,
+      "clock": "63'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Joao Pedro",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-goal-c-palmer",
+      "anchor": "e-74-0-goal-c-palmer",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "C. Palmer",
+      "assist": "Joao Pedro",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-6-goal-p-gross",
+      "anchor": "e-90-6-goal-p-gross",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "P. Gross",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-goal-r-lavia",
+      "anchor": "e-4-0-goal-r-lavia",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "R. Lavia",
+      "credited_side": "home"
+    },
+    {
+      "id": "14-0-goal-p-neto",
+      "anchor": "e-14-0-goal-p-neto",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "P. Neto",
+      "assist": "M. Rogers",
+      "credited_side": "home"
+    },
+    {
+      "id": "32-0-goal-joao-pedro",
+      "anchor": "e-32-0-goal-joao-pedro",
+      "minute": 32,
+      "clock": "32'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Joao Pedro",
+      "assist": "J. Hato",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-goal-m-yalcouye",
+      "anchor": "e-35-0-goal-m-yalcouye",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "M. Yalcouye",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-yellow_card-w-fofana",
+      "anchor": "e-55-0-yellow-card-w-fofana",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "W. Fofana"
+    },
+    {
+      "id": "63-0-own_goal-joao-pedro",
+      "anchor": "e-63-0-own-goal-joao-pedro",
+      "minute": 63,
+      "clock": "63'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Joao Pedro",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-substitution-r-lavia",
+      "anchor": "e-68-0-substitution-r-lavia",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "R. Lavia",
+      "detail": "On: R. James"
+    },
+    {
+      "id": "68-0-substitution-w-fofana",
+      "anchor": "e-68-0-substitution-w-fofana",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "W. Fofana",
+      "detail": "On: J. Acheampong"
+    },
+    {
+      "id": "68-0-substitution-p-neto",
+      "anchor": "e-68-0-substitution-p-neto",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "P. Neto",
+      "detail": "On: M. Caicedo"
+    },
+    {
+      "id": "70-0-yellow_card-l-dunk",
+      "anchor": "e-70-0-yellow-card-l-dunk",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "L. Dunk"
+    },
+    {
+      "id": "72-0-substitution-l-colwill",
+      "anchor": "e-72-0-substitution-l-colwill",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "L. Colwill",
+      "detail": "On: P. Chavarria"
+    },
+    {
+      "id": "74-0-substitution-m-yalcouye",
+      "anchor": "e-74-0-substitution-m-yalcouye",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "M. Yalcouye",
+      "detail": "On: I. Osman"
+    },
+    {
+      "id": "74-0-goal-c-palmer",
+      "anchor": "e-74-0-goal-c-palmer",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "C. Palmer",
+      "assist": "Joao Pedro",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-substitution-c-kostoulas",
+      "anchor": "e-81-0-substitution-c-kostoulas",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "C. Kostoulas",
+      "detail": "On: P. David"
+    },
+    {
+      "id": "81-0-substitution-m-wieffer",
+      "anchor": "e-81-0-substitution-m-wieffer",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "M. Wieffer",
+      "detail": "On: Costinha"
+    },
+    {
+      "id": "82-0-substitution-m-caicedo",
+      "anchor": "e-82-0-substitution-m-caicedo",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "M. Caicedo",
+      "detail": "On: V. Barco"
+    },
+    {
+      "id": "89-0-yellow_card-o-boscagli",
+      "anchor": "e-89-0-yellow-card-o-boscagli",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "O. Boscagli"
+    },
+    {
+      "id": "90-1-yellow_card-costinha",
+      "anchor": "e-90-1-yellow-card-costinha",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "Costinha"
+    },
+    {
+      "id": "90-6-goal-p-gross",
+      "anchor": "e-90-6-goal-p-gross",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brighton",
+      "player": "P. Gross",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Chelsea",
+      "team_slug": "chelsea",
+      "formation": "3-4-2-1",
+      "coach": "Xabi Alonso",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "Emiliano Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Wesley Fofana",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Maxence Lacroix",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Levi Colwill",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Malo Gusto",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Cole Palmer",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Roméo Lavia",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Jorrel Hato",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Pedro Neto",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Morgan Rogers",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "João Pedro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Mike Penders",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "Josh Acheampong",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Pep Chavarría",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Reece James",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Valentín Barco",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Moisés Caicedo",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "Estêvão",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Jamie Gittens",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Danny Welbeck",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Brighton",
+      "team_slug": "brighton",
+      "formation": "4-2-3-1",
+      "coach": "Fabian Hurzeler",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Bart Verbruggen",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Ferdi Kadıoğlu",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Luka Vušković",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Lewis Dunk",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Olivier Boscagli",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Mats Wieffer",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Pascal Groß",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Diego Gómez",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Malick Yalcouyé",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Maxim De Cuyper",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Charalampos Kostoulas",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "Jason Steele",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Pascal Struijk",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Jaouen Hadjam",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Costinha",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Ibrahim Osman",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Amario Cozier-Duberry",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Matt O'Riley",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Promise David",
+          "position": "FW"
+        },
+        {
+          "number": 49,
+          "name": "Nehemiah Oriola",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 26,
+      "away": 74,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.97,
+      "away": 1.47,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 214,
+      "away": 620,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 68,
+      "away": 88,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rennes-vs-le-mans-ligue-1-2026-08-30",
+    "url": "https://cornerflick.com/football/ligue-1/matches/rennes-vs-le-mans-ligue-1-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:06:29+00:00",
+    "last_updated_at": "2026-09-02T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rennes-vs-le-mans-ligue-1-2026-08-30",
+    "slug": "rennes-vs-le-mans-ligue-1-2026-08-30",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Rennes",
+      "slug": "rennes",
+      "code": "REN",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/rennes"
+    },
+    "away": {
+      "name": "Le Mans",
+      "slug": "le-mans",
+      "code": "LEM",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/le-mans"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-e-lepaul",
+      "anchor": "e-5-0-goal-e-lepaul",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "E. Lepaul",
+      "assist": "A. Thomasson",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-v-rongier",
+      "anchor": "e-26-0-goal-v-rongier",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "V. Rongier",
+      "assist": "I. Soumare",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-l-mafouta",
+      "anchor": "e-30-0-goal-l-mafouta",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "L. Mafouta",
+      "assist": "L. Calodat",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-penalty-l-mafouta",
+      "anchor": "e-54-0-penalty-l-mafouta",
+      "minute": 54,
+      "clock": "54'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "L. Mafouta",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-penalty-e-lepaul",
+      "anchor": "e-90-6-penalty-e-lepaul",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "E. Lepaul",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-e-lepaul",
+      "anchor": "e-5-0-goal-e-lepaul",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "E. Lepaul",
+      "assist": "A. Thomasson",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-v-rongier",
+      "anchor": "e-26-0-goal-v-rongier",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "V. Rongier",
+      "assist": "I. Soumare",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-l-mafouta",
+      "anchor": "e-30-0-goal-l-mafouta",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "L. Mafouta",
+      "assist": "L. Calodat",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-yellow_card-i-soumare",
+      "anchor": "e-48-0-yellow-card-i-soumare",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "I. Soumare"
+    },
+    {
+      "id": "54-0-penalty-l-mafouta",
+      "anchor": "e-54-0-penalty-l-mafouta",
+      "minute": 54,
+      "clock": "54'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "L. Mafouta",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-s-szymanski",
+      "anchor": "e-60-0-substitution-s-szymanski",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "S. Szymanski",
+      "detail": "On: M. Camara"
+    },
+    {
+      "id": "60-0-substitution-i-soumare",
+      "anchor": "e-60-0-substitution-i-soumare",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "I. Soumare",
+      "detail": "On: A. Nordin"
+    },
+    {
+      "id": "60-0-substitution-l-bretelle",
+      "anchor": "e-60-0-substitution-l-bretelle",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "L. Bretelle",
+      "detail": "On: J. Vercruysse"
+    },
+    {
+      "id": "66-0-yellow_card-a-lauray",
+      "anchor": "e-66-0-yellow-card-a-lauray",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "A. Lauray"
+    },
+    {
+      "id": "68-0-substitution-d-gueye",
+      "anchor": "e-68-0-substitution-d-gueye",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "D. Gueye",
+      "detail": "On: A. Rabillard"
+    },
+    {
+      "id": "68-0-substitution-l-calodat",
+      "anchor": "e-68-0-substitution-l-calodat",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "L. Calodat",
+      "detail": "On: D. Sidibe"
+    },
+    {
+      "id": "68-0-red_card-d-sidibe",
+      "anchor": "e-68-0-red-card-d-sidibe",
+      "minute": 68,
+      "clock": "68'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "D. Sidibe"
+    },
+    {
+      "id": "74-0-substitution-v-rongier",
+      "anchor": "e-74-0-substitution-v-rongier",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "V. Rongier",
+      "detail": "On: L. Blas"
+    },
+    {
+      "id": "74-0-substitution-m-tamari",
+      "anchor": "e-74-0-substitution-m-tamari",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "M. Tamari",
+      "detail": "On: E. Mayenda"
+    },
+    {
+      "id": "78-0-substitution-q-merlin",
+      "anchor": "e-78-0-substitution-q-merlin",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "Q. Merlin",
+      "detail": "On: M. Nagida"
+    },
+    {
+      "id": "81-0-substitution-n-kocik",
+      "anchor": "e-81-0-substitution-n-kocik",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "N. Kocik",
+      "detail": "On: E. Hatfout"
+    },
+    {
+      "id": "81-0-substitution-a-bourabaa",
+      "anchor": "e-81-0-substitution-a-bourabaa",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "A. Bourabaa",
+      "detail": "On: M. Robin"
+    },
+    {
+      "id": "90-6-penalty-e-lepaul",
+      "anchor": "e-90-6-penalty-e-lepaul",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "E. Lepaul",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-6-yellow_card-e-lepaul",
+      "anchor": "e-90-6-yellow-card-e-lepaul",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "E. Lepaul"
+    },
+    {
+      "id": "90-12-yellow_card-a-ait-boudlal",
+      "anchor": "e-90-12-yellow-card-a-ait-boudlal",
+      "minute": 90,
+      "extra": 12,
+      "clock": "90+12'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rennes",
+      "player": "A. Ait Boudlal"
+    },
+    {
+      "id": "90-13-yellow_card-h-voyer",
+      "anchor": "e-90-13-yellow-card-h-voyer",
+      "minute": 90,
+      "extra": 13,
+      "clock": "90+13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "H. Voyer"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Rennes",
+      "team_slug": "rennes",
+      "formation": "4-3-3",
+      "coach": "Franck Haise",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "Nicolas Lemaitre",
+          "position": "GK"
+        },
+        {
+          "number": 95,
+          "name": "Przemysław Frankowski",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "Abdelhamid Ait Boudlal",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Charlie Cresswell",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Quentin Merlin",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Sebastian Szymański",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Valentin Rongier",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Adrien Thomasson",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Mousa Tamari",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Esteban Lepaul",
+          "position": "FW"
+        },
+        {
+          "number": 90,
+          "name": "Issa Soumaré",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 60,
+          "name": "Kilian Belazzoug",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "Mahamadou Nagida",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Anthony Rouault",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Bryan Reynolds",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "Mahdi Camara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Ludovic Blas",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "Arnaud Nordin",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Eliezer Mayenda",
+          "position": "FW"
+        },
+        {
+          "number": 65,
+          "name": "Henrick Do Marcolino",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Le Mans",
+      "team_slug": "le-mans",
+      "formation": "3-1-4-2",
+      "coach": "Patrick Videira",
+      "starting_xi": [
+        {
+          "number": 98,
+          "name": "Nicolas Kocik",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Théo Eyoum",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Noa Boissé",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Harold Voyer",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Alexandre Lauray",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Lucas Buades",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Lucas Bretelle",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Adil Bourabaa",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Lucas Calodat",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Dame Gueye",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Louis Mafouta",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Ewan Hatfout",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Raúl Torrente",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Djibril Sidibé",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Jean Vercruysse",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Daouda Traore",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Milan Robin",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Antoine Rabillard",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Billal Brahimi",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "William Harhouz",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.66,
+      "away": 2.98,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 497,
+      "away": 281,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 85,
+      "away": 69,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

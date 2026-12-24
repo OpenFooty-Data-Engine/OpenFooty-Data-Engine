@@ -1,0 +1,696 @@
+{
+  "meta": {
+    "id": "cornerflick:match:utrecht-vs-psv-eindhoven-eredivisie-2026-08-30",
+    "url": "https://cornerflick.com/football/eredivisie/matches/utrecht-vs-psv-eindhoven-eredivisie-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:03+00:00",
+    "last_updated_at": "2026-09-02T23:00:07+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:utrecht-vs-psv-eindhoven-eredivisie-2026-08-30",
+    "slug": "utrecht-vs-psv-eindhoven-eredivisie-2026-08-30",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T10:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 6
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Utrecht",
+      "slug": "utrecht",
+      "code": "UTR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/utrecht"
+    },
+    "away": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 6,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-a-stepanov",
+      "anchor": "e-6-0-goal-a-stepanov",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "A. Stepanov",
+      "assist": "N. Vesterlund",
+      "credited_side": "home"
+    },
+    {
+      "id": "11-0-goal-r-van-bommel",
+      "anchor": "e-11-0-goal-r-van-bommel",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "R. van Bommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-goal-g-til",
+      "anchor": "e-45-0-goal-g-til",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "G. Til",
+      "assist": "S. Dest",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-goal-mauro-junior",
+      "anchor": "e-76-0-goal-mauro-junior",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Mauro Junior",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-goal-s-mijnans",
+      "anchor": "e-86-0-goal-s-mijnans",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "S. Mijnans",
+      "assist": "P. Wanner",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-g-til",
+      "anchor": "e-88-0-goal-g-til",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "G. Til",
+      "assist": "A. Bouhamdi",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-s-dest",
+      "anchor": "e-90-3-goal-s-dest",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "S. Dest",
+      "assist": "A. Bouhamdi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-a-stepanov",
+      "anchor": "e-6-0-goal-a-stepanov",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "A. Stepanov",
+      "assist": "N. Vesterlund",
+      "credited_side": "home"
+    },
+    {
+      "id": "11-0-goal-r-van-bommel",
+      "anchor": "e-11-0-goal-r-van-bommel",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "R. van Bommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "15-0-yellow_card-g-offerhaus",
+      "anchor": "e-15-0-yellow-card-g-offerhaus",
+      "minute": 15,
+      "clock": "15'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "G. Offerhaus"
+    },
+    {
+      "id": "34-0-yellow_card-d-de-wit",
+      "anchor": "e-34-0-yellow-card-d-de-wit",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "D. de Wit"
+    },
+    {
+      "id": "45-0-goal-g-til",
+      "anchor": "e-45-0-goal-g-til",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "G. Til",
+      "assist": "S. Dest",
+      "credited_side": "away"
+    },
+    {
+      "id": "49-0-yellow_card-a-zagre",
+      "anchor": "e-49-0-yellow-card-a-zagre",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "A. Zagre"
+    },
+    {
+      "id": "56-0-substitution-n-vesterlund",
+      "anchor": "e-56-0-substitution-n-vesterlund",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "N. Vesterlund",
+      "detail": "On: P. Kloosterboer"
+    },
+    {
+      "id": "61-0-substitution-a-alarcon",
+      "anchor": "e-61-0-substitution-a-alarcon",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "A. Alarcon",
+      "detail": "On: A. Blake"
+    },
+    {
+      "id": "61-0-substitution-d-van-den-berg",
+      "anchor": "e-61-0-substitution-d-van-den-berg",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "D. van den Berg",
+      "detail": "On: Z. Iqbal"
+    },
+    {
+      "id": "65-0-substitution-n-fernandez",
+      "anchor": "e-65-0-substitution-n-fernandez",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "N. Fernandez",
+      "detail": "On: P. Wanner"
+    },
+    {
+      "id": "65-0-substitution-i-perisic",
+      "anchor": "e-65-0-substitution-i-perisic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "I. Perisic",
+      "detail": "On: E. Bajraktarevic"
+    },
+    {
+      "id": "72-0-yellow_card-a-obispo",
+      "anchor": "e-72-0-yellow-card-a-obispo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "A. Obispo"
+    },
+    {
+      "id": "76-0-goal-mauro-junior",
+      "anchor": "e-76-0-goal-mauro-junior",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Mauro Junior",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-substitution-r-van-bommel",
+      "anchor": "e-78-0-substitution-r-van-bommel",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "R. van Bommel",
+      "detail": "On: A. Bouhamdi"
+    },
+    {
+      "id": "78-0-substitution-r-pepi",
+      "anchor": "e-78-0-substitution-r-pepi",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "R. Pepi",
+      "detail": "On: S. Mijnans"
+    },
+    {
+      "id": "84-0-substitution-y-cathline",
+      "anchor": "e-84-0-substitution-y-cathline",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Y. Cathline",
+      "detail": "On: S. van Duijn"
+    },
+    {
+      "id": "84-0-substitution-a-obispo",
+      "anchor": "e-84-0-substitution-a-obispo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "A. Obispo",
+      "detail": "On: Y. Gasiorowski"
+    },
+    {
+      "id": "84-0-substitution-a-zagre",
+      "anchor": "e-84-0-substitution-a-zagre",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "A. Zagre",
+      "detail": "On: E. C. Owen"
+    },
+    {
+      "id": "85-0-yellow_card-v-barkas",
+      "anchor": "e-85-0-yellow-card-v-barkas",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "V. Barkas"
+    },
+    {
+      "id": "86-0-missed_penalty-s-mijnans",
+      "anchor": "e-86-0-missed-penalty-s-mijnans",
+      "minute": 86,
+      "clock": "86'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "S. Mijnans"
+    },
+    {
+      "id": "86-0-goal-s-mijnans",
+      "anchor": "e-86-0-goal-s-mijnans",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "S. Mijnans",
+      "assist": "P. Wanner",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-g-til",
+      "anchor": "e-88-0-goal-g-til",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "G. Til",
+      "assist": "A. Bouhamdi",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-yellow_card-s-horemans",
+      "anchor": "e-90-2-yellow-card-s-horemans",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "S. Horemans"
+    },
+    {
+      "id": "90-3-goal-s-dest",
+      "anchor": "e-90-3-goal-s-dest",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "S. Dest",
+      "assist": "A. Bouhamdi",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Utrecht",
+      "team_slug": "utrecht",
+      "formation": "3-4-2-1",
+      "coach": "Anthony Correia",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Vasilis Barkas",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Siebe Horemans",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Guus Offerhaus",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Neville Nwankwo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Niklas Vesterlund",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Dani De Wit",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Davy van den Berg",
+          "position": "MF"
+        },
+        {
+          "number": 92,
+          "name": "Arthur Zagre",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Ángel Alarcón",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Yoann Cathline",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Artem Stepanov",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Michael Brouwer",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Kevin Gadellaa",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Jamie Schuldes",
+          "position": "DF"
+        },
+        {
+          "number": 53,
+          "name": "Ferdinand Pohl",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Per Kloosterboer",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Viggo Plantinga",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Zidane Iqbal",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Adrian Blake",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Sem van Duijn",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Emmanuel Owen",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-2-3-1",
+      "coach": "Peter Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "Matěj Kovář",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "Sergiño Dest",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Ryan Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Armando Obispo",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Mauro Júnior",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Noah Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Kodai Sano",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Ivan Perišić",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Guus Til",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ruben van Bommel",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Ricardo Pepi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 41,
+          "name": "Khadim Ngom",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Nick Olij",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Lutsharel Geertruida",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Sven Mijnans",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Amir Bouhamdi",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Paul Wanner",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Filip Kostić",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Esmir Bajraktarević",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 34,
+      "away": 66,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 1,
+      "away": 30,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.3,
+      "away": 3.04,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 0,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 298,
+      "away": 562,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 74,
+      "away": 90,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 21,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

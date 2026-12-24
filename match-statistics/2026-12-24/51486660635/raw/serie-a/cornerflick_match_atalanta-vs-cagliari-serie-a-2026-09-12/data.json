@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "id": "cornerflick:match:atalanta-vs-cagliari-serie-a-2026-09-12",
+    "url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-cagliari-serie-a-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:21:29+00:00",
+    "last_updated_at": "2026-09-15T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:atalanta-vs-cagliari-serie-a-2026-09-12",
+    "slug": "atalanta-vs-cagliari-serie-a-2026-09-12",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "New Balance Arena",
+      "city": "Bergamo"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alberto Ruben Arena"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Atalanta",
+      "slug": "atalanta",
+      "code": "ATA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/atalanta"
+    },
+    "away": {
+      "name": "Cagliari",
+      "slug": "cagliari",
+      "code": "CAG",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/cagliari"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-p-mendy",
+      "anchor": "e-19-0-goal-p-mendy",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "P. Mendy",
+      "assist": "M. Adopo",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-g-scamacca",
+      "anchor": "e-41-0-goal-g-scamacca",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "G. Scamacca",
+      "assist": "C. De Ketelaere",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-penalty-d-maldini",
+      "anchor": "e-61-0-penalty-d-maldini",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "D. Maldini",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-p-mendy",
+      "anchor": "e-19-0-goal-p-mendy",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "P. Mendy",
+      "assist": "M. Adopo",
+      "credited_side": "away"
+    },
+    {
+      "id": "41-0-goal-g-scamacca",
+      "anchor": "e-41-0-goal-g-scamacca",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "G. Scamacca",
+      "assist": "C. De Ketelaere",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-substitution-j-fazzini",
+      "anchor": "e-57-0-substitution-j-fazzini",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "J. Fazzini",
+      "detail": "On: A. Fadera"
+    },
+    {
+      "id": "61-0-penalty-d-maldini",
+      "anchor": "e-61-0-penalty-d-maldini",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "D. Maldini",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-substitution-s-kolasinac",
+      "anchor": "e-68-0-substitution-s-kolasinac",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "S. Kolasinac",
+      "detail": "On: L. Bernasconi"
+    },
+    {
+      "id": "68-0-substitution-g-scamacca",
+      "anchor": "e-68-0-substitution-g-scamacca",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "G. Scamacca",
+      "detail": "On: N. Krstovic"
+    },
+    {
+      "id": "68-0-substitution-j-pedro",
+      "anchor": "e-68-0-substitution-j-pedro",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "J. Pedro",
+      "detail": "On: Y. Sugawara"
+    },
+    {
+      "id": "77-0-substitution-l-samardzic",
+      "anchor": "e-77-0-substitution-l-samardzic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "L. Samardzic",
+      "detail": "On: G. Raspadori"
+    },
+    {
+      "id": "79-0-substitution-p-mendy",
+      "anchor": "e-79-0-substitution-p-mendy",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "P. Mendy",
+      "detail": "On: Kevin"
+    },
+    {
+      "id": "79-0-substitution-d-maldini",
+      "anchor": "e-79-0-substitution-d-maldini",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cagliari",
+      "player": "D. Maldini",
+      "detail": "On: R. Kofler"
+    },
+    {
+      "id": "86-0-substitution-f-kessie",
+      "anchor": "e-86-0-substitution-f-kessie",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "F. Kessie",
+      "detail": "On: M. Pasalic"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Atalanta",
+      "team_slug": "atalanta",
+      "formation": "4-3-3",
+      "coach": "Maurizio Sarri",
+      "starting_xi": [
+        {
+          "number": 29,
+          "name": "Marco Carnesecchi",
+          "position": "GK",
+          "slug": "m-carnesecchi"
+        },
+        {
+          "number": 16,
+          "name": "Raoul Bellanova",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Odilon Kossounou",
+          "position": "DF",
+          "slug": "o-kossounou"
+        },
+        {
+          "number": 42,
+          "name": "Giorgio Scalvini",
+          "position": "DF",
+          "slug": "g-scalvini"
+        },
+        {
+          "number": 23,
+          "name": "Sead Kolašinac",
+          "position": "DF",
+          "slug": "sead-kolasinac"
+        },
+        {
+          "number": 10,
+          "name": "Lazar Samardžić",
+          "position": "MF",
+          "slug": "l-samardzic"
+        },
+        {
+          "number": 19,
+          "name": "Franck Kessié",
+          "position": "MF",
+          "slug": "f-kessie"
+        },
+        {
+          "number": 13,
+          "name": "Éderson",
+          "position": "MF",
+          "slug": "ederson-silva"
+        },
+        {
+          "number": 17,
+          "name": "Charles De Ketelaere",
+          "position": "FW",
+          "slug": "charles-de-ketelaere"
+        },
+        {
+          "number": 9,
+          "name": "Gianluca Scamacca",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Jonathan Rowe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Thomas Pompei",
+          "position": "GK"
+        },
+        {
+          "number": 57,
+          "name": "Marco Sportiello",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Relja Obrić",
+          "position": "DF",
+          "slug": "r-obria"
+        },
+        {
+          "number": 31,
+          "name": "Thomas Kristensen",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "Lorenzo Bernasconi",
+          "position": "DF"
+        },
+        {
+          "number": 59,
+          "name": "Nicola Zalewski",
+          "position": "MF",
+          "slug": "n-zalewski"
+        },
+        {
+          "number": 99,
+          "name": "Eljif Elmas",
+          "position": "MF",
+          "slug": "e-elmas"
+        },
+        {
+          "number": 8,
+          "name": "Mario Pašalić",
+          "position": "MF",
+          "slug": "m-pasalic"
+        },
+        {
+          "number": 77,
+          "name": "Davide Zappacosta",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Giacomo Raspadori",
+          "position": "FW",
+          "slug": "g-raspadori"
+        },
+        {
+          "number": 90,
+          "name": "Nikola Krstović",
+          "position": "FW",
+          "slug": "n-krstovic"
+        }
+      ]
+    },
+    "away": {
+      "team": "Cagliari",
+      "team_slug": "cagliari",
+      "formation": "4-3-2-1",
+      "coach": "Fabio Pisacane",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Elia Caprile",
+          "position": "GK",
+          "slug": "e-caprile"
+        },
+        {
+          "number": 2,
+          "name": "Zé Pedro",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Alessandro Deiola",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Juan Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Adam Obert",
+          "position": "DF",
+          "slug": "a-obert"
+        },
+        {
+          "number": 4,
+          "name": "Alessandro Romano",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Harry Winks",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Jacopo Fazzini",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Michel Adopo",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "Daniel Maldini",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Paul Mendy",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "Boris Radunović",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Alen Sherri",
+          "position": "GK",
+          "slug": "a-sherri"
+        },
+        {
+          "number": 26,
+          "name": "Yerry Mina",
+          "position": "DF",
+          "slug": "yerry-mina"
+        },
+        {
+          "number": 28,
+          "name": "Yukinari Sugawara",
+          "position": "DF",
+          "slug": "yukinari-sugawara"
+        },
+        {
+          "number": 22,
+          "name": "Raphael Kofler",
+          "position": "DF",
+          "slug": "r-kofler"
+        },
+        {
+          "number": 24,
+          "name": "Giuseppe Aurelio",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Riccardo Ciervo",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "Ivan Sulev",
+          "position": "MF"
+        },
+        {
+          "number": 79,
+          "name": "Yanis Massolin",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Joseph Liteta",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Roberto Gagliardini",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Demi Akarakiri",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Alieu Fadera",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Kevin Carlos Omoruyi",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Alessandro Sugamele",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.22,
+      "away": 1.1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 690,
+      "away": 439,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 91,
+      "away": 85,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 8,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "id": "cornerflick:match:wrexham-vs-burnley-championship-2026-09-08",
+    "url": "https://cornerflick.com/football/championship/matches/wrexham-vs-burnley-championship-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:52+00:00",
+    "last_updated_at": "2026-09-11T23:01:00+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:wrexham-vs-burnley-championship-2026-09-08",
+    "slug": "wrexham-vs-burnley-championship-2026-09-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-08T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Racecourse Ground",
+      "city": "Wrexham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tim Robinson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Wrexham",
+      "slug": "wrexham",
+      "code": "WRE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wrexham"
+    },
+    "away": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    }
+  },
+  "goals": [
+    {
+      "id": "26-0-goal-zeki-amdouni",
+      "anchor": "e-26-0-goal-zeki-amdouni",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Zeki Amdouni",
+      "assist": "Largie Ramazani",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-jacques-ekomie",
+      "anchor": "e-55-0-goal-jacques-ekomie",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Jacques Ekomié",
+      "assist": "Issa Kabore",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-yellow_card-issa-kabore",
+      "anchor": "e-14-0-yellow-card-issa-kabore",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Issa Kabore"
+    },
+    {
+      "id": "26-0-goal-zeki-amdouni",
+      "anchor": "e-26-0-goal-zeki-amdouni",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Zeki Amdouni",
+      "assist": "Largie Ramazani",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-substitution-max-cleworth",
+      "anchor": "e-30-0-substitution-max-cleworth",
+      "minute": 30,
+      "clock": "30'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Max Cleworth",
+      "detail": "On: Zak Vyner"
+    },
+    {
+      "id": "45-0-substitution-lewis-obrien",
+      "anchor": "e-45-0-substitution-lewis-obrien",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Lewis O'Brien",
+      "detail": "On: Oliver Rathbone"
+    },
+    {
+      "id": "45-0-substitution-josh-windass",
+      "anchor": "e-45-0-substitution-josh-windass",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Josh Windass",
+      "detail": "On: Callum O'Hare"
+    },
+    {
+      "id": "55-0-goal-jacques-ekomie",
+      "anchor": "e-55-0-goal-jacques-ekomie",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Jacques Ekomié",
+      "assist": "Issa Kabore",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-kieffer-moore",
+      "anchor": "e-61-0-substitution-kieffer-moore",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Kieffer Moore",
+      "detail": "On: Sam Smith"
+    },
+    {
+      "id": "65-0-yellow_card-aaron-ramsey",
+      "anchor": "e-65-0-yellow-card-aaron-ramsey",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Aaron Ramsey"
+    },
+    {
+      "id": "68-0-substitution-igor-julio",
+      "anchor": "e-68-0-substitution-igor-julio",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Igor Júlio",
+      "detail": "On: Hjalmar Ekdal"
+    },
+    {
+      "id": "69-0-substitution-aaron-ramsey",
+      "anchor": "e-69-0-substitution-aaron-ramsey",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Aaron Ramsey",
+      "detail": "On: Lucas Pires Silva"
+    },
+    {
+      "id": "78-0-substitution-max-alleyne",
+      "anchor": "e-78-0-substitution-max-alleyne",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Max Alleyne",
+      "detail": "On: Reo Hatate"
+    },
+    {
+      "id": "84-0-yellow_card-dominic-hyam",
+      "anchor": "e-84-0-yellow-card-dominic-hyam",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Dominic Hyam"
+    },
+    {
+      "id": "85-0-substitution-jacques-ekomie",
+      "anchor": "e-85-0-substitution-jacques-ekomie",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wrexham",
+      "player": "Jacques Ekomié",
+      "detail": "On: Ryan·Longman"
+    },
+    {
+      "id": "86-0-yellow_card-lucas-pires-silva",
+      "anchor": "e-86-0-yellow-card-lucas-pires-silva",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Lucas Pires Silva"
+    },
+    {
+      "id": "90-0-yellow_card-reo-hatate",
+      "anchor": "e-90-0-yellow-card-reo-hatate",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Burnley",
+      "player": "Reo Hatate"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Wrexham",
+      "team_slug": "wrexham",
+      "formation": "3-4-2-1",
+      "coach": "P. Parkinson",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "A. Patterson",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "M. Cleworth",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "D. Hyam",
+          "position": "DF",
+          "slug": "dominic-hyam"
+        },
+        {
+          "number": 2,
+          "name": "C. Doyle",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "I. Kaboré",
+          "position": "MF",
+          "slug": "i-kabore"
+        },
+        {
+          "number": 37,
+          "name": "M. James",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Whiteman",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "J. Ekomié",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Windass",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. O&apos;Brien",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Moore",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "J. Worrall",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "D. Ward",
+          "position": "GK",
+          "slug": "d-ward"
+        },
+        {
+          "number": 26,
+          "name": "Z. Vyner",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "S. Smith",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "O. Rathbone",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "C. O&apos;Hare",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "R. Longman",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Daniel Edward Peter Imray",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "N. Broadhead",
+          "position": "FW",
+          "slug": "n-broadhead"
+        }
+      ]
+    },
+    "away": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "N. Hayen",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "C. Roberts",
+          "position": "DF",
+          "slug": "c-roberts"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "DF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "U. Raghouber",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "MF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 21,
+          "name": "A. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Z. Amdouni",
+          "position": "FW",
+          "slug": "zeki-amdouni"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "A. Ahmedhodžić",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "A. Broja",
+          "position": "FW",
+          "slug": "a-broja"
+        },
+        {
+          "number": 30,
+          "name": "L. Castell",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Pires",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "E. Clark",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 515,
+      "away": 471,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

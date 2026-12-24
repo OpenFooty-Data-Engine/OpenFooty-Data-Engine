@@ -1,0 +1,522 @@
+{
+  "meta": {
+    "id": "cornerflick:match:paris-fc-vs-nice-ligue-1-2026-08-30",
+    "url": "https://cornerflick.com/football/ligue-1/matches/paris-fc-vs-nice-ligue-1-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:06:29+00:00",
+    "last_updated_at": "2026-09-02T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:paris-fc-vs-nice-ligue-1-2026-08-30",
+    "slug": "paris-fc-vs-nice-ligue-1-2026-08-30",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Paris FC",
+      "slug": "paris-fc",
+      "code": "PAR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/paris-fc"
+    },
+    "away": {
+      "name": "Nice",
+      "slug": "nice",
+      "code": "NIC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nice"
+    }
+  },
+  "goals": [
+    {
+      "id": "21-0-penalty-l-sinayoko",
+      "anchor": "e-21-0-penalty-l-sinayoko",
+      "minute": 21,
+      "clock": "21'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "L. Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-goal-s-chergui",
+      "anchor": "e-51-0-goal-s-chergui",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "S. Chergui",
+      "assist": "I. Kebbal",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-goal-v-marchetti",
+      "anchor": "e-89-0-goal-v-marchetti",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "V. Marchetti",
+      "assist": "P. Zabi",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-yellow_card-y-ndayishimiye",
+      "anchor": "e-18-0-yellow-card-y-ndayishimiye",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Y. Ndayishimiye"
+    },
+    {
+      "id": "21-0-penalty-l-sinayoko",
+      "anchor": "e-21-0-penalty-l-sinayoko",
+      "minute": 21,
+      "clock": "21'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "L. Sinayoko",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-goal-s-chergui",
+      "anchor": "e-51-0-goal-s-chergui",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "S. Chergui",
+      "assist": "I. Kebbal",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-n-ngoumou",
+      "anchor": "e-63-0-substitution-n-ngoumou",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "N. Ngoumou",
+      "detail": "On: E. Wahi"
+    },
+    {
+      "id": "63-0-substitution-m-simon",
+      "anchor": "e-63-0-substitution-m-simon",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "M. Simon",
+      "detail": "On: R. Matondo"
+    },
+    {
+      "id": "72-0-substitution-p-pagis",
+      "anchor": "e-72-0-substitution-p-pagis",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "P. Pagis",
+      "detail": "On: P. Zabi"
+    },
+    {
+      "id": "73-0-substitution-a-witsel",
+      "anchor": "e-73-0-substitution-a-witsel",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "A. Witsel",
+      "detail": "On: I. Jansson"
+    },
+    {
+      "id": "73-0-substitution-m-abdelmonem",
+      "anchor": "e-73-0-substitution-m-abdelmonem",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "M. Abdelmonem",
+      "detail": "On: A. Mendy"
+    },
+    {
+      "id": "82-0-substitution-j-clauss",
+      "anchor": "e-82-0-substitution-j-clauss",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "J. Clauss",
+      "detail": "On: H. Koutoune"
+    },
+    {
+      "id": "82-0-substitution-m-bard",
+      "anchor": "e-82-0-substitution-m-bard",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "M. Bard",
+      "detail": "On: D. Morana"
+    },
+    {
+      "id": "83-0-substitution-i-kebbal",
+      "anchor": "e-83-0-substitution-i-kebbal",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "I. Kebbal",
+      "detail": "On: H. Traore"
+    },
+    {
+      "id": "83-0-substitution-otavio",
+      "anchor": "e-83-0-substitution-otavio",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "Otavio",
+      "detail": "On: V. Marchetti"
+    },
+    {
+      "id": "89-0-goal-v-marchetti",
+      "anchor": "e-89-0-goal-v-marchetti",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris FC",
+      "player": "V. Marchetti",
+      "assist": "P. Zabi",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Paris FC",
+      "team_slug": "paris-fc",
+      "formation": "4-2-3-1",
+      "coach": "Liam Rosenior",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Kevin Trapp",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Adama Camara",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Diego Coppola",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Otávio",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Samir Chergui",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Maxime López",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Pierre Lees Melou",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Ilan Kebbal",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Pablo Pagis",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Moses Simon",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Lassine Sinayoko",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Obed Nkambadio",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Moustapha Mbow",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Thibault De Smet",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Hamari Traoré",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Rudy Matondo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Patrick Zabi",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Vincent Marchetti",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Omar Sissoko",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Jean-Philippe Krasso",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nice",
+      "team_slug": "nice",
+      "formation": "3-4-2-1",
+      "coach": "Olivier Pantaloni",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "Yehvann Diouf",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Mohamed Abdelmonem",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "Youssouf Ndayishimiye",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Xavier Mandza",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "Jonathan Clauss",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Djibril Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Axel Witsel",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Melvin Bard",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Gauthier Hein",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Sofiane Diop",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Nathan N'Goumou",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 77,
+          "name": "Teddy Boulhendi",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Antoine Mendy",
+          "position": "DF"
+        },
+        {
+          "number": 84,
+          "name": "Hamza Koutoune",
+          "position": "DF"
+        },
+        {
+          "number": 87,
+          "name": "Everton Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Aboulaye Camara",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Zoumana Diallo",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Isak Jansson",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Elye Wahi",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "Djelan Morana",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.74,
+      "away": 0.57,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 554,
+      "away": 678,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 89,
+      "away": 89,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

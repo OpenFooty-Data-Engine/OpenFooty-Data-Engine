@@ -1,0 +1,689 @@
+{
+  "meta": {
+    "id": "cornerflick:match:ajax-vs-psv-eindhoven-eredivisie-2026-09-05",
+    "url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-psv-eindhoven-eredivisie-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:37+00:00",
+    "last_updated_at": "2026-09-08T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:ajax-vs-psv-eindhoven-eredivisie-2026-09-05",
+    "slug": "ajax-vs-psv-eindhoven-eredivisie-2026-09-05",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-05T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Johan Cruijff Arena",
+      "city": "Amsterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sander van der Eijk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Ajax",
+      "slug": "ajax",
+      "code": "AJA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/ajax"
+    },
+    "away": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-ricardo-pepi",
+      "anchor": "e-5-0-goal-ricardo-pepi",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ricardo Pepi",
+      "assist": "Ruben van Bommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "23-0-goal-tolu-arokodare",
+      "anchor": "e-23-0-goal-tolu-arokodare",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Tolu Arokodare",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-goal-lutsharel-geertruida",
+      "anchor": "e-45-1-goal-lutsharel-geertruida",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-esmir-bajraktarevic",
+      "anchor": "e-90-2-goal-esmir-bajraktarevic",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Esmir Bajraktarević",
+      "assist": "Sven Mijnans",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-ricardo-pepi",
+      "anchor": "e-5-0-goal-ricardo-pepi",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ricardo Pepi",
+      "assist": "Ruben van Bommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-yellow_card-kodai-sano",
+      "anchor": "e-16-0-yellow-card-kodai-sano",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Kodai Sano"
+    },
+    {
+      "id": "23-0-goal-tolu-arokodare",
+      "anchor": "e-23-0-goal-tolu-arokodare",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Tolu Arokodare",
+      "credited_side": "home"
+    },
+    {
+      "id": "37-0-yellow_card-noah-fernandez",
+      "anchor": "e-37-0-yellow-card-noah-fernandez",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Noah Fernandez"
+    },
+    {
+      "id": "45-1-goal-lutsharel-geertruida",
+      "anchor": "e-45-1-goal-lutsharel-geertruida",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-noah-fernandez",
+      "anchor": "e-45-0-substitution-noah-fernandez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Noah Fernandez",
+      "detail": "On: Paul Wanner"
+    },
+    {
+      "id": "54-0-substitution-davy-klaassen",
+      "anchor": "e-54-0-substitution-davy-klaassen",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Davy Klaassen",
+      "detail": "On: Marcos Leonardo Santos Almeida"
+    },
+    {
+      "id": "54-0-substitution-oscar-gloukh",
+      "anchor": "e-54-0-substitution-oscar-gloukh",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Oscar Gloukh",
+      "detail": "On: Sofyan Amrabat"
+    },
+    {
+      "id": "61-0-substitution-tolu-arokodare",
+      "anchor": "e-61-0-substitution-tolu-arokodare",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Tolu Arokodare",
+      "detail": "On: Kasper Dolberg"
+    },
+    {
+      "id": "61-0-substitution-steven-berghuis",
+      "anchor": "e-61-0-substitution-steven-berghuis",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Steven Berghuis",
+      "detail": "On: Viktor Tsygankov"
+    },
+    {
+      "id": "63-0-substitution-ricardo-pepi",
+      "anchor": "e-63-0-substitution-ricardo-pepi",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ricardo Pepi",
+      "detail": "On: Sven Mijnans"
+    },
+    {
+      "id": "63-0-substitution-ivan-perisic",
+      "anchor": "e-63-0-substitution-ivan-perisic",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ivan Perišić",
+      "detail": "On: Esmir Bajraktarević"
+    },
+    {
+      "id": "73-0-substitution-mauro-junior",
+      "anchor": "e-73-0-substitution-mauro-junior",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Mauro Júnior",
+      "detail": "On: Filip Kostić"
+    },
+    {
+      "id": "73-0-substitution-jorthy-mokio",
+      "anchor": "e-73-0-substitution-jorthy-mokio",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Jorthy Mokio",
+      "detail": "On: Abdellah Ouazane"
+    },
+    {
+      "id": "73-0-substitution-lutsharel-geertruida",
+      "anchor": "e-73-0-substitution-lutsharel-geertruida",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida",
+      "detail": "On: Ryan Flamingo"
+    },
+    {
+      "id": "74-0-yellow_card-filip-kostic",
+      "anchor": "e-74-0-yellow-card-filip-kostic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Filip Kostić"
+    },
+    {
+      "id": "80-0-yellow_card-davy-klaassen",
+      "anchor": "e-80-0-yellow-card-davy-klaassen",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Davy Klaassen"
+    },
+    {
+      "id": "81-0-yellow_card-youri-baas",
+      "anchor": "e-81-0-yellow-card-youri-baas",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Youri Baas"
+    },
+    {
+      "id": "81-0-yellow_card-ruben-van-bommel",
+      "anchor": "e-81-0-yellow-card-ruben-van-bommel",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ruben van Bommel"
+    },
+    {
+      "id": "81-0-yellow_card-ivan-perisic",
+      "anchor": "e-81-0-yellow-card-ivan-perisic",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ivan Perišić"
+    },
+    {
+      "id": "84-0-yellow_card-lutsharel-geertruida",
+      "anchor": "e-84-0-yellow-card-lutsharel-geertruida",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida"
+    },
+    {
+      "id": "84-0-substitution-aaron-bouwman",
+      "anchor": "e-84-0-substitution-aaron-bouwman",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Aaron Bouwman",
+      "detail": "On: Thilo Kehrer"
+    },
+    {
+      "id": "88-0-substitution-armando-obispo",
+      "anchor": "e-88-0-substitution-armando-obispo",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Armando Obispo",
+      "detail": "On: Yarek Gasiorowski"
+    },
+    {
+      "id": "90-2-goal-esmir-bajraktarevic",
+      "anchor": "e-90-2-goal-esmir-bajraktarevic",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Esmir Bajraktarević",
+      "assist": "Sven Mijnans",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-yellow_card-anton-gaaei",
+      "anchor": "e-90-6-yellow-card-anton-gaaei",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Ajax",
+      "player": "Anton Gaaei"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Ajax",
+      "team_slug": "ajax",
+      "formation": "4-3-3",
+      "coach": "Míchel",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. ter Stegen",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Gaaei",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "A. Bouwman",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Y. Baas",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Caio Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "D. Klaassen",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. Mokio",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Brandt",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Berghuis",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "T. Arokodare",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "O. Gloukh",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "O. Edvardsen",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "K. Dolberg",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "M. Paes",
+          "position": "GK"
+        },
+        {
+          "number": 68,
+          "name": "A. Ouazane",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Marcos Leonardo",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "T. Kehrer",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "D. Janse",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Lucas Rosa",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jofre Torrents",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "V. Tsygankov",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "S. Amrabat",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "O. Wijndal",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-2-3-1",
+      "coach": "P. Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "M. Kovář",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "S. Dest",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "L. Geertruida",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Obispo",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Mauro Júnior",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "K. Sano",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "N. Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "I. Perišić",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "G. Til",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. van Bommel",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "R. Pepi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "P. Wanner",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "A. Santos",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "N. Olij",
+          "position": "GK"
+        },
+        {
+          "number": 41,
+          "name": "Khadim Ngom",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "F. Kostić",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "A. Bouhamdi",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "E. Bajraktarevic",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "S. Mijnans",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 514,
+      "away": 444,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

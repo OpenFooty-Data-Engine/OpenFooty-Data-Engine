@@ -1,0 +1,608 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sunderland-vs-arsenal-premier-league-2026-09-12",
+    "url": "https://cornerflick.com/football/premier-league/matches/sunderland-vs-arsenal-premier-league-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:40+00:00",
+    "last_updated_at": "2026-09-15T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sunderland-vs-arsenal-premier-league-2026-09-12",
+    "slug": "sunderland-vs-arsenal-premier-league-2026-09-12",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadium of Light",
+      "city": "Sunderland"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "John Brooks"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sunderland",
+      "slug": "sunderland",
+      "code": "SUN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sunderland"
+    },
+    "away": {
+      "name": "Arsenal",
+      "slug": "arsenal",
+      "code": "ARS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/arsenal"
+    }
+  },
+  "goals": [
+    {
+      "id": "58-0-goal-bruno-guimaraes",
+      "anchor": "e-58-0-goal-bruno-guimaraes",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bruno Guimarães",
+      "assist": "Declan Rice",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-7-penalty-bukayo-saka",
+      "anchor": "e-90-7-penalty-bukayo-saka",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bukayo Saka",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-yellow_card-reinildo-isnard-mandava",
+      "anchor": "e-28-0-yellow-card-reinildo-isnard-mandava",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Reinildo Isnard Mandava"
+    },
+    {
+      "id": "39-0-yellow_card-mikel-arteta-amatriain",
+      "anchor": "e-39-0-yellow-card-mikel-arteta-amatriain",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Mikel Arteta Amatriain"
+    },
+    {
+      "id": "45-0-substitution-ben-white",
+      "anchor": "e-45-0-substitution-ben-white",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Ben White",
+      "detail": "On: Jurriën Timber"
+    },
+    {
+      "id": "45-0-substitution-myles-lewis-skelly",
+      "anchor": "e-45-0-substitution-myles-lewis-skelly",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Myles Lewis-Skelly",
+      "detail": "On: Bruno Guimarães"
+    },
+    {
+      "id": "56-0-missed_penalty-enzo-le-fee",
+      "anchor": "e-56-0-missed-penalty-enzo-le-fee",
+      "minute": 56,
+      "clock": "56'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Enzo Le Fée"
+    },
+    {
+      "id": "58-0-goal-bruno-guimaraes",
+      "anchor": "e-58-0-goal-bruno-guimaraes",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bruno Guimarães",
+      "assist": "Declan Rice",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-yellow_card-dan-ballard",
+      "anchor": "e-66-0-yellow-card-dan-ballard",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Dan Ballard"
+    },
+    {
+      "id": "69-0-yellow_card-granit-xhaka",
+      "anchor": "e-69-0-yellow-card-granit-xhaka",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Granit Xhaka"
+    },
+    {
+      "id": "70-0-substitution-nilson-angulo",
+      "anchor": "e-70-0-substitution-nilson-angulo",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Nilson Angulo",
+      "detail": "On: Wilson Isidor"
+    },
+    {
+      "id": "76-0-substitution-thomas-meunier",
+      "anchor": "e-76-0-substitution-thomas-meunier",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Thomas Meunier",
+      "detail": "On: Malick Fofana"
+    },
+    {
+      "id": "81-0-yellow_card-brian-brobbey",
+      "anchor": "e-81-0-yellow-card-brian-brobbey",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Brian Brobbey"
+    },
+    {
+      "id": "81-0-substitution-christos-tzolis",
+      "anchor": "e-81-0-substitution-christos-tzolis",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Christos Tzolis",
+      "detail": "On: Eberechi Eze"
+    },
+    {
+      "id": "81-0-substitution-declan-rice",
+      "anchor": "e-81-0-substitution-declan-rice",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Declan Rice",
+      "detail": "On: Martín Zubimendi"
+    },
+    {
+      "id": "85-0-substitution-martin-odegaard",
+      "anchor": "e-85-0-substitution-martin-odegaard",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Martin Odegaard",
+      "detail": "On: Mikel Merino"
+    },
+    {
+      "id": "90-1-yellow_card-gabriel-dos-santos-magalhaes",
+      "anchor": "e-90-1-yellow-card-gabriel-dos-santos-magalhaes",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Gabriel dos Santos Magalhães"
+    },
+    {
+      "id": "90-1-yellow_card-nordi-mukiele",
+      "anchor": "e-90-1-yellow-card-nordi-mukiele",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Nordi Mukiele"
+    },
+    {
+      "id": "90-3-yellow_card-kai-havertz",
+      "anchor": "e-90-3-yellow-card-kai-havertz",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Kai Havertz"
+    },
+    {
+      "id": "90-6-red_card-reinildo-isnard-mandava",
+      "anchor": "e-90-6-red-card-reinildo-isnard-mandava",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Sunderland",
+      "player": "Reinildo Isnard Mandava"
+    },
+    {
+      "id": "90-7-penalty-bukayo-saka",
+      "anchor": "e-90-7-penalty-bukayo-saka",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Arsenal",
+      "player": "Bukayo Saka",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sunderland",
+      "team_slug": "sunderland",
+      "formation": "4-2-3-1",
+      "coach": "R. Le Bris",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "R. Roefs",
+          "position": "GK",
+          "slug": "robin-roefs"
+        },
+        {
+          "number": 20,
+          "name": "N. Mukiele",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Danso",
+          "position": "DF",
+          "slug": "kevin-danso"
+        },
+        {
+          "number": 5,
+          "name": "D. Ballard",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Reinildo",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "G. Xhaka",
+          "position": "MF",
+          "slug": "granit-xhaka"
+        },
+        {
+          "number": 27,
+          "name": "N. Sadiki",
+          "position": "MF",
+          "slug": "noah-sadiki"
+        },
+        {
+          "number": 12,
+          "name": "T. Meunier",
+          "position": "MF",
+          "slug": "thomas-meunier"
+        },
+        {
+          "number": 28,
+          "name": "E. Le Fée",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Angulo",
+          "position": "MF",
+          "slug": "nilson-angulo"
+        },
+        {
+          "number": 9,
+          "name": "B. Brobbey",
+          "position": "FW",
+          "slug": "brian-brobbey"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "C. Rigg",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Talbi",
+          "position": "FW",
+          "slug": "chemsdine-talbi"
+        },
+        {
+          "number": 15,
+          "name": "O. Alderete",
+          "position": "DF",
+          "slug": "o-alderete"
+        },
+        {
+          "number": 31,
+          "name": "M. Ellborg",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "M. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "T. Hume",
+          "position": "DF",
+          "slug": "t-hume"
+        },
+        {
+          "number": 18,
+          "name": "W. Isidor",
+          "position": "FW",
+          "slug": "wilson-isidor"
+        },
+        {
+          "number": 6,
+          "name": "D. Methalie",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "L. O&apos;Nien",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Arsenal",
+      "team_slug": "arsenal",
+      "formation": "4-2-3-1",
+      "coach": "Mikel Arteta",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "David Raya",
+          "position": "GK",
+          "slug": "david-raya"
+        },
+        {
+          "number": 4,
+          "name": "B. White",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Konsa",
+          "position": "DF",
+          "slug": "ezri-konsa"
+        },
+        {
+          "number": 6,
+          "name": "Gabriel Magalhães",
+          "position": "DF",
+          "slug": "gabriel-magalhaes"
+        },
+        {
+          "number": 33,
+          "name": "R. Calafiori",
+          "position": "DF",
+          "slug": "r-calafiori"
+        },
+        {
+          "number": 41,
+          "name": "D. Rice",
+          "position": "MF",
+          "slug": "declan-rice"
+        },
+        {
+          "number": 49,
+          "name": "M. Lewis-Skelly",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "B. Saka",
+          "position": "MF",
+          "slug": "bukayo-saka"
+        },
+        {
+          "number": 8,
+          "name": "M. Ødegaard",
+          "position": "MF",
+          "slug": "martin-odegaard"
+        },
+        {
+          "number": 17,
+          "name": "C. Tzolis",
+          "position": "MF",
+          "slug": "c-tzolis"
+        },
+        {
+          "number": 29,
+          "name": "K. Havertz",
+          "position": "FW",
+          "slug": "kai-havertz"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Bruno Guimarães",
+          "position": "MF",
+          "slug": "bruno-guimaraes"
+        },
+        {
+          "number": 10,
+          "name": "E. Eze",
+          "position": "MF",
+          "slug": "eberechi-eze"
+        },
+        {
+          "number": 14,
+          "name": "V. Gyökeres",
+          "position": "FW",
+          "slug": "viktor-gyokeres"
+        },
+        {
+          "number": 5,
+          "name": "P. Hincapié",
+          "position": "DF",
+          "slug": "piero-hincapie"
+        },
+        {
+          "number": 20,
+          "name": "N. Madueke",
+          "position": "FW",
+          "slug": "noni-madueke"
+        },
+        {
+          "number": 23,
+          "name": "Mikel Merino",
+          "position": "MF",
+          "slug": "mikel-merino"
+        },
+        {
+          "number": 12,
+          "name": "J. Timber",
+          "position": "DF",
+          "slug": "jurrien-timber"
+        },
+        {
+          "number": 36,
+          "name": "Martín Zubimendi",
+          "position": "MF",
+          "slug": "martin-zubimendi"
+        },
+        {
+          "number": 13,
+          "name": "Kepa",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 282,
+      "away": 388,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 18,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

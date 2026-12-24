@@ -1,0 +1,600 @@
+{
+  "meta": {
+    "id": "cornerflick:match:aston-villa-vs-nottingham-forest-premier-league-2026-09-12",
+    "url": "https://cornerflick.com/football/premier-league/matches/aston-villa-vs-nottingham-forest-premier-league-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:36:29+00:00",
+    "last_updated_at": "2026-09-15T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:aston-villa-vs-nottingham-forest-premier-league-2026-09-12",
+    "slug": "aston-villa-vs-nottingham-forest-premier-league-2026-09-12",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Villa Park",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andrew Madley"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Aston Villa",
+      "slug": "aston-villa",
+      "code": "AST",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/aston-villa"
+    },
+    "away": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    }
+  },
+  "goals": [
+    {
+      "id": "46-0-goal-liam-delap",
+      "anchor": "e-46-0-goal-liam-delap",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "assist": "Murillo Santiago",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-goal-alysson-edward-franco-da-rocha",
+      "anchor": "e-74-0-goal-alysson-edward-franco-da-rocha",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": " Alysson Edward Franco da Rocha",
+      "assist": "John McGinn",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-igor-jesus",
+      "anchor": "e-88-0-goal-igor-jesus",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Igor Jesus",
+      "assist": "Morgan Gibbs-White",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "25-0-substitution-pau-torres",
+      "anchor": "e-25-0-substitution-pau-torres",
+      "minute": 25,
+      "clock": "25'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Pau Torres",
+      "detail": "On: Tyrone Mings"
+    },
+    {
+      "id": "43-0-yellow_card-dan-ndoye",
+      "anchor": "e-43-0-yellow-card-dan-ndoye",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye"
+    },
+    {
+      "id": "45-0-yellow_card-nicolas-jackson",
+      "anchor": "e-45-0-yellow-card-nicolas-jackson",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson"
+    },
+    {
+      "id": "45-3-yellow_card-murillo-santiago",
+      "anchor": "e-45-3-yellow-card-murillo-santiago",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Murillo Santiago"
+    },
+    {
+      "id": "45-0-substitution-nicolas-jackson",
+      "anchor": "e-45-0-substitution-nicolas-jackson",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "detail": "On: Tammy Abraham"
+    },
+    {
+      "id": "45-0-substitution-george-hemmings",
+      "anchor": "e-45-0-substitution-george-hemmings",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "George Hemmings",
+      "detail": "On:  Alysson Edward Franco da Rocha"
+    },
+    {
+      "id": "46-0-goal-liam-delap",
+      "anchor": "e-46-0-goal-liam-delap",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "assist": "Murillo Santiago",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-yellow_card-xaver-schlager",
+      "anchor": "e-56-0-yellow-card-xaver-schlager",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Xaver Schlager"
+    },
+    {
+      "id": "63-0-substitution-emiliano-buendia",
+      "anchor": "e-63-0-substitution-emiliano-buendia",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Emiliano Buendía",
+      "detail": "On: Ibrahim Mbaye"
+    },
+    {
+      "id": "63-0-substitution-ross-barkley",
+      "anchor": "e-63-0-substitution-ross-barkley",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Ross Barkley",
+      "detail": "On: Johan Manzambi"
+    },
+    {
+      "id": "74-0-goal-alysson-edward-franco-da-rocha",
+      "anchor": "e-74-0-goal-alysson-edward-franco-da-rocha",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": " Alysson Edward Franco da Rocha",
+      "assist": "John McGinn",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-yellow_card-liam-delap",
+      "anchor": "e-75-0-yellow-card-liam-delap",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap"
+    },
+    {
+      "id": "75-0-substitution-dan-ndoye",
+      "anchor": "e-75-0-substitution-dan-ndoye",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Igor Jesus"
+    },
+    {
+      "id": "80-0-yellow_card-james-mcatee",
+      "anchor": "e-80-0-yellow-card-james-mcatee",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "James Mcatee"
+    },
+    {
+      "id": "82-0-substitution-james-mcatee",
+      "anchor": "e-82-0-substitution-james-mcatee",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "James Mcatee",
+      "detail": "On: Ibrahim Sangaré"
+    },
+    {
+      "id": "88-0-goal-igor-jesus",
+      "anchor": "e-88-0-goal-igor-jesus",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Igor Jesus",
+      "assist": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-substitution-liam-delap",
+      "anchor": "e-90-1-substitution-liam-delap",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "detail": "On: Chris Wood"
+    },
+    {
+      "id": "90-5-yellow_card-tyrone-mings",
+      "anchor": "e-90-5-yellow-card-tyrone-mings",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Tyrone Mings"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Aston Villa",
+      "team_slug": "aston-villa",
+      "formation": "4-2-3-1",
+      "coach": "Unai Emery",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Z. Suzuki",
+          "position": "GK",
+          "slug": "zion-suzuki"
+        },
+        {
+          "number": 29,
+          "name": "A. Wan-Bissaka",
+          "position": "DF",
+          "slug": "aaron-wan-bissaka"
+        },
+        {
+          "number": 3,
+          "name": "V. Lindelöf",
+          "position": "DF",
+          "slug": "victor-lindelof"
+        },
+        {
+          "number": 14,
+          "name": "Pau Torres",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "I. Maatsen",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "B. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "R. Barkley",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J.  McGinn",
+          "position": "MF",
+          "slug": "john-mcginn"
+        },
+        {
+          "number": 10,
+          "name": "E. Buendía",
+          "position": "MF"
+        },
+        {
+          "number": 53,
+          "name": "George Hemmings",
+          "position": "MF",
+          "slug": "george-hemmings"
+        },
+        {
+          "number": 11,
+          "name": "N. Jackson",
+          "position": "FW",
+          "slug": "nicolas-jackson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "I. Mbaye",
+          "position": "FW",
+          "slug": "i-mbaye"
+        },
+        {
+          "number": 18,
+          "name": "T. Abraham",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Garnacho",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Alysson Edward",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "J. Manzambi",
+          "position": "MF",
+          "slug": "johan-manzambi"
+        },
+        {
+          "number": 26,
+          "name": "L. Bogarde",
+          "position": "MF",
+          "slug": "l-bogarde"
+        },
+        {
+          "number": 13,
+          "name": "M. Ruggeri",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "T. Mings",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Bizot",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "MF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW",
+          "slug": "chris-wood"
+        },
+        {
+          "number": 15,
+          "name": "A. Kalimuendo",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 8,
+          "name": "N. Domínguez",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Igor Jesus",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 412,
+      "away": 360,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

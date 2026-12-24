@@ -1,0 +1,621 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nec-nijmegen-vs-excelsior-eredivisie-2026-09-08",
+    "url": "https://cornerflick.com/football/eredivisie/matches/nec-nijmegen-vs-excelsior-eredivisie-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:58+00:00",
+    "last_updated_at": "2026-09-11T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nec-nijmegen-vs-excelsior-eredivisie-2026-09-08",
+    "slug": "nec-nijmegen-vs-excelsior-eredivisie-2026-09-08",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-08T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Goffertstadion",
+      "city": "Nijmegen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Erwin Blank"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "NEC Nijmegen",
+      "slug": "nec-nijmegen",
+      "code": "NEC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nec-nijmegen"
+    },
+    "away": {
+      "name": "Excelsior",
+      "slug": "excelsior",
+      "code": "EXC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/excelsior"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-adam-tahaui",
+      "anchor": "e-10-0-goal-adam-tahaui",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Adam Tahaui",
+      "assist": "Willum Thor Willumsson",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-david-garden",
+      "anchor": "e-43-0-goal-david-garden",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "David Garden",
+      "assist": "Irakli Yegoian",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-goal-valentin-sulzbacher",
+      "anchor": "e-73-0-goal-valentin-sulzbacher",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Valentin Sulzbacher",
+      "assist": "Aymen sliti",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-noe-lebreton",
+      "anchor": "e-90-2-goal-noe-lebreton",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Noe Lebreton",
+      "assist": "Perr Schuurs",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-yellow_card-jamiro-monteiro",
+      "anchor": "e-4-0-yellow-card-jamiro-monteiro",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Jamiro Monteiro"
+    },
+    {
+      "id": "10-0-goal-adam-tahaui",
+      "anchor": "e-10-0-goal-adam-tahaui",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Adam Tahaui",
+      "assist": "Willum Thor Willumsson",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-david-garden",
+      "anchor": "e-43-0-goal-david-garden",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "David Garden",
+      "assist": "Irakli Yegoian",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-jamiro-monteiro",
+      "anchor": "e-45-0-substitution-jamiro-monteiro",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Jamiro Monteiro",
+      "detail": "On: Perr Schuurs"
+    },
+    {
+      "id": "45-0-substitution-bram-nuytinck",
+      "anchor": "e-45-0-substitution-bram-nuytinck",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Bram Nuytinck",
+      "detail": "On: Philippe Sandler"
+    },
+    {
+      "id": "45-0-substitution-simon-janssen",
+      "anchor": "e-45-0-substitution-simon-janssen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Simon Janssen",
+      "detail": "On: Kasey Bos"
+    },
+    {
+      "id": "52-0-yellow_card-lennard-hartjes",
+      "anchor": "e-52-0-yellow-card-lennard-hartjes",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Lennard Hartjes"
+    },
+    {
+      "id": "63-0-substitution-dennis-geiger",
+      "anchor": "e-63-0-substitution-dennis-geiger",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Dennis Geiger",
+      "detail": "On: Noe Lebreton"
+    },
+    {
+      "id": "63-0-substitution-isak-hansen-aaroen",
+      "anchor": "e-63-0-substitution-isak-hansen-aaroen",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Isak Hansen Aaröen",
+      "detail": "On: Kevin Kers"
+    },
+    {
+      "id": "67-0-substitution-david-garden",
+      "anchor": "e-67-0-substitution-david-garden",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "David Garden",
+      "detail": "On: Nesto groen"
+    },
+    {
+      "id": "67-0-substitution-agust-orri-thorsteinsson",
+      "anchor": "e-67-0-substitution-agust-orri-thorsteinsson",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Ágúst Orri Thorsteinsson",
+      "detail": "On: Aymen sliti"
+    },
+    {
+      "id": "70-0-yellow_card-rick-meissen",
+      "anchor": "e-70-0-yellow-card-rick-meissen",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Rick Meissen"
+    },
+    {
+      "id": "71-0-substitution-eric-da-silva-moreira",
+      "anchor": "e-71-0-substitution-eric-da-silva-moreira",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Eric da Silva Moreira",
+      "detail": "On: Valentin Sulzbacher"
+    },
+    {
+      "id": "73-0-goal-valentin-sulzbacher",
+      "anchor": "e-73-0-goal-valentin-sulzbacher",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Valentin Sulzbacher",
+      "assist": "Aymen sliti",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-substitution-ilano-silva-timas",
+      "anchor": "e-81-0-substitution-ilano-silva-timas",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Ilano Silva Timas",
+      "detail": "On: Alireza Jahanbakhsh"
+    },
+    {
+      "id": "87-0-substitution-gabrielbras",
+      "anchor": "e-87-0-substitution-gabrielbras",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Gabriel·Bras",
+      "detail": "On: Clement Bischoff"
+    },
+    {
+      "id": "90-2-goal-noe-lebreton",
+      "anchor": "e-90-2-goal-noe-lebreton",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Noe Lebreton",
+      "assist": "Perr Schuurs",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-yellow_card-valentin-sulzbacher",
+      "anchor": "e-90-5-yellow-card-valentin-sulzbacher",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Excelsior",
+      "player": "Valentin Sulzbacher"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "NEC Nijmegen",
+      "team_slug": "nec-nijmegen",
+      "formation": "3-4-2-1",
+      "coach": "Dick Schreuder",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "N. Polster",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "T. Storm",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "B. Nuytinck",
+          "position": "DF"
+        },
+        {
+          "number": 73,
+          "name": "Gabriel Brás",
+          "position": "DF",
+          "slug": "gabriel-bras"
+        },
+        {
+          "number": 19,
+          "name": "Adam Tahaui",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Jamiro Monteiro",
+          "position": "MF",
+          "slug": "jamiro-monteiro"
+        },
+        {
+          "number": 18,
+          "name": "D. Geiger",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "A. Thomas",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "W. Willumsson",
+          "position": "MF",
+          "slug": "w-willumsson"
+        },
+        {
+          "number": 8,
+          "name": "I. Hansen-Aarøen",
+          "position": "MF",
+          "slug": "i-hansen-aaroen"
+        },
+        {
+          "number": 10,
+          "name": "D. Tadić",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "K. Sierhuis",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "Joep Geneste",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "G. Crettaz",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "T. Chery",
+          "position": "MF"
+        },
+        {
+          "number": 66,
+          "name": "Almugera Raouf Mohammed Kabar",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Kevin Kers",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "N. Lebreton",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Clement Bischoff",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "P. Sandler",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "P. Schuurs",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Excelsior",
+      "team_slug": "excelsior",
+      "formation": "4-3-3",
+      "coach": "R. den Uil",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. van Gassel",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Eric Emanuel da Silva Moreira",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Widell",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Plug",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Janssen",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "L. Hartjes",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "R. Meissen",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "I. Yegoian",
+          "position": "MF",
+          "slug": "i-yegoian"
+        },
+        {
+          "number": 21,
+          "name": "I. Silva Timas",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "D. Garden",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Á. Þorsteinsson",
+          "position": "FW",
+          "slug": "a-thorsteinsson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "K. Bos",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Giulliano Cairo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Mario Domínguez",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "N. Groen",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "A. Jahanbakhsh",
+          "position": "FW",
+          "slug": "alireza-jahanbakhsh"
+        },
+        {
+          "number": 23,
+          "name": "Y. Finey",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Sliti",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "V. Sulzbacher",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "O. Turay",
+          "position": "DF",
+          "slug": "o-turay"
+        },
+        {
+          "number": 6,
+          "name": "D. van Vianen",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Celton Biai",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 675,
+      "away": 298,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

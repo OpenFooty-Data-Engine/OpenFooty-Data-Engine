@@ -1,0 +1,601 @@
+{
+  "meta": {
+    "id": "cornerflick:match:auxerre-vs-angers-ligue-1-2026-08-29",
+    "url": "https://cornerflick.com/football/ligue-1/matches/auxerre-vs-angers-ligue-1-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:21:29+00:00",
+    "last_updated_at": "2026-09-01T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:auxerre-vs-angers-ligue-1-2026-08-29",
+    "slug": "auxerre-vs-angers-ligue-1-2026-08-29",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Auxerre",
+      "slug": "auxerre",
+      "code": "AUX",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/auxerre"
+    },
+    "away": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/angers"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-b-van-den-boomen",
+      "anchor": "e-5-0-goal-b-van-den-boomen",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "B. van den Boomen",
+      "credited_side": "away"
+    },
+    {
+      "id": "35-0-goal-r-labeau-lascary",
+      "anchor": "e-35-0-goal-r-labeau-lascary",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "R. Labeau Lascary",
+      "assist": "R. Faivre",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-h-djibirin",
+      "anchor": "e-70-0-goal-h-djibirin",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "H. Djibirin",
+      "assist": "A. El Ouazzani",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-goal-a-el-ouazzani",
+      "anchor": "e-78-0-goal-a-el-ouazzani",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "A. El Ouazzani",
+      "assist": "O. Camara",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-b-van-den-boomen",
+      "anchor": "e-5-0-goal-b-van-den-boomen",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "B. van den Boomen",
+      "credited_side": "away"
+    },
+    {
+      "id": "28-0-yellow_card-b-van-den-boomen",
+      "anchor": "e-28-0-yellow-card-b-van-den-boomen",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "B. van den Boomen"
+    },
+    {
+      "id": "35-0-goal-r-labeau-lascary",
+      "anchor": "e-35-0-goal-r-labeau-lascary",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "R. Labeau Lascary",
+      "assist": "R. Faivre",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-var-d-namaso",
+      "anchor": "e-42-0-var-d-namaso",
+      "minute": 42,
+      "clock": "42'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "D. Namaso",
+      "detail": "Goal Disallowed - Foul"
+    },
+    {
+      "id": "50-0-yellow_card-e-legros",
+      "anchor": "e-50-0-yellow-card-e-legros",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "E. Legros"
+    },
+    {
+      "id": "61-0-substitution-r-labeau-lascary",
+      "anchor": "e-61-0-substitution-r-labeau-lascary",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "R. Labeau Lascary",
+      "detail": "On: F. Oppegard"
+    },
+    {
+      "id": "62-0-substitution-e-legros",
+      "anchor": "e-62-0-substitution-e-legros",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "E. Legros",
+      "detail": "On: A. Zossou"
+    },
+    {
+      "id": "67-0-substitution-j-allevinah",
+      "anchor": "e-67-0-substitution-j-allevinah",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "J. Allevinah",
+      "detail": "On: P. Peter"
+    },
+    {
+      "id": "68-0-substitution-a-bermont",
+      "anchor": "e-68-0-substitution-a-bermont",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "A. Bermont",
+      "detail": "On: H. Djibirin"
+    },
+    {
+      "id": "70-0-goal-h-djibirin",
+      "anchor": "e-70-0-goal-h-djibirin",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "H. Djibirin",
+      "assist": "A. El Ouazzani",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-substitution-d-namaso",
+      "anchor": "e-71-0-substitution-d-namaso",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "D. Namaso",
+      "detail": "On: T. Bair"
+    },
+    {
+      "id": "71-0-substitution-r-faivre",
+      "anchor": "e-71-0-substitution-r-faivre",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "R. Faivre",
+      "detail": "On: J. Casimir"
+    },
+    {
+      "id": "78-0-goal-a-el-ouazzani",
+      "anchor": "e-78-0-goal-a-el-ouazzani",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "A. El Ouazzani",
+      "assist": "O. Camara",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-substitution-a-piedfort",
+      "anchor": "e-80-0-substitution-a-piedfort",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "A. Piedfort",
+      "detail": "On: L. Dioubate"
+    },
+    {
+      "id": "81-0-substitution-a-sbai",
+      "anchor": "e-81-0-substitution-a-sbai",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "A. Sbai",
+      "detail": "On: U. Simbakoli"
+    },
+    {
+      "id": "87-0-substitution-c-arcus",
+      "anchor": "e-87-0-substitution-c-arcus",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "C. Arcus",
+      "detail": "On: M. Louer"
+    },
+    {
+      "id": "88-0-substitution-a-el-ouazzani",
+      "anchor": "e-88-0-substitution-a-el-ouazzani",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "A. El Ouazzani",
+      "detail": "On: B. Diatta"
+    },
+    {
+      "id": "90-3-yellow_card-c-akpa",
+      "anchor": "e-90-3-yellow-card-c-akpa",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "C. Akpa"
+    },
+    {
+      "id": "90-3-yellow_card-p-peter",
+      "anchor": "e-90-3-yellow-card-p-peter",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Angers",
+      "player": "P. Peter"
+    },
+    {
+      "id": "90-4-yellow_card-s-diomande",
+      "anchor": "e-90-4-yellow-card-s-diomande",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "S. Diomande"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Auxerre",
+      "team_slug": "auxerre",
+      "formation": "4-3-3",
+      "coach": "Will Still",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "M. Diop",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Sy",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "S. Diomandé",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "E. Legros",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "C. Akpa",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "N. Ahamada",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "A. Piedfort",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "K. Danois",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Faivre",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "D. Namaso",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "R. Labeau Lascary",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "L. Dioubate",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Casimir",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "T. Bair",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "P. Ekwah",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "R. Mandengue",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "P. Nardi",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "F. Oppegård",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "T. Siwe",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "Aristide Zossou",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "4-2-3-1",
+      "coach": "Stéphane Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Allevinah",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "A. Bermont",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. El Ouazzani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Bane Diatta",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "M. Gernigon",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Oumar Pona",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.29,
+      "away": 1.64,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 482,
+      "away": 295,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 88,
+      "away": 80,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "id": "cornerflick:match:blackburn-vs-sheffield-utd-championship-2026-09-08",
+    "url": "https://cornerflick.com/football/championship/matches/blackburn-vs-sheffield-utd-championship-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:54+00:00",
+    "last_updated_at": "2026-09-11T23:01:00+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:blackburn-vs-sheffield-utd-championship-2026-09-08",
+    "slug": "blackburn-vs-sheffield-utd-championship-2026-09-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-08T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Ewood Park",
+      "city": "Blackburn"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matt Donohue"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    },
+    "away": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-kristi-montgomery",
+      "anchor": "e-20-0-goal-kristi-montgomery",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Kristi Montgomery",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-goal-thomas-cannon",
+      "anchor": "e-35-0-goal-thomas-cannon",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Thomas Cannon",
+      "assist": "Sydie Peck",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-goal-sydie-peck",
+      "anchor": "e-44-0-goal-sydie-peck",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Joe Rothwell",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-goal-kristi-montgomery",
+      "anchor": "e-20-0-goal-kristi-montgomery",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Kristi Montgomery",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-goal-thomas-cannon",
+      "anchor": "e-35-0-goal-thomas-cannon",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Thomas Cannon",
+      "assist": "Sydie Peck",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-goal-sydie-peck",
+      "anchor": "e-44-0-goal-sydie-peck",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Joe Rothwell",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-rhys-norrington-davies",
+      "anchor": "e-45-0-substitution-rhys-norrington-davies",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Rhys Norrington-Davies",
+      "detail": "On: Tyrese Campbell"
+    },
+    {
+      "id": "48-0-yellow_card-romelle-donovan",
+      "anchor": "e-48-0-yellow-card-romelle-donovan",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Romelle Donovan"
+    },
+    {
+      "id": "58-0-substitution-hamza-choudhury",
+      "anchor": "e-58-0-substitution-hamza-choudhury",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Hamza Choudhury",
+      "detail": "On: Matt Doherty"
+    },
+    {
+      "id": "58-0-substitution-joe-rothwell",
+      "anchor": "e-58-0-substitution-joe-rothwell",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Joe Rothwell",
+      "detail": "On: Kalvin Phillips"
+    },
+    {
+      "id": "59-0-yellow_card-kristi-montgomery",
+      "anchor": "e-59-0-yellow-card-kristi-montgomery",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Kristi Montgomery"
+    },
+    {
+      "id": "67-0-substitution-romelle-donovan",
+      "anchor": "e-67-0-substitution-romelle-donovan",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Romelle Donovan",
+      "detail": "On: Oliver Arblaster"
+    },
+    {
+      "id": "76-0-yellow_card-japhet-tanganga",
+      "anchor": "e-76-0-yellow-card-japhet-tanganga",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Japhet Tanganga"
+    },
+    {
+      "id": "82-0-substitution-todd-cantwell",
+      "anchor": "e-82-0-substitution-todd-cantwell",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "detail": "On: Harvey Higgins"
+    },
+    {
+      "id": "83-0-substitution-sam-morsy",
+      "anchor": "e-83-0-substitution-sam-morsy",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Sam Morsy",
+      "detail": "On: Gady Beyuku"
+    },
+    {
+      "id": "83-0-substitution-ben-brereton",
+      "anchor": "e-83-0-substitution-ben-brereton",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Ben Brereton",
+      "detail": "On: Jamal Baptiste"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "4-2-3-1",
+      "coach": "Tony Mowbray",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "R. Alebiosu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF",
+          "slug": "tom-atcheson"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Yuri Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Sam Morsy",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Forshaw",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "H. Carter",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "B. Tóth",
+          "position": "GK"
+        },
+        {
+          "number": 53,
+          "name": "F. Vare",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Harry Lister",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Harvey Higgins",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "4-4-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "H. Choudhury",
+          "position": "DF",
+          "slug": "h-choudhury"
+        },
+        {
+          "number": 5,
+          "name": "J. Tanganga",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Kitching",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF",
+          "slug": "r-norrington-davies"
+        },
+        {
+          "number": 11,
+          "name": "R. Donovan",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Sydie Peck",
+          "position": "MF",
+          "slug": "sydie-peck"
+        },
+        {
+          "number": 7,
+          "name": "J. Rothwell",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW",
+          "slug": "t-cannon"
+        },
+        {
+          "number": 22,
+          "name": "B. Brereton",
+          "position": "FW",
+          "slug": "b-brereton"
+        }
+      ],
+      "bench": [
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "O. Arblaster",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Ayew",
+          "position": "FW",
+          "slug": "jordan-ayew"
+        },
+        {
+          "number": 45,
+          "name": "P. Bamford",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "J. Baptiste",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Campbell",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Davies",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "M. Doherty",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "K. Phillips",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 633,
+      "away": 382,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

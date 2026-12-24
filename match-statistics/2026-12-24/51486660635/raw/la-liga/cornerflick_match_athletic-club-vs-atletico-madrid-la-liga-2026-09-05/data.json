@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "id": "cornerflick:match:athletic-club-vs-atletico-madrid-la-liga-2026-09-05",
+    "url": "https://cornerflick.com/football/la-liga/matches/athletic-club-vs-atletico-madrid-la-liga-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:47+00:00",
+    "last_updated_at": "2026-09-08T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:athletic-club-vs-atletico-madrid-la-liga-2026-09-05",
+    "slug": "athletic-club-vs-atletico-madrid-la-liga-2026-09-05",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-05T14:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "San Mamés",
+      "city": "Bilbao"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "José Luis Munuera Montero"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Athletic Club",
+      "slug": "athletic-club",
+      "code": "ATH",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/athletic-club"
+    },
+    "away": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "46-0-goal-nico-williams",
+      "anchor": "e-46-0-goal-nico-williams",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Nico Williams",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-robert-navarro-munoz",
+      "anchor": "e-48-0-goal-robert-navarro-munoz",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Robert Navarro Muñoz",
+      "assist": "Iñaki Williams",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-oihan-sancet",
+      "anchor": "e-90-0-goal-oihan-sancet",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Oihan Sancet",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "39-0-yellow_card-lee-kang-in",
+      "anchor": "e-39-0-yellow-card-lee-kang-in",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In"
+    },
+    {
+      "id": "45-0-substitution-yeray-alvarez",
+      "anchor": "e-45-0-substitution-yeray-alvarez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Yeray Álvarez",
+      "detail": "On: Aitor Paredes"
+    },
+    {
+      "id": "46-0-goal-nico-williams",
+      "anchor": "e-46-0-goal-nico-williams",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Nico Williams",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-robert-navarro-munoz",
+      "anchor": "e-48-0-goal-robert-navarro-munoz",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Robert Navarro Muñoz",
+      "assist": "Iñaki Williams",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-ademola-lookman",
+      "anchor": "e-58-0-substitution-ademola-lookman",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Ademola Lookman",
+      "detail": "On: Arnau Ortiz"
+    },
+    {
+      "id": "59-0-substitution-morten-hjulmand",
+      "anchor": "e-59-0-substitution-morten-hjulmand",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Morten Hjulmand",
+      "detail": "On: Koke"
+    },
+    {
+      "id": "59-0-substitution-giuliano-simeone-baldini",
+      "anchor": "e-59-0-substitution-giuliano-simeone-baldini",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Giuliano Simeone Baldini",
+      "detail": "On: Cristian Romero"
+    },
+    {
+      "id": "59-0-substitution-lee-kang-in",
+      "anchor": "e-59-0-substitution-lee-kang-in",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "detail": "On: Julián Álvarez"
+    },
+    {
+      "id": "60-0-substitution-inigo-ruiz-de-galarreta",
+      "anchor": "e-60-0-substitution-inigo-ruiz-de-galarreta",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Iñigo Ruiz De Galarreta",
+      "detail": "On: Mikel Jauregizar"
+    },
+    {
+      "id": "66-0-substitution-robert-navarro-munoz",
+      "anchor": "e-66-0-substitution-robert-navarro-munoz",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Robert Navarro Muñoz",
+      "detail": "On: Johaneko Louis-Jean"
+    },
+    {
+      "id": "66-0-substitution-inaki-williams",
+      "anchor": "e-66-0-substitution-inaki-williams",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Iñaki Williams",
+      "detail": "On: Alex Berenguer"
+    },
+    {
+      "id": "76-0-substitution-alejandro-baena-rodriguez",
+      "anchor": "e-76-0-substitution-alejandro-baena-rodriguez",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Baena Rodríguez",
+      "detail": "On: Johnny Cardoso"
+    },
+    {
+      "id": "76-0-substitution-nico-williams",
+      "anchor": "e-76-0-substitution-nico-williams",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Nico Williams",
+      "detail": "On: Gorka Guruzeta"
+    },
+    {
+      "id": "90-0-goal-oihan-sancet",
+      "anchor": "e-90-0-goal-oihan-sancet",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Athletic Club",
+      "player": "Oihan Sancet",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Athletic Club",
+      "team_slug": "athletic-club",
+      "formation": "4-2-3-1",
+      "coach": "E. Terzić",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Unai Simón",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Jesús Areso",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Yeray",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Aymeric Laporte",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Yuri",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Ruíz de Galarreta",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Beñat Gerenabarrena",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Robert Navarro",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Oihan Sancet",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Nico Williams",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "I. Williams",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "J. Louis-Jean",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Álex Padilla",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Hugo Rincón",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Iker Monreal",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Aitor Paredes",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Beñat Prados",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Alejandro Rego",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Mikel Jauregizar",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "S. Sanchez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Álex Berenguer",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Gorka Guruzeta",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Maroan Sannadi",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "D. Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Barrios",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Lookman",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "Robin Le Normand",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "C. Romero",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "J. Dominguez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Rodrigo Mendoza",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "J. Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. David",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "J. Álvarez",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 385,
+      "away": 633,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

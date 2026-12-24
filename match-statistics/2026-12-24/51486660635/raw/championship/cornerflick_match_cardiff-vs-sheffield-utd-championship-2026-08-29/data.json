@@ -1,0 +1,579 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cardiff-vs-sheffield-utd-championship-2026-08-29",
+    "url": "https://cornerflick.com/football/championship/matches/cardiff-vs-sheffield-utd-championship-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:31+00:00",
+    "last_updated_at": "2026-09-01T23:01:02+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cardiff-vs-sheffield-utd-championship-2026-08-29",
+    "slug": "cardiff-vs-sheffield-utd-championship-2026-08-29",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    },
+    "away": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-jack-moylan",
+      "anchor": "e-2-0-goal-jack-moylan",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "4-0-penalty-thomas-cannon",
+      "anchor": "e-4-0-penalty-thomas-cannon",
+      "minute": 4,
+      "clock": "4'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Thomas Cannon",
+      "credited_side": "away"
+    },
+    {
+      "id": "7-0-goal-callum-ohare",
+      "anchor": "e-7-0-goal-callum-ohare",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Callum O'Hare",
+      "assist": "Patrick Bamford",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-goal-c-ashford",
+      "anchor": "e-38-0-goal-c-ashford",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "C. Ashford",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-jack-moylan",
+      "anchor": "e-2-0-goal-jack-moylan",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "4-0-yellow_card-alexander-sean-pablo-robertson",
+      "anchor": "e-4-0-yellow-card-alexander-sean-pablo-robertson",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Alexander Sean Pablo Robertson"
+    },
+    {
+      "id": "4-0-penalty-thomas-cannon",
+      "anchor": "e-4-0-penalty-thomas-cannon",
+      "minute": 4,
+      "clock": "4'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Thomas Cannon",
+      "credited_side": "away"
+    },
+    {
+      "id": "7-0-goal-callum-ohare",
+      "anchor": "e-7-0-goal-callum-ohare",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Callum O'Hare",
+      "assist": "Patrick Bamford",
+      "credited_side": "away"
+    },
+    {
+      "id": "10-0-yellow_card-mark-mcguinness",
+      "anchor": "e-10-0-yellow-card-mark-mcguinness",
+      "minute": 10,
+      "clock": "10'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Mark McGuinness"
+    },
+    {
+      "id": "33-0-yellow_card-jack-moylan",
+      "anchor": "e-33-0-yellow-card-jack-moylan",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan"
+    },
+    {
+      "id": "38-0-goal-c-ashford",
+      "anchor": "e-38-0-goal-c-ashford",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-patrick-bamford",
+      "anchor": "e-45-0-substitution-patrick-bamford",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Patrick Bamford",
+      "detail": "On: Kalvin Phillips"
+    },
+    {
+      "id": "45-0-substitution-romelle-donovan",
+      "anchor": "e-45-0-substitution-romelle-donovan",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Romelle Donovan",
+      "detail": "On: Jamie Shackleton"
+    },
+    {
+      "id": "58-0-substitution-jamal-baptiste",
+      "anchor": "e-58-0-substitution-jamal-baptiste",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Jamal Baptiste",
+      "detail": "On: Rhys Norrington-Davies"
+    },
+    {
+      "id": "65-0-substitution-joe-rothwell",
+      "anchor": "e-65-0-substitution-joe-rothwell",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Joe Rothwell",
+      "detail": "On: Jaïro Riedewald"
+    },
+    {
+      "id": "72-0-substitution-ollietanner",
+      "anchor": "e-72-0-substitution-ollietanner",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Ollie·Tanner",
+      "detail": "On: Christopher Willock"
+    },
+    {
+      "id": "75-0-yellow_card-sydie-peck",
+      "anchor": "e-75-0-yellow-card-sydie-peck",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck"
+    },
+    {
+      "id": "84-0-substitution-thomas-cannon",
+      "anchor": "e-84-0-substitution-thomas-cannon",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Thomas Cannon",
+      "detail": "On: Ben Brereton"
+    },
+    {
+      "id": "85-0-substitution-jack-moylan",
+      "anchor": "e-85-0-substitution-jack-moylan",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "detail": "On: Joel Colwill"
+    },
+    {
+      "id": "85-0-substitution-c-ashford",
+      "anchor": "e-85-0-substitution-c-ashford",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "C. Ashford",
+      "detail": "On: Isaak Davies"
+    },
+    {
+      "id": "85-0-substitution-yousef-salech",
+      "anchor": "e-85-0-substitution-yousef-salech",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Yousef Salech",
+      "detail": "On: Callum Robinson"
+    },
+    {
+      "id": "90-0-substitution-krystian-bielik",
+      "anchor": "e-90-0-substitution-krystian-bielik",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Krystian Bielik",
+      "detail": "On: Calum Scanlon"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-2-3-1",
+      "coach": "Brian Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "P. Ng",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "K. Bielik",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Osho",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Robertson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Colwill",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Salech",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "I. Davies",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "C. Robinson",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "R. Tankiewicz",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "4-4-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "J. Tanganga",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. McGuinness",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "J. Baptiste",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "R. Donovan",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Sydie Peck",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Rothwell",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. O&apos;Hare",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "P. Bamford",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "T. Campbell",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Davies",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "M. Doherty",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "L. Marsh",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "K. Phillips",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "J. Shackleton",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "B. Brereton",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 28,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 13,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 512,
+      "away": 259,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

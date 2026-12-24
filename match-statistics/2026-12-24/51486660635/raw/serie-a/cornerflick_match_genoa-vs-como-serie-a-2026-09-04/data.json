@@ -1,0 +1,663 @@
+{
+  "meta": {
+    "id": "cornerflick:match:genoa-vs-como-serie-a-2026-09-04",
+    "url": "https://cornerflick.com/football/serie-a/matches/genoa-vs-como-serie-a-2026-09-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:15+00:00",
+    "last_updated_at": "2026-09-07T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:genoa-vs-como-serie-a-2026-09-04",
+    "slug": "genoa-vs-como-serie-a-2026-09-04",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-04T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 4
+    },
+    "venue": {
+      "name": "Luigi Ferraris",
+      "city": "Genova"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Marco Guida"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Genoa",
+      "slug": "genoa",
+      "code": "GEN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/genoa"
+    },
+    "away": {
+      "name": "Como",
+      "slug": "como",
+      "code": "COM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/como"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-milutin-osmajic",
+      "anchor": "e-19-0-goal-milutin-osmajic",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Milutin Osmajić",
+      "assist": "Lorenzo Colombo",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-goal-martin-baturina",
+      "anchor": "e-25-0-goal-martin-baturina",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina",
+      "assist": "Álex Valle",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-goal-assane-diao-diaoune",
+      "anchor": "e-30-0-goal-assane-diao-diaoune",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "credited_side": "away"
+    },
+    {
+      "id": "40-0-goal-nico-paz",
+      "anchor": "e-40-0-goal-nico-paz",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Nico Paz",
+      "assist": "Yan Couto",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-goal-assane-diao-diaoune",
+      "anchor": "e-78-0-goal-assane-diao-diaoune",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "assist": "Moise Kean",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-milutin-osmajic",
+      "anchor": "e-19-0-goal-milutin-osmajic",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Milutin Osmajić",
+      "assist": "Lorenzo Colombo",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-goal-martin-baturina",
+      "anchor": "e-25-0-goal-martin-baturina",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina",
+      "assist": "Álex Valle",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-goal-assane-diao-diaoune",
+      "anchor": "e-30-0-goal-assane-diao-diaoune",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-yellow_card-djibril-sow",
+      "anchor": "e-36-0-yellow-card-djibril-sow",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Djibril Sow"
+    },
+    {
+      "id": "40-0-goal-nico-paz",
+      "anchor": "e-40-0-goal-nico-paz",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Nico Paz",
+      "assist": "Yan Couto",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-stefano-sabelli",
+      "anchor": "e-45-0-substitution-stefano-sabelli",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Stefano Sabelli",
+      "detail": "On: Vítor Manuel Carvalho Oliveira"
+    },
+    {
+      "id": "60-0-yellow_card-martin-baturina",
+      "anchor": "e-60-0-yellow-card-martin-baturina",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina"
+    },
+    {
+      "id": "62-0-yellow_card-leo-ostigard",
+      "anchor": "e-62-0-yellow-card-leo-ostigard",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Leo Østigård"
+    },
+    {
+      "id": "66-0-substitution-anastasios-douvikas",
+      "anchor": "e-66-0-substitution-anastasios-douvikas",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Anastasios Douvikas",
+      "detail": "On: Moise Kean"
+    },
+    {
+      "id": "66-0-substitution-martin-baturina",
+      "anchor": "e-66-0-substitution-martin-baturina",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Martin Baturina",
+      "detail": "On: Maxence Caqueret"
+    },
+    {
+      "id": "66-0-substitution-tommaso-baldanzi",
+      "anchor": "e-66-0-substitution-tommaso-baldanzi",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Tommaso Baldanzi",
+      "detail": "On: Kingsley Ehizibue"
+    },
+    {
+      "id": "66-0-substitution-lorenzo-colombo",
+      "anchor": "e-66-0-substitution-lorenzo-colombo",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Lorenzo Colombo",
+      "detail": "On: Junior Messias"
+    },
+    {
+      "id": "75-0-substitution-djibril-sow",
+      "anchor": "e-75-0-substitution-djibril-sow",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Djibril Sow",
+      "detail": "On: Alexsandro Amorim de Freitas Filho"
+    },
+    {
+      "id": "78-0-goal-assane-diao-diaoune",
+      "anchor": "e-78-0-goal-assane-diao-diaoune",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "assist": "Moise Kean",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-substitution-lucas-da-cunha",
+      "anchor": "e-79-0-substitution-lucas-da-cunha",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Lucas Da Cunha",
+      "detail": "On: Samuele Ricci"
+    },
+    {
+      "id": "80-0-substitution-nico-paz",
+      "anchor": "e-80-0-substitution-nico-paz",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Nico Paz",
+      "detail": "On: Luis Milla"
+    },
+    {
+      "id": "81-0-substitution-alessandro-marcandalli",
+      "anchor": "e-81-0-substitution-alessandro-marcandalli",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "Alessandro Marcandalli",
+      "detail": "On: Franz-Ethan Meichtry"
+    },
+    {
+      "id": "84-0-substitution-assane-diao-diaoune",
+      "anchor": "e-84-0-substitution-assane-diao-diaoune",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Como",
+      "player": "Assane Diao Diaoune",
+      "detail": "On: Mattia Liberali"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Genoa",
+      "team_slug": "genoa",
+      "formation": "3-4-1-2",
+      "coach": "D. De Rossi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Bijlow",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "A. Marcandalli",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Østigård",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Vásquez",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "S. Sabelli",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "M. Frendrup",
+          "position": "MF"
+        },
+        {
+          "number": 97,
+          "name": "D. Sow",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "M. Ellertsson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Baldanzi",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "L. Colombo",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "M. Osmajić",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 92,
+          "name": "S. El Shaarawy",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Amorim",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Vítinha",
+          "position": "FW"
+        },
+        {
+          "number": 74,
+          "name": "M. Doucoure",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "K. Ehizibue",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "E. Meichtry",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Junior Messias",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "M. Mitaj",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "D. Puczka",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "D. Sommariva",
+          "position": "GK"
+        },
+        {
+          "number": 99,
+          "name": "F. Stolz",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "H. Traorè",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "S. Otoa",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "S. Wiafe",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Como",
+      "team_slug": "como",
+      "formation": "4-2-3-1",
+      "coach": "Cesc Fàbregas",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Butez",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Yan Couto",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Jacobo Ramón Naveros",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "T. Chalobah",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Álex Valle",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Perrone",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "L. da Cunha",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Assane Diao",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Paz",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Baturina",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Douvikas",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 97,
+          "name": "Robert Sánchez",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "Luis Milla",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Ricci",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "I. Smolčić",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Vigorito",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Kaiki",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "M. Liberali",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Lahdo",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "M. Kempf",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "M. Kean",
+          "position": "FW"
+        },
+        {
+          "number": 53,
+          "name": "Willy Kambwala Ndengushi",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "E. Goldaniga",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Dossena",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Caqueret",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Jesús Rodríguez",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 360,
+      "away": 617,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

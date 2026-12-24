@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "id": "cornerflick:match:udinese-vs-lazio-serie-a-2026-09-07",
+    "url": "https://cornerflick.com/football/serie-a/matches/udinese-vs-lazio-serie-a-2026-09-07",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:36:29+00:00",
+    "last_updated_at": "2026-09-10T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:udinese-vs-lazio-serie-a-2026-09-07",
+    "slug": "udinese-vs-lazio-serie-a-2026-09-07",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-07T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Bluenergy Stadium - Stadio Friuli",
+      "city": "Udine"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "P. Tremolada"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Udinese",
+      "slug": "udinese",
+      "code": "UDI",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/udinese"
+    },
+    "away": {
+      "name": "Lazio",
+      "slug": "lazio",
+      "code": "LAZ",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lazio"
+    }
+  },
+  "goals": [
+    {
+      "id": "49-0-goal-jesper-karlstrom",
+      "anchor": "e-49-0-goal-jesper-karlstrom",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Jesper Karlstrom",
+      "assist": "Keinan Davis",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-davide-frattesi",
+      "anchor": "e-75-0-goal-davide-frattesi",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Davide Frattesi",
+      "assist": "Mattia Zaccagni",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-albert-gudmundsson",
+      "anchor": "e-88-0-goal-albert-gudmundsson",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Albert Gudmundsson",
+      "assist": "Danilho Doekhi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-jakub-piotrowski",
+      "anchor": "e-13-0-yellow-card-jakub-piotrowski",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Jakub Piotrowski"
+    },
+    {
+      "id": "15-0-substitution-jakub-piotrowski",
+      "anchor": "e-15-0-substitution-jakub-piotrowski",
+      "minute": 15,
+      "clock": "15'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Jakub Piotrowski",
+      "detail": "On: Lennon Miller"
+    },
+    {
+      "id": "23-0-yellow_card-lennon-miller",
+      "anchor": "e-23-0-yellow-card-lennon-miller",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Lennon Miller"
+    },
+    {
+      "id": "25-0-yellow_card-gustav-isaksen",
+      "anchor": "e-25-0-yellow-card-gustav-isaksen",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Gustav Isaksen"
+    },
+    {
+      "id": "38-0-substitution-oumar-solet",
+      "anchor": "e-38-0-substitution-oumar-solet",
+      "minute": 38,
+      "clock": "38'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Oumar Solet",
+      "detail": "On: Christian Kabasele"
+    },
+    {
+      "id": "45-3-yellow_card-jesper-karlstrom",
+      "anchor": "e-45-3-yellow-card-jesper-karlstrom",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Jesper Karlstrom"
+    },
+    {
+      "id": "45-0-substitution-unai-gomez",
+      "anchor": "e-45-0-substitution-unai-gomez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Unai Gómez",
+      "detail": "On: Vakoun Bayo"
+    },
+    {
+      "id": "49-0-goal-jesper-karlstrom",
+      "anchor": "e-49-0-goal-jesper-karlstrom",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Jesper Karlstrom",
+      "assist": "Keinan Davis",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-substitution-andrea-pinamonti",
+      "anchor": "e-53-0-substitution-andrea-pinamonti",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Andrea Pinamonti",
+      "detail": "On: Tijjani Noslin"
+    },
+    {
+      "id": "53-0-substitution-gustav-isaksen",
+      "anchor": "e-53-0-substitution-gustav-isaksen",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Gustav Isaksen",
+      "detail": "On: Matteo Cancellieri"
+    },
+    {
+      "id": "67-0-yellow_card-vakoun-bayo",
+      "anchor": "e-67-0-yellow-card-vakoun-bayo",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Vakoun Bayo"
+    },
+    {
+      "id": "75-0-goal-davide-frattesi",
+      "anchor": "e-75-0-goal-davide-frattesi",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Davide Frattesi",
+      "assist": "Mattia Zaccagni",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-substitution-keinan-davis",
+      "anchor": "e-76-0-substitution-keinan-davis",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Keinan Davis",
+      "detail": "On: Oier Zarraga"
+    },
+    {
+      "id": "76-0-substitution-james-abankwah",
+      "anchor": "e-76-0-substitution-james-abankwah",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "James Abankwah",
+      "detail": "On: Nicolo Bertola"
+    },
+    {
+      "id": "80-0-substitution-davide-frattesi",
+      "anchor": "e-80-0-substitution-davide-frattesi",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Davide Frattesi",
+      "detail": "On: Albert Gudmundsson"
+    },
+    {
+      "id": "84-0-yellow_card-nicolo-bertola",
+      "anchor": "e-84-0-yellow-card-nicolo-bertola",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Udinese",
+      "player": "Nicolo Bertola"
+    },
+    {
+      "id": "88-0-goal-albert-gudmundsson",
+      "anchor": "e-88-0-goal-albert-gudmundsson",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Albert Gudmundsson",
+      "assist": "Danilho Doekhi",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-substitution-mattia-zaccagni",
+      "anchor": "e-90-1-substitution-mattia-zaccagni",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Mattia Zaccagni",
+      "detail": "On: Alfonso Pedraza"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Udinese",
+      "team_slug": "udinese",
+      "formation": "3-4-2-1",
+      "coach": "K. Runjaic",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "M. Okoye",
+          "position": "GK",
+          "slug": "m-okoye"
+        },
+        {
+          "number": 14,
+          "name": "J. Abankwah",
+          "position": "DF",
+          "slug": "j-abankwah"
+        },
+        {
+          "number": 28,
+          "name": "O. Solet",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "E. Ebosse",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "M. Vojvoda",
+          "position": "DF",
+          "slug": "m-vojvoda"
+        },
+        {
+          "number": 8,
+          "name": "J. Karlström",
+          "position": "MF",
+          "slug": "jesper-karlstrom"
+        },
+        {
+          "number": 24,
+          "name": "J. Piotrowski",
+          "position": "MF",
+          "slug": "j-piotrowski"
+        },
+        {
+          "number": 11,
+          "name": "H. Kamara",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "J. Ekkelenkamp",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "Unai Gómez",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "K. Davis",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "L. Miller",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "B. Mrozek",
+          "position": "GK"
+        },
+        {
+          "number": 93,
+          "name": "D. Padelli",
+          "position": "GK"
+        },
+        {
+          "number": 45,
+          "name": "G. Vinciati",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Oier Zarraga",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "S. Lovrić",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "V. Bayo",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "N. Bertola",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "G. Chakvetadze",
+          "position": "MF",
+          "slug": "g-chakvetadze"
+        },
+        {
+          "number": 7,
+          "name": "I. Gueye",
+          "position": "FW"
+        },
+        {
+          "number": 91,
+          "name": "L. JovanoviÄ",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "C. Kabasele",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lazio",
+      "team_slug": "lazio",
+      "formation": "4-3-3",
+      "coach": "G. Gattuso",
+      "starting_xi": [
+        {
+          "number": 35,
+          "name": "C. Mandas",
+          "position": "GK",
+          "slug": "c-mandas"
+        },
+        {
+          "number": 15,
+          "name": "R. Floriani Mussolini",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "D. Doekhi",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "O. Provstgaard",
+          "position": "DF",
+          "slug": "o-provstgaard"
+        },
+        {
+          "number": 17,
+          "name": "Nuno Tavares",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "D. Frattesi",
+          "position": "MF",
+          "slug": "d-frattesi"
+        },
+        {
+          "number": 21,
+          "name": "R. Belahyane",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "K. Taylor",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "G. Isaksen",
+          "position": "FW",
+          "slug": "g-isaksen"
+        },
+        {
+          "number": 9,
+          "name": "A. Pinamonti",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Zaccagni",
+          "position": "MF"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "M. Cancellieri",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Ricardo Bordon",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "V. Farcomeni",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "A. Guðmundsson",
+          "position": "FW",
+          "slug": "a-gudmundsson"
+        },
+        {
+          "number": 29,
+          "name": "M. Lazzari",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "E. Motta",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "T. Noslin",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Pedraza",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "A. Przyborek",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "D. Renzetti",
+          "position": "GK"
+        },
+        {
+          "number": 63,
+          "name": "F. Serra",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "J. Šutalo",
+          "position": "DF",
+          "slug": "josip-sutalo"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 359,
+      "away": 540,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

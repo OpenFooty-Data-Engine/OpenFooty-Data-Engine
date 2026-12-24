@@ -1,0 +1,556 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fc-augsburg-vs-fc-schalke-04-bundesliga-2026-08-30",
+    "url": "https://cornerflick.com/football/bundesliga/matches/fc-augsburg-vs-fc-schalke-04-bundesliga-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:50+00:00",
+    "last_updated_at": "2026-09-02T23:00:05+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fc-augsburg-vs-fc-schalke-04-bundesliga-2026-08-30",
+    "slug": "fc-augsburg-vs-fc-schalke-04-bundesliga-2026-08-30",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    },
+    "away": {
+      "name": "FC Schalke 04",
+      "slug": "fc-schalke-04",
+      "code": "FCS",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/fc-schalke-04"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-m-gregoritsch",
+      "anchor": "e-18-0-goal-m-gregoritsch",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "M. Gregoritsch",
+      "assist": "A. Kade",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-a-kade",
+      "anchor": "e-79-0-goal-a-kade",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "A. Kade",
+      "assist": "F. Rieder",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-r-ribeiro",
+      "anchor": "e-90-2-goal-r-ribeiro",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "R. Ribeiro",
+      "assist": "Seol Young-Woo",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-goal-m-gregoritsch",
+      "anchor": "e-18-0-goal-m-gregoritsch",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "M. Gregoritsch",
+      "assist": "A. Kade",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-yellow_card-f-rieder",
+      "anchor": "e-22-0-yellow-card-f-rieder",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "F. Rieder"
+    },
+    {
+      "id": "61-0-substitution-h-kurucay",
+      "anchor": "e-61-0-substitution-h-kurucay",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "H. Kurucay",
+      "detail": "On: M. Wober"
+    },
+    {
+      "id": "62-0-substitution-j-adamu",
+      "anchor": "e-62-0-substitution-j-adamu",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "J. Adamu",
+      "detail": "On: J. Dina Ebimbe"
+    },
+    {
+      "id": "62-0-substitution-v-becker",
+      "anchor": "e-62-0-substitution-v-becker",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "V. Becker",
+      "detail": "On: R. Gosens"
+    },
+    {
+      "id": "62-0-red_card-r-schallenberg",
+      "anchor": "e-62-0-red-card-r-schallenberg",
+      "minute": 62,
+      "clock": "62'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "R. Schallenberg"
+    },
+    {
+      "id": "76-0-substitution-r-fellhauer",
+      "anchor": "e-76-0-substitution-r-fellhauer",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "R. Fellhauer",
+      "detail": "On: M. Komur"
+    },
+    {
+      "id": "76-0-substitution-n-katic",
+      "anchor": "e-76-0-substitution-n-katic",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "N. Katic",
+      "detail": "On: E. Dzeko"
+    },
+    {
+      "id": "79-0-goal-a-kade",
+      "anchor": "e-79-0-goal-a-kade",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "A. Kade",
+      "assist": "F. Rieder",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-substitution-f-rieder",
+      "anchor": "e-83-0-substitution-f-rieder",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "F. Rieder",
+      "detail": "On: Y. Keitel"
+    },
+    {
+      "id": "83-0-substitution-m-gregoritsch",
+      "anchor": "e-83-0-substitution-m-gregoritsch",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "M. Gregoritsch",
+      "detail": "On: R. Ribeiro"
+    },
+    {
+      "id": "86-0-substitution-a-aouchiche",
+      "anchor": "e-86-0-substitution-a-aouchiche",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "A. Aouchiche",
+      "detail": "On: M. Ayhan"
+    },
+    {
+      "id": "90-0-substitution-c-brackelmann",
+      "anchor": "e-90-0-substitution-c-brackelmann",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "C. Brackelmann",
+      "detail": "On: J. Gouweleeuw"
+    },
+    {
+      "id": "90-1-substitution-m-wolf",
+      "anchor": "e-90-1-substitution-m-wolf",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "M. Wolf",
+      "detail": "On: Seol Young-Woo"
+    },
+    {
+      "id": "90-2-goal-r-ribeiro",
+      "anchor": "e-90-2-goal-r-ribeiro",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "R. Ribeiro",
+      "assist": "Seol Young-Woo",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "Manuel Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Finn Dahmen",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Noahkai Banks",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Chrislain Matsima",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Calvin Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Marius Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Han-Noah Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Fabian Rieder",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Anton Kade",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Robin Fellhauer",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Michael Gregoritsch",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Nediljko Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "Young-woo Seol",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Jeffrey Gouweleeuw",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Tim Schnitzer",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Mert Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Nathanaël Mbuku",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Yannik Keitel",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Uchenna Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Schalke 04",
+      "team_slug": "fc-schalke-04",
+      "formation": "3-4-2-1",
+      "coach": "Miron Muslic",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Loris Karius",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Timo Becker",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Nikola Katić",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Hasan Kuruçay",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Junior Adamu",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Soufiane El-Faouzi",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Ron Schallenberg",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Vitalie Becker",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Dejan Ljubičić",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Adil Aouchiche",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Moussa Sylla",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Kevin Müller",
+          "position": "GK"
+        },
+        {
+          "number": 43,
+          "name": "Mertcan Ayhan",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Maximilian Wöber",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Robin Gosens",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Eric Ebimbe",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Luca Vozar",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Satoshi Tanaka",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Janik Bachmann",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Edin Džeko",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 23,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 12,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.45,
+      "away": 1.54,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 390,
+      "away": 462,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 76,
+      "away": 74,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

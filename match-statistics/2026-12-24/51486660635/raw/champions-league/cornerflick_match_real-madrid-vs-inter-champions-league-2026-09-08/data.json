@@ -1,0 +1,608 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-madrid-vs-inter-champions-league-2026-09-08",
+    "url": "https://cornerflick.com/football/champions-league/matches/real-madrid-vs-inter-champions-league-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:48+00:00",
+    "last_updated_at": "2026-09-11T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-madrid-vs-inter-champions-league-2026-09-08",
+    "slug": "real-madrid-vs-inter-champions-league-2026-09-08",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-08T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Bernabéu",
+      "city": "Madrid"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Oliver"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    },
+    "away": {
+      "name": "Inter",
+      "slug": "inter",
+      "code": "INT",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/inter"
+    }
+  },
+  "goals": [
+    {
+      "id": "14-0-goal-kylian-mbappe",
+      "anchor": "e-14-0-goal-kylian-mbappe",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "assist": "Brahim Díaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-goal-federico-valverde",
+      "anchor": "e-23-0-goal-federico-valverde",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Federico Valverde",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-goal-carlos-augusto",
+      "anchor": "e-77-0-goal-carlos-augusto",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Carlos Augusto",
+      "assist": "Lautaro Martínez",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-goal-kylian-mbappe",
+      "anchor": "e-14-0-goal-kylian-mbappe",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "assist": "Brahim Díaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-goal-federico-valverde",
+      "anchor": "e-23-0-goal-federico-valverde",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Federico Valverde",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-yellow_card-hakan-calhanoglu",
+      "anchor": "e-39-0-yellow-card-hakan-calhanoglu",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Hakan Çalhanoğlu"
+    },
+    {
+      "id": "45-0-substitution-benjamin-pavard",
+      "anchor": "e-45-0-substitution-benjamin-pavard",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Benjamin Pavard",
+      "detail": "On: John Stones"
+    },
+    {
+      "id": "60-0-substitution-nicolo-barella",
+      "anchor": "e-60-0-substitution-nicolo-barella",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Nicolò Barella",
+      "detail": "On: Petar Sučić"
+    },
+    {
+      "id": "60-0-substitution-hakan-calhanoglu",
+      "anchor": "e-60-0-substitution-hakan-calhanoglu",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Hakan Çalhanoğlu",
+      "detail": "On: Piotr Zieliński"
+    },
+    {
+      "id": "60-0-substitution-marcus-thuram",
+      "anchor": "e-60-0-substitution-marcus-thuram",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "detail": "On: Ange-Yoan Bonny"
+    },
+    {
+      "id": "77-0-goal-carlos-augusto",
+      "anchor": "e-77-0-goal-carlos-augusto",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Carlos Augusto",
+      "assist": "Lautaro Martínez",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-substitution-trent-alexander-arnold",
+      "anchor": "e-79-0-substitution-trent-alexander-arnold",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Trent Alexander-Arnold",
+      "detail": "On: Aurelien Tchouameni"
+    },
+    {
+      "id": "79-0-substitution-brahim-diaz",
+      "anchor": "e-79-0-substitution-brahim-diaz",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Brahim Díaz",
+      "detail": "On: Yan Diomande"
+    },
+    {
+      "id": "79-0-yellow_card-dean-huijsen",
+      "anchor": "e-79-0-yellow-card-dean-huijsen",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Dean Huijsen"
+    },
+    {
+      "id": "79-0-yellow_card-lautaro-martinez",
+      "anchor": "e-79-0-yellow-card-lautaro-martinez",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Lautaro Martínez"
+    },
+    {
+      "id": "83-0-substitution-carlos-augusto",
+      "anchor": "e-83-0-substitution-carlos-augusto",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Carlos Augusto",
+      "detail": "On: Henrikh Mkhitaryan"
+    },
+    {
+      "id": "87-0-substitution-vinicius",
+      "anchor": "e-87-0-substitution-vinicius",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Vinícius",
+      "detail": "On: Álvaro Fernández Carreras"
+    },
+    {
+      "id": "90-3-substitution-kylian-mbappe",
+      "anchor": "e-90-3-substitution-kylian-mbappe",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé",
+      "detail": "On: Carlos Espí"
+    },
+    {
+      "id": "90-4-yellow_card-yann-bisseck",
+      "anchor": "e-90-4-yellow-card-yann-bisseck",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Inter",
+      "player": "Yann Bisseck"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-3-3",
+      "coach": "José Mourinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Courtois",
+          "position": "GK",
+          "slug": "thibaut-courtois"
+        },
+        {
+          "number": 24,
+          "name": "D. Dumfries",
+          "position": "DF",
+          "slug": "denzel-dumfries"
+        },
+        {
+          "number": 16,
+          "name": "I. Konaté",
+          "position": "DF",
+          "slug": "ibrahima-konate"
+        },
+        {
+          "number": 4,
+          "name": "D. Huijsen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF",
+          "slug": "marc-cucurella"
+        },
+        {
+          "number": 12,
+          "name": "T. Alexander-Arnold",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "F. Valverde",
+          "position": "MF",
+          "slug": "federico-valverde"
+        },
+        {
+          "number": 5,
+          "name": "J. Bellingham",
+          "position": "MF",
+          "slug": "jude-bellingham"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "FW",
+          "slug": "brahim-diaz"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW",
+          "slug": "kylian-mbappe"
+        },
+        {
+          "number": 7,
+          "name": "Vinícius Júnior",
+          "position": "FW",
+          "slug": "vinicius-junior"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "J. Cestero Sancho",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Sergio Mestre",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "Endrick",
+          "position": "FW",
+          "slug": "endrick"
+        },
+        {
+          "number": 27,
+          "name": "Thiago Pitarch",
+          "position": "MF",
+          "slug": "thiago-pitarch"
+        },
+        {
+          "number": 33,
+          "name": "Mario Rivas",
+          "position": "DF",
+          "slug": "mario-rivas"
+        },
+        {
+          "number": 22,
+          "name": "A. Rüdiger",
+          "position": "DF",
+          "slug": "antonio-rudiger"
+        },
+        {
+          "number": 14,
+          "name": "A. Tchouaméni",
+          "position": "MF",
+          "slug": "aurelien-tchouameni"
+        },
+        {
+          "number": 25,
+          "name": "Y. Diomande",
+          "position": "FW",
+          "slug": "y-diomande"
+        }
+      ]
+    },
+    "away": {
+      "team": "Inter",
+      "team_slug": "inter",
+      "formation": "3-5-2",
+      "coach": "C. Chivu",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Josep Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "B. Pavard",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Y. Bisseck",
+          "position": "DF"
+        },
+        {
+          "number": 95,
+          "name": "A. Bastoni",
+          "position": "DF",
+          "slug": "a-bastoni"
+        },
+        {
+          "number": 17,
+          "name": "A. Diouf",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "N. Barella",
+          "position": "MF",
+          "slug": "n-barella"
+        },
+        {
+          "number": 20,
+          "name": "H. Çalhanoğlu",
+          "position": "MF",
+          "slug": "hakan-calhanoglu"
+        },
+        {
+          "number": 21,
+          "name": "C. Jones",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Carlos Augusto",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Lautaro Martínez",
+          "position": "FW",
+          "slug": "lautaro-martinez"
+        },
+        {
+          "number": 9,
+          "name": "M. Thuram",
+          "position": "FW",
+          "slug": "marcus-thuram"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "P. Zieliński",
+          "position": "MF",
+          "slug": "p-zielinski"
+        },
+        {
+          "number": 25,
+          "name": "M. Akanji",
+          "position": "DF",
+          "slug": "manuel-akanji"
+        },
+        {
+          "number": 14,
+          "name": "A. Bonny",
+          "position": "FW",
+          "slug": "a-bonny"
+        },
+        {
+          "number": 12,
+          "name": "R. Di Gennaro",
+          "position": "GK"
+        },
+        {
+          "number": 94,
+          "name": "F. Esposito",
+          "position": "FW",
+          "slug": "f-esposito"
+        },
+        {
+          "number": 11,
+          "name": "Luis Henrique",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "H. Mkhitaryan",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "I. Provedel",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "A. Stanković",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Stones",
+          "position": "DF",
+          "slug": "john-stones"
+        },
+        {
+          "number": 8,
+          "name": "P. Sučić",
+          "position": "MF",
+          "slug": "petar-sucic"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 351,
+      "away": 621,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

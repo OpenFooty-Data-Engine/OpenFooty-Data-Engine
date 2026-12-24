@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "id": "cornerflick:match:eintracht-frankfurt-vs-fc-augsburg-bundesliga-2026-09-06",
+    "url": "https://cornerflick.com/football/bundesliga/matches/eintracht-frankfurt-vs-fc-augsburg-bundesliga-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:16+00:00",
+    "last_updated_at": "2026-09-09T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:eintracht-frankfurt-vs-fc-augsburg-bundesliga-2026-09-06",
+    "slug": "eintracht-frankfurt-vs-fc-augsburg-bundesliga-2026-09-06",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-09-06T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 4
+    },
+    "venue": {
+      "name": "Deutsche Bank Park",
+      "city": "Frankfurt"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniel Schlager"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Eintracht Frankfurt",
+      "slug": "eintracht-frankfurt",
+      "code": "EIN",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/eintracht-frankfurt"
+    },
+    "away": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-jonathan-burkardt",
+      "anchor": "e-6-0-goal-jonathan-burkardt",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "assist": "Younes Ebnoutalib",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-own_goal-elias-niklas-baum",
+      "anchor": "e-46-0-own-goal-elias-niklas-baum",
+      "minute": 46,
+      "clock": "46'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Elias Niklas Baum",
+      "credited_side": "away"
+    },
+    {
+      "id": "47-0-goal-robin-fellhauer",
+      "anchor": "e-47-0-goal-robin-fellhauer",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-goal-alexis-claude-maurice",
+      "anchor": "e-65-0-goal-alexis-claude-maurice",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "assist": "Han-Noah Massengo",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-goal-fabian-rieder",
+      "anchor": "e-89-0-goal-fabian-rieder",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-jonathan-burkardt",
+      "anchor": "e-6-0-goal-jonathan-burkardt",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "assist": "Younes Ebnoutalib",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-yellow_card-noahkai-banks",
+      "anchor": "e-36-0-yellow-card-noahkai-banks",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Noahkai Banks"
+    },
+    {
+      "id": "45-0-yellow_card-keita-kosugi",
+      "anchor": "e-45-0-yellow-card-keita-kosugi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Keita Kosugi"
+    },
+    {
+      "id": "46-0-own_goal-elias-niklas-baum",
+      "anchor": "e-46-0-own-goal-elias-niklas-baum",
+      "minute": 46,
+      "clock": "46'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Elias Niklas Baum",
+      "credited_side": "away"
+    },
+    {
+      "id": "47-0-goal-robin-fellhauer",
+      "anchor": "e-47-0-goal-robin-fellhauer",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-robin-fellhauer",
+      "anchor": "e-61-0-substitution-robin-fellhauer",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Robin Fellhauer",
+      "detail": "On: Alexis Claude-Maurice"
+    },
+    {
+      "id": "62-0-substitution-arijon-ibrahimovic",
+      "anchor": "e-62-0-substitution-arijon-ibrahimovic",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Arijon Ibrahimovic",
+      "detail": "On: Mert Kömür"
+    },
+    {
+      "id": "65-0-goal-alexis-claude-maurice",
+      "anchor": "e-65-0-goal-alexis-claude-maurice",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "assist": "Han-Noah Massengo",
+      "credited_side": "away"
+    },
+    {
+      "id": "69-0-substitution-mario-gotze",
+      "anchor": "e-69-0-substitution-mario-gotze",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Mario Götze",
+      "detail": "On: Fares Chaibi"
+    },
+    {
+      "id": "69-0-substitution-can-yilmaz-uzun",
+      "anchor": "e-69-0-substitution-can-yilmaz-uzun",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Can Yilmaz Uzun",
+      "detail": "On: Ayoube Amaimouni-Echghouyab"
+    },
+    {
+      "id": "69-0-substitution-elias-niklas-baum",
+      "anchor": "e-69-0-substitution-elias-niklas-baum",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Elias Niklas Baum",
+      "detail": "On: Timothy Chandler"
+    },
+    {
+      "id": "72-0-substitution-michael-gregoritsch",
+      "anchor": "e-72-0-substitution-michael-gregoritsch",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "detail": "On: Rodrigo Ribeiro"
+    },
+    {
+      "id": "72-0-substitution-marius-wolf",
+      "anchor": "e-72-0-substitution-marius-wolf",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "detail": "On: Seol Young-woo"
+    },
+    {
+      "id": "84-0-substitution-calvin-marc-brackelmann",
+      "anchor": "e-84-0-substitution-calvin-marc-brackelmann",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann",
+      "detail": "On: Jeffrey Gouweleeuw"
+    },
+    {
+      "id": "87-0-substitution-ritsu-doan",
+      "anchor": "e-87-0-substitution-ritsu-doan",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Ritsu Doan",
+      "detail": "On: Malik Pimpong"
+    },
+    {
+      "id": "89-0-goal-fabian-rieder",
+      "anchor": "e-89-0-goal-fabian-rieder",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Eintracht Frankfurt",
+      "team_slug": "eintracht-frankfurt",
+      "formation": "4-4-2",
+      "coach": "A. Hütter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Atubolu",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Elias Baum",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Koch",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Brassier",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "K. Kosugi",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Dōan",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. Götze",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Onyedika",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "C. Uzun",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Y. Ebnoutalib",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Burkardt",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "A. Amaimouni",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "N. Aséko Nkili",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "F. Chaïbi",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "O. HÃ¸jlund",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "Kauã Santos",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "J. Maluze",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Pimpong",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Otávio",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "T. Chandler",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Noahkai Kai Daniel Banks",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "C. Matsima",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "H. Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Gouweleeuw",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Claude-Maurice",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 548,
+      "away": 359,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

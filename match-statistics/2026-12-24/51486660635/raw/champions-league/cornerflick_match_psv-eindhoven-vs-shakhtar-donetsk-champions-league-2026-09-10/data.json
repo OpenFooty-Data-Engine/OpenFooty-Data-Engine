@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "id": "cornerflick:match:psv-eindhoven-vs-shakhtar-donetsk-champions-league-2026-09-10",
+    "url": "https://cornerflick.com/football/champions-league/matches/psv-eindhoven-vs-shakhtar-donetsk-champions-league-2026-09-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:15:07+00:00",
+    "last_updated_at": "2026-09-13T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:psv-eindhoven-vs-shakhtar-donetsk-champions-league-2026-09-10",
+    "slug": "psv-eindhoven-vs-shakhtar-donetsk-champions-league-2026-09-10",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-10T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Philips Stadion",
+      "city": "Eindhoven"
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    },
+    "away": {
+      "name": "Shakhtar Donetsk",
+      "slug": "shakhtar-donetsk",
+      "code": "SHA",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/shakhtar-donetsk"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-1-goal-gleiker-mendoza",
+      "anchor": "e-45-1-goal-gleiker-mendoza",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Gleiker Mendoza",
+      "assist": "Isaque",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-goal-sergino-dest",
+      "anchor": "e-48-0-goal-sergino-dest",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sergiño Dest",
+      "assist": "Armando Obispo",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "35-0-yellow_card-vinicius-tobias",
+      "anchor": "e-35-0-yellow-card-vinicius-tobias",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Vinícius Tobias"
+    },
+    {
+      "id": "45-1-goal-gleiker-mendoza",
+      "anchor": "e-45-1-goal-gleiker-mendoza",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Gleiker Mendoza",
+      "assist": "Isaque",
+      "credited_side": "away"
+    },
+    {
+      "id": "47-0-yellow_card-gleiker-mendoza",
+      "anchor": "e-47-0-yellow-card-gleiker-mendoza",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Gleiker Mendoza"
+    },
+    {
+      "id": "48-0-goal-sergino-dest",
+      "anchor": "e-48-0-goal-sergino-dest",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sergiño Dest",
+      "assist": "Armando Obispo",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-yellow_card-pedro-henrique",
+      "anchor": "e-55-0-yellow-card-pedro-henrique",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Pedro Henrique"
+    },
+    {
+      "id": "56-0-yellow_card-armando-obispo",
+      "anchor": "e-56-0-yellow-card-armando-obispo",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Armando Obispo"
+    },
+    {
+      "id": "63-0-yellow_card-valeriy-bondar",
+      "anchor": "e-63-0-yellow-card-valeriy-bondar",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Valeriy Bondar"
+    },
+    {
+      "id": "65-0-yellow_card-ruben-van-bommel",
+      "anchor": "e-65-0-yellow-card-ruben-van-bommel",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Ruben van Bommel"
+    },
+    {
+      "id": "66-0-substitution-kaua-elias",
+      "anchor": "e-66-0-substitution-kaua-elias",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Kauã Elias",
+      "detail": "On: Lassina Traore"
+    },
+    {
+      "id": "66-0-substitution-gleiker-mendoza",
+      "anchor": "e-66-0-substitution-gleiker-mendoza",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Gleiker Mendoza",
+      "detail": "On: Newerton"
+    },
+    {
+      "id": "68-0-substitution-filip-kostic",
+      "anchor": "e-68-0-substitution-filip-kostic",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Filip Kostić",
+      "detail": "On: Ryan Flamingo"
+    },
+    {
+      "id": "81-0-yellow_card-sergino-dest",
+      "anchor": "e-81-0-yellow-card-sergino-dest",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Sergiño Dest"
+    },
+    {
+      "id": "83-0-substitution-ricardo-pepi",
+      "anchor": "e-83-0-substitution-ricardo-pepi",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "PSV Eindhoven",
+      "player": "Ricardo Pepi",
+      "detail": "On: Sven Mijnans"
+    },
+    {
+      "id": "87-0-yellow_card-a-turan",
+      "anchor": "e-87-0-yellow-card-a-turan",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "A. Turan"
+    },
+    {
+      "id": "89-0-substitution-isaque",
+      "anchor": "e-89-0-substitution-isaque",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Isaque",
+      "detail": "On: Dmytro Kryskiv"
+    },
+    {
+      "id": "89-0-substitution-alisson",
+      "anchor": "e-89-0-substitution-alisson",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Alisson",
+      "detail": "On: Lucas Ferreira"
+    },
+    {
+      "id": "89-0-yellow_card-dmytro-kryskiv",
+      "anchor": "e-89-0-yellow-card-dmytro-kryskiv",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Dmytro Kryskiv"
+    },
+    {
+      "id": "90-1-yellow_card-marlon-gomes",
+      "anchor": "e-90-1-yellow-card-marlon-gomes",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Shakhtar Donetsk",
+      "player": "Marlon Gomes"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-3-3",
+      "coach": "P. Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "M. Kovář",
+          "position": "GK",
+          "slug": "m-kovar"
+        },
+        {
+          "number": 8,
+          "name": "S. Dest",
+          "position": "DF",
+          "slug": "sergino-dest"
+        },
+        {
+          "number": 2,
+          "name": "L. Geertruida",
+          "position": "DF",
+          "slug": "l-geertruida"
+        },
+        {
+          "number": 4,
+          "name": "A. Obispo",
+          "position": "DF",
+          "slug": "armando-obispo"
+        },
+        {
+          "number": 18,
+          "name": "F. Kostić",
+          "position": "DF",
+          "slug": "f-kostic"
+        },
+        {
+          "number": 20,
+          "name": "G. Til",
+          "position": "MF",
+          "slug": "guus-til"
+        },
+        {
+          "number": 24,
+          "name": "K. Sano",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "P. Wanner",
+          "position": "MF",
+          "slug": "paul-wanner"
+        },
+        {
+          "number": 5,
+          "name": "I. Perišić",
+          "position": "FW",
+          "slug": "ivan-perisic"
+        },
+        {
+          "number": 9,
+          "name": "R. Pepi",
+          "position": "FW",
+          "slug": "ricardo-pepi"
+        },
+        {
+          "number": 7,
+          "name": "R. van Bommel",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "E. Bajraktarevic",
+          "position": "FW",
+          "slug": "esmir-bajraktarevic"
+        },
+        {
+          "number": 37,
+          "name": "A. Bouhamdi",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "N. Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "R. Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Man",
+          "position": "FW",
+          "slug": "d-man"
+        },
+        {
+          "number": 38,
+          "name": "F. Merién",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "S. Mijnans",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "N. Olij",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "A. Santos",
+          "position": "MF"
+        },
+        {
+          "number": 51,
+          "name": "T. Smolenaars",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Shakhtar Donetsk",
+      "team_slug": "shakhtar-donetsk",
+      "formation": "4-1-4-1",
+      "coach": "A. Turan",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "D. Riznyk",
+          "position": "GK",
+          "slug": "d-riznyk"
+        },
+        {
+          "number": 17,
+          "name": "Vinícius Tobias",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "V. Bondar",
+          "position": "DF",
+          "slug": "v-bondar"
+        },
+        {
+          "number": 22,
+          "name": "M. Matvienko",
+          "position": "DF",
+          "slug": "m-matvienko"
+        },
+        {
+          "number": 13,
+          "name": "Pedrinho",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "O. Ocheretko",
+          "position": "MF",
+          "slug": "o-ocheretko"
+        },
+        {
+          "number": 30,
+          "name": "Alisson Santana",
+          "position": "MF",
+          "slug": "alisson-santana"
+        },
+        {
+          "number": 6,
+          "name": "Marlon Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Isaque",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "G. Mendoza",
+          "position": "MF",
+          "slug": "g-mendoza"
+        },
+        {
+          "number": 9,
+          "name": "Kauã Elias",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "K. Fesyun",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "Gabriel Carvalho",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "A. Ghram",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "O. Karavaev",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "D. Kryskiv",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "Luca Meirelles",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "Lucas Ferreira",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "E. Nazaryna",
+          "position": "MF",
+          "slug": "e-nazaryna"
+        },
+        {
+          "number": 11,
+          "name": "Newertton",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "L. Traoré",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "I. Azarovi",
+          "position": "DF",
+          "slug": "i-azarovi"
+        },
+        {
+          "number": 24,
+          "name": "V. Tsukanov",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 439,
+      "away": 388,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

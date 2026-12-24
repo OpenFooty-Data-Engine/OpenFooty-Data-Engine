@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nice-vs-le-mans-ligue-1-2026-09-05",
+    "url": "https://cornerflick.com/football/ligue-1/matches/nice-vs-le-mans-ligue-1-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:21:31+00:00",
+    "last_updated_at": "2026-09-08T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nice-vs-le-mans-ligue-1-2026-09-05",
+    "slug": "nice-vs-le-mans-ligue-1-2026-09-05",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-05T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Allianz Riviera",
+      "city": "Nice"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeremie Pignard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Nice",
+      "slug": "nice",
+      "code": "NIC",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/nice"
+    },
+    "away": {
+      "name": "Le Mans",
+      "slug": "le-mans",
+      "code": "LEM",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/le-mans"
+    }
+  },
+  "goals": [
+    {
+      "id": "13-0-goal-adil-bourabaa",
+      "anchor": "e-13-0-goal-adil-bourabaa",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa",
+      "assist": "Jean Vercruysse",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-goal-sepe-elye-wahi",
+      "anchor": "e-44-0-goal-sepe-elye-wahi",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi",
+      "assist": "Sofiane Diop",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-goal-adil-bourabaa",
+      "anchor": "e-13-0-goal-adil-bourabaa",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa",
+      "assist": "Jean Vercruysse",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-goal-sepe-elye-wahi",
+      "anchor": "e-44-0-goal-sepe-elye-wahi",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi",
+      "assist": "Sofiane Diop",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-yellow_card-alexandre-lauray",
+      "anchor": "e-58-0-yellow-card-alexandre-lauray",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Alexandre Lauray"
+    },
+    {
+      "id": "61-0-substitution-raul-torrente-navarro",
+      "anchor": "e-61-0-substitution-raul-torrente-navarro",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Raul Torrente Navarro",
+      "detail": "On: Samuel Yohou"
+    },
+    {
+      "id": "61-0-substitution-jean-vercruysse",
+      "anchor": "e-61-0-substitution-jean-vercruysse",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Jean Vercruysse",
+      "detail": "On: Antoine Rabillard"
+    },
+    {
+      "id": "61-0-substitution-dame-gueye",
+      "anchor": "e-61-0-substitution-dame-gueye",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Dame Gueye",
+      "detail": "On: Habib Diallo"
+    },
+    {
+      "id": "65-0-substitution-nathan-ngoumou",
+      "anchor": "e-65-0-substitution-nathan-ngoumou",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Nathan Ngoumou",
+      "detail": "On: Gauthier Hein"
+    },
+    {
+      "id": "65-0-substitution-sofiane-diop",
+      "anchor": "e-65-0-substitution-sofiane-diop",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sofiane Diop",
+      "detail": "On: Mohamed Amoura"
+    },
+    {
+      "id": "70-0-substitution-adil-bourabaa",
+      "anchor": "e-70-0-substitution-adil-bourabaa",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Adil Bourabaa",
+      "detail": "On: Bilal Brahimi"
+    },
+    {
+      "id": "73-0-substitution-axel-witsel",
+      "anchor": "e-73-0-substitution-axel-witsel",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Axel Witsel",
+      "detail": "On: Antoine Mendy"
+    },
+    {
+      "id": "73-0-substitution-niels-nkounkou",
+      "anchor": "e-73-0-substitution-niels-nkounkou",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Niels Nkounkou",
+      "detail": "On: Ali Abdi"
+    },
+    {
+      "id": "75-0-yellow_card-youssouf-ndayishimiye",
+      "anchor": "e-75-0-yellow-card-youssouf-ndayishimiye",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Youssouf Ndayishimiye"
+    },
+    {
+      "id": "78-0-substitution-lucas-calodat",
+      "anchor": "e-78-0-substitution-lucas-calodat",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Lucas Calodat",
+      "detail": "On: Yasser Larouci"
+    },
+    {
+      "id": "82-0-yellow_card-noa-boisse",
+      "anchor": "e-82-0-yellow-card-noa-boisse",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Noa Boissé"
+    },
+    {
+      "id": "84-0-yellow_card-sepe-elye-wahi",
+      "anchor": "e-84-0-yellow-card-sepe-elye-wahi",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi"
+    },
+    {
+      "id": "85-0-substitution-jonathan-clauss",
+      "anchor": "e-85-0-substitution-jonathan-clauss",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nice",
+      "player": "Jonathan Clauss",
+      "detail": "On: Aboulaye Camara"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nice",
+      "team_slug": "nice",
+      "formation": "3-4-2-1",
+      "coach": "O. Pantaloni",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "Y. Diouf",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "X. Mandza Tsiendi",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "Y. Ndayishimiye",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Mohamed Abdelmonem",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "J. Clauss",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "D. Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Witsel",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "N. Nkounkou",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "N. Ngoumou",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "E. Wahi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "M. Amoura",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "T. Boulhendi",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "A. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "A. Abdi",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "G. Hein",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Jansson",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "A. Mendy",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "D. Morana",
+          "position": "FW"
+        },
+        {
+          "number": 87,
+          "name": "E. Pereira",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Le Mans",
+      "team_slug": "le-mans",
+      "formation": "3-5-2",
+      "coach": "P. Videira",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Hatfout",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "N. Boissé",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "H. Voyer",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Raúl Torrente",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "R. Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Bourabaa",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "A. Lauray",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Vercruysse",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "L. Calodat",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "D. Guèye",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "L. Mafouta",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "D. Traoré",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Rabillard",
+          "position": "FW"
+        },
+        {
+          "number": 76,
+          "name": "Y. Larouci",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "H. Diallo",
+          "position": "FW"
+        },
+        {
+          "number": 55,
+          "name": "A. Delbecque",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "L. Buadés",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Bretelle",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "B. Brahimi",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "S. Yohou",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 540,
+      "away": 388,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

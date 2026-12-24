@@ -1,0 +1,592 @@
+{
+  "meta": {
+    "id": "cornerflick:match:as-roma-vs-atalanta-serie-a-2026-09-05",
+    "url": "https://cornerflick.com/football/serie-a/matches/as-roma-vs-atalanta-serie-a-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:51:27+00:00",
+    "last_updated_at": "2026-09-08T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:as-roma-vs-atalanta-serie-a-2026-09-05",
+    "slug": "as-roma-vs-atalanta-serie-a-2026-09-05",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-05T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadio Olimpico",
+      "city": "Rome"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andrea Colombo"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AS Roma",
+      "slug": "as-roma",
+      "code": "ASR",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/as-roma"
+    },
+    "away": {
+      "name": "Atalanta",
+      "slug": "atalanta",
+      "code": "ATA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/atalanta"
+    }
+  },
+  "goals": [
+    {
+      "id": "47-0-goal-ederson-jose-dos-santos",
+      "anchor": "e-47-0-goal-ederson-jose-dos-santos",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Éderson José dos Santos",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-goal-mario-hermoso",
+      "anchor": "e-89-0-goal-mario-hermoso",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Mario Hermoso",
+      "assist": "Matias Soule",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-matias-soule",
+      "anchor": "e-90-3-goal-matias-soule",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Matias Soule",
+      "assist": "Paulo Dybala",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "40-0-yellow_card-gian-piero-gasperini",
+      "anchor": "e-40-0-yellow-card-gian-piero-gasperini",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Gian Piero Gasperini"
+    },
+    {
+      "id": "45-0-substitution-gianluca-scamacca",
+      "anchor": "e-45-0-substitution-gianluca-scamacca",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Gianluca Scamacca",
+      "detail": "On: Nikola Krstović"
+    },
+    {
+      "id": "47-0-goal-ederson-jose-dos-santos",
+      "anchor": "e-47-0-goal-ederson-jose-dos-santos",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Éderson José dos Santos",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-substitution-emanuele-lulli",
+      "anchor": "e-54-0-substitution-emanuele-lulli",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Emanuele Lulli",
+      "detail": "On: Nahuel Molina"
+    },
+    {
+      "id": "54-0-substitution-rodrigo-mora",
+      "anchor": "e-54-0-substitution-rodrigo-mora",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "detail": "On: Matias Soule"
+    },
+    {
+      "id": "55-0-yellow_card-maurizio-sarri",
+      "anchor": "e-55-0-yellow-card-maurizio-sarri",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Maurizio Sarri"
+    },
+    {
+      "id": "62-0-substitution-gianluca-mancini",
+      "anchor": "e-62-0-substitution-gianluca-mancini",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Gianluca Mancini",
+      "detail": "On: Daniele Ghilardi"
+    },
+    {
+      "id": "63-0-substitution-donyell-malen",
+      "anchor": "e-63-0-substitution-donyell-malen",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "detail": "On: Santiago Thomas Castro"
+    },
+    {
+      "id": "66-0-substitution-elif-elmas",
+      "anchor": "e-66-0-substitution-elif-elmas",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Elif  Elmas",
+      "detail": "On: Nicola Zalewski"
+    },
+    {
+      "id": "66-0-substitution-lazar-samardzic",
+      "anchor": "e-66-0-substitution-lazar-samardzic",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Lazar Samardzic",
+      "detail": "On: Mario Pašalić"
+    },
+    {
+      "id": "67-0-substitution-evan-ndicka",
+      "anchor": "e-67-0-substitution-evan-ndicka",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Evan Ndicka",
+      "detail": "On: Leonardo Balerdi"
+    },
+    {
+      "id": "73-0-substitution-sead-kolasinac",
+      "anchor": "e-73-0-substitution-sead-kolasinac",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Sead Kolašinac",
+      "detail": "On: Davide Zappacosta"
+    },
+    {
+      "id": "79-0-substitution-ederson-jose-dos-santos",
+      "anchor": "e-79-0-substitution-ederson-jose-dos-santos",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Éderson José dos Santos",
+      "detail": "On: Franck Kessié"
+    },
+    {
+      "id": "84-0-yellow_card-raoul-bellanova",
+      "anchor": "e-84-0-yellow-card-raoul-bellanova",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Raoul Bellanova"
+    },
+    {
+      "id": "89-0-goal-mario-hermoso",
+      "anchor": "e-89-0-goal-mario-hermoso",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Mario Hermoso",
+      "assist": "Matias Soule",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-matias-soule",
+      "anchor": "e-90-3-goal-matias-soule",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Matias Soule",
+      "assist": "Paulo Dybala",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AS Roma",
+      "team_slug": "as-roma",
+      "formation": "3-4-1-2",
+      "coach": "G. Gasperini",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "M. Svilar",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "G. Mancini",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "E. Ndicka",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Hermoso",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "E. Lulli",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "B. Cristante",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Koné",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "Wesley",
+          "position": "MF"
+        },
+        {
+          "number": 86,
+          "name": "Rodrigo Mora",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Malen",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "P. Dybala",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "M. Soulé",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "D. Rensch",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "N. Molina",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "K. Koulierakis",
+          "position": "DF"
+        },
+        {
+          "number": 95,
+          "name": "P. Gollini",
+          "position": "GK"
+        },
+        {
+          "number": 87,
+          "name": "D. Ghilardi",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. de Roon",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "G. De Marzi",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "S. Castro",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "L. Balerdi",
+          "position": "DF"
+        },
+        {
+          "number": 68,
+          "name": "A. Arena",
+          "position": "FW"
+        },
+        {
+          "number": 61,
+          "name": "N. Pisilli",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Atalanta",
+      "team_slug": "atalanta",
+      "formation": "4-3-3",
+      "coach": "M. Sarri",
+      "starting_xi": [
+        {
+          "number": 29,
+          "name": "M. Carnesecchi",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "R. Bellanova",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "O. Kossounou",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "G. Scalvini",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "S. Kolašinac",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "L. Samardžić",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "G. Gaetano",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Éderson",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "C. De Ketelaere",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "G. Scamacca",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "E. Elmas",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "F. Kessié",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "D. Zappacosta",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "T. Kristensen",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "N. Krstović",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "R. ObriÄ",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Mario Pasalic",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Raspadori",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "J. Rowe",
+          "position": "FW"
+        },
+        {
+          "number": 57,
+          "name": "M. Sportiello",
+          "position": "GK"
+        },
+        {
+          "number": 59,
+          "name": "N. Zalewski",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "L. Bernasconi",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Thomas Pompei",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 67,
+      "away": 33,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 39,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 14,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 611,
+      "away": 317,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

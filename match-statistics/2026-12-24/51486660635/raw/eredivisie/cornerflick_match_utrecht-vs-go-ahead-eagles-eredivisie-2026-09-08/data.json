@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "id": "cornerflick:match:utrecht-vs-go-ahead-eagles-eredivisie-2026-09-08",
+    "url": "https://cornerflick.com/football/eredivisie/matches/utrecht-vs-go-ahead-eagles-eredivisie-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:01+00:00",
+    "last_updated_at": "2026-09-11T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:utrecht-vs-go-ahead-eagles-eredivisie-2026-09-08",
+    "slug": "utrecht-vs-go-ahead-eagles-eredivisie-2026-09-08",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-08T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 3
+    },
+    "venue": {
+      "name": "Stadion Galgenwaard",
+      "city": "Utrecht"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Martin Van den Kerkhof"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Utrecht",
+      "slug": "utrecht",
+      "code": "UTR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/utrecht"
+    },
+    "away": {
+      "name": "GO Ahead Eagles",
+      "slug": "go-ahead-eagles",
+      "code": "GOA",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/go-ahead-eagles"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-mathis-suray",
+      "anchor": "e-18-0-goal-mathis-suray",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Mathis Suray",
+      "assist": "Victor Kaj Edvardsen",
+      "credited_side": "away"
+    },
+    {
+      "id": "49-0-goal-soren-tengstedt",
+      "anchor": "e-49-0-goal-soren-tengstedt",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Søren Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-goal-victor-kaj-edvardsen",
+      "anchor": "e-58-0-goal-victor-kaj-edvardsen",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Victor Kaj Edvardsen",
+      "assist": "Søren Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-dani-de-wit",
+      "anchor": "e-63-0-goal-dani-de-wit",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Dani De Wit",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-matisse-didden",
+      "anchor": "e-76-0-goal-matisse-didden",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Matisse Didden",
+      "assist": "Davy Van Den Berg",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-penalty-artem-stepanov",
+      "anchor": "e-90-0-penalty-artem-stepanov",
+      "minute": 90,
+      "clock": "90'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Artem Stepanov",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-goal-mathis-suray",
+      "anchor": "e-18-0-goal-mathis-suray",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Mathis Suray",
+      "assist": "Victor Kaj Edvardsen",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-yellow_card-davy-van-den-berg",
+      "anchor": "e-44-0-yellow-card-davy-van-den-berg",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Davy Van Den Berg"
+    },
+    {
+      "id": "45-0-substitution-yoann-cathline",
+      "anchor": "e-45-0-substitution-yoann-cathline",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Yoann Cathline",
+      "detail": "On: Adrian Blake"
+    },
+    {
+      "id": "49-0-goal-soren-tengstedt",
+      "anchor": "e-49-0-goal-soren-tengstedt",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Søren Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-goal-victor-kaj-edvardsen",
+      "anchor": "e-58-0-goal-victor-kaj-edvardsen",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Victor Kaj Edvardsen",
+      "assist": "Søren Tengstedt",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-substitution-arthur-zagre",
+      "anchor": "e-61-0-substitution-arthur-zagre",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Arthur Zagre",
+      "detail": "On: Marius Broholm"
+    },
+    {
+      "id": "61-0-substitution-guus-offerhaus",
+      "anchor": "e-61-0-substitution-guus-offerhaus",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Guus Offerhaus",
+      "detail": "On: Jakov Medic"
+    },
+    {
+      "id": "61-0-substitution-siebe-horemans",
+      "anchor": "e-61-0-substitution-siebe-horemans",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Siebe Horemans",
+      "detail": "On: S. van Duijn"
+    },
+    {
+      "id": "63-0-goal-dani-de-wit",
+      "anchor": "e-63-0-goal-dani-de-wit",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Dani De Wit",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-yellow_card-artem-stepanov",
+      "anchor": "e-65-0-yellow-card-artem-stepanov",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Artem Stepanov"
+    },
+    {
+      "id": "65-0-yellow_card-joris-kramer",
+      "anchor": "e-65-0-yellow-card-joris-kramer",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Joris Kramer"
+    },
+    {
+      "id": "76-0-goal-matisse-didden",
+      "anchor": "e-76-0-goal-matisse-didden",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Matisse Didden",
+      "assist": "Davy Van Den Berg",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-substitution-stefan-ingi-sigurdarson",
+      "anchor": "e-85-0-substitution-stefan-ingi-sigurdarson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "GO Ahead Eagles",
+      "player": "Stefán Ingi Sigurdarson",
+      "detail": "On: Thibo Baeten"
+    },
+    {
+      "id": "90-0-penalty-artem-stepanov",
+      "anchor": "e-90-0-penalty-artem-stepanov",
+      "minute": 90,
+      "clock": "90'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Utrecht",
+      "player": "Artem Stepanov",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Utrecht",
+      "team_slug": "utrecht",
+      "formation": "3-4-3",
+      "coach": "A. Correia",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "V. Barkas",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "S. Horemans",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Didden",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "N. Panagiotou",
+          "position": "DF",
+          "slug": "n-panagiotou"
+        },
+        {
+          "number": 11,
+          "name": "Ángel Alarcón",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "G. Offerhaus",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "D. van den Berg",
+          "position": "MF"
+        },
+        {
+          "number": 92,
+          "name": "A. Zagré",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "D. de Wit",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Artem Stepanov",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Y. Cathline",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "N. Amrabat",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "S. van Duijn",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "A. Blake",
+          "position": "FW"
+        },
+        {
+          "number": 80,
+          "name": "M. Broholm",
+          "position": "FW",
+          "slug": "m-broholm"
+        },
+        {
+          "number": 31,
+          "name": "M. Eppink",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "K. Gadellaa",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "P. Kloosterboer",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "J. Medić",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "N. Ogidi Nwankwo",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "E. C. Owen",
+          "position": "FW"
+        },
+        {
+          "number": 53,
+          "name": "F. Pohl",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "GO Ahead Eagles",
+      "team_slug": "go-ahead-eagles",
+      "formation": "4-2-3-1",
+      "coach": "J. Oosting",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Haug",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "A. Sampsted",
+          "position": "DF",
+          "slug": "a-sampsted"
+        },
+        {
+          "number": 26,
+          "name": "J. Dirksen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Kramer",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "D. James",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "M. Meulensteen",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Linthorst",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Tengstedt",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "V. Edvardsen",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Suray",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "S. Sigurðarson",
+          "position": "FW",
+          "slug": "s-sigurdarson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "R. Weijenberg",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "E. Waayers",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "N. Verdoni",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "O. Sivertsen",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Y. Rahmouni",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "R. Margaret",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "T. Jukić",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "E. Flataker",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "T. Baeten",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "T. Hulleman",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 451,
+      "away": 421,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

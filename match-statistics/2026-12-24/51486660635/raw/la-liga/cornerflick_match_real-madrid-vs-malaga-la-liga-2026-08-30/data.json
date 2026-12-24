@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-madrid-vs-malaga-la-liga-2026-08-30",
+    "url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-malaga-la-liga-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:52+00:00",
+    "last_updated_at": "2026-09-02T23:00:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-madrid-vs-malaga-la-liga-2026-08-30",
+    "slug": "real-madrid-vs-malaga-la-liga-2026-08-30",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    },
+    "away": {
+      "name": "Malaga",
+      "slug": "malaga",
+      "code": "MAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/malaga"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-j-bellingham",
+      "anchor": "e-19-0-goal-j-bellingham",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "J. Bellingham",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-own_goal-a-herrero",
+      "anchor": "e-26-0-own-goal-a-herrero",
+      "minute": 26,
+      "clock": "26'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Herrero",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-k-mbappe",
+      "anchor": "e-30-0-goal-k-mbappe",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "K. Mbappe",
+      "assist": "T. Alexander-Arnold",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-a-guler",
+      "anchor": "e-90-1-goal-a-guler",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Guler",
+      "assist": "Vinicius Junior",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-j-bellingham",
+      "anchor": "e-19-0-goal-j-bellingham",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "J. Bellingham",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-own_goal-a-herrero",
+      "anchor": "e-26-0-own-goal-a-herrero",
+      "minute": 26,
+      "clock": "26'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Herrero",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-k-mbappe",
+      "anchor": "e-30-0-goal-k-mbappe",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "K. Mbappe",
+      "assist": "T. Alexander-Arnold",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-substitution-r-rodriguez",
+      "anchor": "e-46-0-substitution-r-rodriguez",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "R. Rodriguez",
+      "detail": "On: P. Martinez"
+    },
+    {
+      "id": "61-0-substitution-j-munoz",
+      "anchor": "e-61-0-substitution-j-munoz",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "J. Munoz",
+      "detail": "On: J. Cruz"
+    },
+    {
+      "id": "61-0-substitution-c-puga",
+      "anchor": "e-61-0-substitution-c-puga",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "C. Puga",
+      "detail": "On: J. Salinas"
+    },
+    {
+      "id": "65-0-substitution-b-diaz",
+      "anchor": "e-65-0-substitution-b-diaz",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "B. Diaz",
+      "detail": "On: Y. Diomande"
+    },
+    {
+      "id": "66-0-yellow_card-chupe",
+      "anchor": "e-66-0-yellow-card-chupe",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Chupe"
+    },
+    {
+      "id": "74-0-substitution-e-galilea",
+      "anchor": "e-74-0-substitution-e-galilea",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "E. Galilea",
+      "detail": "On: H. Abaida"
+    },
+    {
+      "id": "77-0-substitution-f-valverde",
+      "anchor": "e-77-0-substitution-f-valverde",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "F. Valverde",
+      "detail": "On: B. Silva"
+    },
+    {
+      "id": "87-0-substitution-j-bellingham",
+      "anchor": "e-87-0-substitution-j-bellingham",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "J. Bellingham",
+      "detail": "On: A. Guler"
+    },
+    {
+      "id": "87-0-substitution-i-merino",
+      "anchor": "e-87-0-substitution-i-merino",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "I. Merino",
+      "detail": "On: R. Enriquez"
+    },
+    {
+      "id": "90-1-goal-a-guler",
+      "anchor": "e-90-1-goal-a-guler",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Guler",
+      "assist": "Vinicius Junior",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-r-enriquez",
+      "anchor": "e-90-3-yellow-card-r-enriquez",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "R. Enriquez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-2-3-1",
+      "coach": "Jose Mourinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Thibaut Courtois",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Trent Alexander-Arnold",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Antonio Rüdiger",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Dean Huijsen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Federico Valverde",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Eduardo Camavinga",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Jude Bellingham",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Vinícius Júnior",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Andriy Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Javi Navarro",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Ibrahima Konaté",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro Carreras",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Mario Rivas",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Denzel Dumfries",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Bernardo Silva",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Arda Güler",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Jorge Cestero",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Alexis Ciria",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "Yan Diomande",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Malaga",
+      "team_slug": "malaga",
+      "formation": "4-4-2",
+      "coach": "Juan Funes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alfonso Herrero",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Carlos Puga",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Ángel Recio",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Einar Galilea",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Rafa Garrido",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "David Larrubia",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Izan Merino",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Rafa Rodriguez",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Joaquín Muñoz",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Carlos Dotor",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Chupete",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Carlos Lopez",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Álex Pastor",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Jose Salinas",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Joseph Otunenche",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Ramón Enríquez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Juan Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Pablo Martínez",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Juan Fernandéz",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Julen Lobete",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Haitam Abaida",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Eneko Jauregi",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.34,
+      "away": 0.67,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 596,
+      "away": 446,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 92,
+      "away": 88,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

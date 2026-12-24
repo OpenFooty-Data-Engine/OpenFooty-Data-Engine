@@ -1,0 +1,610 @@
+{
+  "meta": {
+    "id": "cornerflick:match:southampton-vs-millwall-championship-2026-08-29",
+    "url": "https://cornerflick.com/football/championship/matches/southampton-vs-millwall-championship-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:32+00:00",
+    "last_updated_at": "2026-09-01T23:01:02+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:southampton-vs-millwall-championship-2026-08-29",
+    "slug": "southampton-vs-millwall-championship-2026-08-29",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    },
+    "away": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-goal-mark-sykes",
+      "anchor": "e-15-0-goal-mark-sykes",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mark Sykes",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-goal-cyle-larin",
+      "anchor": "e-25-0-goal-cyle-larin",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-finn-azaz",
+      "anchor": "e-38-0-goal-finn-azaz",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Finn Azaz",
+      "assist": "Léo Scienza",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-penalty-leo-scienza",
+      "anchor": "e-55-0-penalty-leo-scienza",
+      "minute": 55,
+      "clock": "55'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Léo Scienza",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-goal-cyle-larin",
+      "anchor": "e-62-0-goal-cyle-larin",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "assist": "Finn Azaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-tom-fellows",
+      "anchor": "e-86-0-goal-tom-fellows",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Tom Fellows",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-yellow_card-ryan-manning",
+      "anchor": "e-4-0-yellow-card-ryan-manning",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Ryan Manning"
+    },
+    {
+      "id": "10-0-yellow_card-mark-sykes",
+      "anchor": "e-10-0-yellow-card-mark-sykes",
+      "minute": 10,
+      "clock": "10'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mark Sykes"
+    },
+    {
+      "id": "15-0-goal-mark-sykes",
+      "anchor": "e-15-0-goal-mark-sykes",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mark Sykes",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-goal-cyle-larin",
+      "anchor": "e-25-0-goal-cyle-larin",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-finn-azaz",
+      "anchor": "e-38-0-goal-finn-azaz",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Finn Azaz",
+      "assist": "Léo Scienza",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-flynn-downes",
+      "anchor": "e-45-0-substitution-flynn-downes",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Flynn Downes",
+      "detail": "On: James Ward-Prowse"
+    },
+    {
+      "id": "55-0-penalty-leo-scienza",
+      "anchor": "e-55-0-penalty-leo-scienza",
+      "minute": 55,
+      "clock": "55'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Léo Scienza",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-kyrell-lisbie",
+      "anchor": "e-61-0-substitution-kyrell-lisbie",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie",
+      "detail": "On: Luke Cundle"
+    },
+    {
+      "id": "62-0-goal-cyle-larin",
+      "anchor": "e-62-0-goal-cyle-larin",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "assist": "Finn Azaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-cyle-larin",
+      "anchor": "e-70-0-substitution-cyle-larin",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "detail": "On: Divin Mubama"
+    },
+    {
+      "id": "71-0-substitution-leo-scienza",
+      "anchor": "e-71-0-substitution-leo-scienza",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Léo Scienza",
+      "detail": "On: Tom Fellows"
+    },
+    {
+      "id": "71-0-substitution-tairyk-arconte",
+      "anchor": "e-71-0-substitution-tairyk-arconte",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Taïryk Arconte",
+      "detail": "On: D. Kelly"
+    },
+    {
+      "id": "71-0-substitution-zak-sturge",
+      "anchor": "e-71-0-substitution-zak-sturge",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Zak Sturge",
+      "detail": "On: Elkan Baggott"
+    },
+    {
+      "id": "79-0-substitution-jenson-metcalfe",
+      "anchor": "e-79-0-substitution-jenson-metcalfe",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe",
+      "detail": "On: Zakariya Lovelace"
+    },
+    {
+      "id": "80-0-substitution-josh-coburn",
+      "anchor": "e-80-0-substitution-josh-coburn",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Josh Coburn",
+      "detail": "On: Lyndon Dykes"
+    },
+    {
+      "id": "81-0-substitution-kuryu-matsuki",
+      "anchor": "e-81-0-substitution-kuryu-matsuki",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "detail": "On: Lewis Dobbin"
+    },
+    {
+      "id": "86-0-goal-tom-fellows",
+      "anchor": "e-86-0-goal-tom-fellows",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Tom Fellows",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-yellow_card-tom-fellows",
+      "anchor": "e-87-0-yellow-card-tom-fellows",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Tom Fellows"
+    },
+    {
+      "id": "87-0-substitution-keven-schlotterbeck",
+      "anchor": "e-87-0-substitution-keven-schlotterbeck",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Keven Schlotterbeck",
+      "detail": "On: Jack Stephens"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "J. Bree",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "N. Wood-Gordon",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "K. Schlotterbeck",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "F. Downes",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "K. Matsuki",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Léo Scienza",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Larin",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "D. Mubama",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "R. Akachukwu",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-3-3",
+      "coach": "Alex Neil",
+      "starting_xi": [
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "C. De Norre",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "J. Coburn",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 43,
+          "name": "J. Coleman",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "L. Cundle",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Alfie Massey",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "D. Batth",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 418,
+      "away": 377,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

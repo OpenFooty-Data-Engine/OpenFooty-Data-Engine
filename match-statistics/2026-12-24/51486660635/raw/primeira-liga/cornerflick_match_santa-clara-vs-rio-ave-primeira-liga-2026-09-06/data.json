@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "id": "cornerflick:match:santa-clara-vs-rio-ave-primeira-liga-2026-09-06",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/santa-clara-vs-rio-ave-primeira-liga-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:19+00:00",
+    "last_updated_at": "2026-09-09T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:santa-clara-vs-rio-ave-primeira-liga-2026-09-06",
+    "slug": "santa-clara-vs-rio-ave-primeira-liga-2026-09-06",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-06T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Estadio de São Miguel",
+      "city": "Ponta Delgada"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Anzhony Rodrigues"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Santa Clara",
+      "slug": "santa-clara",
+      "code": "SAN",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/santa-clara"
+    },
+    "away": {
+      "name": "Rio Ave",
+      "slug": "rio-ave",
+      "code": "RIO",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/rio-ave"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-brenner-lucas-goncalves-santos",
+      "anchor": "e-3-0-goal-brenner-lucas-goncalves-santos",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Brenner Lucas Goncalves Santos",
+      "assist": "Vinicius lopes",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-goal-tiago-ribeiro",
+      "anchor": "e-47-0-goal-tiago-ribeiro",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Tiago Ribeiro",
+      "assist": "Gonçalo Paciência",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-goal-vinicius-lopes",
+      "anchor": "e-52-0-goal-vinicius-lopes",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Vinicius lopes",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-luis-fernando-santos-oliveira",
+      "anchor": "e-90-0-goal-luis-fernando-santos-oliveira",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Luis Fernando Santos Oliveira",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-brenner-lucas-goncalves-santos",
+      "anchor": "e-3-0-goal-brenner-lucas-goncalves-santos",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Brenner Lucas Goncalves Santos",
+      "assist": "Vinicius lopes",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-diogo-bezerra",
+      "anchor": "e-45-0-substitution-diogo-bezerra",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rio Ave",
+      "player": "Diogo Bezerra",
+      "detail": "On: Malik Sellouki"
+    },
+    {
+      "id": "45-0-substitution-marios-vrushai",
+      "anchor": "e-45-0-substitution-marios-vrushai",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rio Ave",
+      "player": "Marios Vrushai",
+      "detail": "On: Pedro Amaral"
+    },
+    {
+      "id": "45-0-substitution-dario-spikic",
+      "anchor": "e-45-0-substitution-dario-spikic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rio Ave",
+      "player": "Dario Špikić",
+      "detail": "On: Sebastian Clemensen"
+    },
+    {
+      "id": "47-0-goal-tiago-ribeiro",
+      "anchor": "e-47-0-goal-tiago-ribeiro",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Tiago Ribeiro",
+      "assist": "Gonçalo Paciência",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-goal-vinicius-lopes",
+      "anchor": "e-52-0-goal-vinicius-lopes",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Vinicius lopes",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-tamble-ulisses-folgado-monteiro",
+      "anchor": "e-64-0-substitution-tamble-ulisses-folgado-monteiro",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rio Ave",
+      "player": "Tamble Ulisses Folgado Monteiro",
+      "detail": "On: Roland Galcik"
+    },
+    {
+      "id": "66-0-substitution-tiago-ribeiro",
+      "anchor": "e-66-0-substitution-tiago-ribeiro",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Tiago Ribeiro",
+      "detail": "On: Dani Borges"
+    },
+    {
+      "id": "66-0-substitution-brenner-lucas-goncalves-santos",
+      "anchor": "e-66-0-substitution-brenner-lucas-goncalves-santos",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Brenner Lucas Goncalves Santos",
+      "detail": "On: Luiz Fernando Salles De Castro"
+    },
+    {
+      "id": "76-0-substitution-vinicius-lopes",
+      "anchor": "e-76-0-substitution-vinicius-lopes",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Vinicius lopes",
+      "detail": "On: Joao Vasconcelos"
+    },
+    {
+      "id": "76-0-substitution-goncalo-paciencia",
+      "anchor": "e-76-0-substitution-goncalo-paciencia",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Gonçalo Paciência",
+      "detail": "On: Luis Fernando Santos Oliveira"
+    },
+    {
+      "id": "77-0-substitution-andreas-ntoi",
+      "anchor": "e-77-0-substitution-andreas-ntoi",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rio Ave",
+      "player": "Andreas Ntoi",
+      "detail": "On: João Tomé Baptista"
+    },
+    {
+      "id": "83-0-yellow_card-tamas-nikitscher",
+      "anchor": "e-83-0-yellow-card-tamas-nikitscher",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rio Ave",
+      "player": "Tamas Nikitscher"
+    },
+    {
+      "id": "84-0-yellow_card-dani-borges",
+      "anchor": "e-84-0-yellow-card-dani-borges",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Dani Borges"
+    },
+    {
+      "id": "85-0-substitution-jose-tavares",
+      "anchor": "e-85-0-substitution-jose-tavares",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "José Tavares",
+      "detail": "On: Frederico Medeiros Silva"
+    },
+    {
+      "id": "90-0-goal-luis-fernando-santos-oliveira",
+      "anchor": "e-90-0-goal-luis-fernando-santos-oliveira",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Luis Fernando Santos Oliveira",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Santa Clara",
+      "team_slug": "santa-clara",
+      "formation": "4-2-3-1",
+      "coach": "Petit",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Lucas França",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "Lucas Soares",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Pedro Pacheco",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Emanuel Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Guilherme Romão",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Pedro Ferreira",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "José Luís Rocha Tavares",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Brenner Lucas Gonçalves Santos",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Tiago Ribeiro",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "Vinícius Lopes",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Gonçalo Paciência",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Rio Ave",
+      "team_slug": "rio-ave",
+      "formation": "4-2-3-1",
+      "coach": "S. Silaidopoulos",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "E. van der Gouw",
+          "position": "GK"
+        },
+        {
+          "number": 54,
+          "name": "G. Liavas",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "F. Petrasso",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Gustavo Mancha",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "M. Vrousai",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "T. Nikitscher",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "A. Ntoi",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Diogo Bezerra",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Blesa",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "D. Špikić",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Tamble Monteiro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "K. Chamorro",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "R. Galčík",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Pedro Amaral",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "S. Clemmensen",
+          "position": "FW"
+        },
+        {
+          "number": 60,
+          "name": "Caike",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "T. Medina",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "João Tomé",
+          "position": "DF"
+        },
+        {
+          "number": 98,
+          "name": "Rodrigo Ramos Real",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "M. Sellouki",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "A. Wenck",
+          "position": "MF"
+        },
+        {
+          "number": 67,
+          "name": "Samuel",
+          "position": "FW"
+        },
+        {
+          "number": 79,
+          "name": "M. Patricio",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 489,
+      "away": 353,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

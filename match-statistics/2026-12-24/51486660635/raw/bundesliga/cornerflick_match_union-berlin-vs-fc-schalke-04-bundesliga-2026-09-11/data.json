@@ -1,0 +1,621 @@
+{
+  "meta": {
+    "id": "cornerflick:match:union-berlin-vs-fc-schalke-04-bundesliga-2026-09-11",
+    "url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-fc-schalke-04-bundesliga-2026-09-11",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:27+00:00",
+    "last_updated_at": "2026-09-14T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:union-berlin-vs-fc-schalke-04-bundesliga-2026-09-11",
+    "slug": "union-berlin-vs-fc-schalke-04-bundesliga-2026-09-11",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-11T18:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "An der Alten Försterei",
+      "city": "Berlin"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Timo Gerach"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    },
+    "away": {
+      "name": "FC Schalke 04",
+      "slug": "fc-schalke-04",
+      "code": "FCS",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/fc-schalke-04"
+    }
+  },
+  "goals": [
+    {
+      "id": "25-0-goal-robin-gosens",
+      "anchor": "e-25-0-goal-robin-gosens",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Robin Gosens",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-goal-adil-aouchiche",
+      "anchor": "e-46-0-goal-adil-aouchiche",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Adil Aouchiche",
+      "assist": "Junior Chukwubuike Adamu",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-goal-tim-skarke",
+      "anchor": "e-90-6-goal-tim-skarke",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke",
+      "assist": "Tom Rothe",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-13-goal-maximilian-wober",
+      "anchor": "e-90-13-goal-maximilian-wober",
+      "minute": 90,
+      "extra": 13,
+      "clock": "90+13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Maximilian Wöber",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-substitution-dejan-ljubicic",
+      "anchor": "e-21-0-substitution-dejan-ljubicic",
+      "minute": 21,
+      "clock": "21'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Dejan Ljubičić",
+      "detail": "On: Junior Dina Ebimbe"
+    },
+    {
+      "id": "25-0-goal-robin-gosens",
+      "anchor": "e-25-0-goal-robin-gosens",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Robin Gosens",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-yellow_card-aljoscha-kemlein",
+      "anchor": "e-45-0-yellow-card-aljoscha-kemlein",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Aljoscha Kemlein"
+    },
+    {
+      "id": "45-0-substitution-aljoscha-kemlein",
+      "anchor": "e-45-0-substitution-aljoscha-kemlein",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Aljoscha Kemlein",
+      "detail": "On: András Schäfer"
+    },
+    {
+      "id": "45-0-substitution-livan-burcu",
+      "anchor": "e-45-0-substitution-livan-burcu",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Livan Burcu",
+      "detail": "On: Marin Ljubičić"
+    },
+    {
+      "id": "46-0-goal-adil-aouchiche",
+      "anchor": "e-46-0-goal-adil-aouchiche",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Adil Aouchiche",
+      "assist": "Junior Chukwubuike Adamu",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-var-adil-aouchiche",
+      "anchor": "e-46-0-var-adil-aouchiche",
+      "minute": 46,
+      "clock": "46'",
+      "type": "var",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Adil Aouchiche",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "74-0-yellow_card-marin-ljubicic",
+      "anchor": "e-74-0-yellow-card-marin-ljubicic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Marin Ljubičić"
+    },
+    {
+      "id": "76-0-substitution-emmanuel-latte-lath",
+      "anchor": "e-76-0-substitution-emmanuel-latte-lath",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "detail": "On: Tim Skarke"
+    },
+    {
+      "id": "78-0-yellow_card-felix-uduokhai",
+      "anchor": "e-78-0-yellow-card-felix-uduokhai",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Felix Uduokhai"
+    },
+    {
+      "id": "80-0-substitution-robin-gosens",
+      "anchor": "e-80-0-substitution-robin-gosens",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Robin Gosens",
+      "detail": "On: Maximilian Wöber"
+    },
+    {
+      "id": "80-0-substitution-kenan-karaman",
+      "anchor": "e-80-0-substitution-kenan-karaman",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Kenan Karaman",
+      "detail": "On: Edin Džeko"
+    },
+    {
+      "id": "80-0-substitution-junior-chukwubuike-adamu",
+      "anchor": "e-80-0-substitution-junior-chukwubuike-adamu",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Junior Chukwubuike Adamu",
+      "detail": "On: Hwang Hee-Chan"
+    },
+    {
+      "id": "85-0-substitution-michel-aebischer",
+      "anchor": "e-85-0-substitution-michel-aebischer",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer",
+      "detail": "On: Janik Haberer"
+    },
+    {
+      "id": "90-1-substitution-woo-yeong-jeong",
+      "anchor": "e-90-1-substitution-woo-yeong-jeong",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Woo-Yeong Jeong",
+      "detail": "On: Robert Skov"
+    },
+    {
+      "id": "90-4-substitution-adil-aouchiche",
+      "anchor": "e-90-4-substitution-adil-aouchiche",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Adil Aouchiche",
+      "detail": "On: Janik Bachmann"
+    },
+    {
+      "id": "90-6-goal-tim-skarke",
+      "anchor": "e-90-6-goal-tim-skarke",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke",
+      "assist": "Tom Rothe",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-9-yellow_card-loris-karius",
+      "anchor": "e-90-9-yellow-card-loris-karius",
+      "minute": 90,
+      "extra": 9,
+      "clock": "90+9'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Loris Karius"
+    },
+    {
+      "id": "90-13-goal-maximilian-wober",
+      "anchor": "e-90-13-goal-maximilian-wober",
+      "minute": 90,
+      "extra": 13,
+      "clock": "90+13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Maximilian Wöber",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "4-1-2-1-2",
+      "coach": "M. Lustrinelli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK",
+          "slug": "f-ronnow"
+        },
+        {
+          "number": 18,
+          "name": "J. Juranović",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "F. Uduokhai",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF",
+          "slug": "michel-aebischer"
+        },
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "MF",
+          "slug": "livan-burcu"
+        },
+        {
+          "number": 8,
+          "name": "R. Khedira",
+          "position": "MF",
+          "slug": "rani-khedira"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "R. Skov",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF",
+          "slug": "a-schafer"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "Linus Guther",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Schalke 04",
+      "team_slug": "fc-schalke-04",
+      "formation": "3-4-2-1",
+      "coach": "M. Muslić",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Karius",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "T. Becker",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "N. Katić",
+          "position": "DF",
+          "slug": "nikola-katic"
+        },
+        {
+          "number": 4,
+          "name": "H. Kuruçay",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Adamu",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. El-Faouzi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "S. Tanaka",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "R. Gosens",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "D. Ljubičić",
+          "position": "MF",
+          "slug": "d-ljubicic"
+        },
+        {
+          "number": 24,
+          "name": "A. Aouchiche",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Karaman",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "M. Wöber",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "M. Ayhan",
+          "position": "DF",
+          "slug": "m-ayhan"
+        },
+        {
+          "number": 14,
+          "name": "J. Bachmann",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Vitalie  Becker",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "J. Dina Ebimbe",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "E. Džeko",
+          "position": "FW",
+          "slug": "edin-dzeko"
+        },
+        {
+          "number": 7,
+          "name": "Hwang Hee-Chan",
+          "position": "FW",
+          "slug": "hwang-hee-chan"
+        },
+        {
+          "number": 22,
+          "name": "K. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "L. Vozar",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 66,
+      "away": 34,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 501,
+      "away": 266,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

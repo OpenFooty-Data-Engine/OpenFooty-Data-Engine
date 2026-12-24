@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "id": "cornerflick:match:estrela-vs-famalicao-primeira-liga-2026-09-05",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/estrela-vs-famalicao-primeira-liga-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:45+00:00",
+    "last_updated_at": "2026-09-08T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:estrela-vs-famalicao-primeira-liga-2026-09-05",
+    "slug": "estrela-vs-famalicao-primeira-liga-2026-09-05",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-05T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estádio José Gomes",
+      "city": "Amadora"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Vitor Ferreira"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Estrela",
+      "slug": "estrela",
+      "code": "EST",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/estrela"
+    },
+    "away": {
+      "name": "Famalicao",
+      "slug": "famalicao",
+      "code": "FAM",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/famalicao"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-georgios-koutsias",
+      "anchor": "e-2-0-goal-georgios-koutsias",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Georgios Koutsias",
+      "assist": "Mathias De Amorim",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-leandro-antonetti",
+      "anchor": "e-57-0-goal-leandro-antonetti",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Leandro Antonetti",
+      "assist": "Beni Souza",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-max-scholze",
+      "anchor": "e-69-0-goal-max-scholze",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Max Scholze",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-penalty-georgios-koutsias",
+      "anchor": "e-80-0-penalty-georgios-koutsias",
+      "minute": 80,
+      "clock": "80'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Georgios Koutsias",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-georgios-koutsias",
+      "anchor": "e-2-0-goal-georgios-koutsias",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Georgios Koutsias",
+      "assist": "Mathias De Amorim",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-yellow_card-max-scholze",
+      "anchor": "e-29-0-yellow-card-max-scholze",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Max Scholze"
+    },
+    {
+      "id": "32-0-substitution-emerson-vanga",
+      "anchor": "e-32-0-substitution-emerson-vanga",
+      "minute": 32,
+      "clock": "32'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Emerson Vanga",
+      "detail": "On: Robson Lucas Oliveira Botelho"
+    },
+    {
+      "id": "45-0-substitution-ianis-stoica",
+      "anchor": "e-45-0-substitution-ianis-stoica",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Ianis Stoica",
+      "detail": "On: Beni Souza"
+    },
+    {
+      "id": "53-0-yellow_card-robson-lucas-oliveira-botelho",
+      "anchor": "e-53-0-yellow-card-robson-lucas-oliveira-botelho",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Robson Lucas Oliveira Botelho"
+    },
+    {
+      "id": "57-0-goal-leandro-antonetti",
+      "anchor": "e-57-0-goal-leandro-antonetti",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Leandro Antonetti",
+      "assist": "Beni Souza",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-yellow_card-marcos-pena",
+      "anchor": "e-66-0-yellow-card-marcos-pena",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Marcos Peña"
+    },
+    {
+      "id": "68-0-substitution-marcos-pena",
+      "anchor": "e-68-0-substitution-marcos-pena",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Marcos Peña",
+      "detail": "On: Pedro Santos"
+    },
+    {
+      "id": "68-0-substitution-romeo-beney",
+      "anchor": "e-68-0-substitution-romeo-beney",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Roméo Beney",
+      "detail": "On: Gil Dias"
+    },
+    {
+      "id": "69-0-goal-max-scholze",
+      "anchor": "e-69-0-goal-max-scholze",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Max Scholze",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-substitution-pedro-bondo-francisco",
+      "anchor": "e-74-0-substitution-pedro-bondo-francisco",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Pedro Bondo Francisco",
+      "detail": "On: Leny Remo Meyer"
+    },
+    {
+      "id": "74-0-substitution-marcos-vinicios-lopes-moura",
+      "anchor": "e-74-0-substitution-marcos-vinicios-lopes-moura",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Marcos Vinicios Lopes Moura",
+      "detail": "On: Óscar Aranda Subiela"
+    },
+    {
+      "id": "80-0-penalty-georgios-koutsias",
+      "anchor": "e-80-0-penalty-georgios-koutsias",
+      "minute": 80,
+      "clock": "80'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Georgios Koutsias",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-substitution-max-scholze",
+      "anchor": "e-81-0-substitution-max-scholze",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Max Scholze",
+      "detail": "On: Jefferson Encada"
+    },
+    {
+      "id": "83-0-substitution-georgios-koutsias",
+      "anchor": "e-83-0-substitution-georgios-koutsias",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Georgios Koutsias",
+      "detail": "On: Umar Abubakar"
+    },
+    {
+      "id": "89-0-substitution-robson-lucas-oliveira-botelho",
+      "anchor": "e-89-0-substitution-robson-lucas-oliveira-botelho",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Robson Lucas Oliveira Botelho",
+      "detail": "On: Joan Jordan"
+    },
+    {
+      "id": "89-0-substitution-leandro-antonetti",
+      "anchor": "e-89-0-substitution-leandro-antonetti",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Leandro Antonetti",
+      "detail": "On: Alisson Souza"
+    },
+    {
+      "id": "90-0-yellow_card-leny-remo-meyer",
+      "anchor": "e-90-0-yellow-card-leny-remo-meyer",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Famalicao",
+      "player": "Leny Remo Meyer"
+    },
+    {
+      "id": "90-4-red_card-pedro-miguel-marques-da-costa-filipe",
+      "anchor": "e-90-4-red-card-pedro-miguel-marques-da-costa-filipe",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Pedro Miguel Marques da Costa Filipe"
+    },
+    {
+      "id": "90-4-yellow_card-david-grilo",
+      "anchor": "e-90-4-yellow-card-david-grilo",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "David Grilo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Estrela",
+      "team_slug": "estrela",
+      "formation": "4-2-3-1",
+      "coach": "Pepa",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Léo Linck",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "M. Scholze",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "S. Leković",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Luan Patrick",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "Rafa Soares",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Eddy Doue",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "E. Pedro Vanga",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "A. Marcus",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Zvonarek",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "I. Stoica",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Antonetti",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 51,
+          "name": "Diogo Pinto",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "Robinho",
+          "position": "MF"
+        },
+        {
+          "number": 78,
+          "name": "Santiago Serra",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "B. Souza",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "L. Mincarelli Davin",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "Alisson",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "position": "DF"
+        },
+        {
+          "number": 79,
+          "name": "A. Chernev",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Jefferson Encada",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "David Grilo",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "Joan Jordán",
+          "position": "MF"
+        },
+        {
+          "number": 72,
+          "name": "H. Poniewas",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Famalicao",
+      "team_slug": "famalicao",
+      "formation": "4-2-3-1",
+      "coach": "Carlos Carvalhal",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "L. Carević",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Pinheiro",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "F. van Breemen",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Realpe",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Pedro Francisco",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Mathias De Amorim",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Marcos Peña",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "R. Beney",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Paulo Moreira",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Sorriso",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "G. Koutsias",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Óscar Aranda",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "U. Abubakar",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "Gustavo Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Gil Dias",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "Mathis Jangeal",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "L. Meyer",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Víctor Rofino",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "P. Salas",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Pedro Santos",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Tamás Szücs",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "I. Zlobin",
+          "position": "GK"
+        },
+        {
+          "number": 36,
+          "name": "M. Mattara",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 299,
+      "away": 441,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

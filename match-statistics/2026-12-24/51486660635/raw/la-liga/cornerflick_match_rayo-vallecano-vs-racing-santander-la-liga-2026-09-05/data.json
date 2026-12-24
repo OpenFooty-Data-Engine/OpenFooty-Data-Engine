@@ -1,0 +1,672 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rayo-vallecano-vs-racing-santander-la-liga-2026-09-05",
+    "url": "https://cornerflick.com/football/la-liga/matches/rayo-vallecano-vs-racing-santander-la-liga-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:41+00:00",
+    "last_updated_at": "2026-09-08T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rayo-vallecano-vs-racing-santander-la-liga-2026-09-05",
+    "slug": "rayo-vallecano-vs-racing-santander-la-liga-2026-09-05",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-05T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estadio Municipal de Butarque",
+      "city": "Leganes"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alejandro Quintero Gonzalez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Rayo Vallecano",
+      "slug": "rayo-vallecano",
+      "code": "RAY",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/rayo-vallecano"
+    },
+    "away": {
+      "name": "Racing Santander",
+      "slug": "racing-santander",
+      "code": "RAC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/racing-santander"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-sergio-canales",
+      "anchor": "e-4-0-goal-sergio-canales",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Sergio Canales",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-goal-andrei-ratiu",
+      "anchor": "e-17-0-goal-andrei-ratiu",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Andrei Rațiu",
+      "assist": "Sergio Camello",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-pablo-garcia",
+      "anchor": "e-28-0-goal-pablo-garcia",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pablo García",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-sergio-camello",
+      "anchor": "e-43-0-goal-sergio-camello",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello",
+      "assist": "Unai López",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-goal-sergio-camello",
+      "anchor": "e-47-0-goal-sergio-camello",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello",
+      "assist": "Unai López",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-yellow_card-oscar-valentin",
+      "anchor": "e-2-0-yellow-card-oscar-valentin",
+      "minute": 2,
+      "clock": "2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Óscar Valentín"
+    },
+    {
+      "id": "4-0-goal-sergio-canales",
+      "anchor": "e-4-0-goal-sergio-canales",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Sergio Canales",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-goal-andrei-ratiu",
+      "anchor": "e-17-0-goal-andrei-ratiu",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Andrei Rațiu",
+      "assist": "Sergio Camello",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-yellow_card-yassir-zabiri",
+      "anchor": "e-25-0-yellow-card-yassir-zabiri",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri"
+    },
+    {
+      "id": "28-0-goal-pablo-garcia",
+      "anchor": "e-28-0-goal-pablo-garcia",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pablo García",
+      "credited_side": "away"
+    },
+    {
+      "id": "35-0-yellow_card-inigo-vicente",
+      "anchor": "e-35-0-yellow-card-inigo-vicente",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Iñigo Vicente"
+    },
+    {
+      "id": "39-0-yellow_card-sergio-camello",
+      "anchor": "e-39-0-yellow-card-sergio-camello",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello"
+    },
+    {
+      "id": "43-0-goal-sergio-camello",
+      "anchor": "e-43-0-goal-sergio-camello",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello",
+      "assist": "Unai López",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-goal-sergio-camello",
+      "anchor": "e-47-0-goal-sergio-camello",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello",
+      "assist": "Unai López",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-substitution-manu-hernando",
+      "anchor": "e-55-0-substitution-manu-hernando",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Manu Hernando",
+      "detail": "On: Pablo Ramon Parra"
+    },
+    {
+      "id": "55-0-substitution-matteo-prati",
+      "anchor": "e-55-0-substitution-matteo-prati",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Matteo Prati",
+      "detail": "On: André Almeida"
+    },
+    {
+      "id": "55-0-substitution-facundo-gonzalez",
+      "anchor": "e-55-0-substitution-facundo-gonzalez",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Facundo González",
+      "detail": "On: Jeanuël Belocian"
+    },
+    {
+      "id": "57-0-substitution-sergio-camello",
+      "anchor": "e-57-0-substitution-sergio-camello",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Sergio Camello",
+      "detail": "On: Alexandre Zurawski"
+    },
+    {
+      "id": "57-0-substitution-oscar-valentin",
+      "anchor": "e-57-0-substitution-oscar-valentin",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Óscar Valentín",
+      "detail": "On: Gnangoro Bouare"
+    },
+    {
+      "id": "65-0-substitution-jorge-de-frutos",
+      "anchor": "e-65-0-substitution-jorge-de-frutos",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Jorge De Frutos",
+      "detail": "On: Francisco Pérez Martínez"
+    },
+    {
+      "id": "66-0-yellow_card-florian-lejeune",
+      "anchor": "e-66-0-yellow-card-florian-lejeune",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Florian Lejeune"
+    },
+    {
+      "id": "74-0-substitution-alvaro-garcia",
+      "anchor": "e-74-0-substitution-alvaro-garcia",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Álvaro García",
+      "detail": "On: Georgiy Tsitaishvili"
+    },
+    {
+      "id": "75-0-substitution-adria-pedrosa",
+      "anchor": "e-75-0-substitution-adria-pedrosa",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Adrià Pedrosa",
+      "detail": "On: Ivan Balliu"
+    },
+    {
+      "id": "85-0-red_card-francisco-perez-martinez",
+      "anchor": "e-85-0-red-card-francisco-perez-martinez",
+      "minute": 85,
+      "clock": "85'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Francisco Pérez Martínez"
+    },
+    {
+      "id": "89-0-red_card-jorge-de-frutos",
+      "anchor": "e-89-0-red-card-jorge-de-frutos",
+      "minute": 89,
+      "clock": "89'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Rayo Vallecano",
+      "player": "Jorge De Frutos"
+    },
+    {
+      "id": "90-0-substitution-pablo-garcia",
+      "anchor": "e-90-0-substitution-pablo-garcia",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Pablo García",
+      "detail": "On: Juan Carlos Arana"
+    },
+    {
+      "id": "90-0-substitution-alvaro-mantilla",
+      "anchor": "e-90-0-substitution-alvaro-mantilla",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Alvaro Mantilla",
+      "detail": "On: Aarón Martin Caricol"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Rayo Vallecano",
+      "team_slug": "rayo-vallecano",
+      "formation": "4-3-3",
+      "coach": "Beñat San José",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Dani Cárdenas",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "A. Rațiu",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "F. Lejeune",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "P. Ciss",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Adrià Pedrosa",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Pedro Díaz",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Óscar Valentín",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Unai López",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Jorge de Frutos",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Sergio Camello",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro García",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Alemão",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "E. Audero",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "I. Balliu",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "G. Bouare",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Marco de las Sías",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pelayo Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "R. Nteka",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Fran Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Mujaid Sadick",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "G. Tsitaishvili",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "Rayane Belid",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Racing Santander",
+      "team_slug": "racing-santander",
+      "formation": "4-2-3-1",
+      "coach": "José Alberto López",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Julen Agirrezabala",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Álvaro Mantilla",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Manu Hernando",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Facundo González",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Jorge Salinas",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Iván Martín",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Prati",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Pablo García",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Sergio Canales",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Iñigo Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "M. Zabiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "J. Belocian",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "M. Gueye",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "G. Guliashvili",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Felipe",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "H. Perez",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Pablo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Íñigo Sainz-Maza",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Asier Villalibre",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "André Almeida",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Juan Carlos Arana",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "S. Eriksson",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 384,
+      "away": 409,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "meta": {
+    "id": "cornerflick:match:1-fc-koln-vs-1899-hoffenheim-bundesliga-2026-08-29",
+    "url": "https://cornerflick.com/football/bundesliga/matches/1-fc-koln-vs-1899-hoffenheim-bundesliga-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:35+00:00",
+    "last_updated_at": "2026-09-01T23:00:05+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:1-fc-koln-vs-1899-hoffenheim-bundesliga-2026-08-29",
+    "slug": "1-fc-koln-vs-1899-hoffenheim-bundesliga-2026-08-29",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "1. FC Köln",
+      "slug": "1-fc-koln",
+      "code": "1FC",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/1-fc-koln"
+    },
+    "away": {
+      "name": "1899 Hoffenheim",
+      "slug": "1899-hoffenheim",
+      "code": "189",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/1899-hoffenheim"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-goal-adam-daghim",
+      "anchor": "e-27-0-goal-adam-daghim",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Daghim",
+      "assist": "Bambasé Conté",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-said-el-mala",
+      "anchor": "e-51-0-goal-said-el-mala",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Said El Mala",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-goal-ozan-kabak",
+      "anchor": "e-67-0-goal-ozan-kabak",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Ozan Kabak",
+      "assist": "Vladimír Coufal",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-thijs-dallinga",
+      "anchor": "e-72-0-goal-thijs-dallinga",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Thijs Dallinga",
+      "assist": "Linton Maina",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-thijs-dallinga",
+      "anchor": "e-82-0-goal-thijs-dallinga",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Thijs Dallinga",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-goal-adam-daghim",
+      "anchor": "e-27-0-goal-adam-daghim",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Daghim",
+      "assist": "Bambasé Conté",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-said-el-mala",
+      "anchor": "e-51-0-goal-said-el-mala",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Said El Mala",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-substitution-bernardo-fernandes-da-silva-junior",
+      "anchor": "e-53-0-substitution-bernardo-fernandes-da-silva-junior",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Bernardo Fernandes da Silva Junior",
+      "detail": "On: Robin Hranáč"
+    },
+    {
+      "id": "53-0-substitution-adam-hlozek",
+      "anchor": "e-53-0-substitution-adam-hlozek",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Hložek",
+      "detail": "On: Max Moerstedt"
+    },
+    {
+      "id": "57-0-missed_penalty-max-moerstedt",
+      "anchor": "e-57-0-missed-penalty-max-moerstedt",
+      "minute": 57,
+      "clock": "57'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Max Moerstedt"
+    },
+    {
+      "id": "65-0-substitution-said-el-mala",
+      "anchor": "e-65-0-substitution-said-el-mala",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Said El Mala",
+      "detail": "On: Linton Maina"
+    },
+    {
+      "id": "65-0-substitution-paul-okon-engstler",
+      "anchor": "e-65-0-substitution-paul-okon-engstler",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Paul Okon-Engstler",
+      "detail": "On: Ellyes Skhiri"
+    },
+    {
+      "id": "65-0-substitution-ragnar-ache",
+      "anchor": "e-65-0-substitution-ragnar-ache",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Ragnar Ache",
+      "detail": "On: Thijs Dallinga"
+    },
+    {
+      "id": "67-0-goal-ozan-kabak",
+      "anchor": "e-67-0-goal-ozan-kabak",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Ozan Kabak",
+      "assist": "Vladimír Coufal",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-substitution-patrick-wimmer",
+      "anchor": "e-71-0-substitution-patrick-wimmer",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Patrick Wimmer",
+      "detail": "On: Nathan De Cat"
+    },
+    {
+      "id": "72-0-goal-thijs-dallinga",
+      "anchor": "e-72-0-goal-thijs-dallinga",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Thijs Dallinga",
+      "assist": "Linton Maina",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-thijs-dallinga",
+      "anchor": "e-82-0-goal-thijs-dallinga",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Thijs Dallinga",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-yellow_card-ozan-kabak",
+      "anchor": "e-83-0-yellow-card-ozan-kabak",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Ozan Kabak"
+    },
+    {
+      "id": "87-0-substitution-adam-daghim",
+      "anchor": "e-87-0-substitution-adam-daghim",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Daghim",
+      "detail": "On: Andrej Kramarić"
+    },
+    {
+      "id": "87-0-substitution-albian-hajdari",
+      "anchor": "e-87-0-substitution-albian-hajdari",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Albian Hajdari",
+      "detail": "On: Mats Rots"
+    },
+    {
+      "id": "90-0-substitution-tom-krauss",
+      "anchor": "e-90-0-substitution-tom-krauss",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Tom Krauß",
+      "detail": "On: Marius Bülter"
+    },
+    {
+      "id": "90-3-substitution-alessio-castro-montes",
+      "anchor": "e-90-3-substitution-alessio-castro-montes",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Alessio Castro-Montes",
+      "detail": "On: Joel Schmied"
+    },
+    {
+      "id": "90-4-yellow_card-max-moerstedt",
+      "anchor": "e-90-4-yellow-card-max-moerstedt",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1899 Hoffenheim",
+      "player": "Max Moerstedt"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "1. FC Köln",
+      "team_slug": "1-fc-koln",
+      "formation": "4-3-3",
+      "coach": "René Wagner",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Schwäbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "A. Castro-Montes",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Jahmai Simpson-Pusey",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "L. Lochoshvili",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "G. Mensah",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Paul Michael Junior Okon-Engstler",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "T. Krauß",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Í. Bergmann Jóhannesson",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Thielmann",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "R. Ache",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "S. El Mala",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "M. Bülter",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "T. Dallinga",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Reigan Heskey",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "L. Maina",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Schmied",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Skhiri",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "R. van den Berg",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Zieler",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "Jonathan Friemel",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "1899 Hoffenheim",
+      "team_slug": "1899-hoffenheim",
+      "formation": "4-2-2-2",
+      "coach": "Christian Ilzer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Baumann",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "V. Coufal",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "O. Kabak",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "A. Hajdari",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Bernardo",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "L. Avdullahu",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "W. Burger",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "P. Wimmer",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "A. Daghim",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "B. Conté",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "A. Hložek",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Max Moerstedt",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "L. Philipp",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "M. Rots",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Cajetan Benjamin Lenz",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "A. Kramarić",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "R. Hranáč",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "V. Gendrey",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Nathan De Cat",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 340,
+      "away": 490,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

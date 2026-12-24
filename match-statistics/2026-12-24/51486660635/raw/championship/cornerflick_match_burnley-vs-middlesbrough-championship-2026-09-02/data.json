@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "id": "cornerflick:match:burnley-vs-middlesbrough-championship-2026-09-02",
+    "url": "https://cornerflick.com/football/championship/matches/burnley-vs-middlesbrough-championship-2026-09-02",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:21+00:00",
+    "last_updated_at": "2026-09-05T23:01:09+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:burnley-vs-middlesbrough-championship-2026-09-02",
+    "slug": "burnley-vs-middlesbrough-championship-2026-09-02",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-09-02T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    },
+    "away": {
+      "name": "Middlesbrough",
+      "slug": "middlesbrough",
+      "code": "MID",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/middlesbrough"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-a-morris",
+      "anchor": "e-23-0-goal-a-morris",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "A. Morris",
+      "assist": "S. Berhalter",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-goal-u-raghouber",
+      "anchor": "e-54-0-goal-u-raghouber",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "U. Raghouber",
+      "assist": "Z. Amdouni",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-goal-a-morris",
+      "anchor": "e-23-0-goal-a-morris",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "A. Morris",
+      "assist": "S. Berhalter",
+      "credited_side": "away"
+    },
+    {
+      "id": "28-0-yellow_card-h-mejbri",
+      "anchor": "e-28-0-yellow-card-h-mejbri",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "H. Mejbri"
+    },
+    {
+      "id": "39-0-yellow_card-w-lankshear",
+      "anchor": "e-39-0-yellow-card-w-lankshear",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "W. Lankshear"
+    },
+    {
+      "id": "46-0-substitution-a-hountondji",
+      "anchor": "e-46-0-substitution-a-hountondji",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "A. Hountondji",
+      "detail": "On: L. Ramazani"
+    },
+    {
+      "id": "46-0-substitution-h-mejbri",
+      "anchor": "e-46-0-substitution-h-mejbri",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "H. Mejbri",
+      "detail": "On: M. Alleyne"
+    },
+    {
+      "id": "54-0-goal-u-raghouber",
+      "anchor": "e-54-0-goal-u-raghouber",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "U. Raghouber",
+      "assist": "Z. Amdouni",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-r-mcgree",
+      "anchor": "e-61-0-substitution-r-mcgree",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "R. McGree",
+      "detail": "On: T. Conway"
+    },
+    {
+      "id": "61-0-substitution-k-joseph",
+      "anchor": "e-61-0-substitution-k-joseph",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "K. Joseph",
+      "detail": "On: L. Castledine"
+    },
+    {
+      "id": "71-0-yellow_card-a-jones",
+      "anchor": "e-71-0-yellow-card-a-jones",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "A. Jones"
+    },
+    {
+      "id": "71-0-substitution-z-amdouni",
+      "anchor": "e-71-0-substitution-z-amdouni",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Z. Amdouni",
+      "detail": "On: A. Ramsey"
+    },
+    {
+      "id": "74-0-substitution-a-jones",
+      "anchor": "e-74-0-substitution-a-jones",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "A. Jones",
+      "detail": "On: A. Phillips"
+    },
+    {
+      "id": "77-0-substitution-j-bruun-larsen",
+      "anchor": "e-77-0-substitution-j-bruun-larsen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "J. Bruun Larsen",
+      "detail": "On: A. Broja"
+    },
+    {
+      "id": "81-0-substitution-d-satpaev",
+      "anchor": "e-81-0-substitution-d-satpaev",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "D. Satpaev",
+      "detail": "On: M. Tresor Ndayishimiye"
+    },
+    {
+      "id": "87-0-substitution-w-lankshear",
+      "anchor": "e-87-0-substitution-w-lankshear",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Middlesbrough",
+      "player": "W. Lankshear",
+      "detail": "On: D. Strelec"
+    },
+    {
+      "id": "90-1-yellow_card-u-raghouber",
+      "anchor": "e-90-1-yellow-card-u-raghouber",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "U. Raghouber"
+    }
+  ],
+  "lineups": null,
+  "statistics": null
+}

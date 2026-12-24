@@ -1,0 +1,611 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nacional-vs-estrela-primeira-liga-2026-08-30",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/nacional-vs-estrela-primeira-liga-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:54+00:00",
+    "last_updated_at": "2026-09-02T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nacional-vs-estrela-primeira-liga-2026-08-30",
+    "slug": "nacional-vs-estrela-primeira-liga-2026-08-30",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Nacional",
+      "slug": "nacional",
+      "code": "NAC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nacional"
+    },
+    "away": {
+      "name": "Estrela",
+      "slug": "estrela",
+      "code": "EST",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/estrela"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-wesley-gasolina",
+      "anchor": "e-3-0-goal-wesley-gasolina",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Wesley Gasolina",
+      "assist": "W. Kokolo",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-penalty-i-stoica",
+      "anchor": "e-45-1-penalty-i-stoica",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "I. Stoica",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-goal-a-marcus",
+      "anchor": "e-62-0-goal-a-marcus",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "A. Marcus",
+      "assist": "G. Doue",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-pablo-ruan",
+      "anchor": "e-66-0-goal-pablo-ruan",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Pablo Ruan",
+      "assist": "Liziero",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-l-antonetti",
+      "anchor": "e-83-0-goal-l-antonetti",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "L. Antonetti",
+      "assist": "G. Doue",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-wesley-gasolina",
+      "anchor": "e-3-0-goal-wesley-gasolina",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Wesley Gasolina",
+      "assist": "W. Kokolo",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-substitution-f-soares",
+      "anchor": "e-40-0-substitution-f-soares",
+      "minute": 40,
+      "clock": "40'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "F. Soares",
+      "detail": "On: M. Djalo"
+    },
+    {
+      "id": "45-0-yellow_card-ze-vitor",
+      "anchor": "e-45-0-yellow-card-ze-vitor",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Ze Vitor"
+    },
+    {
+      "id": "45-1-penalty-i-stoica",
+      "anchor": "e-45-1-penalty-i-stoica",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "I. Stoica",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-yellow_card-w-kokolo",
+      "anchor": "e-48-0-yellow-card-w-kokolo",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "W. Kokolo"
+    },
+    {
+      "id": "62-0-goal-a-marcus",
+      "anchor": "e-62-0-goal-a-marcus",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "A. Marcus",
+      "assist": "G. Doue",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-pablo-ruan",
+      "anchor": "e-66-0-goal-pablo-ruan",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Pablo Ruan",
+      "assist": "Liziero",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-robinho",
+      "anchor": "e-67-0-substitution-robinho",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "Robinho",
+      "detail": "On: Joan Jordan"
+    },
+    {
+      "id": "69-0-substitution-daniel-junior",
+      "anchor": "e-69-0-substitution-daniel-junior",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Daniel Junior",
+      "detail": "On: S. Gavriel"
+    },
+    {
+      "id": "69-0-substitution-pablo-ruan",
+      "anchor": "e-69-0-substitution-pablo-ruan",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Pablo Ruan",
+      "detail": "On: A. Obando"
+    },
+    {
+      "id": "72-0-substitution-i-stoica",
+      "anchor": "e-72-0-substitution-i-stoica",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "I. Stoica",
+      "detail": "On: B. Souza"
+    },
+    {
+      "id": "78-0-substitution-w-kokolo",
+      "anchor": "e-78-0-substitution-w-kokolo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "W. Kokolo",
+      "detail": "On: M. Jensen"
+    },
+    {
+      "id": "79-0-substitution-wesley-gasolina",
+      "anchor": "e-79-0-substitution-wesley-gasolina",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Wesley Gasolina",
+      "detail": "On: D. I. de la Cruz"
+    },
+    {
+      "id": "83-0-goal-l-antonetti",
+      "anchor": "e-83-0-goal-l-antonetti",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "L. Antonetti",
+      "assist": "G. Doue",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-yellow_card-l-antonetti",
+      "anchor": "e-86-0-yellow-card-l-antonetti",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "L. Antonetti"
+    },
+    {
+      "id": "89-0-substitution-g-doue",
+      "anchor": "e-89-0-substitution-g-doue",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estrela",
+      "player": "G. Doue",
+      "detail": "On: Bernardo Schappo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nacional",
+      "team_slug": "nacional",
+      "formation": "3-4-2-1",
+      "coach": "Giao Joao",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Renato Marin",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "Léo Santos",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Matheus Dias",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "Ze Vitor",
+          "position": "DF"
+        },
+        {
+          "number": 52,
+          "name": "Wesley Gasolina",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Liziero",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Filipe Soares",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Williams Kokolo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Miguel Baeza",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Daniel Júnior",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "Pablo Messias Cardozo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 50,
+          "name": "Kevyn",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "João Gonçalves",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Francisco Gonçalves",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Markus Jensen",
+          "position": "MF"
+        },
+        {
+          "number": 88,
+          "name": "Deivison Souza Brito",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Mateus Jose Iseppe",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Fernando Nava",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Danel Dongmo",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Daniel De la Cruz",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Stavros Gavriel",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Matchoi Djaló",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Allen Obando",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estrela",
+      "team_slug": "estrela",
+      "formation": "4-3-3",
+      "coach": "Pepa",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Léo Linck",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Max Scholze",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Luan Patrick",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Stefan Leković",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "Rafa Soares",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Lovro Zvonarek",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "Eddy Doué",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Robinho",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Abraham Marcus",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "Leandro Antonetti",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Ianis Stoica",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 51,
+          "name": "Diogo Pinto",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "David Grilo",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Jefferson Encada",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "position": "DF"
+        },
+        {
+          "number": 79,
+          "name": "Atanas Chernev",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Lucas Mincarelli",
+          "position": "DF"
+        },
+        {
+          "number": 78,
+          "name": "Santiago Serra",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "Bénito",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Emerson Pedro Vanga",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Alisson Souza de Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Joan Jordán",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Sydney van Hooijdonk",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 50,
+      "away": 50,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.83,
+      "away": 1.85,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 371,
+      "away": 366,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 82,
+      "away": 83,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

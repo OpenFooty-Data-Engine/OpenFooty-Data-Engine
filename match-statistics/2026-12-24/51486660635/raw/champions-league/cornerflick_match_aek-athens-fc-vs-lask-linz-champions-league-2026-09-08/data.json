@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "id": "cornerflick:match:aek-athens-fc-vs-lask-linz-champions-league-2026-09-08",
+    "url": "https://cornerflick.com/football/champions-league/matches/aek-athens-fc-vs-lask-linz-champions-league-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:59+00:00",
+    "last_updated_at": "2026-09-11T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:aek-athens-fc-vs-lask-linz-champions-league-2026-09-08",
+    "slug": "aek-athens-fc-vs-lask-linz-champions-league-2026-09-08",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-08T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Allwyn Arena",
+      "city": "Athens"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luís Godinho"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AEK Athens FC",
+      "slug": "aek-athens-fc",
+      "code": "AEK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/aek-athens-fc"
+    },
+    "away": {
+      "name": "Lask Linz",
+      "slug": "lask-linz",
+      "code": "LAS",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lask-linz"
+    }
+  },
+  "goals": [
+    {
+      "id": "21-0-goal-razvan-marin",
+      "anchor": "e-21-0-goal-razvan-marin",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Răzvan Marin",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-yellow_card-m-nikolic",
+      "anchor": "e-11-0-yellow-card-m-nikolic",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "M. Nikolić"
+    },
+    {
+      "id": "21-0-goal-razvan-marin",
+      "anchor": "e-21-0-goal-razvan-marin",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Răzvan Marin",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-luka-jovic",
+      "anchor": "e-40-0-yellow-card-luka-jovic",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Luka Jovic"
+    },
+    {
+      "id": "42-0-yellow_card-melayro-bogarde",
+      "anchor": "e-42-0-yellow-card-melayro-bogarde",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Melayro Bogarde"
+    },
+    {
+      "id": "65-0-var-luka-jovic",
+      "anchor": "e-65-0-var-luka-jovic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "var",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Luka Jovic",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "65-0-substitution-robert-ljubicic",
+      "anchor": "e-65-0-substitution-robert-ljubicic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Robert Ljubicic",
+      "detail": "On: Alessandro Schöpf"
+    },
+    {
+      "id": "65-0-substitution-kasper-jorgensen",
+      "anchor": "e-65-0-substitution-kasper-jorgensen",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Kasper Jorgensen",
+      "detail": "On: Florian Flecker"
+    },
+    {
+      "id": "74-0-substitution-christoph-lang",
+      "anchor": "e-74-0-substitution-christoph-lang",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Christoph Lang",
+      "detail": "On: Sasa Kalajdzic"
+    },
+    {
+      "id": "80-0-yellow_card-andres-andrade",
+      "anchor": "e-80-0-yellow-card-andres-andrade",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "Andres Andrade"
+    },
+    {
+      "id": "82-0-substitution-luka-jovic",
+      "anchor": "e-82-0-substitution-luka-jovic",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Luka Jovic",
+      "detail": "On: Ambrósini António Cabaça Salvador"
+    },
+    {
+      "id": "90-1-substitution-aboubakary-koita",
+      "anchor": "e-90-1-substitution-aboubakary-koita",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Aboubakary Koita",
+      "detail": "On: Mijat Gaćinović"
+    },
+    {
+      "id": "90-1-substitution-lovro-majer",
+      "anchor": "e-90-1-substitution-lovro-majer",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AEK Athens FC",
+      "player": "Lovro Majer",
+      "detail": "On: Kervin Arriaga"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AEK Athens FC",
+      "team_slug": "aek-athens-fc",
+      "formation": "4-4-2",
+      "coach": "M. Nikolić",
+      "starting_xi": [
+        {
+          "number": 91,
+          "name": "A. Brignoli",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Rota",
+          "position": "DF",
+          "slug": "l-rota"
+        },
+        {
+          "number": 2,
+          "name": "H. Moukoudi",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Filipe Relvas",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. Pilios",
+          "position": "DF",
+          "slug": "s-pilios"
+        },
+        {
+          "number": 14,
+          "name": "L. Majer",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. Vitális",
+          "position": "MF",
+          "slug": "m-vitalis"
+        },
+        {
+          "number": 18,
+          "name": "R. Marin",
+          "position": "MF",
+          "slug": "r-marin"
+        },
+        {
+          "number": 11,
+          "name": "A. Koita",
+          "position": "MF",
+          "slug": "a-koita"
+        },
+        {
+          "number": 19,
+          "name": "B. Varga",
+          "position": "FW",
+          "slug": "b-varga"
+        },
+        {
+          "number": 9,
+          "name": "L. Jović",
+          "position": "FW",
+          "slug": "l-jovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "O. Zubkov",
+          "position": "MF",
+          "slug": "o-zubkov"
+        },
+        {
+          "number": 90,
+          "name": "Zini",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "D. Vida",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "P. Mantalos",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "C. Lykogiannis",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "K. Kairinen",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "João Mário",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Gaćinović",
+          "position": "MF",
+          "slug": "m-gacinovic"
+        },
+        {
+          "number": 41,
+          "name": "Marios Balamotis",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "K. Arriaga",
+          "position": "MF",
+          "slug": "k-arriaga"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lask Linz",
+      "team_slug": "lask-linz",
+      "formation": "5-3-2",
+      "coach": "D. Kühbauer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Jungwirth",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "K. Jørgensen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Mbuyamba",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "Alemão",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Andrade",
+          "position": "DF",
+          "slug": "andres-andrade"
+        },
+        {
+          "number": 2,
+          "name": "G. Bello",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "M. Bogarde",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Ljubičić",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Horvath",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Usor",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "C. Lang",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "M. Verhaeghe",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "T. Schützenauer",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "A. Schöpf",
+          "position": "MF",
+          "slug": "alessandro-schopf"
+        },
+        {
+          "number": 45,
+          "name": "N. Kane",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "S. Kalajdzic",
+          "position": "FW",
+          "slug": "sasa-kalajdzic"
+        },
+        {
+          "number": 3,
+          "name": "M. Freckleton",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "F. Flecker",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Daniel Elfadli",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Y. Dibango",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "K. Daněk",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Fabian Schillinger",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 403,
+      "away": 425,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

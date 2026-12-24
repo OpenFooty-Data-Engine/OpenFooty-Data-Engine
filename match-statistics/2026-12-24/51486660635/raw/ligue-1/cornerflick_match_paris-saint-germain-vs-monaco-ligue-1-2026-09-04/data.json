@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "id": "cornerflick:match:paris-saint-germain-vs-monaco-ligue-1-2026-09-04",
+    "url": "https://cornerflick.com/football/ligue-1/matches/paris-saint-germain-vs-monaco-ligue-1-2026-09-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:06:28+00:00",
+    "last_updated_at": "2026-09-07T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:paris-saint-germain-vs-monaco-ligue-1-2026-09-04",
+    "slug": "paris-saint-germain-vs-monaco-ligue-1-2026-09-04",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-04T19:05:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Parc des Princes",
+      "city": "Paris"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jérôme Brisard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Paris Saint Germain",
+      "slug": "paris-saint-germain",
+      "code": "PAR",
+      "country_code": "FA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/paris-saint-germain"
+    },
+    "away": {
+      "name": "Monaco",
+      "slug": "monaco",
+      "code": "MON",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/monaco"
+    }
+  },
+  "goals": [
+    {
+      "id": "31-0-goal-marcos-aoas-correa",
+      "anchor": "e-31-0-goal-marcos-aoas-correa",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Marcos Aoás Corrêa",
+      "assist": "Khvicha Kvaratskhelia",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-goal-flavio-nazinho",
+      "anchor": "e-58-0-goal-flavio-nazinho",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Flavio Nazinho",
+      "assist": "Jordan Teze",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-goal-stanis-idumbo",
+      "anchor": "e-72-0-goal-stanis-idumbo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Stanis Idumbo",
+      "assist": "Aleksandr Golovin",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "31-0-goal-marcos-aoas-correa",
+      "anchor": "e-31-0-goal-marcos-aoas-correa",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Marcos Aoás Corrêa",
+      "assist": "Khvicha Kvaratskhelia",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-substitution-vanderson",
+      "anchor": "e-52-0-substitution-vanderson",
+      "minute": 52,
+      "clock": "52'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Vanderson",
+      "detail": "On: Jordan Teze"
+    },
+    {
+      "id": "58-0-goal-flavio-nazinho",
+      "anchor": "e-58-0-goal-flavio-nazinho",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Flavio Nazinho",
+      "assist": "Jordan Teze",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-substitution-desire-doue",
+      "anchor": "e-63-0-substitution-desire-doue",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Désiré Doue",
+      "detail": "On: Ferrán Torres"
+    },
+    {
+      "id": "64-0-substitution-warren-zaire-emery",
+      "anchor": "e-64-0-substitution-warren-zaire-emery",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Warren Zaire-Emery",
+      "detail": "On: Lucas Hernández"
+    },
+    {
+      "id": "68-0-yellow_card-lucas-hernandez",
+      "anchor": "e-68-0-yellow-card-lucas-hernandez",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Lucas Hernández"
+    },
+    {
+      "id": "68-0-yellow_card-jordan-teze",
+      "anchor": "e-68-0-yellow-card-jordan-teze",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Jordan Teze"
+    },
+    {
+      "id": "68-0-substitution-khvicha-kvaratskhelia",
+      "anchor": "e-68-0-substitution-khvicha-kvaratskhelia",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Khvicha Kvaratskhelia",
+      "detail": "On: Mika Godts"
+    },
+    {
+      "id": "69-0-substitution-maghnes-akliouche",
+      "anchor": "e-69-0-substitution-maghnes-akliouche",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Maghnes Akliouche",
+      "detail": "On: Ousmane Dembélé"
+    },
+    {
+      "id": "72-0-goal-stanis-idumbo",
+      "anchor": "e-72-0-goal-stanis-idumbo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Stanis Idumbo",
+      "assist": "Aleksandr Golovin",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-mamadou-coulibaly",
+      "anchor": "e-73-0-substitution-mamadou-coulibaly",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Mamadou Coulibaly",
+      "detail": "On: Anis Soubeir"
+    },
+    {
+      "id": "73-0-substitution-paris-brunner",
+      "anchor": "e-73-0-substitution-paris-brunner",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Paris Brunner",
+      "detail": "On: Matthis Abline"
+    },
+    {
+      "id": "76-0-substitution-fabian-ruiz",
+      "anchor": "e-76-0-substitution-fabian-ruiz",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Paris Saint Germain",
+      "player": "Fabián Ruiz",
+      "detail": "On: Dro Fernández"
+    },
+    {
+      "id": "87-0-substitution-aleksandr-golovin",
+      "anchor": "e-87-0-substitution-aleksandr-golovin",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Aleksandr Golovin",
+      "detail": "On: Safouane Benzahra"
+    },
+    {
+      "id": "87-0-substitution-stanis-idumbo",
+      "anchor": "e-87-0-substitution-stanis-idumbo",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Stanis Idumbo",
+      "detail": "On: Christian Mawissa"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Paris Saint Germain",
+      "team_slug": "paris-saint-germain",
+      "formation": "4-3-3",
+      "coach": "Luis Enrique",
+      "starting_xi": [
+        {
+          "number": 39,
+          "name": "M. Safonov",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "A. Hakimi",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marquinhos",
+          "position": "DF"
+        },
+        {
+          "number": 51,
+          "name": "W. Pacho",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "W. Zaïre-Emery",
+          "position": "DF"
+        },
+        {
+          "number": 87,
+          "name": "João Neves",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Vitinha",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Fabián Ruiz",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Doué",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "M. Akliouche",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "K. Kvaratskhelia",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "O. Dembélé",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "L. Chevalier",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Pedro Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "M. Godts",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "L. Hernández",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Beraldo",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Senny Mayulu",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Torres",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "I. Zabarnyi",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Monaco",
+      "team_slug": "monaco",
+      "formation": "4-2-3-1",
+      "coach": "Filipe Luís",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Hrádecký",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Vanderson",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Sadibou Sané",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Dier",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Flávio Nazinho",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "L. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "D. Zakaria",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "M. Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Golovin",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "S. Idumbo-Muzambo",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Paris Josua  Brunner",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "M. Abline",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "S. Benzahra",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "M. Biereth",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "M. Detourbet",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "P. Köhn",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "C. Mawissa Elebi",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "A. Soubeir",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "J. Teze",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "I. Touré",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 68,
+      "away": 32,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 23,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 754,
+      "away": 352,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

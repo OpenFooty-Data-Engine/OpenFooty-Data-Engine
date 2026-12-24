@@ -1,0 +1,598 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sevilla-vs-atletico-madrid-la-liga-2026-08-29",
+    "url": "https://cornerflick.com/football/la-liga/matches/sevilla-vs-atletico-madrid-la-liga-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:04+00:00",
+    "last_updated_at": "2026-09-01T23:00:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sevilla-vs-atletico-madrid-la-liga-2026-08-29",
+    "slug": "sevilla-vs-atletico-madrid-la-liga-2026-08-29",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Sevilla",
+      "slug": "sevilla",
+      "code": "SEV",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sevilla"
+    },
+    "away": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-a-baena",
+      "anchor": "e-4-0-goal-a-baena",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Baena",
+      "assist": "Lee Kang-In",
+      "credited_side": "away"
+    },
+    {
+      "id": "26-0-goal-a-lookman",
+      "anchor": "e-26-0-goal-a-lookman",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Lookman",
+      "assist": "P. Barrios",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-a-baena",
+      "anchor": "e-33-0-goal-a-baena",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Baena",
+      "assist": "M. Llorente",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-m-sierra",
+      "anchor": "e-66-0-goal-m-sierra",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "M. Sierra",
+      "assist": "R. Ure",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-goal-a-baena",
+      "anchor": "e-4-0-goal-a-baena",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Baena",
+      "assist": "Lee Kang-In",
+      "credited_side": "away"
+    },
+    {
+      "id": "26-0-goal-a-lookman",
+      "anchor": "e-26-0-goal-a-lookman",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Lookman",
+      "assist": "P. Barrios",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-goal-a-baena",
+      "anchor": "e-33-0-goal-a-baena",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Baena",
+      "assist": "M. Llorente",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-4-yellow_card-m-llorente",
+      "anchor": "e-45-4-yellow-card-m-llorente",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "M. Llorente"
+    },
+    {
+      "id": "55-0-substitution-j-diaz",
+      "anchor": "e-55-0-substitution-j-diaz",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "J. Diaz",
+      "detail": "On: C. Ejuke"
+    },
+    {
+      "id": "55-0-substitution-j-guridi",
+      "anchor": "e-55-0-substitution-j-guridi",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "J. Guridi",
+      "detail": "On: G. Kochorashvili"
+    },
+    {
+      "id": "66-0-substitution-a-lookman",
+      "anchor": "e-66-0-substitution-a-lookman",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Lookman",
+      "detail": "On: A. Ortiz"
+    },
+    {
+      "id": "66-0-substitution-m-llorente",
+      "anchor": "e-66-0-substitution-m-llorente",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "M. Llorente",
+      "detail": "On: J. Gimenez"
+    },
+    {
+      "id": "66-0-goal-m-sierra",
+      "anchor": "e-66-0-goal-m-sierra",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "M. Sierra",
+      "assist": "R. Ure",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-substitution-peque",
+      "anchor": "e-68-0-substitution-peque",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "Peque",
+      "detail": "On: I. Romero"
+    },
+    {
+      "id": "72-0-substitution-lee-kang-in",
+      "anchor": "e-72-0-substitution-lee-kang-in",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "detail": "On: Koke"
+    },
+    {
+      "id": "80-0-substitution-m-sierra",
+      "anchor": "e-80-0-substitution-m-sierra",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "M. Sierra",
+      "detail": "On: A. Gonzalez"
+    },
+    {
+      "id": "85-0-substitution-m-hjulmand",
+      "anchor": "e-85-0-substitution-m-hjulmand",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "M. Hjulmand",
+      "detail": "On: J. Cardoso"
+    },
+    {
+      "id": "85-0-substitution-a-baena",
+      "anchor": "e-85-0-substitution-a-baena",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "A. Baena",
+      "detail": "On: R. Mendoza"
+    },
+    {
+      "id": "89-0-yellow_card-i-romero",
+      "anchor": "e-89-0-yellow-card-i-romero",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "I. Romero"
+    },
+    {
+      "id": "90-1-yellow_card-g-suazo",
+      "anchor": "e-90-1-yellow-card-g-suazo",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sevilla",
+      "player": "G. Suazo"
+    },
+    {
+      "id": "90-5-yellow_card-m-pubill",
+      "anchor": "e-90-5-yellow-card-m-pubill",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atletico Madrid",
+      "player": "M. Pubill"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sevilla",
+      "team_slug": "sevilla",
+      "formation": "4-2-3-1",
+      "coach": "Luis Garcia Plaza",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Vlachodimos",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Juan Iglesias",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Andrés Castrín",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Kike Salas",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "G. Suazo",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Agoumé",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Jon Guridi",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Miguel Ángel",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Peque Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Julio Díaz del Romo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "R. Ure",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "A. Sangante",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Fran González",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "José Ángel Carmona",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "I. Sow",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Manu Bueno",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "G. Kochorashvili",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "C. Ejuke",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Isaac",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Alfon González",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "M. Castillo",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "Diego Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Barrios",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Lookman",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "J. Giménez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Rodrigo Mendoza",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "J. Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Carlos Martín",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "C. Romero",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "J. Dominguez",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.94,
+      "away": 0.96,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 339,
+      "away": 525,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 80,
+      "away": 86,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

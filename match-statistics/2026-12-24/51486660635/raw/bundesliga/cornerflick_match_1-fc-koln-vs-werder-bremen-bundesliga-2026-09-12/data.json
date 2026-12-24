@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "id": "cornerflick:match:1-fc-koln-vs-werder-bremen-bundesliga-2026-09-12",
+    "url": "https://cornerflick.com/football/bundesliga/matches/1-fc-koln-vs-werder-bremen-bundesliga-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:53+00:00",
+    "last_updated_at": "2026-09-15T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:1-fc-koln-vs-werder-bremen-bundesliga-2026-09-12",
+    "slug": "1-fc-koln-vs-werder-bremen-bundesliga-2026-09-12",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-12T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "RheinEnergieStadion",
+      "city": "Cologne"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Florian Exner"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "1. FC Köln",
+      "slug": "1-fc-koln",
+      "code": "1FC",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/1-fc-koln"
+    },
+    "away": {
+      "name": "Werder Bremen",
+      "slug": "werder-bremen",
+      "code": "WER",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/werder-bremen"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-linton-maina",
+      "anchor": "e-11-0-goal-linton-maina",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Linton Maina",
+      "assist": "Ellyes Skhiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-niclas-fullkrug",
+      "anchor": "e-69-0-goal-niclas-fullkrug",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-missed_penalty-thijs-dallinga",
+      "anchor": "e-8-0-missed-penalty-thijs-dallinga",
+      "minute": 8,
+      "clock": "8'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Thijs Dallinga"
+    },
+    {
+      "id": "11-0-goal-linton-maina",
+      "anchor": "e-11-0-goal-linton-maina",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Linton Maina",
+      "assist": "Ellyes Skhiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-thijs-dallinga",
+      "anchor": "e-64-0-substitution-thijs-dallinga",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Thijs Dallinga",
+      "detail": "On: Ragnar Ache"
+    },
+    {
+      "id": "65-0-substitution-linton-maina",
+      "anchor": "e-65-0-substitution-linton-maina",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Linton Maina",
+      "detail": "On: Ísak Bergmann Jóhannesson"
+    },
+    {
+      "id": "65-0-substitution-alessio-castro-montes",
+      "anchor": "e-65-0-substitution-alessio-castro-montes",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Alessio Castro-Montes",
+      "detail": "On: Sebastian Soraas Sebulonsen"
+    },
+    {
+      "id": "69-0-goal-niclas-fullkrug",
+      "anchor": "e-69-0-goal-niclas-fullkrug",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-substitution-ludovit-reis",
+      "anchor": "e-70-0-substitution-ludovit-reis",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Ludovit Reis",
+      "detail": "On: Dariusz Stalmach"
+    },
+    {
+      "id": "72-0-yellow_card-olivier-deman",
+      "anchor": "e-72-0-yellow-card-olivier-deman",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Olivier Deman"
+    },
+    {
+      "id": "74-0-substitution-mikey-moore",
+      "anchor": "e-74-0-substitution-mikey-moore",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Mikey Moore",
+      "detail": "On: Said El Mala"
+    },
+    {
+      "id": "81-0-substitution-arthur-augusto-de-matos-soares",
+      "anchor": "e-81-0-substitution-arthur-augusto-de-matos-soares",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Arthur Augusto De Matos Soares",
+      "detail": "On: Mick Schmetgens"
+    },
+    {
+      "id": "81-0-substitution-niclas-fullkrug",
+      "anchor": "e-81-0-substitution-niclas-fullkrug",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "detail": "On: Cédric Itten"
+    },
+    {
+      "id": "83-0-substitution-youri-regeer",
+      "anchor": "e-83-0-substitution-youri-regeer",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Youri Regeer",
+      "detail": "On: Mitchell Weiser"
+    },
+    {
+      "id": "83-0-substitution-eren-dinkci",
+      "anchor": "e-83-0-substitution-eren-dinkci",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "detail": "On: Paul Erevbenagie"
+    },
+    {
+      "id": "86-0-yellow_card-gideon-mensah",
+      "anchor": "e-86-0-yellow-card-gideon-mensah",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Gideon Mensah"
+    },
+    {
+      "id": "90-0-substitution-tom-krauss",
+      "anchor": "e-90-0-substitution-tom-krauss",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Tom Krauß",
+      "detail": "On: Paul Okon-Engstler"
+    },
+    {
+      "id": "90-2-yellow_card-paul-okon-engstler",
+      "anchor": "e-90-2-yellow-card-paul-okon-engstler",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Paul Okon-Engstler"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "1. FC Köln",
+      "team_slug": "1-fc-koln",
+      "formation": "4-5-1",
+      "coach": "René Wagner",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Schwäbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "A. Castro-Montes",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Jahmai Simpson-Pusey",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "L. Lochoshvili",
+          "position": "DF",
+          "slug": "l-lochoshvili"
+        },
+        {
+          "number": 14,
+          "name": "G. Mensah",
+          "position": "DF",
+          "slug": "gideon-mensah"
+        },
+        {
+          "number": 30,
+          "name": "M. Bülter",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "T. Krauß",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "E. Skhiri",
+          "position": "MF",
+          "slug": "ellyes-skhiri"
+        },
+        {
+          "number": 47,
+          "name": "M. Moore",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Maina",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "T. Dallinga",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "R. Ache",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "S. El Mala",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Í. Bergmann Jóhannesson",
+          "position": "MF",
+          "slug": "i-bergmann-johannesson"
+        },
+        {
+          "number": 23,
+          "name": "Paul Michael Junior Okon-Engstler",
+          "position": "MF",
+          "slug": "paul-okon-engstler"
+        },
+        {
+          "number": 2,
+          "name": "J. Schmied",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "S. Sebulonsen",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "B. Sosa",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "J. Thielmann",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Zieler",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Werder Bremen",
+      "team_slug": "werder-bremen",
+      "formation": "4-2-3-1",
+      "coach": "D. Thioune",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Hein",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Arthur",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Pieper",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Friedl",
+          "position": "DF",
+          "slug": "marco-friedl"
+        },
+        {
+          "number": 2,
+          "name": "O. Deman",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Reis",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Y. Regeer",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Dinkçi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Chuky San José",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Grüll",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Füllkrug",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "Mick Schmetgens",
+          "position": "DF",
+          "slug": "mick-schmetgens"
+        },
+        {
+          "number": 23,
+          "name": "Dariusz Stalmach",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "N. Stark",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Weiser",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "O. Wójcik",
+          "position": "DF",
+          "slug": "o-wojcik"
+        },
+        {
+          "number": 30,
+          "name": "A. Schlager",
+          "position": "GK",
+          "slug": "alexander-schlager"
+        },
+        {
+          "number": 29,
+          "name": "Salim Amani Musah",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "C. Itten",
+          "position": "FW",
+          "slug": "cedric-itten"
+        },
+        {
+          "number": 38,
+          "name": "P. Erevbenagie",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 464,
+      "away": 529,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

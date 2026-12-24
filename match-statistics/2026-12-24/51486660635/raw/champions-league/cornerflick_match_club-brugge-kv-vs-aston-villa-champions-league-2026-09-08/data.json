@@ -1,0 +1,672 @@
+{
+  "meta": {
+    "id": "cornerflick:match:club-brugge-kv-vs-aston-villa-champions-league-2026-09-08",
+    "url": "https://cornerflick.com/football/champions-league/matches/club-brugge-kv-vs-aston-villa-champions-league-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:00+00:00",
+    "last_updated_at": "2026-09-11T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:club-brugge-kv-vs-aston-villa-champions-league-2026-09-08",
+    "slug": "club-brugge-kv-vs-aston-villa-champions-league-2026-09-08",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-08T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Jan Breydel Stadium",
+      "city": "Bruges"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sandro Schärer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Club Brugge KV",
+      "slug": "club-brugge-kv",
+      "code": "CLU",
+      "country_code": "BL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/club-brugge-kv"
+    },
+    "away": {
+      "name": "Aston Villa",
+      "slug": "aston-villa",
+      "code": "AST",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/aston-villa"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-john-mcginn",
+      "anchor": "e-11-0-goal-john-mcginn",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "John McGinn",
+      "assist": "Pau Torres",
+      "credited_side": "away"
+    },
+    {
+      "id": "19-0-goal-hugo-vetlesen",
+      "anchor": "e-19-0-goal-hugo-vetlesen",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Hugo Vetlesen",
+      "assist": "Jan Virgili Tenas",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-goal-emiliano-buendia",
+      "anchor": "e-22-0-goal-emiliano-buendia",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Emiliano Buendía",
+      "assist": "João Gomes",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-nicolas-jackson",
+      "anchor": "e-43-0-goal-nicolas-jackson",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "assist": "Pau Torres",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-penalty-nicolo-tresoldi",
+      "anchor": "e-61-0-penalty-nicolo-tresoldi",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Nicolo Tresoldi",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "9-0-yellow_card-ian-maatsen",
+      "anchor": "e-9-0-yellow-card-ian-maatsen",
+      "minute": 9,
+      "clock": "9'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Ian Maatsen"
+    },
+    {
+      "id": "11-0-goal-john-mcginn",
+      "anchor": "e-11-0-goal-john-mcginn",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "John McGinn",
+      "assist": "Pau Torres",
+      "credited_side": "away"
+    },
+    {
+      "id": "19-0-goal-hugo-vetlesen",
+      "anchor": "e-19-0-goal-hugo-vetlesen",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Hugo Vetlesen",
+      "assist": "Jan Virgili Tenas",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-goal-emiliano-buendia",
+      "anchor": "e-22-0-goal-emiliano-buendia",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Emiliano Buendía",
+      "assist": "João Gomes",
+      "credited_side": "away"
+    },
+    {
+      "id": "43-0-goal-nicolas-jackson",
+      "anchor": "e-43-0-goal-nicolas-jackson",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "assist": "Pau Torres",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-kyriani-sabbe",
+      "anchor": "e-45-0-substitution-kyriani-sabbe",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Kyriani Sabbe",
+      "detail": "On: Hugo Siquet"
+    },
+    {
+      "id": "48-0-yellow_card-hans-vanaken",
+      "anchor": "e-48-0-yellow-card-hans-vanaken",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Hans Vanaken"
+    },
+    {
+      "id": "59-0-var-joaquin-seys",
+      "anchor": "e-59-0-var-joaquin-seys",
+      "minute": 59,
+      "clock": "59'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Joaquin Seys",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "61-0-penalty-nicolo-tresoldi",
+      "anchor": "e-61-0-penalty-nicolo-tresoldi",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Nicolo Tresoldi",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-yellow_card-jan-virgili-tenas",
+      "anchor": "e-62-0-yellow-card-jan-virgili-tenas",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Jan Virgili Tenas"
+    },
+    {
+      "id": "68-0-substitution-aaron-wan-bissaka",
+      "anchor": "e-68-0-substitution-aaron-wan-bissaka",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Aaron Wan-Bissaka",
+      "detail": "On: Lamare Bogarde"
+    },
+    {
+      "id": "68-0-substitution-emiliano-buendia",
+      "anchor": "e-68-0-substitution-emiliano-buendia",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Emiliano Buendía",
+      "detail": "On:  Alysson Edward Franco da Rocha"
+    },
+    {
+      "id": "68-0-substitution-boubacar-kamara",
+      "anchor": "e-68-0-substitution-boubacar-kamara",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Boubacar Kamara",
+      "detail": "On: Ross Barkley"
+    },
+    {
+      "id": "77-0-substitution-hans-vanaken",
+      "anchor": "e-77-0-substitution-hans-vanaken",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Hans Vanaken",
+      "detail": "On: Cheveyo Tsawa"
+    },
+    {
+      "id": "77-0-substitution-hugo-vetlesen",
+      "anchor": "e-77-0-substitution-hugo-vetlesen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Hugo Vetlesen",
+      "detail": "On: Félix Lemaréchal"
+    },
+    {
+      "id": "78-0-yellow_card-john-mcginn",
+      "anchor": "e-78-0-yellow-card-john-mcginn",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "John McGinn"
+    },
+    {
+      "id": "81-0-substitution-nicolas-jackson",
+      "anchor": "e-81-0-substitution-nicolas-jackson",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Nicolas Jackson",
+      "detail": "On: Tammy Abraham"
+    },
+    {
+      "id": "86-0-substitution-freddie-potts",
+      "anchor": "e-86-0-substitution-freddie-potts",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Freddie Potts",
+      "detail": "On: Romeo Vermant"
+    },
+    {
+      "id": "86-0-substitution-jan-virgili-tenas",
+      "anchor": "e-86-0-substitution-jan-virgili-tenas",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Jan Virgili Tenas",
+      "detail": "On: Mamadou Diakhon"
+    },
+    {
+      "id": "89-0-yellow_card-romeo-vermant",
+      "anchor": "e-89-0-yellow-card-romeo-vermant",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Club Brugge KV",
+      "player": "Romeo Vermant"
+    },
+    {
+      "id": "89-0-yellow_card-joao-gomes",
+      "anchor": "e-89-0-yellow-card-joao-gomes",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "João Gomes"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Club Brugge KV",
+      "team_slug": "club-brugge-kv",
+      "formation": "4-2-3-1",
+      "coach": "I. Leko",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Y. Sommer",
+          "position": "GK"
+        },
+        {
+          "number": 64,
+          "name": "K. Sabbe",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Lee Han-Beom",
+          "position": "DF",
+          "slug": "lee-han-beom"
+        },
+        {
+          "number": 44,
+          "name": "B. Mechele",
+          "position": "DF",
+          "slug": "brandon-mechele"
+        },
+        {
+          "number": 65,
+          "name": "J. Seys",
+          "position": "DF",
+          "slug": "joaquin-seys"
+        },
+        {
+          "number": 8,
+          "name": "F. Potts",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vanaken",
+          "position": "MF",
+          "slug": "hans-vanaken"
+        },
+        {
+          "number": 9,
+          "name": "Carlos Forbs",
+          "position": "MF",
+          "slug": "carlos-forbs"
+        },
+        {
+          "number": 10,
+          "name": "H. Vetlesen",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Jan Virgili",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "N. Tresoldi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 54,
+          "name": "S. Coulibaly",
+          "position": "DF"
+        },
+        {
+          "number": 67,
+          "name": "M. Diakhon",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "N. Jackers",
+          "position": "GK"
+        },
+        {
+          "number": 80,
+          "name": "F. Lemaréchal",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "W. Mike",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "H. Siquet",
+          "position": "DF"
+        },
+        {
+          "number": 58,
+          "name": "J. Spileers",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "C. Tsawa",
+          "position": "MF"
+        },
+        {
+          "number": 81,
+          "name": "Argus Vanden Driessche",
+          "position": "GK"
+        },
+        {
+          "number": 77,
+          "name": "A. Vasovic",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "R. Vermant",
+          "position": "FW"
+        },
+        {
+          "number": 62,
+          "name": "L. Audoor",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Aston Villa",
+      "team_slug": "aston-villa",
+      "formation": "4-2-3-1",
+      "coach": "Unai Emery",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Z. Suzuki",
+          "position": "GK",
+          "slug": "zion-suzuki"
+        },
+        {
+          "number": 29,
+          "name": "A. Wan-Bissaka",
+          "position": "DF",
+          "slug": "aaron-wan-bissaka"
+        },
+        {
+          "number": 3,
+          "name": "V. Lindelöf",
+          "position": "DF",
+          "slug": "victor-lindelof"
+        },
+        {
+          "number": 14,
+          "name": "Pau Torres",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "I. Maatsen",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "B. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "João Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J.  McGinn",
+          "position": "MF",
+          "slug": "john-mcginn"
+        },
+        {
+          "number": 10,
+          "name": "E. Buendía",
+          "position": "MF"
+        },
+        {
+          "number": 53,
+          "name": "George Hemmings",
+          "position": "MF",
+          "slug": "george-hemmings"
+        },
+        {
+          "number": 11,
+          "name": "N. Jackson",
+          "position": "FW",
+          "slug": "nicolas-jackson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "J. Wright",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "M. Ruggeri",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "T. Mings",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "I. Mbaye",
+          "position": "FW",
+          "slug": "i-mbaye"
+        },
+        {
+          "number": 17,
+          "name": "A. Garnacho",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "L. Bogarde",
+          "position": "MF",
+          "slug": "l-bogarde"
+        },
+        {
+          "number": 40,
+          "name": "M. Bizot",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "R. Barkley",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Alysson Edward",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "T. Abraham",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 601,
+      "away": 340,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

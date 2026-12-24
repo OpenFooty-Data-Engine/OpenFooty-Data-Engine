@@ -1,0 +1,660 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-united-vs-ipswich-premier-league-2026-08-30",
+    "url": "https://cornerflick.com/football/premier-league/matches/manchester-united-vs-ipswich-premier-league-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:49+00:00",
+    "last_updated_at": "2026-09-02T23:00:03+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-united-vs-ipswich-premier-league-2026-08-30",
+    "slug": "manchester-united-vs-ipswich-premier-league-2026-08-30",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    },
+    "away": {
+      "name": "Ipswich",
+      "slug": "ipswich",
+      "code": "IPS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/ipswich"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-l-davis",
+      "anchor": "e-29-0-goal-l-davis",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "L. Davis",
+      "assist": "I. Fatawu",
+      "credited_side": "away"
+    },
+    {
+      "id": "40-0-goal-b-fernandes",
+      "anchor": "e-40-0-goal-b-fernandes",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Fernandes",
+      "assist": "M. Cunha",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-own_goal-j-greaves",
+      "anchor": "e-56-0-own-goal-j-greaves",
+      "minute": 56,
+      "clock": "56'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "J. Greaves",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-penalty-b-fernandes",
+      "anchor": "e-61-0-penalty-b-fernandes",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-b-fernandes",
+      "anchor": "e-68-0-goal-b-fernandes",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-b-mbeumo",
+      "anchor": "e-82-0-goal-b-mbeumo",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Mbeumo",
+      "assist": "B. Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-c-akpom",
+      "anchor": "e-90-1-goal-c-akpom",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "C. Akpom",
+      "assist": "J. Enciso",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "29-0-goal-l-davis",
+      "anchor": "e-29-0-goal-l-davis",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "L. Davis",
+      "assist": "I. Fatawu",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-yellow_card-s-lukic",
+      "anchor": "e-33-0-yellow-card-s-lukic",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "S. Lukic"
+    },
+    {
+      "id": "37-0-yellow_card-i-fatawu",
+      "anchor": "e-37-0-yellow-card-i-fatawu",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "I. Fatawu"
+    },
+    {
+      "id": "40-0-goal-b-fernandes",
+      "anchor": "e-40-0-goal-b-fernandes",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Fernandes",
+      "assist": "M. Cunha",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-substitution-emersonn",
+      "anchor": "e-46-0-substitution-emersonn",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Emersonn",
+      "detail": "On: C. Akpom"
+    },
+    {
+      "id": "56-0-own_goal-j-greaves",
+      "anchor": "e-56-0-own-goal-j-greaves",
+      "minute": 56,
+      "clock": "56'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "J. Greaves",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-yellow_card-j-greaves",
+      "anchor": "e-60-0-yellow-card-j-greaves",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "J. Greaves"
+    },
+    {
+      "id": "61-0-penalty-b-fernandes",
+      "anchor": "e-61-0-penalty-b-fernandes",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-m-nunez",
+      "anchor": "e-62-0-substitution-m-nunez",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "M. Nunez",
+      "detail": "On: E. Palacios"
+    },
+    {
+      "id": "68-0-goal-b-fernandes",
+      "anchor": "e-68-0-goal-b-fernandes",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-substitution-d-maeda",
+      "anchor": "e-73-0-substitution-d-maeda",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "D. Maeda",
+      "detail": "On: D. Furlong"
+    },
+    {
+      "id": "73-0-substitution-s-lukic",
+      "anchor": "e-73-0-substitution-s-lukic",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "S. Lukic",
+      "detail": "On: A. Ouattara"
+    },
+    {
+      "id": "73-0-substitution-l-shaw",
+      "anchor": "e-73-0-substitution-l-shaw",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "L. Shaw",
+      "detail": "On: N. Mazraoui"
+    },
+    {
+      "id": "74-0-substitution-d-dalot",
+      "anchor": "e-74-0-substitution-d-dalot",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "D. Dalot",
+      "detail": "On: L. Yoro"
+    },
+    {
+      "id": "80-0-substitution-k-mainoo",
+      "anchor": "e-80-0-substitution-k-mainoo",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "K. Mainoo",
+      "detail": "On: Andrey Santos"
+    },
+    {
+      "id": "80-0-substitution-m-rashford",
+      "anchor": "e-80-0-substitution-m-rashford",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "M. Rashford",
+      "detail": "On: P. Dorgu"
+    },
+    {
+      "id": "80-0-substitution-m-cunha",
+      "anchor": "e-80-0-substitution-m-cunha",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "M. Cunha",
+      "detail": "On: B. Sesko"
+    },
+    {
+      "id": "82-0-goal-b-mbeumo",
+      "anchor": "e-82-0-goal-b-mbeumo",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Mbeumo",
+      "assist": "B. Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-substitution-i-fatawu",
+      "anchor": "e-83-0-substitution-i-fatawu",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "I. Fatawu",
+      "detail": "On: K. McAteer"
+    },
+    {
+      "id": "90-1-goal-c-akpom",
+      "anchor": "e-90-1-goal-c-akpom",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "C. Akpom",
+      "assist": "J. Enciso",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-yellow_card-b-mbeumo",
+      "anchor": "e-90-3-yellow-card-b-mbeumo",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "B. Mbeumo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "Michael Carrick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Senne Lammens",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Harry Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Lisandro Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Luke Shaw",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Kobbie Mainoo",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Youri Tielemans",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Bryan Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Marcus Rashford",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "Karl Darlow",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Ayden Heaven",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Noussair Mazraoui",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Leny Yoro",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Patrick Dorgu",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Shea Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Benjamin Šeško",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Joshua Zirkzee",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Ipswich",
+      "team_slug": "ipswich",
+      "formation": "4-2-3-1",
+      "coach": "Gary O'Neil",
+      "starting_xi": [
+        {
+          "number": 37,
+          "name": "Kjell Scherpen",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Dara O'Shea",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Issa Diop",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Jacob Greaves",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Leif Davis",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Marcelino Núñez",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Saša Lukić",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Abdul Fatawu Issahaku",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Julio Enciso",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Daizen Maeda",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Emersonn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "Christian Walton",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Darnell Furlong",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Cédric Kipré",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Abdoul Ouattara",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Exequiel Palacios",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Kasey McAteer",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Sindre Walle Egeli",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Jack Clarke",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Chuba Akpom",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 33,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 12,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 4.59,
+      "away": 2.03,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 544,
+      "away": 359,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 89,
+      "away": 83,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "id": "cornerflick:match:racing-santander-vs-alaves-la-liga-2026-09-12",
+    "url": "https://cornerflick.com/football/la-liga/matches/racing-santander-vs-alaves-la-liga-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:19+00:00",
+    "last_updated_at": "2026-09-15T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:racing-santander-vs-alaves-la-liga-2026-09-12",
+    "slug": "racing-santander-vs-alaves-la-liga-2026-09-12",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-12T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "El Sardinero",
+      "city": "Santander"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Javier Alberola Rojas"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Racing Santander",
+      "slug": "racing-santander",
+      "code": "RAC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/racing-santander"
+    },
+    "away": {
+      "name": "Alaves",
+      "slug": "alaves",
+      "code": "ALA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/alaves"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-ville-koski",
+      "anchor": "e-18-0-goal-ville-koski",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Ville Koski",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-goal-yassir-zabiri",
+      "anchor": "e-38-0-goal-yassir-zabiri",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "assist": "Iñigo Vicente",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-yassir-zabiri",
+      "anchor": "e-53-0-goal-yassir-zabiri",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-yellow_card-nahuel-tenaglia",
+      "anchor": "e-7-0-yellow-card-nahuel-tenaglia",
+      "minute": 7,
+      "clock": "7'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Nahuel Tenaglia"
+    },
+    {
+      "id": "8-0-yellow_card-pablo-ibanez-lumbreras",
+      "anchor": "e-8-0-yellow-card-pablo-ibanez-lumbreras",
+      "minute": 8,
+      "clock": "8'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Pablo Ibanez Lumbreras"
+    },
+    {
+      "id": "18-0-goal-ville-koski",
+      "anchor": "e-18-0-goal-ville-koski",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Ville Koski",
+      "credited_side": "away"
+    },
+    {
+      "id": "35-0-yellow_card-yassir-zabiri",
+      "anchor": "e-35-0-yellow-card-yassir-zabiri",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri"
+    },
+    {
+      "id": "38-0-goal-yassir-zabiri",
+      "anchor": "e-38-0-goal-yassir-zabiri",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "assist": "Iñigo Vicente",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-pablo-ibanez-lumbreras",
+      "anchor": "e-45-0-substitution-pablo-ibanez-lumbreras",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Pablo Ibanez Lumbreras",
+      "detail": "On: Carlos Protesoni"
+    },
+    {
+      "id": "45-0-substitution-nahuel-tenaglia",
+      "anchor": "e-45-0-substitution-nahuel-tenaglia",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Nahuel Tenaglia",
+      "detail": "On: Nicolas Valentini"
+    },
+    {
+      "id": "53-0-goal-yassir-zabiri",
+      "anchor": "e-53-0-goal-yassir-zabiri",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-yellow_card-antonio-blanco",
+      "anchor": "e-62-0-yellow-card-antonio-blanco",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Antonio Blanco"
+    },
+    {
+      "id": "62-0-yellow_card-jorge-salinas-viadero",
+      "anchor": "e-62-0-yellow-card-jorge-salinas-viadero",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Jorge Salinas Viadero"
+    },
+    {
+      "id": "65-0-substitution-pablo-garcia",
+      "anchor": "e-65-0-substitution-pablo-garcia",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Pablo García",
+      "detail": "On: André Almeida"
+    },
+    {
+      "id": "67-0-substitution-antonio-blanco",
+      "anchor": "e-67-0-substitution-antonio-blanco",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Antonio Blanco",
+      "detail": "On: Carles Aleñá"
+    },
+    {
+      "id": "67-0-substitution-mariano-diaz",
+      "anchor": "e-67-0-substitution-mariano-diaz",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Mariano Díaz",
+      "detail": "On: Toni Martínez"
+    },
+    {
+      "id": "74-0-substitution-yassir-zabiri",
+      "anchor": "e-74-0-substitution-yassir-zabiri",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "detail": "On: Giorgi Guliashvili"
+    },
+    {
+      "id": "74-0-substitution-sergio-canales",
+      "anchor": "e-74-0-substitution-sergio-canales",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Sergio Canales",
+      "detail": "On: Iker Luque"
+    },
+    {
+      "id": "83-0-substitution-matteo-prati",
+      "anchor": "e-83-0-substitution-matteo-prati",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Matteo Prati",
+      "detail": "On: Maguette Gueye"
+    },
+    {
+      "id": "83-0-substitution-inigo-vicente",
+      "anchor": "e-83-0-substitution-inigo-vicente",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Iñigo Vicente",
+      "detail": "On: Asier Villalibre"
+    },
+    {
+      "id": "86-0-substitution-angel-perez-hidalgo",
+      "anchor": "e-86-0-substitution-angel-perez-hidalgo",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Angel Pérez Hidalgo",
+      "detail": "On: Aitor Mañas"
+    },
+    {
+      "id": "88-0-var-andre-almeida",
+      "anchor": "e-88-0-var-andre-almeida",
+      "minute": 88,
+      "clock": "88'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "André Almeida",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "89-0-red_card-andre-almeida",
+      "anchor": "e-89-0-red-card-andre-almeida",
+      "minute": 89,
+      "clock": "89'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "André Almeida"
+    },
+    {
+      "id": "90-7-substitution-giorgi-guliashvili",
+      "anchor": "e-90-7-substitution-giorgi-guliashvili",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Racing Santander",
+      "player": "Giorgi Guliashvili",
+      "detail": "On: Pedro Felipe"
+    },
+    {
+      "id": "90-7-substitution-aitor-manas",
+      "anchor": "e-90-7-substitution-aitor-manas",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alaves",
+      "player": "Aitor Mañas",
+      "detail": "On: Miguel Rodríguez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Racing Santander",
+      "team_slug": "racing-santander",
+      "formation": "4-2-3-1",
+      "coach": "José Alberto López",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Julen Agirrezabala",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Álvaro Mantilla",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Pablo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Belocian",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Jorge Salinas",
+          "position": "DF",
+          "slug": "jorge-salinas"
+        },
+        {
+          "number": 23,
+          "name": "Iván Martín",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Prati",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Pablo García",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Sergio Canales",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Iñigo Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "M. Zabiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Pedro Felipe",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Laro Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Facundo González",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Manu Hernando",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "M. Gueye",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Íñigo Sainz-Maza",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "André Almeida",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Juan Carlos Arana",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "G. Guliashvili",
+          "position": "FW",
+          "slug": "g-guliashvili"
+        },
+        {
+          "number": 12,
+          "name": "Asier Villalibre",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Iker Luque",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Alaves",
+      "team_slug": "alaves",
+      "formation": "3-5-2",
+      "coach": "Quique Sánchez Flores",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Sivera",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Jonny",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "N. Tenaglia",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "V. Koski",
+          "position": "DF",
+          "slug": "v-koski"
+        },
+        {
+          "number": 7,
+          "name": "Angel Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Pablo Ibáñez",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Antonio Blanco",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Denis Suárez",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Rebbach",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Boyé",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "M. Díaz",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "Hugo Novoa",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "N. Valentini",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "X. Olaiz",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Yusi",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Benavídez",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Miguel Rodríguez",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Guevara",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Selu Diallo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Carles Aleñá",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Toni Martínez",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Aitor Mañas",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "A. Giménez",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 449,
+      "away": 327,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "meta": {
+    "id": "cornerflick:match:genoa-vs-frosinone-serie-a-2026-09-12",
+    "url": "https://cornerflick.com/football/serie-a/matches/genoa-vs-frosinone-serie-a-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:18+00:00",
+    "last_updated_at": "2026-09-15T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:genoa-vs-frosinone-serie-a-2026-09-12",
+    "slug": "genoa-vs-frosinone-serie-a-2026-09-12",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Luigi Ferraris",
+      "city": "Genova"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Antonio Rapuano"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Genoa",
+      "slug": "genoa",
+      "code": "GEN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/genoa"
+    },
+    "away": {
+      "name": "Frosinone",
+      "slug": "frosinone",
+      "code": "FRO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/frosinone"
+    }
+  },
+  "goals": [
+    {
+      "id": "14-0-goal-g-kvernadze",
+      "anchor": "e-14-0-goal-g-kvernadze",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "G. Kvernadze",
+      "assist": "R. Schmid",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-goal-j-vasquez",
+      "anchor": "e-50-0-goal-j-vasquez",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "J. Vasquez",
+      "assist": "D. Sow",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-goal-g-kvernadze",
+      "anchor": "e-14-0-goal-g-kvernadze",
+      "minute": 14,
+      "clock": "14'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "G. Kvernadze",
+      "assist": "R. Schmid",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-yellow_card-g-cittadini",
+      "anchor": "e-16-0-yellow-card-g-cittadini",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "G. Cittadini"
+    },
+    {
+      "id": "45-1-missed_penalty-l-colombo",
+      "anchor": "e-45-1-missed-penalty-l-colombo",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "L. Colombo"
+    },
+    {
+      "id": "46-0-substitution-t-baldanzi",
+      "anchor": "e-46-0-substitution-t-baldanzi",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "T. Baldanzi",
+      "detail": "On: Junior Messias"
+    },
+    {
+      "id": "46-0-substitution-g-cittadini",
+      "anchor": "e-46-0-substitution-g-cittadini",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "G. Cittadini",
+      "detail": "On: I. Monterisi"
+    },
+    {
+      "id": "49-0-yellow_card-k-ehizibue",
+      "anchor": "e-49-0-yellow-card-k-ehizibue",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "K. Ehizibue"
+    },
+    {
+      "id": "50-0-goal-j-vasquez",
+      "anchor": "e-50-0-goal-j-vasquez",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "J. Vasquez",
+      "assist": "D. Sow",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-k-ehizibue",
+      "anchor": "e-60-0-substitution-k-ehizibue",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "K. Ehizibue",
+      "detail": "On: S. El Shaarawy"
+    },
+    {
+      "id": "62-0-yellow_card-g-bracaglia",
+      "anchor": "e-62-0-yellow-card-g-bracaglia",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "G. Bracaglia"
+    },
+    {
+      "id": "67-0-yellow_card-j-vasquez",
+      "anchor": "e-67-0-yellow-card-j-vasquez",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "J. Vasquez"
+    },
+    {
+      "id": "70-0-substitution-l-colombo",
+      "anchor": "e-70-0-substitution-l-colombo",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "L. Colombo",
+      "detail": "On: Vitinha"
+    },
+    {
+      "id": "71-0-substitution-r-schmid",
+      "anchor": "e-71-0-substitution-r-schmid",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "R. Schmid",
+      "detail": "On: L. Hasa"
+    },
+    {
+      "id": "73-0-substitution-f-ghedjemis",
+      "anchor": "e-73-0-substitution-f-ghedjemis",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "F. Ghedjemis",
+      "detail": "On: S. Fini"
+    },
+    {
+      "id": "73-0-substitution-a-raimondo",
+      "anchor": "e-73-0-substitution-a-raimondo",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "A. Raimondo",
+      "detail": "On: T. Bobcek"
+    },
+    {
+      "id": "79-0-substitution-d-sow",
+      "anchor": "e-79-0-substitution-d-sow",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "D. Sow",
+      "detail": "On: Amorim"
+    },
+    {
+      "id": "80-0-substitution-m-e-ellertsson",
+      "anchor": "e-80-0-substitution-m-e-ellertsson",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "M. E. Ellertsson",
+      "detail": "On: F. Meichtry"
+    },
+    {
+      "id": "87-0-yellow_card-j-vasquez",
+      "anchor": "e-87-0-yellow-card-j-vasquez",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "J. Vasquez"
+    },
+    {
+      "id": "87-0-red_card-j-vasquez",
+      "anchor": "e-87-0-red-card-j-vasquez",
+      "minute": 87,
+      "clock": "87'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Genoa",
+      "player": "J. Vasquez"
+    },
+    {
+      "id": "87-0-substitution-g-kvernadze",
+      "anchor": "e-87-0-substitution-g-kvernadze",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "G. Kvernadze",
+      "detail": "On: A. Zerbin"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Genoa",
+      "team_slug": "genoa",
+      "formation": "3-5-2",
+      "coach": "Daniele De Rossi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Justin Bijlow",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Alessandro Marcandalli",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Leo Østigård",
+          "position": "DF",
+          "slug": "leo-ostigard"
+        },
+        {
+          "number": 22,
+          "name": "Johan Vásquez",
+          "position": "DF",
+          "slug": "johan-vasquez"
+        },
+        {
+          "number": 3,
+          "name": "Kingsley Ehizibue",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Morten Frendrup",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Tommaso Baldanzi",
+          "position": "MF"
+        },
+        {
+          "number": 97,
+          "name": "Djibril Sow",
+          "position": "MF",
+          "slug": "djibril-sow"
+        },
+        {
+          "number": 77,
+          "name": "Mikael Ellertsson",
+          "position": "MF",
+          "slug": "m-ellertsson"
+        },
+        {
+          "number": 18,
+          "name": "Milutin Osmajić",
+          "position": "FW",
+          "slug": "m-osmajic"
+        },
+        {
+          "number": 29,
+          "name": "Lorenzo Colombo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 99,
+          "name": "Franz Stolz",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "Daniele Sommariva",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "Sebastian Otoa",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "David Puczka",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Mario Mitaj",
+          "position": "DF",
+          "slug": "m-mitaj"
+        },
+        {
+          "number": 16,
+          "name": "Cody Drameh",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Franz-Ethan Meichtry",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Amorim",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Samuel Wiafe",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Hamed Junior Traorè",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Stefano Sabelli",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Vitinha",
+          "position": "FW"
+        },
+        {
+          "number": 92,
+          "name": "Stephan El Shaarawy",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Junior Messias",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Frosinone",
+      "team_slug": "frosinone",
+      "formation": "4-3-3",
+      "coach": "Massimiliano Alvini",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "Lorenzo Palmisani",
+          "position": "GK",
+          "slug": "l-palmisani"
+        },
+        {
+          "number": 20,
+          "name": "Anthony Oyono",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gabriele Calvani",
+          "position": "DF",
+          "slug": "g-calvani"
+        },
+        {
+          "number": 2,
+          "name": "Giorgio Cittadini",
+          "position": "DF"
+        },
+        {
+          "number": 79,
+          "name": "Gabriele Bracaglia",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Giacomo Calò",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Romano Schmid",
+          "position": "MF",
+          "slug": "romano-schmid"
+        },
+        {
+          "number": 73,
+          "name": "Patrizio Masini",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Farès Ghedjemis",
+          "position": "FW",
+          "slug": "fares-ghedjemis"
+        },
+        {
+          "number": 9,
+          "name": "Antonio Raimondo",
+          "position": "FW",
+          "slug": "a-raimondo"
+        },
+        {
+          "number": 17,
+          "name": "Giorgi Kvernadze",
+          "position": "FW",
+          "slug": "g-kvernadze"
+        }
+      ],
+      "bench": [
+        {
+          "number": 91,
+          "name": "Sebastiano Desplanches",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Matteo Pisseri",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Ilario Monterisi",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "Enzo Tchato Mbiayi",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Wisdom Amey",
+          "position": "DF",
+          "slug": "w-amey"
+        },
+        {
+          "number": 25,
+          "name": "Kevin Akpoguma",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "Aleksa Terzić",
+          "position": "DF",
+          "slug": "a-terzic"
+        },
+        {
+          "number": 74,
+          "name": "Omar Fayed",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "Luis Hasa",
+          "position": "MF",
+          "slug": "l-hasa"
+        },
+        {
+          "number": 16,
+          "name": "Matteo Cichella",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Anouar El Azzouzi",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Alessio Zerbin",
+          "position": "FW"
+        },
+        {
+          "number": 89,
+          "name": "Tomáš Bobček",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Daniel Bîrligea",
+          "position": "FW",
+          "slug": "d-birligea"
+        },
+        {
+          "number": 40,
+          "name": "Seydou Fini",
+          "position": "FW",
+          "slug": "s-fini"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 26,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.86,
+      "away": 1.85,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 274,
+      "away": 346,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 64,
+      "away": 77,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

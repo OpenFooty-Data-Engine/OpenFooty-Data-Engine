@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bournemouth-vs-brentford-premier-league-2026-09-12",
+    "url": "https://cornerflick.com/football/premier-league/matches/bournemouth-vs-brentford-premier-league-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:36:29+00:00",
+    "last_updated_at": "2026-09-15T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bournemouth-vs-brentford-premier-league-2026-09-12",
+    "slug": "bournemouth-vs-brentford-premier-league-2026-09-12",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Vitality Stadium",
+      "city": "Bournemouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jarred Gillett"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bournemouth",
+      "slug": "bournemouth",
+      "code": "BOU",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bournemouth"
+    },
+    "away": {
+      "name": "Brentford",
+      "slug": "brentford",
+      "code": "BRE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/brentford"
+    }
+  },
+  "goals": [
+    {
+      "id": "34-0-goal-kevin-schade",
+      "anchor": "e-34-0-goal-kevin-schade",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Kevin Schade",
+      "assist": "Yehor Yarmoliuk",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-goal-justin-kluivert",
+      "anchor": "e-38-0-goal-justin-kluivert",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-goal-marcus-tavernier",
+      "anchor": "e-52-0-goal-marcus-tavernier",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "assist": "Francisco Evanilson",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-goal-kevin-schade",
+      "anchor": "e-56-0-goal-kevin-schade",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Kevin Schade",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "34-0-goal-kevin-schade",
+      "anchor": "e-34-0-goal-kevin-schade",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Kevin Schade",
+      "assist": "Yehor Yarmoliuk",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-goal-justin-kluivert",
+      "anchor": "e-38-0-goal-justin-kluivert",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-3-yellow_card-igor-thiago",
+      "anchor": "e-45-3-yellow-card-igor-thiago",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Igor Thiago"
+    },
+    {
+      "id": "45-4-yellow_card-marcus-tavernier",
+      "anchor": "e-45-4-yellow-card-marcus-tavernier",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier"
+    },
+    {
+      "id": "52-0-goal-marcus-tavernier",
+      "anchor": "e-52-0-goal-marcus-tavernier",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "assist": "Francisco Evanilson",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-goal-kevin-schade",
+      "anchor": "e-56-0-goal-kevin-schade",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Kevin Schade",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-yehor-yarmoliuk",
+      "anchor": "e-60-0-substitution-yehor-yarmoliuk",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Yehor Yarmoliuk",
+      "detail": "On: Mikkel Damsgaard"
+    },
+    {
+      "id": "60-0-substitution-keane-lewis-potter",
+      "anchor": "e-60-0-substitution-keane-lewis-potter",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "detail": "On: El Hadji Malick Diouf"
+    },
+    {
+      "id": "60-0-substitution-jaidon-anthony",
+      "anchor": "e-60-0-substitution-jaidon-anthony",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Jaidon Anthony",
+      "detail": "On: Dango Ouattara"
+    },
+    {
+      "id": "63-0-yellow_card-james-hill",
+      "anchor": "e-63-0-yellow-card-james-hill",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "James Hill"
+    },
+    {
+      "id": "66-0-substitution-justin-kluivert",
+      "anchor": "e-66-0-substitution-justin-kluivert",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "detail": "On: Ryan Christie"
+    },
+    {
+      "id": "71-0-substitution-aaron-hickey",
+      "anchor": "e-71-0-substitution-aaron-hickey",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Brentford",
+      "player": "Aaron Hickey",
+      "detail": "On: Michael Kayode"
+    },
+    {
+      "id": "82-0-substitution-rayan-vitor-simplicio-rocha",
+      "anchor": "e-82-0-substitution-rayan-vitor-simplicio-rocha",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Rayan Vitor Simplício Rocha",
+      "detail": "On: Ben Gannon-Doak"
+    },
+    {
+      "id": "82-0-substitution-tyler-adams",
+      "anchor": "e-82-0-substitution-tyler-adams",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Tyler Adams",
+      "detail": "On: Lewis Cook"
+    },
+    {
+      "id": "83-0-substitution-marcus-tavernier",
+      "anchor": "e-83-0-substitution-marcus-tavernier",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "detail": "On: David Brooks"
+    },
+    {
+      "id": "85-0-yellow_card-lewis-cook",
+      "anchor": "e-85-0-yellow-card-lewis-cook",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Lewis Cook"
+    },
+    {
+      "id": "87-0-yellow_card-adam-smith",
+      "anchor": "e-87-0-yellow-card-adam-smith",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Adam Smith"
+    },
+    {
+      "id": "89-0-yellow_card-david-brooks",
+      "anchor": "e-89-0-yellow-card-david-brooks",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "David Brooks"
+    },
+    {
+      "id": "90-1-substitution-francisco-evanilson",
+      "anchor": "e-90-1-substitution-francisco-evanilson",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Francisco Evanilson",
+      "detail": "On: Álvaro Rodríguez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bournemouth",
+      "team_slug": "bournemouth",
+      "formation": "4-2-3-1",
+      "coach": "M. Rose",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Đ. Petrović",
+          "position": "GK",
+          "slug": "d-petrovic"
+        },
+        {
+          "number": 15,
+          "name": "A. Smith",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Hill",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "António Silva",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Truffert",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "A. Scott",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "T. Adams",
+          "position": "MF",
+          "slug": "tyler-adams"
+        },
+        {
+          "number": 37,
+          "name": "Rayan",
+          "position": "MF",
+          "slug": "vinicius-jr"
+        },
+        {
+          "number": 19,
+          "name": "J. Kluivert",
+          "position": "MF",
+          "slug": "justin-kluivert"
+        },
+        {
+          "number": 16,
+          "name": "M. Tavernier",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Evanilson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "Á. Rodríguez",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "D. Brooks",
+          "position": "MF",
+          "slug": "d-brooks"
+        },
+        {
+          "number": 27,
+          "name": "A. Tóth",
+          "position": "MF",
+          "slug": "a-toth"
+        },
+        {
+          "number": 11,
+          "name": "B. Doak",
+          "position": "FW",
+          "slug": "ben-gannon-doak"
+        },
+        {
+          "number": 10,
+          "name": "R. Christie",
+          "position": "MF",
+          "slug": "ryan-christie"
+        },
+        {
+          "number": 4,
+          "name": "L. Cook",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. Diakité",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Soler",
+          "position": "DF",
+          "slug": "j-soler"
+        },
+        {
+          "number": 20,
+          "name": "M. Di Gregorio",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Brentford",
+      "team_slug": "brentford",
+      "formation": "4-3-3",
+      "coach": "Keith Andrews",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "C. Kelleher",
+          "position": "GK",
+          "slug": "c-kelleher"
+        },
+        {
+          "number": 2,
+          "name": "A. Hickey",
+          "position": "DF",
+          "slug": "aaron-hickey"
+        },
+        {
+          "number": 20,
+          "name": "K. Ajer",
+          "position": "DF",
+          "slug": "kristoffer-ajer"
+        },
+        {
+          "number": 44,
+          "name": "Jannik Schuster",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "K. Lewis-Potter",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Sangaré",
+          "position": "MF",
+          "slug": "m-sangare"
+        },
+        {
+          "number": 6,
+          "name": "Y. Yarmolyuk",
+          "position": "MF",
+          "slug": "y-yarmolyuk"
+        },
+        {
+          "number": 27,
+          "name": "V. Janelt",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Anthony",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Thiago",
+          "position": "FW",
+          "slug": "igor-thiago"
+        },
+        {
+          "number": 7,
+          "name": "K. Schade",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Gustavo Gomes",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Fábio Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "C. Wilson",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "M. Damsgaard",
+          "position": "MF",
+          "slug": "m-damsgaard"
+        },
+        {
+          "number": 11,
+          "name": "D. Ouattara",
+          "position": "FW",
+          "slug": "d-ouattara"
+        },
+        {
+          "number": 33,
+          "name": "M. Kayode",
+          "position": "DF",
+          "slug": "m-kayode"
+        },
+        {
+          "number": 25,
+          "name": "E. Diouf",
+          "position": "DF",
+          "slug": "el-hadji-malick-diouf"
+        },
+        {
+          "number": 3,
+          "name": "R. Henry",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "H. Valdimarsson",
+          "position": "GK",
+          "slug": "h-valdimarsson"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 476,
+      "away": 368,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

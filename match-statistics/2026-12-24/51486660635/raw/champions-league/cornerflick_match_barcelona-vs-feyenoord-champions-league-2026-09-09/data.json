@@ -1,0 +1,683 @@
+{
+  "meta": {
+    "id": "cornerflick:match:barcelona-vs-feyenoord-champions-league-2026-09-09",
+    "url": "https://cornerflick.com/football/champions-league/matches/barcelona-vs-feyenoord-champions-league-2026-09-09",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:31:45+00:00",
+    "last_updated_at": "2026-09-12T23:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:barcelona-vs-feyenoord-champions-league-2026-09-09",
+    "slug": "barcelona-vs-feyenoord-champions-league-2026-09-09",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-09T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 1
+    },
+    "venue": {
+      "name": "Spotify Camp Nou",
+      "city": "Barcelona"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sven Jablonski"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Barcelona",
+      "slug": "barcelona",
+      "code": "BAR",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/barcelona"
+    },
+    "away": {
+      "name": "Feyenoord",
+      "slug": "feyenoord",
+      "code": "FEY",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/feyenoord"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-raphael-dias-belloli",
+      "anchor": "e-3-0-goal-raphael-dias-belloli",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Lamine Yamal",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-goal-karim-adeyemi",
+      "anchor": "e-22-0-goal-karim-adeyemi",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Karim Adeyemi",
+      "assist": "João Cancelo",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-raphael-dias-belloli",
+      "anchor": "e-57-0-goal-raphael-dias-belloli",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Pedri",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-goal-lamine-yamal",
+      "anchor": "e-77-0-goal-lamine-yamal",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-sem-steijn",
+      "anchor": "e-82-0-goal-sem-steijn",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Sem Steijn",
+      "assist": "Gonçalo Borges",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-goal-gabriel-jesus",
+      "anchor": "e-85-0-goal-gabriel-jesus",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Gabriel Jesus",
+      "assist": "Lamine Yamal",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-raphael-dias-belloli",
+      "anchor": "e-3-0-goal-raphael-dias-belloli",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Lamine Yamal",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-goal-karim-adeyemi",
+      "anchor": "e-22-0-goal-karim-adeyemi",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Karim Adeyemi",
+      "assist": "João Cancelo",
+      "credited_side": "home"
+    },
+    {
+      "id": "27-0-yellow_card-charles-vanhoutte",
+      "anchor": "e-27-0-yellow-card-charles-vanhoutte",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Charles Vanhoutte"
+    },
+    {
+      "id": "45-0-substitution-javi-lopez",
+      "anchor": "e-45-0-substitution-javi-lopez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Javi López",
+      "detail": "On: Oussama Targhalline"
+    },
+    {
+      "id": "54-0-yellow_card-daniel-olmo-carvajal",
+      "anchor": "e-54-0-yellow-card-daniel-olmo-carvajal",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Daniel Olmo Carvajal"
+    },
+    {
+      "id": "57-0-goal-raphael-dias-belloli",
+      "anchor": "e-57-0-goal-raphael-dias-belloli",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Pedri",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-var-nacho-ferri",
+      "anchor": "e-59-0-var-nacho-ferri",
+      "minute": 59,
+      "clock": "59'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "63-0-substitution-nacho-ferri",
+      "anchor": "e-63-0-substitution-nacho-ferri",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri",
+      "detail": "On: Shaqueel Van Persie"
+    },
+    {
+      "id": "63-0-substitution-pedri",
+      "anchor": "e-63-0-substitution-pedri",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Pedri",
+      "detail": "On: Marc Bernal"
+    },
+    {
+      "id": "63-0-substitution-karim-adeyemi",
+      "anchor": "e-63-0-substitution-karim-adeyemi",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Karim Adeyemi",
+      "detail": "On: Anthony Gordon"
+    },
+    {
+      "id": "71-0-substitution-raphael-dias-belloli",
+      "anchor": "e-71-0-substitution-raphael-dias-belloli",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "detail": "On: Fermín López"
+    },
+    {
+      "id": "72-0-substitution-anis-hadj-moussa",
+      "anchor": "e-72-0-substitution-anis-hadj-moussa",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Anis Hadj Moussa",
+      "detail": "On: Gonçalo Borges"
+    },
+    {
+      "id": "72-0-substitution-charles-vanhoutte",
+      "anchor": "e-72-0-substitution-charles-vanhoutte",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Charles Vanhoutte",
+      "detail": "On: Sem Steijn"
+    },
+    {
+      "id": "77-0-goal-lamine-yamal",
+      "anchor": "e-77-0-goal-lamine-yamal",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-sem-steijn",
+      "anchor": "e-82-0-goal-sem-steijn",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Sem Steijn",
+      "assist": "Gonçalo Borges",
+      "credited_side": "away"
+    },
+    {
+      "id": "83-0-substitution-daniel-olmo-carvajal",
+      "anchor": "e-83-0-substitution-daniel-olmo-carvajal",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Daniel Olmo Carvajal",
+      "detail": "On: Gabriel Jesus"
+    },
+    {
+      "id": "83-0-substitution-rodrigo-hernandez-cascante",
+      "anchor": "e-83-0-substitution-rodrigo-hernandez-cascante",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Rodrigo Hernandez Cascante",
+      "detail": "On: Pablo Martín Páez Gavira"
+    },
+    {
+      "id": "84-0-substitution-luciano-valente",
+      "anchor": "e-84-0-substitution-luciano-valente",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "detail": "On: Tobias van den Elshout"
+    },
+    {
+      "id": "85-0-goal-gabriel-jesus",
+      "anchor": "e-85-0-goal-gabriel-jesus",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Gabriel Jesus",
+      "assist": "Lamine Yamal",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Barcelona",
+      "team_slug": "barcelona",
+      "formation": "4-3-3",
+      "coach": "H. Flick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Joan García",
+          "position": "GK",
+          "slug": "joan-garcia"
+        },
+        {
+          "number": 23,
+          "name": "J. Koundé",
+          "position": "DF",
+          "slug": "jules-kounde"
+        },
+        {
+          "number": 5,
+          "name": "Pau Cubarsí Paredes",
+          "position": "DF",
+          "slug": "pau-cubarsi"
+        },
+        {
+          "number": 15,
+          "name": "A. Christensen",
+          "position": "DF",
+          "slug": "a-christensen"
+        },
+        {
+          "number": 2,
+          "name": "João Cancelo",
+          "position": "DF",
+          "slug": "joao-cancelo"
+        },
+        {
+          "number": 20,
+          "name": "Dani Olmo",
+          "position": "MF",
+          "slug": "dani-olmo"
+        },
+        {
+          "number": 16,
+          "name": "Rodri",
+          "position": "MF",
+          "slug": "rodri"
+        },
+        {
+          "number": 8,
+          "name": "Pedri",
+          "position": "MF",
+          "slug": "pedri"
+        },
+        {
+          "number": 10,
+          "name": "Lamine Yamal",
+          "position": "FW",
+          "slug": "lamine-yamal"
+        },
+        {
+          "number": 11,
+          "name": "Raphinha",
+          "position": "FW",
+          "slug": "raphinha"
+        },
+        {
+          "number": 14,
+          "name": "K. Adeyemi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Alejandro Balde",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "H. Abdelkarim",
+          "position": "FW",
+          "slug": "hamza-abdelkarim"
+        },
+        {
+          "number": 22,
+          "name": "Marc Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "X. Espart",
+          "position": "DF",
+          "slug": "x-espart"
+        },
+        {
+          "number": 4,
+          "name": "B. Farinas",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Fermín",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Gabriel Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Gavi",
+          "position": "MF",
+          "slug": "gavi"
+        },
+        {
+          "number": 17,
+          "name": "A. Gordon",
+          "position": "FW",
+          "slug": "anthony-gordon"
+        },
+        {
+          "number": 25,
+          "name": "D. Livaković",
+          "position": "GK",
+          "slug": "dominik-livakovic"
+        },
+        {
+          "number": 18,
+          "name": "Gerard Martín",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "W. Szczęsny",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Feyenoord",
+      "team_slug": "feyenoord",
+      "formation": "4-3-3",
+      "coach": "G. van Bronckhorst",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Ernst",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "G. Read",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. St. Juste",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "T. Watanabe",
+          "position": "DF",
+          "slug": "tsuyoshi-watanabe"
+        },
+        {
+          "number": 35,
+          "name": "Mika Màrmol",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "G. Zechiël",
+          "position": "MF",
+          "slug": "g-zechiel"
+        },
+        {
+          "number": 34,
+          "name": "C. Vanhoutte",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "L. Valente",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Hadj-Moussa",
+          "position": "FW",
+          "slug": "anis-hadj-moussa"
+        },
+        {
+          "number": 19,
+          "name": "Nacho Ferri",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Javi López",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "L. Bossin",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "M. Deijl",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "G. Diarra",
+          "position": "FW",
+          "slug": "g-diarra"
+        },
+        {
+          "number": 33,
+          "name": "F. Kastenmeier",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Kraaijeveld",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Steijn",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "O. Targhalline",
+          "position": "MF",
+          "slug": "o-targhalline"
+        },
+        {
+          "number": 22,
+          "name": "T. van den Elshout",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Gonçalo Borges",
+          "position": "FW"
+        },
+        {
+          "number": 57,
+          "name": "Jerayno Schaken",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "T. Wessels",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "S. van Persie",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 72,
+      "away": 28,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 793,
+      "away": 307,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

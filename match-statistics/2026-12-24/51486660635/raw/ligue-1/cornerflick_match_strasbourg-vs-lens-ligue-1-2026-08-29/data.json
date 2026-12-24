@@ -1,0 +1,563 @@
+{
+  "meta": {
+    "id": "cornerflick:match:strasbourg-vs-lens-ligue-1-2026-08-29",
+    "url": "https://cornerflick.com/football/ligue-1/matches/strasbourg-vs-lens-ligue-1-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:21:30+00:00",
+    "last_updated_at": "2026-09-01T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:strasbourg-vs-lens-ligue-1-2026-08-29",
+    "slug": "strasbourg-vs-lens-ligue-1-2026-08-29",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Strasbourg",
+      "slug": "strasbourg",
+      "code": "STR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/strasbourg"
+    },
+    "away": {
+      "name": "Lens",
+      "slug": "lens",
+      "code": "LEN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lens"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-penalty-florian-thauvin",
+      "anchor": "e-38-0-penalty-florian-thauvin",
+      "minute": 38,
+      "clock": "38'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Florian Thauvin",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-goal-gessime-yassine",
+      "anchor": "e-48-0-goal-gessime-yassine",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "assist": "Sebastian Nanasi",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-goal-gessime-yassine",
+      "anchor": "e-85-0-goal-gessime-yassine",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "assist": "Sebastian Nanasi",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "36-0-yellow_card-jeyland-mitchell",
+      "anchor": "e-36-0-yellow-card-jeyland-mitchell",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Jeyland Mitchell"
+    },
+    {
+      "id": "38-0-penalty-florian-thauvin",
+      "anchor": "e-38-0-penalty-florian-thauvin",
+      "minute": 38,
+      "clock": "38'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Florian Thauvin",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-goal-gessime-yassine",
+      "anchor": "e-48-0-goal-gessime-yassine",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "assist": "Sebastian Nanasi",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-var-jacobo-ortega",
+      "anchor": "e-56-0-var-jacobo-ortega",
+      "minute": 56,
+      "clock": "56'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Jacobo Ortega",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "62-0-substitution-maik-nawrocki",
+      "anchor": "e-62-0-substitution-maik-nawrocki",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Maik Nawrocki",
+      "detail": "On: Ruben Aguilar"
+    },
+    {
+      "id": "69-0-yellow_card-franjo-ivanovic",
+      "anchor": "e-69-0-yellow-card-franjo-ivanovic",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Franjo Ivanovic"
+    },
+    {
+      "id": "72-0-substitution-michael-cuisance",
+      "anchor": "e-72-0-substitution-michael-cuisance",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Michaël Cuisance",
+      "detail": "On: Andrija Bulatović"
+    },
+    {
+      "id": "73-0-substitution-franjo-ivanovic",
+      "anchor": "e-73-0-substitution-franjo-ivanovic",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Franjo Ivanovic",
+      "detail": "On: Thorgan Hazard"
+    },
+    {
+      "id": "76-0-substitution-giovanni-reyna",
+      "anchor": "e-76-0-substitution-giovanni-reyna",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Giovanni Reyna",
+      "detail": "On: Samuel Amo-Ameyaw"
+    },
+    {
+      "id": "80-0-yellow_card-ruben-aguilar",
+      "anchor": "e-80-0-yellow-card-ruben-aguilar",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Ruben Aguilar"
+    },
+    {
+      "id": "83-0-substitution-lucas-hogsberg",
+      "anchor": "e-83-0-substitution-lucas-hogsberg",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Lucas Høgsberg",
+      "detail": "On: Abdoul Karim Coulibaly"
+    },
+    {
+      "id": "83-0-substitution-jacobo-ortega",
+      "anchor": "e-83-0-substitution-jacobo-ortega",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Jacobo Ortega",
+      "detail": "On: Sekou Mara"
+    },
+    {
+      "id": "84-0-yellow_card-gessime-yassine",
+      "anchor": "e-84-0-yellow-card-gessime-yassine",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine"
+    },
+    {
+      "id": "85-0-goal-gessime-yassine",
+      "anchor": "e-85-0-goal-gessime-yassine",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "assist": "Sebastian Nanasi",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-substitution-abdallah-sima",
+      "anchor": "e-89-0-substitution-abdallah-sima",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "detail": "On: Florian Sotoca"
+    },
+    {
+      "id": "89-0-substitution-michal-skoras",
+      "anchor": "e-89-0-substitution-michal-skoras",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Michał Skóraś",
+      "detail": "On: Mezian Soares Mesloub"
+    },
+    {
+      "id": "90-0-substitution-sebastian-nanasi",
+      "anchor": "e-90-0-substitution-sebastian-nanasi",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Sebastian Nanasi",
+      "detail": "On: Mateo Del Blanco"
+    },
+    {
+      "id": "90-0-substitution-gessime-yassine",
+      "anchor": "e-90-0-substitution-gessime-yassine",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "detail": "On: Fábio Baldé"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Strasbourg",
+      "team_slug": "strasbourg",
+      "formation": "4-2-3-1",
+      "coach": "Hugo Oliveira",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Jörgensen",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "G. Antwi",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "A. Omobamidele",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Mitchell",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "L. Høgsberg",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Diogo Sousa",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "P. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Gessime Yassine",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "G. Reyna",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Nanasi",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ortega",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "S. Amo-Ameyaw",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "M. Amougou",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Fabio Amadu Uri Baldé",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "B. Brantlind",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Abdoul Karim Coulibaly",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Del Blanco",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "S. Mara",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Tyrese Noubissie",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "M. Piekutowski",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lens",
+      "team_slug": "lens",
+      "formation": "3-4-2-1",
+      "coach": "Dino Toppmöller",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "R. Risser",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "S. Sagnan",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "I. Ganiou",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Nawrocki",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Skóraś",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Y. Titraoui",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. Cuisance",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "M. Udol",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Thauvin",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "F. Ivanović",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Sima",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "F. Sotoca",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "Mezian Mesloub",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Hazard",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Haidara",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "R. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "N. Äelik",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "R. Aguilar",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Bulatović",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 444,
+      "away": 415,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

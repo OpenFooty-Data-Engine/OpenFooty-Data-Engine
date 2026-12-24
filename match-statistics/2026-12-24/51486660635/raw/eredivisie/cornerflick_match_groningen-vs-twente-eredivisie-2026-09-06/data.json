@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "id": "cornerflick:match:groningen-vs-twente-eredivisie-2026-09-06",
+    "url": "https://cornerflick.com/football/eredivisie/matches/groningen-vs-twente-eredivisie-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:29+00:00",
+    "last_updated_at": "2026-09-09T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:groningen-vs-twente-eredivisie-2026-09-06",
+    "slug": "groningen-vs-twente-eredivisie-2026-09-06",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-06T10:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Hitachi Capital Mobility Stadion",
+      "city": "Groningen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Danny Makkelie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Groningen",
+      "slug": "groningen",
+      "code": "GRO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/groningen"
+    },
+    "away": {
+      "name": "Twente",
+      "slug": "twente",
+      "code": "TWE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/twente"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-marko-pjaca",
+      "anchor": "e-6-0-goal-marko-pjaca",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Marko Pjaca",
+      "assist": "Wout Weghorst",
+      "credited_side": "away"
+    },
+    {
+      "id": "18-0-goal-thom-van-bergen",
+      "anchor": "e-18-0-goal-thom-van-bergen",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Thom Van Bergen",
+      "assist": "David van der Werff",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-goal-tygo-land",
+      "anchor": "e-29-0-goal-tygo-land",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Tygo Land",
+      "assist": "Thijmen Blokzijl",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-wout-weghorst",
+      "anchor": "e-40-0-goal-wout-weghorst",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Wout Weghorst",
+      "assist": "Younes Taha El Idrissi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-marko-pjaca",
+      "anchor": "e-6-0-goal-marko-pjaca",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Marko Pjaca",
+      "assist": "Wout Weghorst",
+      "credited_side": "away"
+    },
+    {
+      "id": "8-0-yellow_card-ramiz-zerrouki",
+      "anchor": "e-8-0-yellow-card-ramiz-zerrouki",
+      "minute": 8,
+      "clock": "8'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Ramiz Zerrouki"
+    },
+    {
+      "id": "18-0-goal-thom-van-bergen",
+      "anchor": "e-18-0-goal-thom-van-bergen",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Thom Van Bergen",
+      "assist": "David van der Werff",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-goal-tygo-land",
+      "anchor": "e-29-0-goal-tygo-land",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Tygo Land",
+      "assist": "Thijmen Blokzijl",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-wout-weghorst",
+      "anchor": "e-40-0-goal-wout-weghorst",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Wout Weghorst",
+      "assist": "Younes Taha El Idrissi",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-yellow_card-mark-csinger",
+      "anchor": "e-55-0-yellow-card-mark-csinger",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Mark Csinger"
+    },
+    {
+      "id": "60-0-substitution-brynjolfur-darri-willumsson",
+      "anchor": "e-60-0-substitution-brynjolfur-darri-willumsson",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Brynjólfur Darri Willumsson",
+      "detail": "On: Oskar Zawada"
+    },
+    {
+      "id": "60-0-substitution-mark-csinger",
+      "anchor": "e-60-0-substitution-mark-csinger",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Mark Csinger",
+      "detail": "On: Elvis van der Laan"
+    },
+    {
+      "id": "60-0-substitution-pelle-clement",
+      "anchor": "e-60-0-substitution-pelle-clement",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Pelle Clement",
+      "detail": "On: Jacob Ondrejka"
+    },
+    {
+      "id": "61-0-substitution-marko-pjaca",
+      "anchor": "e-61-0-substitution-marko-pjaca",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Marko Pjaca",
+      "detail": "On: Daan Rots"
+    },
+    {
+      "id": "75-0-substitution-sondre-holmlund-orjasaeter",
+      "anchor": "e-75-0-substitution-sondre-holmlund-orjasaeter",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "detail": "On: Filip Erik Thorvaldsen"
+    },
+    {
+      "id": "75-0-substitution-daouda-weidmann",
+      "anchor": "e-75-0-substitution-daouda-weidmann",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Daouda Weidmann",
+      "detail": "On: Thomas Van den Belt"
+    },
+    {
+      "id": "80-0-substitution-tygo-land",
+      "anchor": "e-80-0-substitution-tygo-land",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Tygo Land",
+      "detail": "On: Travis Hernes"
+    },
+    {
+      "id": "83-0-substitution-wouter-prins",
+      "anchor": "e-83-0-substitution-wouter-prins",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Wouter Prins",
+      "detail": "On: Nikolas Brandis"
+    },
+    {
+      "id": "88-0-substitution-younes-taha-el-idrissi",
+      "anchor": "e-88-0-substitution-younes-taha-el-idrissi",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Twente",
+      "player": "Younes Taha El Idrissi",
+      "detail": "On: Lucas hesselink of vennegoor"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Groningen",
+      "team_slug": "groningen",
+      "formation": "4-2-3-1",
+      "coach": "D. Lukkien",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Vaessen",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "J. Schreuders",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "T. Blokzijl",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Csinger",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Wouter Prins",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "T. Land",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. de Jonge",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "D. van der Werff",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "T. van Bergen",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "P. Clement",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "B. Willumsson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "M. Brandis",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "O. Zawada",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "Besnik Mashuku",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Nils Eggens",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "T. Hernes",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Ondrejka",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "L. Štubljar",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "E. van der Laan",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "P. Boevink",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "J. Mosselaar",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Nordin",
+          "position": "MF"
+        },
+        {
+          "number": 53,
+          "name": "J. Hall",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Twente",
+      "team_slug": "twente",
+      "formation": "4-2-3-1",
+      "coach": "J. van den Brom",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Unnerstall",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "B. van Rooij",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Pröpper",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "M. Bruns",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Nijstad",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Zerrouki",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "D. Weidmann",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Ørjasæter",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Y. Taha",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Pjaca",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "W. Weghorst",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "K. Kurowski",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Lucas Vennegoor of Hesselink",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "T. van den Belt",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "N. Ünüvar",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "F. Thorvaldsen",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "D. Rots",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "M. Rosiak",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "R. Pasveer",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "J. Drommel",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "Jordy Bawuah",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "A. Adelgaard",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 44,
+      "away": 56,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 369,
+      "away": 454,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

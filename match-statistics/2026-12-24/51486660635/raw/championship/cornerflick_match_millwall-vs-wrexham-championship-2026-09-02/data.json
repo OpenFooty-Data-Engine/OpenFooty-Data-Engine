@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "id": "cornerflick:match:millwall-vs-wrexham-championship-2026-09-02",
+    "url": "https://cornerflick.com/football/championship/matches/millwall-vs-wrexham-championship-2026-09-02",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:24+00:00",
+    "last_updated_at": "2026-09-05T23:01:09+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:millwall-vs-wrexham-championship-2026-09-02",
+    "slug": "millwall-vs-wrexham-championship-2026-09-02",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-09-02T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 3
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    },
+    "away": {
+      "name": "Wrexham",
+      "slug": "wrexham",
+      "code": "WRE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/wrexham"
+    }
+  },
+  "goals": [
+    {
+      "id": "28-0-own_goal-z-sturge",
+      "anchor": "e-28-0-own-goal-z-sturge",
+      "minute": 28,
+      "clock": "28'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Z. Sturge",
+      "credited_side": "away"
+    },
+    {
+      "id": "52-0-goal-k-moore",
+      "anchor": "e-52-0-goal-k-moore",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "K. Moore",
+      "assist": "J. Windass",
+      "credited_side": "away"
+    },
+    {
+      "id": "69-0-goal-j-ekomie",
+      "anchor": "e-69-0-goal-j-ekomie",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "J. Ekomie",
+      "assist": "D. Imray",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-yellow_card-c-de-norre",
+      "anchor": "e-18-0-yellow-card-c-de-norre",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "C. De Norre"
+    },
+    {
+      "id": "28-0-own_goal-z-sturge",
+      "anchor": "e-28-0-own-goal-z-sturge",
+      "minute": 28,
+      "clock": "28'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "Z. Sturge",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-yellow_card-b-whiteman",
+      "anchor": "e-36-0-yellow-card-b-whiteman",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "B. Whiteman"
+    },
+    {
+      "id": "43-0-substitution-c-de-norre",
+      "anchor": "e-43-0-substitution-c-de-norre",
+      "minute": 43,
+      "clock": "43'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "C. De Norre",
+      "detail": "On: C. Neghli"
+    },
+    {
+      "id": "52-0-goal-k-moore",
+      "anchor": "e-52-0-goal-k-moore",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "K. Moore",
+      "assist": "J. Windass",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-yellow_card-l-dykes",
+      "anchor": "e-56-0-yellow-card-l-dykes",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "L. Dykes"
+    },
+    {
+      "id": "63-0-substitution-j-coburn",
+      "anchor": "e-63-0-substitution-j-coburn",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "J. Coburn",
+      "detail": "On: Z. Lovelace"
+    },
+    {
+      "id": "64-0-substitution-e-baggott",
+      "anchor": "e-64-0-substitution-e-baggott",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "E. Baggott",
+      "detail": "On: D. Mazou-Sacko"
+    },
+    {
+      "id": "67-0-substitution-j-windass",
+      "anchor": "e-67-0-substitution-j-windass",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "J. Windass",
+      "detail": "On: O. Rathbone"
+    },
+    {
+      "id": "67-0-substitution-i-kabore",
+      "anchor": "e-67-0-substitution-i-kabore",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "I. Kabore",
+      "detail": "On: D. Imray"
+    },
+    {
+      "id": "69-0-goal-j-ekomie",
+      "anchor": "e-69-0-goal-j-ekomie",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "J. Ekomie",
+      "assist": "D. Imray",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-k-moore",
+      "anchor": "e-73-0-substitution-k-moore",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "K. Moore",
+      "detail": "On: S. Smith"
+    },
+    {
+      "id": "74-0-substitution-j-metcalfe",
+      "anchor": "e-74-0-substitution-j-metcalfe",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "J. Metcalfe",
+      "detail": "On: J. Osei-Tutu"
+    },
+    {
+      "id": "74-0-substitution-d-kelly",
+      "anchor": "e-74-0-substitution-d-kelly",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "D. Kelly",
+      "detail": "On: A. Massey"
+    },
+    {
+      "id": "76-0-substitution-j-ekomie",
+      "anchor": "e-76-0-substitution-j-ekomie",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wrexham",
+      "player": "J. Ekomie",
+      "detail": "On: R. Longman"
+    }
+  ],
+  "lineups": null,
+  "statistics": null
+}

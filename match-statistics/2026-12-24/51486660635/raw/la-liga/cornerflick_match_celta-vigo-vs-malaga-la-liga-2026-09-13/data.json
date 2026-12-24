@@ -1,0 +1,554 @@
+{
+  "meta": {
+    "id": "cornerflick:match:celta-vigo-vs-malaga-la-liga-2026-09-13",
+    "url": "https://cornerflick.com/football/la-liga/matches/celta-vigo-vs-malaga-la-liga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:36+00:00",
+    "last_updated_at": "2026-09-16T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:celta-vigo-vs-malaga-la-liga-2026-09-13",
+    "slug": "celta-vigo-vs-malaga-la-liga-2026-09-13",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-13T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Abanca Balaídos",
+      "city": "Vigo"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Carlos Muniz Munoz"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Celta Vigo",
+      "slug": "celta-vigo",
+      "code": "CEL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/celta-vigo"
+    },
+    "away": {
+      "name": "Malaga",
+      "slug": "malaga",
+      "code": "MAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/malaga"
+    }
+  },
+  "goals": [
+    {
+      "id": "41-0-goal-ferran-jutgla",
+      "anchor": "e-41-0-goal-ferran-jutgla",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ferran Jutglà",
+      "assist": "Hugo González",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-adrian-nino",
+      "anchor": "e-83-0-goal-adrian-nino",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Adrian Nino",
+      "assist": "Pablo Martínez Andrés",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-yellow_card-einar-galilea",
+      "anchor": "e-24-0-yellow-card-einar-galilea",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Einar Galilea"
+    },
+    {
+      "id": "26-0-yellow_card-yoel-lago",
+      "anchor": "e-26-0-yellow-card-yoel-lago",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Yoel Lago"
+    },
+    {
+      "id": "41-0-goal-ferran-jutgla",
+      "anchor": "e-41-0-goal-ferran-jutgla",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ferran Jutglà",
+      "assist": "Hugo González",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-einar-galilea",
+      "anchor": "e-45-0-substitution-einar-galilea",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Einar Galilea",
+      "detail": "On: Ramón Enríquez"
+    },
+    {
+      "id": "61-0-substitution-joaquin-munoz",
+      "anchor": "e-61-0-substitution-joaquin-munoz",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Joaquín Muñoz",
+      "detail": "On: Juan Cruz"
+    },
+    {
+      "id": "62-0-substitution-hugo-gonzalez",
+      "anchor": "e-62-0-substitution-hugo-gonzalez",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Hugo González",
+      "detail": "On: Williot Swedberg"
+    },
+    {
+      "id": "67-0-substitution-dani-lorenzo",
+      "anchor": "e-67-0-substitution-dani-lorenzo",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Dani Lorenzo",
+      "detail": "On: Carlos Puga"
+    },
+    {
+      "id": "67-0-substitution-izan-merino",
+      "anchor": "e-67-0-substitution-izan-merino",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Izan Merino",
+      "detail": "On: Adrian Nino"
+    },
+    {
+      "id": "74-0-substitution-ilaix-moriba",
+      "anchor": "e-74-0-substitution-ilaix-moriba",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ilaix Moriba",
+      "detail": "On: Hugo Burcio"
+    },
+    {
+      "id": "74-0-substitution-hugo-alvarez-antunez",
+      "anchor": "e-74-0-substitution-hugo-alvarez-antunez",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Hugo Alvarez Antunez",
+      "detail": "On: Couhaib Driouech"
+    },
+    {
+      "id": "83-0-goal-adrian-nino",
+      "anchor": "e-83-0-goal-adrian-nino",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "Adrian Nino",
+      "assist": "Pablo Martínez Andrés",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-substitution-javier-rueda-garcia",
+      "anchor": "e-84-0-substitution-javier-rueda-garcia",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Javier Rueda García",
+      "detail": "On: Javi Galán"
+    },
+    {
+      "id": "84-0-substitution-ferran-jutgla",
+      "anchor": "e-84-0-substitution-ferran-jutgla",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Celta Vigo",
+      "player": "Ferran Jutglà",
+      "detail": "On: Iago Aspas"
+    },
+    {
+      "id": "87-0-substitution-jose-salinas",
+      "anchor": "e-87-0-substitution-jose-salinas",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Malaga",
+      "player": "José Salinas",
+      "detail": "On: Juan Berrocal"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Celta Vigo",
+      "team_slug": "celta-vigo",
+      "formation": "3-4-3",
+      "coach": "Claudio Giráldez",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "I. Radu",
+          "position": "GK",
+          "slug": "i-radu"
+        },
+        {
+          "number": 21,
+          "name": "S. Cáceres",
+          "position": "DF",
+          "slug": "sebastian-caceres"
+        },
+        {
+          "number": 18,
+          "name": "Yoel Lago",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Marcos Alonso",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Javi Rueda",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Miguel Román",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "I. Moriba",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Sergio Carreira",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Hugo González",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Jutglà",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Hugo Álvarez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Iván Villar",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "W. Swedberg",
+          "position": "MF",
+          "slug": "w-swedberg"
+        },
+        {
+          "number": 2,
+          "name": "C. Starfelt",
+          "position": "DF",
+          "slug": "carl-starfelt"
+        },
+        {
+          "number": 20,
+          "name": "Javi Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Núñez",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Javi Galán",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Pablo Durán",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "C. Driouech",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "H. Burcio",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Bayındır",
+          "position": "GK",
+          "slug": "altay-bayindir"
+        },
+        {
+          "number": 10,
+          "name": "Iago Aspas",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "A. Faye",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Malaga",
+      "team_slug": "malaga",
+      "formation": "4-4-2",
+      "coach": "Funes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alfonso Herrero",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Rafita",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Ángel Recio",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Einar Galilea",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "José Salinas",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "David Larrubia",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Izan Merino",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Pablo Martínez",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Joaquín Muñoz",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Dani Lorenzo",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Chupe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Juan Berrocal",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "J. Cajuste",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Juan Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Ramón Enríquez",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "J. Fernandez",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Eneko Jauregi",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Carlos López",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Adrián Niño Heredia",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Puga",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Rafa Rodríguez",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 6,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 470,
+      "away": 554,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "id": "cornerflick:match:blackburn-vs-qpr-championship-2026-08-29",
+    "url": "https://cornerflick.com/football/championship/matches/blackburn-vs-qpr-championship-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:29+00:00",
+    "last_updated_at": "2026-09-01T23:01:02+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:blackburn-vs-qpr-championship-2026-08-29",
+    "slug": "blackburn-vs-qpr-championship-2026-08-29",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    },
+    "away": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    }
+  },
+  "goals": [
+    {
+      "id": "49-0-goal-ryoya-morishita",
+      "anchor": "e-49-0-goal-ryoya-morishita",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Ryoya Morishita",
+      "assist": "Andri Guðjohnsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-goal-paul-smyth",
+      "anchor": "e-51-0-goal-paul-smyth",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "assist": "Rumarn Burrell",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-goal-jimmy-dunne",
+      "anchor": "e-74-0-goal-jimmy-dunne",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jimmy Dunne",
+      "assist": "Tariq Lamptey",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-yellow_card-jake-clarke-salter",
+      "anchor": "e-30-0-yellow-card-jake-clarke-salter",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jake Clarke-Salter"
+    },
+    {
+      "id": "40-0-yellow_card-ronnie-edwards",
+      "anchor": "e-40-0-yellow-card-ronnie-edwards",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Ronnie Edwards"
+    },
+    {
+      "id": "45-0-substitution-nicolas-madsen",
+      "anchor": "e-45-0-substitution-nicolas-madsen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Nicolas Madsen",
+      "detail": "On: Glen Kamara"
+    },
+    {
+      "id": "45-0-substitution-dennis-cirkin",
+      "anchor": "e-45-0-substitution-dennis-cirkin",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Dennis Cirkin",
+      "detail": "On: Tariq Lamptey"
+    },
+    {
+      "id": "49-0-goal-ryoya-morishita",
+      "anchor": "e-49-0-goal-ryoya-morishita",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Ryoya Morishita",
+      "assist": "Andri Guðjohnsen",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-goal-paul-smyth",
+      "anchor": "e-51-0-goal-paul-smyth",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "assist": "Rumarn Burrell",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-richard-kone",
+      "anchor": "e-57-0-substitution-richard-kone",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Richard Kone",
+      "detail": "On: Alfie Lloyd"
+    },
+    {
+      "id": "57-0-substitution-adam-forshaw",
+      "anchor": "e-57-0-substitution-adam-forshaw",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Adam Forshaw",
+      "detail": "On: Sam Morsy"
+    },
+    {
+      "id": "64-0-substitution-paul-smyth",
+      "anchor": "e-64-0-substitution-paul-smyth",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Kwame Poku"
+    },
+    {
+      "id": "65-0-yellow_card-andri-gudjohnsen",
+      "anchor": "e-65-0-yellow-card-andri-gudjohnsen",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen"
+    },
+    {
+      "id": "74-0-goal-jimmy-dunne",
+      "anchor": "e-74-0-goal-jimmy-dunne",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Jimmy Dunne",
+      "assist": "Tariq Lamptey",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-yellow_card-sean-mcloughlin",
+      "anchor": "e-76-0-yellow-card-sean-mcloughlin",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Sean McLoughlin"
+    },
+    {
+      "id": "80-0-yellow_card-sam-morsy",
+      "anchor": "e-80-0-yellow-card-sam-morsy",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Sam Morsy"
+    },
+    {
+      "id": "80-0-substitution-amadou-salif-mbengue",
+      "anchor": "e-80-0-substitution-amadou-salif-mbengue",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Amadou Salif Mbengue",
+      "detail": "On: Kealey Adamson"
+    },
+    {
+      "id": "81-0-substitution-yuri-ribeiro",
+      "anchor": "e-81-0-substitution-yuri-ribeiro",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Yuri Ribeiro",
+      "detail": "On: H. Pates"
+    },
+    {
+      "id": "81-0-substitution-kristi-montgomery",
+      "anchor": "e-81-0-substitution-kristi-montgomery",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Kristi Montgomery",
+      "detail": "On: Jake Garrett"
+    },
+    {
+      "id": "81-0-substitution-oladapo-afolayan",
+      "anchor": "e-81-0-substitution-oladapo-afolayan",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "detail": "On: J. Fevrier"
+    },
+    {
+      "id": "88-0-substitution-todd-cantwell",
+      "anchor": "e-88-0-substitution-todd-cantwell",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "detail": "On: Frank Vare"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "4-2-3-1",
+      "coach": "Tony Mowbray",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Tóth",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "R. Alebiosu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Yuri Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "A. Forshaw",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Sam Morsy",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 53,
+          "name": "F. Vare",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-2-3-1",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "A. Mbengue",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Dunne",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Clarke-Salter",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "D. Cirkin",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Madsen",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "I. Chair",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "R. Burrell",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 48,
+          "name": "T. Lamptey",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 521,
+      "away": 439,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

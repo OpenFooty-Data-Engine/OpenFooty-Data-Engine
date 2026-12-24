@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "id": "cornerflick:match:auxerre-vs-nice-ligue-1-2026-09-12",
+    "url": "https://cornerflick.com/football/ligue-1/matches/auxerre-vs-nice-ligue-1-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:06:29+00:00",
+    "last_updated_at": "2026-09-15T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:auxerre-vs-nice-ligue-1-2026-09-12",
+    "slug": "auxerre-vs-nice-ligue-1-2026-09-12",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stade de l'Abbé-Deschamps",
+      "city": "Auxerre"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Francois Letexier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Auxerre",
+      "slug": "auxerre",
+      "code": "AUX",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/auxerre"
+    },
+    "away": {
+      "name": "Nice",
+      "slug": "nice",
+      "code": "NIC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nice"
+    }
+  },
+  "goals": [
+    {
+      "id": "74-0-goal-cameron-archer",
+      "anchor": "e-74-0-goal-cameron-archer",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Cameron Archer",
+      "assist": "Christ Makosso",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "44-0-yellow_card-kevin-danois",
+      "anchor": "e-44-0-yellow-card-kevin-danois",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Kevin Danois"
+    },
+    {
+      "id": "71-0-substitution-remy-labeau-lascary",
+      "anchor": "e-71-0-substitution-remy-labeau-lascary",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Remy Labeau Lascary",
+      "detail": "On: Romain Faivre"
+    },
+    {
+      "id": "72-0-substitution-niels-nkounkou",
+      "anchor": "e-72-0-substitution-niels-nkounkou",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Niels Nkounkou",
+      "detail": "On: Ali Abdi"
+    },
+    {
+      "id": "74-0-yellow_card-djibril-coulibaly",
+      "anchor": "e-74-0-yellow-card-djibril-coulibaly",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Djibril Coulibaly"
+    },
+    {
+      "id": "74-0-goal-cameron-archer",
+      "anchor": "e-74-0-goal-cameron-archer",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Cameron Archer",
+      "assist": "Christ Makosso",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-substitution-danny-namaso",
+      "anchor": "e-81-0-substitution-danny-namaso",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Danny Namaso",
+      "detail": "On: Naouirou Ahamada"
+    },
+    {
+      "id": "82-0-substitution-arthur-piedfort",
+      "anchor": "e-82-0-substitution-arthur-piedfort",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Arthur Piedfort",
+      "detail": "On: Pierre Ekwah"
+    },
+    {
+      "id": "86-0-substitution-sepe-elye-wahi",
+      "anchor": "e-86-0-substitution-sepe-elye-wahi",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi",
+      "detail": "On: Sofiane Diop"
+    },
+    {
+      "id": "86-0-substitution-mohamed-amoura",
+      "anchor": "e-86-0-substitution-mohamed-amoura",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Mohamed Amoura",
+      "detail": "On: Nathan Ngoumou"
+    },
+    {
+      "id": "86-0-substitution-axel-witsel",
+      "anchor": "e-86-0-substitution-axel-witsel",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Axel Witsel",
+      "detail": "On: Hicham Boudaoui"
+    },
+    {
+      "id": "86-0-substitution-mohamed-abdelmoneim",
+      "anchor": "e-86-0-substitution-mohamed-abdelmoneim",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Mohamed Abdelmoneim",
+      "detail": "On: Isak Jansson"
+    },
+    {
+      "id": "87-0-substitution-cameron-archer",
+      "anchor": "e-87-0-substitution-cameron-archer",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Auxerre",
+      "player": "Cameron Archer",
+      "detail": "On: Rayan Mandengue"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Auxerre",
+      "team_slug": "auxerre",
+      "formation": "4-2-3-1",
+      "coach": "W. Still",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "M. Diop",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Sy",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "C. Makosso",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Tuanzebe",
+          "position": "DF",
+          "slug": "axel-tuanzebe"
+        },
+        {
+          "number": 92,
+          "name": "C. Akpa",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "K. Danois",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "A. Piedfort",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Namaso",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "F. Oppegård",
+          "position": "MF",
+          "slug": "f-oppegard"
+        },
+        {
+          "number": 3,
+          "name": "R. Labeau Lascary",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Archer",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 35,
+          "name": "E. Legros",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "P. Nardi",
+          "position": "GK"
+        },
+        {
+          "number": 77,
+          "name": "Aristide Zossou",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Ahamada",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "S. Diomandé",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "L. Dioubate",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "P. Ekwah",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Faivre",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "R. Mandengue",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nice",
+      "team_slug": "nice",
+      "formation": "3-4-2-1",
+      "coach": "O. Pantaloni",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "Y. Diouf",
+          "position": "GK",
+          "slug": "yehvann-diouf"
+        },
+        {
+          "number": 5,
+          "name": "Mohamed Abdelmonem",
+          "position": "DF",
+          "slug": "mohamed-abdelmonem"
+        },
+        {
+          "number": 55,
+          "name": "Y. Ndayishimiye",
+          "position": "DF",
+          "slug": "y-ndayishimiye"
+        },
+        {
+          "number": 35,
+          "name": "X. Mandza Tsiendi",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "J. Clauss",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "D. Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "A. Witsel",
+          "position": "MF",
+          "slug": "axel-witsel"
+        },
+        {
+          "number": 27,
+          "name": "N. Nkounkou",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "G. Hein",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "E. Wahi",
+          "position": "MF",
+          "slug": "e-wahi"
+        },
+        {
+          "number": 9,
+          "name": "M. Amoura",
+          "position": "FW",
+          "slug": "mohamed-amoura"
+        }
+      ],
+      "bench": [
+        {
+          "number": 87,
+          "name": "E. Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "H. Boudaoui",
+          "position": "MF",
+          "slug": "hicham-boudaoui"
+        },
+        {
+          "number": 77,
+          "name": "T. Boulhendi",
+          "position": "GK",
+          "slug": "t-boulhendi"
+        },
+        {
+          "number": 38,
+          "name": "A. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "A. Abdi",
+          "position": "DF",
+          "slug": "ali-abdi"
+        },
+        {
+          "number": 21,
+          "name": "I. Jansson",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "D. Morana",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "N. Ngoumou",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 32,
+      "away": 68,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 295,
+      "away": 641,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

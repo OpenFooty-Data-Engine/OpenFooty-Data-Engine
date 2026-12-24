@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "id": "cornerflick:match:juventus-vs-parma-serie-a-2026-08-29",
+    "url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-parma-serie-a-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:06+00:00",
+    "last_updated_at": "2026-09-01T23:00:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:juventus-vs-parma-serie-a-2026-08-29",
+    "slug": "juventus-vs-parma-serie-a-2026-08-29",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Juventus",
+      "slug": "juventus",
+      "code": "JUV",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/juventus"
+    },
+    "away": {
+      "name": "Parma",
+      "slug": "parma",
+      "code": "PAR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/parma"
+    }
+  },
+  "goals": [
+    {
+      "id": "63-0-goal-n-gonzalez",
+      "anchor": "e-63-0-goal-n-gonzalez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "N. Gonzalez",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-t-koopmeiners",
+      "anchor": "e-88-0-goal-t-koopmeiners",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "T. Koopmeiners",
+      "assist": "M. Locatelli",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-yellow_card-j-lucumi",
+      "anchor": "e-10-0-yellow-card-j-lucumi",
+      "minute": 10,
+      "clock": "10'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "J. Lucumi"
+    },
+    {
+      "id": "54-0-yellow_card-m-locatelli",
+      "anchor": "e-54-0-yellow-card-m-locatelli",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "M. Locatelli"
+    },
+    {
+      "id": "55-0-yellow_card-e-delprato",
+      "anchor": "e-55-0-yellow-card-e-delprato",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "E. Delprato"
+    },
+    {
+      "id": "57-0-substitution-j-david",
+      "anchor": "e-57-0-substitution-j-david",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "J. David",
+      "detail": "On: N. Gonzalez"
+    },
+    {
+      "id": "57-0-substitution-j-boga",
+      "anchor": "e-57-0-substitution-j-boga",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "J. Boga",
+      "detail": "On: K. Alajbegovic"
+    },
+    {
+      "id": "62-0-substitution-c-ordonez",
+      "anchor": "e-62-0-substitution-c-ordonez",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "C. Ordonez",
+      "detail": "On: B. Cremaschi"
+    },
+    {
+      "id": "62-0-substitution-s-lontani",
+      "anchor": "e-62-0-substitution-s-lontani",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "S. Lontani",
+      "detail": "On: D. Romero"
+    },
+    {
+      "id": "63-0-goal-n-gonzalez",
+      "anchor": "e-63-0-goal-n-gonzalez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "N. Gonzalez",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-j-lucumi",
+      "anchor": "e-75-0-substitution-j-lucumi",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "J. Lucumi",
+      "detail": "On: L. Kelly"
+    },
+    {
+      "id": "76-0-substitution-f-conceicao",
+      "anchor": "e-76-0-substitution-f-conceicao",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "F. Conceicao",
+      "detail": "On: A. Cambiaso"
+    },
+    {
+      "id": "78-0-yellow_card-m-troilo",
+      "anchor": "e-78-0-yellow-card-m-troilo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "M. Troilo"
+    },
+    {
+      "id": "80-0-substitution-e-b-toure",
+      "anchor": "e-80-0-substitution-e-b-toure",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "E. B. Toure",
+      "detail": "On: N. Elphege"
+    },
+    {
+      "id": "80-0-substitution-a-bernabe",
+      "anchor": "e-80-0-substitution-a-bernabe",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "A. Bernabe",
+      "detail": "On: A. Konate"
+    },
+    {
+      "id": "84-0-substitution-s-britschgi",
+      "anchor": "e-84-0-substitution-s-britschgi",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "S. Britschgi",
+      "detail": "On: P. Almqvist"
+    },
+    {
+      "id": "86-0-substitution-a-cambiaso",
+      "anchor": "e-86-0-substitution-a-cambiaso",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "A. Cambiaso",
+      "detail": "On: T. Koopmeiners"
+    },
+    {
+      "id": "88-0-goal-t-koopmeiners",
+      "anchor": "e-88-0-goal-t-koopmeiners",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Juventus",
+      "player": "T. Koopmeiners",
+      "assist": "M. Locatelli",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-a-konate",
+      "anchor": "e-90-3-yellow-card-a-konate",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Parma",
+      "player": "A. Konate"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Juventus",
+      "team_slug": "juventus",
+      "formation": "4-2-3-1",
+      "coach": "Luciano Spalletti",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "G. Vicario",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "P. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "J. Lucumí",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Bremer",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Z. Çelik",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Locatelli",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Douglas Luiz",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Francisco Conceição",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. David",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "J. Boga",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "R. Kolo Muani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "A. Milik",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "J. Ekhator",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "A. Cambiaso",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Kerim-Sam Alajbegović",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "T. Koopmeiners",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "D. Rugani",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "J. Cabal",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "F. Gatti",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Kelly",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "K. Grabara",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "C. Pinsoglio",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "N. González",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Parma",
+      "team_slug": "parma",
+      "formation": "4-3-3",
+      "coach": "Carlos Cuesta",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "E. Corvi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "E. Del Prato",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "D. Drobnic",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "M. Troilo",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "E. Valeri",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "C. Ordoñez",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "M. Keita",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Adrián Bernabé",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Britschgi",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "E. Touré",
+          "position": "FW"
+        },
+        {
+          "number": 76,
+          "name": "S. Lontani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "A. N&apos;Diaye",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Valenti",
+          "position": "DF"
+        },
+        {
+          "number": 80,
+          "name": "G. Fabbian",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Cremaschi",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "F. Carboni",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "O. Sørensen",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "T. De Martis",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "O. Diallo",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "N. Elphege",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "P. Almqvist",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "M. Frigan",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "D. Romero",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "G. Daffara",
+          "position": "GK"
+        },
+        {
+          "number": 75,
+          "name": "A. Mazzocchi",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.66,
+      "away": 0.22,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 527,
+      "away": 394,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 90,
+      "away": 84,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 23,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    }
+  ]
+}

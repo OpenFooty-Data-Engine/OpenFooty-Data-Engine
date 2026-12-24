@@ -1,0 +1,620 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bayern-munchen-vs-bodoglimt-champions-league-2026-09-10",
+    "url": "https://cornerflick.com/football/champions-league/matches/bayern-munchen-vs-bodoglimt-champions-league-2026-09-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:49:23+00:00",
+    "last_updated_at": "2026-09-13T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bayern-munchen-vs-bodoglimt-champions-league-2026-09-10",
+    "slug": "bayern-munchen-vs-bodoglimt-champions-league-2026-09-10",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-10T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 0
+    },
+    "venue": {
+      "name": "Allianz Arena",
+      "city": "Munich"
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    },
+    "away": {
+      "name": "Bodo/Glimt",
+      "slug": "bodoglimt",
+      "code": "BOD",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bodoglimt"
+    }
+  },
+  "goals": [
+    {
+      "id": "47-0-goal-jamal-musiala",
+      "anchor": "e-47-0-goal-jamal-musiala",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Jamal Musiala",
+      "assist": "Harry Kane",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-harry-kane",
+      "anchor": "e-61-0-goal-harry-kane",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Harry Kane",
+      "assist": "Michael Olise",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-goal-alphonso-davies",
+      "anchor": "e-77-0-goal-alphonso-davies",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Alphonso Davies",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-goal-michael-olise",
+      "anchor": "e-83-0-goal-michael-olise",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "assist": "Lennart Karl",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-michael-olise",
+      "anchor": "e-90-2-goal-michael-olise",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-0-substitution-nikita-haikin",
+      "anchor": "e-45-0-substitution-nikita-haikin",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Nikita Haikin",
+      "detail": "On: Julian Faye Lund"
+    },
+    {
+      "id": "47-0-goal-jamal-musiala",
+      "anchor": "e-47-0-goal-jamal-musiala",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Jamal Musiala",
+      "assist": "Harry Kane",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-yellow_card-sondre-fet",
+      "anchor": "e-58-0-yellow-card-sondre-fet",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Sondre Fet"
+    },
+    {
+      "id": "61-0-goal-harry-kane",
+      "anchor": "e-61-0-goal-harry-kane",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Harry Kane",
+      "assist": "Michael Olise",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-substitution-sondre-fet",
+      "anchor": "e-65-0-substitution-sondre-fet",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Sondre Fet",
+      "detail": "On: Jens Petter Hauge"
+    },
+    {
+      "id": "65-0-substitution-konrad-laimer",
+      "anchor": "e-65-0-substitution-konrad-laimer",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Konrad Laimer",
+      "detail": "On: Josip Stanišić"
+    },
+    {
+      "id": "65-0-substitution-jamal-musiala",
+      "anchor": "e-65-0-substitution-jamal-musiala",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Jamal Musiala",
+      "detail": "On: Ismael Saibari"
+    },
+    {
+      "id": "71-0-substitution-joshua-kitolano",
+      "anchor": "e-71-0-substitution-joshua-kitolano",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Joshua Kitolano",
+      "detail": "On: Ulrik Saltnes"
+    },
+    {
+      "id": "77-0-goal-alphonso-davies",
+      "anchor": "e-77-0-goal-alphonso-davies",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Alphonso Davies",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-substitution-luis-diaz",
+      "anchor": "e-80-0-substitution-luis-diaz",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Luis Díaz",
+      "detail": "On: Lennart Karl"
+    },
+    {
+      "id": "80-0-substitution-alphonso-davies",
+      "anchor": "e-80-0-substitution-alphonso-davies",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Alphonso Davies",
+      "detail": "On: Hiroki Ito"
+    },
+    {
+      "id": "80-0-substitution-joshua-kimmich",
+      "anchor": "e-80-0-substitution-joshua-kimmich",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Joshua Kimmich",
+      "detail": "On: Tom Bischof"
+    },
+    {
+      "id": "81-0-substitution-andreas-helmersen",
+      "anchor": "e-81-0-substitution-andreas-helmersen",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Andreas Helmersen",
+      "detail": "On: Ola Brynhildsen"
+    },
+    {
+      "id": "81-0-substitution-fredrik-bjorkan",
+      "anchor": "e-81-0-substitution-fredrik-bjorkan",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Fredrik Bjorkan",
+      "detail": "On: Isak Dybvik Maatta"
+    },
+    {
+      "id": "83-0-goal-michael-olise",
+      "anchor": "e-83-0-goal-michael-olise",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "assist": "Lennart Karl",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-red_card-odin-luras-bjortuft",
+      "anchor": "e-87-0-red-card-odin-luras-bjortuft",
+      "minute": 87,
+      "clock": "87'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Bodo/Glimt",
+      "player": "Odin Luras Bjortuft"
+    },
+    {
+      "id": "90-2-goal-michael-olise",
+      "anchor": "e-90-2-goal-michael-olise",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Neuer",
+          "position": "GK",
+          "slug": "manuel-neuer"
+        },
+        {
+          "number": 27,
+          "name": "K. Laimer",
+          "position": "DF",
+          "slug": "konrad-laimer"
+        },
+        {
+          "number": 2,
+          "name": "D. Upamecano",
+          "position": "DF",
+          "slug": "dayot-upamecano"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        },
+        {
+          "number": 19,
+          "name": "A. Davies",
+          "position": "DF",
+          "slug": "alphonso-davies"
+        },
+        {
+          "number": 6,
+          "name": "J. Kimmich",
+          "position": "MF",
+          "slug": "joshua-kimmich"
+        },
+        {
+          "number": 45,
+          "name": "A. Pavlović",
+          "position": "MF",
+          "slug": "aleksandar-pavlovic"
+        },
+        {
+          "number": 17,
+          "name": "M. Olise",
+          "position": "MF",
+          "slug": "michael-olise"
+        },
+        {
+          "number": 10,
+          "name": "J. Musiala",
+          "position": "MF",
+          "slug": "jamal-musiala"
+        },
+        {
+          "number": 14,
+          "name": "L. Díaz",
+          "position": "MF",
+          "slug": "luis-diaz"
+        },
+        {
+          "number": 9,
+          "name": "H. Kane",
+          "position": "FW",
+          "slug": "harry-kane"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Bara Ndiaye",
+          "position": "MF",
+          "slug": "bara-ndiaye"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 34,
+          "name": "I. Saibari",
+          "position": "MF",
+          "slug": "ismael-saibari"
+        },
+        {
+          "number": 3,
+          "name": "Kim Min-Jae",
+          "position": "DF",
+          "slug": "kim-min-jae"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Ulreich",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "MF",
+          "slug": "l-karl"
+        },
+        {
+          "number": 23,
+          "name": "S. Boey",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "DF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 40,
+          "name": "J. Urbig",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bodo/Glimt",
+      "team_slug": "bodoglimt",
+      "formation": "4-3-3",
+      "coach": "K. Knutsen",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "N. Haikin",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "F. Sjøvold",
+          "position": "DF",
+          "slug": "f-sjovold"
+        },
+        {
+          "number": 2,
+          "name": "V. Nielsen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "O. Bjørtuft",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "F. Bjørkan",
+          "position": "DF",
+          "slug": "fredrik-bjorkan"
+        },
+        {
+          "number": 16,
+          "name": "J. Kitolano",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Berg",
+          "position": "MF",
+          "slug": "patrick-berg"
+        },
+        {
+          "number": 19,
+          "name": "S. Fet",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "S. Auklend",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "A. Helmersen",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "O. Didrik Blomberg",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "K. Solhaug",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "U. Saltnes",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "J. Mvuka",
+          "position": "MF",
+          "slug": "j-mvuka"
+        },
+        {
+          "number": 25,
+          "name": "I. Määttä",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Faye Lund",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "J. Hauge",
+          "position": "MF",
+          "slug": "jens-petter-hauge"
+        },
+        {
+          "number": 17,
+          "name": "O. Brynhildsen",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "H. Aleesami",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 66,
+      "away": 34,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 25,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 11,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 699,
+      "away": 355,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

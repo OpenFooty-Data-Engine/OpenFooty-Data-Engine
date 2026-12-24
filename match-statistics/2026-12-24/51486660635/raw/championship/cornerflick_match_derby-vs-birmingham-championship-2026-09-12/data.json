@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "id": "cornerflick:match:derby-vs-birmingham-championship-2026-09-12",
+    "url": "https://cornerflick.com/football/championship/matches/derby-vs-birmingham-championship-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:20+00:00",
+    "last_updated_at": "2026-09-15T23:00:53+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:derby-vs-birmingham-championship-2026-09-12",
+    "slug": "derby-vs-birmingham-championship-2026-09-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-12T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Pride Park",
+      "city": "Derby"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "J. Busby"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Derby",
+      "slug": "derby",
+      "code": "DER",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/derby"
+    },
+    "away": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    }
+  },
+  "goals": [
+    {
+      "id": "40-0-goal-bobby-clark",
+      "anchor": "e-40-0-goal-bobby-clark",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Bobby Clark",
+      "assist": "Sammie Szmodics",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-carlos-vicente",
+      "anchor": "e-42-0-goal-carlos-vicente",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Carlos Vicente",
+      "assist": "Liam Millar",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-paik-seung-ho",
+      "anchor": "e-63-0-goal-paik-seung-ho",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Paik Seung-Ho",
+      "assist": "Liam Millar",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-yellow_card-mohammed-fuseini",
+      "anchor": "e-19-0-yellow-card-mohammed-fuseini",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Mohammed Fuseini"
+    },
+    {
+      "id": "21-0-yellow_card-alex-cochrane",
+      "anchor": "e-21-0-yellow-card-alex-cochrane",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Alex Cochrane"
+    },
+    {
+      "id": "40-0-goal-bobby-clark",
+      "anchor": "e-40-0-goal-bobby-clark",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Bobby Clark",
+      "assist": "Sammie Szmodics",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-carlos-vicente",
+      "anchor": "e-42-0-goal-carlos-vicente",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Carlos Vicente",
+      "assist": "Liam Millar",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-yellow_card-august-priske",
+      "anchor": "e-44-0-yellow-card-august-priske",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske"
+    },
+    {
+      "id": "54-0-substitution-henrik-wendel-meister",
+      "anchor": "e-54-0-substitution-henrik-wendel-meister",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Henrik Wendel Meister",
+      "detail": "On: Oscar Fraulo"
+    },
+    {
+      "id": "60-0-substitution-jhon-elmer-solis-romero",
+      "anchor": "e-60-0-substitution-jhon-elmer-solis-romero",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Jhon Elmer Solís Romero",
+      "detail": "On: Paik Seung-Ho"
+    },
+    {
+      "id": "63-0-goal-paik-seung-ho",
+      "anchor": "e-63-0-goal-paik-seung-ho",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Paik Seung-Ho",
+      "assist": "Liam Millar",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-august-priske",
+      "anchor": "e-73-0-substitution-august-priske",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "detail": "On: Luis Vasquez"
+    },
+    {
+      "id": "73-0-substitution-liam-millar",
+      "anchor": "e-73-0-substitution-liam-millar",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "detail": "On: Ethan Laird"
+    },
+    {
+      "id": "85-0-substitution-d-ozoh",
+      "anchor": "e-85-0-substitution-d-ozoh",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "D. Ozoh",
+      "detail": "On: Corey Blackett-Taylor"
+    },
+    {
+      "id": "85-0-substitution-eiran-joe-cashin",
+      "anchor": "e-85-0-substitution-eiran-joe-cashin",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Eiran Joe Cashin",
+      "detail": "On: Ryan Hedges"
+    },
+    {
+      "id": "90-5-substitution-charlie-taylor",
+      "anchor": "e-90-5-substitution-charlie-taylor",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Charlie Taylor",
+      "detail": "On: Lars-Jørgen Salvesen"
+    },
+    {
+      "id": "90-6-substitution-jay-stansfield",
+      "anchor": "e-90-6-substitution-jay-stansfield",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "detail": "On: Kristoffer Lund"
+    },
+    {
+      "id": "90-6-substitution-carlos-vicente",
+      "anchor": "e-90-6-substitution-carlos-vicente",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Carlos Vicente",
+      "detail": "On: Dael Fry"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Derby",
+      "team_slug": "derby",
+      "formation": "4-2-3-1",
+      "coach": "J. Eustace",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Widell Zetterström",
+          "position": "GK",
+          "slug": "jacob-widell-zetterstrom"
+        },
+        {
+          "number": 23,
+          "name": "J. Ward",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Langås",
+          "position": "DF",
+          "slug": "sondre-langas"
+        },
+        {
+          "number": 44,
+          "name": "E. Cashin",
+          "position": "DF",
+          "slug": "e-cashin"
+        },
+        {
+          "number": 18,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "B. Clark",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "D. Ozoh",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "H. Meister",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Szmodics",
+          "position": "MF",
+          "slug": "s-szmodics"
+        },
+        {
+          "number": 16,
+          "name": "M. Fuseini",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Morris",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "J. Vickers",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "C. Blackett-Taylor",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "O. Fraulo",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "R. Hedges",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "M. Johnston",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Mowatt",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "R. Nyambe",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Salvesen",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "D. Sanderson",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Beadle",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 9,
+          "name": "A. Priske",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "Paik Seung-Ho",
+          "position": "MF",
+          "slug": "paik-seung-ho"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "K. Lund",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "E. Laird",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "K. Fujimoto",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Ducksch",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "L. Buchanan",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "D. Fry",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 377,
+      "away": 273,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

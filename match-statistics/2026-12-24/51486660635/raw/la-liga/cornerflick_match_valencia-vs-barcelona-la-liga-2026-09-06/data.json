@@ -1,0 +1,696 @@
+{
+  "meta": {
+    "id": "cornerflick:match:valencia-vs-barcelona-la-liga-2026-09-06",
+    "url": "https://cornerflick.com/football/la-liga/matches/valencia-vs-barcelona-la-liga-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:47:19+00:00",
+    "last_updated_at": "2026-09-09T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:valencia-vs-barcelona-la-liga-2026-09-06",
+    "slug": "valencia-vs-barcelona-la-liga-2026-09-06",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-06T14:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 5
+    },
+    "venue": {
+      "name": "Estadio de Mestalla",
+      "city": "Valencia"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Isidro Diaz de Mera Escuderos"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Valencia",
+      "slug": "valencia",
+      "code": "VAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/valencia"
+    },
+    "away": {
+      "name": "Barcelona",
+      "slug": "barcelona",
+      "code": "BAR",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/barcelona"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-lamine-yamal",
+      "anchor": "e-6-0-goal-lamine-yamal",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "assist": "Fermín López",
+      "credited_side": "away"
+    },
+    {
+      "id": "22-0-goal-fermin-lopez",
+      "anchor": "e-22-0-goal-fermin-lopez",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Fermín López",
+      "assist": "Anthony Gordon",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-goal-raphael-dias-belloli",
+      "anchor": "e-50-0-goal-raphael-dias-belloli",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Fermín López",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-goal-pedri",
+      "anchor": "e-79-0-goal-pedri",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Pedri",
+      "assist": "Daniel Olmo Carvajal",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-goal-lamine-yamal",
+      "anchor": "e-84-0-goal-lamine-yamal",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "assist": "Daniel Olmo Carvajal",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-lamine-yamal",
+      "anchor": "e-6-0-goal-lamine-yamal",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "assist": "Fermín López",
+      "credited_side": "away"
+    },
+    {
+      "id": "8-0-var-lamine-yamal",
+      "anchor": "e-8-0-var-lamine-yamal",
+      "minute": 8,
+      "clock": "8'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "22-0-goal-fermin-lopez",
+      "anchor": "e-22-0-goal-fermin-lopez",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Fermín López",
+      "assist": "Anthony Gordon",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-substitution-eric-garcia",
+      "anchor": "e-29-0-substitution-eric-garcia",
+      "minute": 29,
+      "clock": "29'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Eric García",
+      "detail": "On: Jules Koundé"
+    },
+    {
+      "id": "45-3-yellow_card-pau-cubarsi",
+      "anchor": "e-45-3-yellow-card-pau-cubarsi",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Pau Cubarsí"
+    },
+    {
+      "id": "47-0-yellow_card-rodrigo-hernandez-cascante",
+      "anchor": "e-47-0-yellow-card-rodrigo-hernandez-cascante",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Rodrigo Hernandez Cascante"
+    },
+    {
+      "id": "50-0-goal-raphael-dias-belloli",
+      "anchor": "e-50-0-goal-raphael-dias-belloli",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Fermín López",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-substitution-jose-luis-garcia-vaya",
+      "anchor": "e-54-0-substitution-jose-luis-garcia-vaya",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "José Luis García Vayá",
+      "detail": "On: César Tárrega Requeni"
+    },
+    {
+      "id": "54-0-substitution-pablo-maffeo",
+      "anchor": "e-54-0-substitution-pablo-maffeo",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Pablo Maffeo",
+      "detail": "On: Harvey Elliott"
+    },
+    {
+      "id": "54-0-substitution-jesus-vazquez",
+      "anchor": "e-54-0-substitution-jesus-vazquez",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Jesús Vázquez",
+      "detail": "On: José Gayà"
+    },
+    {
+      "id": "62-0-substitution-anthony-gordon",
+      "anchor": "e-62-0-substitution-anthony-gordon",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Anthony Gordon",
+      "detail": "On: Karim Adeyemi"
+    },
+    {
+      "id": "62-0-substitution-rodrigo-hernandez-cascante",
+      "anchor": "e-62-0-substitution-rodrigo-hernandez-cascante",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Rodrigo Hernandez Cascante",
+      "detail": "On: Marc Bernal"
+    },
+    {
+      "id": "62-0-substitution-pau-cubarsi",
+      "anchor": "e-62-0-substitution-pau-cubarsi",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Pau Cubarsí",
+      "detail": "On: Andreas Christensen"
+    },
+    {
+      "id": "62-0-substitution-mouctar-diakhaby",
+      "anchor": "e-62-0-substitution-mouctar-diakhaby",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Mouctar Diakhaby",
+      "detail": "On: Iker Córdoba"
+    },
+    {
+      "id": "62-0-substitution-javi-guerra",
+      "anchor": "e-62-0-substitution-javi-guerra",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Javi Guerra",
+      "detail": "On: Ryunosuke Sato"
+    },
+    {
+      "id": "65-0-yellow_card-fermin-lopez",
+      "anchor": "e-65-0-yellow-card-fermin-lopez",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Fermín López"
+    },
+    {
+      "id": "75-0-substitution-fermin-lopez",
+      "anchor": "e-75-0-substitution-fermin-lopez",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Fermín López",
+      "detail": "On: Daniel Olmo Carvajal"
+    },
+    {
+      "id": "76-0-substitution-david-otorbi-ejededawe",
+      "anchor": "e-76-0-substitution-david-otorbi-ejededawe",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "David Otorbi Ejededawe",
+      "detail": "On: Hugo Duro"
+    },
+    {
+      "id": "79-0-goal-pedri",
+      "anchor": "e-79-0-goal-pedri",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Pedri",
+      "assist": "Daniel Olmo Carvajal",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-yellow_card-arnau-martinez-lopez",
+      "anchor": "e-81-0-yellow-card-arnau-martinez-lopez",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Valencia",
+      "player": "Arnau Martínez López"
+    },
+    {
+      "id": "81-0-substitution-pedri",
+      "anchor": "e-81-0-substitution-pedri",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Pedri",
+      "detail": "On: Gabriel Jesus"
+    },
+    {
+      "id": "84-0-goal-lamine-yamal",
+      "anchor": "e-84-0-goal-lamine-yamal",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "assist": "Daniel Olmo Carvajal",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-var-lamine-yamal",
+      "anchor": "e-84-0-var-lamine-yamal",
+      "minute": 84,
+      "clock": "84'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Barcelona",
+      "player": "Lamine Yamal",
+      "detail": "Goal confirmed"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Valencia",
+      "team_slug": "valencia",
+      "formation": "5-3-2",
+      "coach": "Carlos Corberán",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Dimitrievski",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Pablo Maffeo",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Arnau Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Pepelu",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Diakhaby",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jesús Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "David Otorbi",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Dieng",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "F. Ugrinic",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Danjuma",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Javi Guerra",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "K. van Oevelen",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "César Tárrega",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "R. Sato",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Dani Raba",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Aaron Mayol",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "José Gayà",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Rodrigo Gamón",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Elliott",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Hugo Duro",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "J. Dura",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Iker Córdoba",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Aimar Blázquez",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Barcelona",
+      "team_slug": "barcelona",
+      "formation": "4-2-3-1",
+      "coach": "H. Flick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Joan García",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Eric García",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Pau Cubarsí Paredes",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Gerard Martín",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "X. Espart",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Pedri",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Rodri",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Lamine Yamal",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Fermín",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Gordon",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Raphinha",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Marc Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Alejandro Balde",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "K. Adeyemi",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "H. Abdelkarim",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "João Cancelo",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Christensen",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Gabriel Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Gavi",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "J. Koundé",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "D. Livaković",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Dani Olmo",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "W. Szczęsny",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 26,
+      "away": 74,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 3,
+      "away": 25,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 280,
+      "away": 789,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

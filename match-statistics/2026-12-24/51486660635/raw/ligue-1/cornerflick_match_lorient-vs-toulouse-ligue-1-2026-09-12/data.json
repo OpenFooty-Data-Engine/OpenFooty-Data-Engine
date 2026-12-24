@@ -1,0 +1,563 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lorient-vs-toulouse-ligue-1-2026-09-12",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lorient-vs-toulouse-ligue-1-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:06:28+00:00",
+    "last_updated_at": "2026-09-15T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lorient-vs-toulouse-ligue-1-2026-09-12",
+    "slug": "lorient-vs-toulouse-ligue-1-2026-09-12",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stade du Moustoir",
+      "city": "Lorient"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Aurelien Petit"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lorient",
+      "slug": "lorient",
+      "code": "LOR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lorient"
+    },
+    "away": {
+      "name": "Toulouse",
+      "slug": "toulouse",
+      "code": "TOU",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/toulouse"
+    }
+  },
+  "goals": [
+    {
+      "id": "37-0-goal-ibrahima-balde",
+      "anchor": "e-37-0-goal-ibrahima-balde",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Ibrahima Balde",
+      "assist": "Panos Katseris",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-noah-mbamba",
+      "anchor": "e-39-0-goal-noah-mbamba",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Mbamba",
+      "assist": "Panos Katseris",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-casper-tengstedt",
+      "anchor": "e-48-0-goal-casper-tengstedt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "assist": "Cristian Casseres",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-goal-thomas-jorgensen",
+      "anchor": "e-68-0-goal-thomas-jorgensen",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Thomas Jorgensen",
+      "assist": "Cristian Casseres",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "17-0-yellow_card-panos-katseris",
+      "anchor": "e-17-0-yellow-card-panos-katseris",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Panos Katseris"
+    },
+    {
+      "id": "37-0-goal-ibrahima-balde",
+      "anchor": "e-37-0-goal-ibrahima-balde",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Ibrahima Balde",
+      "assist": "Panos Katseris",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-noah-mbamba",
+      "anchor": "e-39-0-goal-noah-mbamba",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Mbamba",
+      "assist": "Panos Katseris",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-rafik-messali",
+      "anchor": "e-45-0-substitution-rafik-messali",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Rafik Messali",
+      "detail": "On: Niko Sigur"
+    },
+    {
+      "id": "45-0-substitution-santiago-hidalgo",
+      "anchor": "e-45-0-substitution-santiago-hidalgo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Santiago Hidalgo",
+      "detail": "On: Casper Tengstedt"
+    },
+    {
+      "id": "48-0-goal-casper-tengstedt",
+      "anchor": "e-48-0-goal-casper-tengstedt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Casper Tengstedt",
+      "assist": "Cristian Casseres",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-substitution-panos-katseris",
+      "anchor": "e-58-0-substitution-panos-katseris",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Panos Katseris",
+      "detail": "On: Théo Le Bris"
+    },
+    {
+      "id": "58-0-substitution-gabin-bernardeau",
+      "anchor": "e-58-0-substitution-gabin-bernardeau",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Gabin Bernardeau",
+      "detail": "On: Isak Jensen"
+    },
+    {
+      "id": "67-0-substitution-ilyas-azizi",
+      "anchor": "e-67-0-substitution-ilyas-azizi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Ilyas Azizi",
+      "detail": "On: Sion Oppong"
+    },
+    {
+      "id": "68-0-goal-thomas-jorgensen",
+      "anchor": "e-68-0-goal-thomas-jorgensen",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Thomas Jorgensen",
+      "assist": "Cristian Casseres",
+      "credited_side": "away"
+    },
+    {
+      "id": "69-0-substitution-ibrahima-balde",
+      "anchor": "e-69-0-substitution-ibrahima-balde",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Ibrahima Balde",
+      "detail": "On: Mamadou Kone"
+    },
+    {
+      "id": "69-0-substitution-noah-mbamba",
+      "anchor": "e-69-0-substitution-noah-mbamba",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Mbamba",
+      "detail": "On: Arthur Avom"
+    },
+    {
+      "id": "84-0-substitution-niklas-schmidt",
+      "anchor": "e-84-0-substitution-niklas-schmidt",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Niklas Schmidt",
+      "detail": "On: Alexis Vossah"
+    },
+    {
+      "id": "84-0-substitution-christ-tape",
+      "anchor": "e-84-0-substitution-christ-tape",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Toulouse",
+      "player": "Christ Tape",
+      "detail": "On: Ismaïl Diallo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lorient",
+      "team_slug": "lorient",
+      "formation": "3-4-2-1",
+      "coach": "A. Dujeux",
+      "starting_xi": [
+        {
+          "number": 38,
+          "name": "Y. Mvogo",
+          "position": "GK",
+          "slug": "yvon-mvogo"
+        },
+        {
+          "number": 20,
+          "name": "D. Sylla",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Talbi",
+          "position": "DF",
+          "slug": "montassar-talbi"
+        },
+        {
+          "number": 32,
+          "name": "N. Adjei",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "P. Katseris",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Cadiou",
+          "position": "MF"
+        },
+        {
+          "number": 72,
+          "name": "N. Mbamba",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "K. Kouassi",
+          "position": "MF",
+          "slug": "k-kouassi"
+        },
+        {
+          "number": 33,
+          "name": "G. Bernardeau",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Makengo",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "I. Baldé",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "S. Faye",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Georgen",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "B. Kamara",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "M. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 55,
+          "name": "N. Obaretin",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "I. Jensen",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "T. Le Bris",
+          "position": "MF"
+        },
+        {
+          "number": 62,
+          "name": "A. Avom",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Tosin",
+          "position": "FW",
+          "slug": "a-tosin"
+        }
+      ]
+    },
+    "away": {
+      "team": "Toulouse",
+      "team_slug": "toulouse",
+      "formation": "4-2-3-1",
+      "coach": "Jens Berthel Askou",
+      "starting_xi": [
+        {
+          "number": 60,
+          "name": "M. Niflore",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "R. Messali",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. McKenzie",
+          "position": "DF",
+          "slug": "mark-mckenzie"
+        },
+        {
+          "number": 5,
+          "name": "S. Koumbassa",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "C. Tapé",
+          "position": "DF",
+          "slug": "c-tape"
+        },
+        {
+          "number": 23,
+          "name": "C. Cásseres",
+          "position": "MF",
+          "slug": "c-casseres"
+        },
+        {
+          "number": 31,
+          "name": "N. Schmidt",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "S. Hidalgo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Jørgensen",
+          "position": "MF",
+          "slug": "t-jorgensen"
+        },
+        {
+          "number": 37,
+          "name": "Y. Azizi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "J. Russell-Rowe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "M. Amougou",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "T. Collin",
+          "position": "GK"
+        },
+        {
+          "number": 94,
+          "name": "I. Diallo",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Vossah",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "D. Odogu",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "S. Oppong",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "N. Sigur",
+          "position": "MF",
+          "slug": "niko-sigur"
+        },
+        {
+          "number": 20,
+          "name": "C. Tengstedt",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Julián Vignolo",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 434,
+      "away": 651,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

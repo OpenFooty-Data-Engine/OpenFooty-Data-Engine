@@ -1,0 +1,563 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lazio-vs-genoa-serie-a-2026-08-30",
+    "url": "https://cornerflick.com/football/serie-a/matches/lazio-vs-genoa-serie-a-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:43+00:00",
+    "last_updated_at": "2026-09-02T23:00:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lazio-vs-genoa-serie-a-2026-08-30",
+    "slug": "lazio-vs-genoa-serie-a-2026-08-30",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Lazio",
+      "slug": "lazio",
+      "code": "LAZ",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lazio"
+    },
+    "away": {
+      "name": "Genoa",
+      "slug": "genoa",
+      "code": "GEN",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/genoa"
+    }
+  },
+  "goals": [
+    {
+      "id": "25-0-goal-d-frattesi",
+      "anchor": "e-25-0-goal-d-frattesi",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "D. Frattesi",
+      "assist": "N. Tavares",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-yellow_card-l-ostigard",
+      "anchor": "e-14-0-yellow-card-l-ostigard",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "L. Ostigard"
+    },
+    {
+      "id": "25-0-goal-d-frattesi",
+      "anchor": "e-25-0-goal-d-frattesi",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "D. Frattesi",
+      "assist": "N. Tavares",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-yellow_card-d-de-rossi",
+      "anchor": "e-35-0-yellow-card-d-de-rossi",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "D. De Rossi"
+    },
+    {
+      "id": "37-0-substitution-n-rovella",
+      "anchor": "e-37-0-substitution-n-rovella",
+      "minute": 37,
+      "clock": "37'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "N. Rovella",
+      "detail": "On: R. Belahyane"
+    },
+    {
+      "id": "58-0-substitution-d-sow",
+      "anchor": "e-58-0-substitution-d-sow",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "D. Sow",
+      "detail": "On: Junior Messias"
+    },
+    {
+      "id": "63-0-substitution-n-tavares",
+      "anchor": "e-63-0-substitution-n-tavares",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "N. Tavares",
+      "detail": "On: A. Pedraza"
+    },
+    {
+      "id": "63-0-substitution-m-cancellieri",
+      "anchor": "e-63-0-substitution-m-cancellieri",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "M. Cancellieri",
+      "detail": "On: G. Isaksen"
+    },
+    {
+      "id": "63-0-substitution-vitinha",
+      "anchor": "e-63-0-substitution-vitinha",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Vitinha",
+      "detail": "On: M. Osmajic"
+    },
+    {
+      "id": "78-0-substitution-j-vasquez",
+      "anchor": "e-78-0-substitution-j-vasquez",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "J. Vasquez",
+      "detail": "On: Amorim"
+    },
+    {
+      "id": "78-0-substitution-t-baldanzi",
+      "anchor": "e-78-0-substitution-t-baldanzi",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "T. Baldanzi",
+      "detail": "On: F. Meichtry"
+    },
+    {
+      "id": "80-0-substitution-b-dia",
+      "anchor": "e-80-0-substitution-b-dia",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "B. Dia",
+      "detail": "On: A. Pinamonti"
+    },
+    {
+      "id": "80-0-substitution-r-floriani",
+      "anchor": "e-80-0-substitution-r-floriani",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "R. Floriani",
+      "detail": "On: M. Lazzari"
+    },
+    {
+      "id": "90-5-yellow_card-m-zaccagni",
+      "anchor": "e-90-5-yellow-card-m-zaccagni",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "M. Zaccagni"
+    },
+    {
+      "id": "90-5-yellow_card-amorim",
+      "anchor": "e-90-5-yellow-card-amorim",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Amorim"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lazio",
+      "team_slug": "lazio",
+      "formation": "4-3-3",
+      "coach": "Gennaro Gattuso",
+      "starting_xi": [
+        {
+          "number": 35,
+          "name": "Christos Mandas",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Romano Floriani Mussolini",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Danilho Doekhi",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Oliver Provstgaard",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Nuno Tavares",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Davide Frattesi",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Nicolò Rovella",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Kenneth Taylor",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Matteo Cancellieri",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Boulaye Dia",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Mattia Zaccagni",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "Davide Renzetti",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Edoardo Motta",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Alfonso Pedraza",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Ricardo Bordon",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Alessio Romagnoli",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Josip Šutalo",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Manuel Lazzari",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Valerio Farcomeni",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Adrian Przyborek",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Reda Belahyane",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Gustav Isaksen",
+          "position": "FW"
+        },
+        {
+          "number": 63,
+          "name": "Federico Serra",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Tijjani Noslin",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Andrea Pinamonti",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Genoa",
+      "team_slug": "genoa",
+      "formation": "3-4-2-1",
+      "coach": "Daniele De Rossi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Justin Bijlow",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Alessandro Marcandalli",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Leo Østigård",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Johan Vásquez",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Brooke Norton-Cuffy",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Morten Frendrup",
+          "position": "MF"
+        },
+        {
+          "number": 97,
+          "name": "Djibril Sow",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Mikael Ellertsson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Tommaso Baldanzi",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Vitinha",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Lorenzo Colombo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Daniele Sommariva",
+          "position": "GK"
+        },
+        {
+          "number": 99,
+          "name": "Franz Stolz",
+          "position": "GK"
+        },
+        {
+          "number": 85,
+          "name": "Marcelo Vaz",
+          "position": "DF"
+        },
+        {
+          "number": 74,
+          "name": "Mamedi Doucoure",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Sebastian Otoa",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "David Puczka",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Mario Mitaj",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Franz-Ethan Meichtry",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Samuel Wiafe",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Amorim",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Stefano Sabelli",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Junior Messias",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Elias Havel",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Milutin Osmajić",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.55,
+      "away": 0.57,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 487,
+      "away": 563,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 86,
+      "away": 87,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

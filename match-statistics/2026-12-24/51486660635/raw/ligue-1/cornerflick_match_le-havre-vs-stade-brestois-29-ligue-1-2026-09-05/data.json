@@ -1,0 +1,554 @@
+{
+  "meta": {
+    "id": "cornerflick:match:le-havre-vs-stade-brestois-29-ligue-1-2026-09-05",
+    "url": "https://cornerflick.com/football/ligue-1/matches/le-havre-vs-stade-brestois-29-ligue-1-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:21:31+00:00",
+    "last_updated_at": "2026-09-08T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:le-havre-vs-stade-brestois-29-ligue-1-2026-09-05",
+    "slug": "le-havre-vs-stade-brestois-29-ligue-1-2026-09-05",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-05T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stade Oceane",
+      "city": "Le Havre"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Marc Bollengier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Le Havre",
+      "slug": "le-havre",
+      "code": "LEH",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/le-havre"
+    },
+    "away": {
+      "name": "Stade Brestois 29",
+      "slug": "stade-brestois-29",
+      "code": "STA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/stade-brestois-29"
+    }
+  },
+  "goals": [
+    {
+      "id": "12-0-penalty-kamory-doumbia",
+      "anchor": "e-12-0-penalty-kamory-doumbia",
+      "minute": 12,
+      "clock": "12'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-kamory-doumbia",
+      "anchor": "e-51-0-goal-kamory-doumbia",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "assist": "Mama Baldé",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-penalty-rayan-fofana",
+      "anchor": "e-79-0-penalty-rayan-fofana",
+      "minute": 79,
+      "clock": "79'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Rayan Fofana",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-yellow_card-lionel-mpasi-nzau",
+      "anchor": "e-10-0-yellow-card-lionel-mpasi-nzau",
+      "minute": 10,
+      "clock": "10'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Lionel Mpasi-Nzau"
+    },
+    {
+      "id": "12-0-penalty-kamory-doumbia",
+      "anchor": "e-12-0-penalty-kamory-doumbia",
+      "minute": 12,
+      "clock": "12'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "credited_side": "away"
+    },
+    {
+      "id": "22-0-substitution-kenny-lala",
+      "anchor": "e-22-0-substitution-kenny-lala",
+      "minute": 22,
+      "clock": "22'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kenny Lala",
+      "detail": "On: Luck Zogbe"
+    },
+    {
+      "id": "38-0-yellow_card-didier-digard",
+      "anchor": "e-38-0-yellow-card-didier-digard",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Didier Digard"
+    },
+    {
+      "id": "39-0-yellow_card-kamory-doumbia",
+      "anchor": "e-39-0-yellow-card-kamory-doumbia",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia"
+    },
+    {
+      "id": "45-2-red_card-junior-mwanga",
+      "anchor": "e-45-2-red-card-junior-mwanga",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Junior Mwanga"
+    },
+    {
+      "id": "45-0-substitution-rassoul-ndiaye",
+      "anchor": "e-45-0-substitution-rassoul-ndiaye",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Rassoul Ndiaye",
+      "detail": "On: Sota Nakamura"
+    },
+    {
+      "id": "51-0-goal-kamory-doumbia",
+      "anchor": "e-51-0-goal-kamory-doumbia",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "assist": "Mama Baldé",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-substitution-josh-maja",
+      "anchor": "e-62-0-substitution-josh-maja",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Josh Maja",
+      "detail": "On: Rayan Fofana"
+    },
+    {
+      "id": "62-0-substitution-timothee-pembele",
+      "anchor": "e-62-0-substitution-timothee-pembele",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Timothée Pembele",
+      "detail": "On: Enzo Koffi"
+    },
+    {
+      "id": "67-0-substitution-mama-balde",
+      "anchor": "e-67-0-substitution-mama-balde",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Mama Baldé",
+      "detail": "On: Noah Edjouma"
+    },
+    {
+      "id": "75-0-substitution-kamory-doumbia",
+      "anchor": "e-75-0-substitution-kamory-doumbia",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Kamory Doumbia",
+      "detail": "On: Lucas Tousart"
+    },
+    {
+      "id": "75-0-substitution-pathe-mboup",
+      "anchor": "e-75-0-substitution-pathe-mboup",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Pathé Mboup",
+      "detail": "On: Giovani Versini"
+    },
+    {
+      "id": "75-0-substitution-hugo-magnetti",
+      "anchor": "e-75-0-substitution-hugo-magnetti",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stade Brestois 29",
+      "player": "Hugo Magnetti",
+      "detail": "On: Joseph Nonge"
+    },
+    {
+      "id": "79-0-penalty-rayan-fofana",
+      "anchor": "e-79-0-penalty-rayan-fofana",
+      "minute": 79,
+      "clock": "79'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Rayan Fofana",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-substitution-elias-jelert",
+      "anchor": "e-79-0-substitution-elias-jelert",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Elias Jelert",
+      "detail": "On: Djibril Ouziad"
+    },
+    {
+      "id": "90-4-substitution-lionel-mpasi-nzau",
+      "anchor": "e-90-4-substitution-lionel-mpasi-nzau",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Le Havre",
+      "player": "Lionel Mpasi-Nzau",
+      "detail": "On: Gauthier Gallon"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Le Havre",
+      "team_slug": "le-havre",
+      "formation": "3-4-2-1",
+      "coach": "D. Digard",
+      "starting_xi": [
+        {
+          "number": 77,
+          "name": "L. Mpasi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "A. Seko",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Mwanga",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Touba",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "E. Jelert",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Ebonog",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Richardson",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "T. Pembélé",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "R. Ndiaye",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Maja",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Samatta",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 44,
+          "name": "I. Bouneb",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "R. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 93,
+          "name": "G. Gallon",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "E. Koffi Vinette",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "K. Mizuta",
+          "position": "MF"
+        },
+        {
+          "number": 78,
+          "name": "D. Mosengo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Nakamura",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Djibril Ouziad",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "V. Sasso",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stade Brestois 29",
+      "team_slug": "stade-brestois-29",
+      "formation": "4-2-3-1",
+      "coach": "Julien Lachuer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Selvik",
+          "position": "GK"
+        },
+        {
+          "number": 70,
+          "name": "K. Lala",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "R. Le Guen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Lloris",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "B. Locko",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "J. Chotard",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Magnetti",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Mama Baldé",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "K. Doumbia",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "P. Mboup",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ajorque",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "M. Patouillet",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "J. Nonge Boende",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "D. N´Guessan",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "L. C. Laine M.",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N. Edjouma",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "J. Bourgault",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 452,
+      "away": 367,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

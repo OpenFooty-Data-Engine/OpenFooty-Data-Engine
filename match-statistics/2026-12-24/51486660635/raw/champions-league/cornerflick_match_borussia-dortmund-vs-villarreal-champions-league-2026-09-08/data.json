@@ -1,0 +1,655 @@
+{
+  "meta": {
+    "id": "cornerflick:match:borussia-dortmund-vs-villarreal-champions-league-2026-09-08",
+    "url": "https://cornerflick.com/football/champions-league/matches/borussia-dortmund-vs-villarreal-champions-league-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:50+00:00",
+    "last_updated_at": "2026-09-11T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:borussia-dortmund-vs-villarreal-champions-league-2026-09-08",
+    "slug": "borussia-dortmund-vs-villarreal-champions-league-2026-09-08",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-08T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Signal Iduna Park",
+      "city": "Dortmund"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Simone Sozza"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Borussia Dortmund",
+      "slug": "borussia-dortmund",
+      "code": "BOR",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/borussia-dortmund"
+    },
+    "away": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    }
+  },
+  "goals": [
+    {
+      "id": "53-0-own_goal-renato-veiga",
+      "anchor": "e-53-0-own-goal-renato-veiga",
+      "minute": 53,
+      "clock": "53'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Renato Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-alvaro-santiago-mourino-gonzalez",
+      "anchor": "e-66-0-goal-alvaro-santiago-mourino-gonzalez",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Álvaro Santiago Mouriño González",
+      "assist": "Georges Mikautadze",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-goal-serhou-guirassy",
+      "anchor": "e-80-0-goal-serhou-guirassy",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Serhou Guirassy",
+      "assist": "Fábio Silva",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-penalty-serhou-guirassy",
+      "anchor": "e-85-0-penalty-serhou-guirassy",
+      "minute": 85,
+      "clock": "85'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Serhou Guirassy",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-own_goal-serhou-guirassy",
+      "anchor": "e-90-3-own-goal-serhou-guirassy",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Serhou Guirassy",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-substitution-konstantinos-karetsas",
+      "anchor": "e-27-0-substitution-konstantinos-karetsas",
+      "minute": 27,
+      "clock": "27'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Konstantinos Karetsas",
+      "detail": "On: Ethan Nwaneri"
+    },
+    {
+      "id": "38-0-yellow_card-waldemar-anton",
+      "anchor": "e-38-0-yellow-card-waldemar-anton",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Waldemar Anton"
+    },
+    {
+      "id": "38-0-yellow_card-pau-navarro",
+      "anchor": "e-38-0-yellow-card-pau-navarro",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pau Navarro"
+    },
+    {
+      "id": "42-0-yellow_card-sergi-cardona-bermudez",
+      "anchor": "e-42-0-yellow-card-sergi-cardona-bermudez",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Sergi Cardona Bermúdez"
+    },
+    {
+      "id": "45-0-substitution-sergi-cardona-bermudez",
+      "anchor": "e-45-0-substitution-sergi-cardona-bermudez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Sergi Cardona Bermúdez",
+      "detail": "On: Alex Freeman"
+    },
+    {
+      "id": "53-0-own_goal-renato-veiga",
+      "anchor": "e-53-0-own-goal-renato-veiga",
+      "minute": 53,
+      "clock": "53'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Renato Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-tani-oluwaseyi",
+      "anchor": "e-59-0-substitution-tani-oluwaseyi",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tani Oluwaseyi",
+      "detail": "On: Alberto Moleiro"
+    },
+    {
+      "id": "59-0-substitution-nathan-dylan-saliba",
+      "anchor": "e-59-0-substitution-nathan-dylan-saliba",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Nathan-Dylan Saliba",
+      "detail": "On: Nicolas Pépé"
+    },
+    {
+      "id": "66-0-goal-alvaro-santiago-mourino-gonzalez",
+      "anchor": "e-66-0-goal-alvaro-santiago-mourino-gonzalez",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Álvaro Santiago Mouriño González",
+      "assist": "Georges Mikautadze",
+      "credited_side": "away"
+    },
+    {
+      "id": "75-0-substitution-tajon-buchanan",
+      "anchor": "e-75-0-substitution-tajon-buchanan",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "detail": "On: Alassane Diatta"
+    },
+    {
+      "id": "75-0-substitution-marcel-sabitzer",
+      "anchor": "e-75-0-substitution-marcel-sabitzer",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Marcel Sabitzer",
+      "detail": "On: Jobe Bellingham"
+    },
+    {
+      "id": "75-0-substitution-felix-nmecha",
+      "anchor": "e-75-0-substitution-felix-nmecha",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Felix Nmecha",
+      "detail": "On: Fábio Silva"
+    },
+    {
+      "id": "80-0-goal-serhou-guirassy",
+      "anchor": "e-80-0-goal-serhou-guirassy",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Serhou Guirassy",
+      "assist": "Fábio Silva",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-substitution-maximilian-beier",
+      "anchor": "e-82-0-substitution-maximilian-beier",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Maximilian Beier",
+      "detail": "On: Kauã Prates"
+    },
+    {
+      "id": "82-0-substitution-ethan-nwaneri",
+      "anchor": "e-82-0-substitution-ethan-nwaneri",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Ethan Nwaneri",
+      "detail": "On: Carney Chukwuemeka"
+    },
+    {
+      "id": "83-0-substitution-pau-navarro",
+      "anchor": "e-83-0-substitution-pau-navarro",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Pau Navarro",
+      "detail": "On: Gerard Moreno"
+    },
+    {
+      "id": "83-0-yellow_card-alvaro-santiago-mourino-gonzalez",
+      "anchor": "e-83-0-yellow-card-alvaro-santiago-mourino-gonzalez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Álvaro Santiago Mouriño González"
+    },
+    {
+      "id": "85-0-penalty-serhou-guirassy",
+      "anchor": "e-85-0-penalty-serhou-guirassy",
+      "minute": 85,
+      "clock": "85'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Borussia Dortmund",
+      "player": "Serhou Guirassy",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-own_goal-serhou-guirassy",
+      "anchor": "e-90-3-own-goal-serhou-guirassy",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Serhou Guirassy",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Borussia Dortmund",
+      "team_slug": "borussia-dortmund",
+      "formation": "3-4-2-1",
+      "coach": "N. Kovač",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Kobel",
+          "position": "GK",
+          "slug": "gregor-kobel"
+        },
+        {
+          "number": 22,
+          "name": "Kouakou Joane Gadou",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "W. Anton",
+          "position": "DF",
+          "slug": "waldemar-anton"
+        },
+        {
+          "number": 24,
+          "name": "D. Svensson",
+          "position": "DF",
+          "slug": "daniel-svensson"
+        },
+        {
+          "number": 26,
+          "name": "J. Ryerson",
+          "position": "MF",
+          "slug": "julian-ryerson"
+        },
+        {
+          "number": 25,
+          "name": "J. Veerman",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Sabitzer",
+          "position": "MF",
+          "slug": "marcel-sabitzer"
+        },
+        {
+          "number": 14,
+          "name": "M. Beier",
+          "position": "MF",
+          "slug": "maximilian-beier"
+        },
+        {
+          "number": 19,
+          "name": "K. Karetsas",
+          "position": "MF",
+          "slug": "k-karetsas"
+        },
+        {
+          "number": 8,
+          "name": "F. Nmecha",
+          "position": "MF",
+          "slug": "felix-nmecha"
+        },
+        {
+          "number": 9,
+          "name": "S. Guirassy",
+          "position": "FW",
+          "slug": "s-guirassy"
+        }
+      ],
+      "bench": [
+        {
+          "number": 41,
+          "name": "M. Albert",
+          "position": "FW",
+          "slug": "m-albert"
+        },
+        {
+          "number": 7,
+          "name": "J. Bellingham",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "C. Chukwuemeka",
+          "position": "MF",
+          "slug": "carney-chukwuemeka"
+        },
+        {
+          "number": 30,
+          "name": "P. Drewes",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "S. Inacio",
+          "position": "FW",
+          "slug": "s-inacio"
+        },
+        {
+          "number": 33,
+          "name": "A. Meyer",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "E. Nwaneri",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Kauã Prates",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "L. Reggiani",
+          "position": "DF",
+          "slug": "l-reggiani"
+        },
+        {
+          "number": 21,
+          "name": "Fábio Silva",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 18,
+          "name": "P. Gueye",
+          "position": "MF",
+          "slug": "pape-gueye"
+        },
+        {
+          "number": 24,
+          "name": "N. Saliba",
+          "position": "MF",
+          "slug": "nathan-dylan-saliba"
+        },
+        {
+          "number": 14,
+          "name": "Santi Comesaña",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "N. Pépé",
+          "position": "FW",
+          "slug": "n-pepe"
+        },
+        {
+          "number": 7,
+          "name": "Gerard Moreno",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        },
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 5,
+          "name": "A. Diatta",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 11,
+          "name": "Ilias Akhomach",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 513,
+      "away": 481,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

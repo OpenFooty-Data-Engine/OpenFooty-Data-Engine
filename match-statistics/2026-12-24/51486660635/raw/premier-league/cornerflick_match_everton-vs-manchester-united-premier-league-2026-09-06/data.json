@@ -1,0 +1,596 @@
+{
+  "meta": {
+    "id": "cornerflick:match:everton-vs-manchester-united-premier-league-2026-09-06",
+    "url": "https://cornerflick.com/football/premier-league/matches/everton-vs-manchester-united-premier-league-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:51:25+00:00",
+    "last_updated_at": "2026-09-09T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:everton-vs-manchester-united-premier-league-2026-09-06",
+    "slug": "everton-vs-manchester-united-premier-league-2026-09-06",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-06T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Hill Dickinson Stadium",
+      "city": "Liverpool"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "John Brooks"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Everton",
+      "slug": "everton",
+      "code": "EVE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/everton"
+    },
+    "away": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    }
+  },
+  "goals": [
+    {
+      "id": "46-0-goal-bryan-mbeumo",
+      "anchor": "e-46-0-goal-bryan-mbeumo",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo",
+      "assist": "Kobbie Mainoo",
+      "credited_side": "away"
+    },
+    {
+      "id": "83-0-goal-tyrique-george",
+      "anchor": "e-83-0-goal-tyrique-george",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Tyrique George",
+      "assist": "Hayden Hackney",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-benjamin-sesko",
+      "anchor": "e-88-0-goal-benjamin-sesko",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Benjamin Šeško",
+      "assist": "Luke Shaw",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-goal-ainsley-maitland-niles",
+      "anchor": "e-90-6-goal-ainsley-maitland-niles",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Ainsley Maitland-Niles",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-harrison-armstrong",
+      "anchor": "e-13-0-yellow-card-harrison-armstrong",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Harrison Armstrong"
+    },
+    {
+      "id": "34-0-yellow_card-brennan-johnson",
+      "anchor": "e-34-0-yellow-card-brennan-johnson",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Brennan Johnson"
+    },
+    {
+      "id": "46-0-goal-bryan-mbeumo",
+      "anchor": "e-46-0-goal-bryan-mbeumo",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo",
+      "assist": "Kobbie Mainoo",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-yellow_card-luke-shaw",
+      "anchor": "e-62-0-yellow-card-luke-shaw",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Luke Shaw"
+    },
+    {
+      "id": "64-0-yellow_card-merlin-rohl",
+      "anchor": "e-64-0-yellow-card-merlin-rohl",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Merlin Röhl"
+    },
+    {
+      "id": "66-0-substitution-brennan-johnson",
+      "anchor": "e-66-0-substitution-brennan-johnson",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Brennan Johnson",
+      "detail": "On: Jack Grealish"
+    },
+    {
+      "id": "70-0-substitution-marcus-rashford",
+      "anchor": "e-70-0-substitution-marcus-rashford",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Marcus Rashford",
+      "detail": "On: Patrick Dorgu"
+    },
+    {
+      "id": "70-0-substitution-matheus-cunha",
+      "anchor": "e-70-0-substitution-matheus-cunha",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "detail": "On: Benjamin Šeško"
+    },
+    {
+      "id": "75-0-substitution-merlin-rohl",
+      "anchor": "e-75-0-substitution-merlin-rohl",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Merlin Röhl",
+      "detail": "On: Hayden Hackney"
+    },
+    {
+      "id": "77-0-substitution-james-garner",
+      "anchor": "e-77-0-substitution-james-garner",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "James Garner",
+      "detail": "On: Ainsley Maitland-Niles"
+    },
+    {
+      "id": "79-0-yellow_card-harry-maguire",
+      "anchor": "e-79-0-yellow-card-harry-maguire",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Harry Maguire"
+    },
+    {
+      "id": "81-0-yellow_card-diogo-dalot",
+      "anchor": "e-81-0-yellow-card-diogo-dalot",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Diogo Dalot"
+    },
+    {
+      "id": "83-0-goal-tyrique-george",
+      "anchor": "e-83-0-goal-tyrique-george",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Tyrique George",
+      "assist": "Hayden Hackney",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-substitution-kobbie-mainoo",
+      "anchor": "e-84-0-substitution-kobbie-mainoo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Kobbie Mainoo",
+      "detail": "On: Andrey Santos"
+    },
+    {
+      "id": "84-0-substitution-diogo-dalot",
+      "anchor": "e-84-0-substitution-diogo-dalot",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Diogo Dalot",
+      "detail": "On: Leny Yoro"
+    },
+    {
+      "id": "88-0-goal-benjamin-sesko",
+      "anchor": "e-88-0-goal-benjamin-sesko",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Benjamin Šeško",
+      "assist": "Luke Shaw",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-substitution-luke-shaw",
+      "anchor": "e-90-1-substitution-luke-shaw",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Luke Shaw",
+      "detail": "On: Noussair Mazraoui"
+    },
+    {
+      "id": "90-6-goal-ainsley-maitland-niles",
+      "anchor": "e-90-6-goal-ainsley-maitland-niles",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Ainsley Maitland-Niles",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Everton",
+      "team_slug": "everton",
+      "formation": "4-2-3-1",
+      "coach": "D. Moyes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Pickford",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "M. Röhl",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Tarkowski",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Branthwaite",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "V. Mykolenko",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "H. Armstrong",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "J. Garner",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Dewsbury-Hall",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Tyrique George",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Barry",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 58,
+          "name": "B. Graham",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "H. Hackney",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "C. Alcaraz",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "T. Dibling",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "J. Grealish",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. O&apos;Brien",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Keane",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "A. Maitland-Niles",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "M. Travers",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Carrick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Lisandro Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "L. Shaw",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "K. Mainoo",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Rashford",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "B. Šeško",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Yoro",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 419,
+      "away": 524,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

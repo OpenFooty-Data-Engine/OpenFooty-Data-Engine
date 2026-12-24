@@ -1,0 +1,610 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nec-nijmegen-vs-feyenoord-eredivisie-2026-09-05",
+    "url": "https://cornerflick.com/football/eredivisie/matches/nec-nijmegen-vs-feyenoord-eredivisie-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:41:00+00:00",
+    "last_updated_at": "2026-09-08T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nec-nijmegen-vs-feyenoord-eredivisie-2026-09-05",
+    "slug": "nec-nijmegen-vs-feyenoord-eredivisie-2026-09-05",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-05T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Stadion de Goffert",
+      "city": "Nijmegen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Allard Lindhout"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "NEC Nijmegen",
+      "slug": "nec-nijmegen",
+      "code": "NEC",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/nec-nijmegen"
+    },
+    "away": {
+      "name": "Feyenoord",
+      "slug": "feyenoord",
+      "code": "FEY",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/feyenoord"
+    }
+  },
+  "goals": [
+    {
+      "id": "52-0-goal-gjivai-zechiel",
+      "anchor": "e-52-0-goal-gjivai-zechiel",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "assist": "Nacho Ferri",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-darko-nejasmic",
+      "anchor": "e-55-0-goal-darko-nejasmic",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Darko Nejašmić",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-goal-luciano-valente",
+      "anchor": "e-61-0-goal-luciano-valente",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "assist": "Gjivai Zechiel",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-goal-jerayno-schaken",
+      "anchor": "e-64-0-goal-jerayno-schaken",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Jerayno Schaken",
+      "assist": "Gjivai Zechiel",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-3-yellow_card-gjivai-zechiel",
+      "anchor": "e-45-3-yellow-card-gjivai-zechiel",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel"
+    },
+    {
+      "id": "45-3-yellow_card-noe-lebreton",
+      "anchor": "e-45-3-yellow-card-noe-lebreton",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Noe Lebreton"
+    },
+    {
+      "id": "50-0-yellow_card-oussama-targhalline",
+      "anchor": "e-50-0-yellow-card-oussama-targhalline",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Oussama Targhalline"
+    },
+    {
+      "id": "52-0-goal-gjivai-zechiel",
+      "anchor": "e-52-0-goal-gjivai-zechiel",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "assist": "Nacho Ferri",
+      "credited_side": "away"
+    },
+    {
+      "id": "55-0-goal-darko-nejasmic",
+      "anchor": "e-55-0-goal-darko-nejasmic",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Darko Nejašmić",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-gaoussou-kyassou-diarra",
+      "anchor": "e-59-0-substitution-gaoussou-kyassou-diarra",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Gaoussou Kyassou Diarra",
+      "detail": "On: Jerayno Schaken"
+    },
+    {
+      "id": "59-0-substitution-nacho-ferri",
+      "anchor": "e-59-0-substitution-nacho-ferri",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri",
+      "detail": "On: Shaqueel Van Persie"
+    },
+    {
+      "id": "61-0-goal-luciano-valente",
+      "anchor": "e-61-0-goal-luciano-valente",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "assist": "Gjivai Zechiel",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-goal-jerayno-schaken",
+      "anchor": "e-64-0-goal-jerayno-schaken",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Jerayno Schaken",
+      "assist": "Gjivai Zechiel",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-substitution-kaj-sierhuis",
+      "anchor": "e-72-0-substitution-kaj-sierhuis",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Kaj Sierhuis",
+      "detail": "On: Dennis Geiger"
+    },
+    {
+      "id": "72-0-substitution-clement-bischoff",
+      "anchor": "e-72-0-substitution-clement-bischoff",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Clement Bischoff",
+      "detail": "On: Ayodele Thomas"
+    },
+    {
+      "id": "72-0-substitution-almugera-kabar",
+      "anchor": "e-72-0-substitution-almugera-kabar",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Almugera Kabar",
+      "detail": "On: Gabriel·Bras"
+    },
+    {
+      "id": "80-0-substitution-gjivai-zechiel",
+      "anchor": "e-80-0-substitution-gjivai-zechiel",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "detail": "On: Tobias van den Elshout"
+    },
+    {
+      "id": "80-0-substitution-givairo-read",
+      "anchor": "e-80-0-substitution-givairo-read",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Givairo Read",
+      "detail": "On: Mats Deijl"
+    },
+    {
+      "id": "80-0-substitution-dusan-tadic",
+      "anchor": "e-80-0-substitution-dusan-tadic",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Dušan Tadić",
+      "detail": "On: Adam Tahaui"
+    },
+    {
+      "id": "80-0-substitution-bram-nuytinck",
+      "anchor": "e-80-0-substitution-bram-nuytinck",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "NEC Nijmegen",
+      "player": "Bram Nuytinck",
+      "detail": "On: Perr Schuurs"
+    },
+    {
+      "id": "85-0-substitution-oussama-targhalline",
+      "anchor": "e-85-0-substitution-oussama-targhalline",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Feyenoord",
+      "player": "Oussama Targhalline",
+      "detail": "On: Thijs Kraaijeveld"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "NEC Nijmegen",
+      "team_slug": "nec-nijmegen",
+      "formation": "3-4-1-2",
+      "coach": "Dick Schreuder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Crettaz",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "T. Storm",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "B. Nuytinck",
+          "position": "DF"
+        },
+        {
+          "number": 66,
+          "name": "Almugera Raouf Mohammed Kabar",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "Clement Bischoff",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "D. Nejašmić",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "N. Lebreton",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Tadić",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Chery",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "B. Linssen",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "K. Sierhuis",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 73,
+          "name": "Gabriel Brás",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "D. Geiger",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Joep Geneste",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "I. Hansen-Aarøen",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Kevin Kers",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Jamiro Monteiro",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "N. Polster",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "P. Schuurs",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Adam Tahaui",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "A. Thomas",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "W. Willumsson",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Feyenoord",
+      "team_slug": "feyenoord",
+      "formation": "4-3-3",
+      "coach": "G. van Bronckhorst",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Ernst",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "G. Read",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "T. Watanabe",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. St. Juste",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Mika Màrmol",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "O. Targhalline",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "G. Zechiël",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "C. Vanhoutte",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "L. Valente",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Nacho Ferri",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "G. Diarra",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "L. Bossin",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "M. Deijl",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "F. Kastenmeier",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Kraaijeveld",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Javi López",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "S. Steijn",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "T. van den Elshout",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Gonçalo Borges",
+          "position": "FW"
+        },
+        {
+          "number": 57,
+          "name": "Jerayno Schaken",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "T. Wessels",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "J. Zinhagel",
+          "position": "FW"
+        },
+        {
+          "number": 49,
+          "name": "S. van Persie",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 524,
+      "away": 321,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "id": "cornerflick:match:twente-vs-ado-den-haag-eredivisie-2026-09-12",
+    "url": "https://cornerflick.com/football/eredivisie/matches/twente-vs-ado-den-haag-eredivisie-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:57+00:00",
+    "last_updated_at": "2026-09-15T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:twente-vs-ado-den-haag-eredivisie-2026-09-12",
+    "slug": "twente-vs-ado-den-haag-eredivisie-2026-09-12",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-12T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "De Grolsch Veste",
+      "city": "Enschede"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "J. van der Laan"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Twente",
+      "slug": "twente",
+      "code": "TWE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/twente"
+    },
+    "away": {
+      "name": "ADO Den Haag",
+      "slug": "ado-den-haag",
+      "code": "ADO",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/ado-den-haag"
+    }
+  },
+  "goals": [
+    {
+      "id": "61-0-penalty-wout-weghorst",
+      "anchor": "e-61-0-penalty-wout-weghorst",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Wout Weghorst",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-robin-propper",
+      "anchor": "e-74-0-goal-robin-propper",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Robin Propper",
+      "assist": "Daouda Weidmann",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "33-0-yellow_card-f-de-bruin",
+      "anchor": "e-33-0-yellow-card-f-de-bruin",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "F. de Bruin"
+    },
+    {
+      "id": "45-0-substitution-f-de-bruin",
+      "anchor": "e-45-0-substitution-f-de-bruin",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "F. de Bruin",
+      "detail": "On: Matěj Šín"
+    },
+    {
+      "id": "50-0-yellow_card-jalen-hawkins",
+      "anchor": "e-50-0-yellow-card-jalen-hawkins",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Jalen Hawkins"
+    },
+    {
+      "id": "54-0-substitution-marko-pjaca",
+      "anchor": "e-54-0-substitution-marko-pjaca",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Marko Pjaca",
+      "detail": "On: Filip Erik Thorvaldsen"
+    },
+    {
+      "id": "61-0-substitution-jalen-hawkins",
+      "anchor": "e-61-0-substitution-jalen-hawkins",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Jalen Hawkins",
+      "detail": "On: Jesse Bal"
+    },
+    {
+      "id": "61-0-penalty-wout-weghorst",
+      "anchor": "e-61-0-penalty-wout-weghorst",
+      "minute": 61,
+      "clock": "61'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Wout Weghorst",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-yannick-fereira-eduardo",
+      "anchor": "e-67-0-substitution-yannick-fereira-eduardo",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Yannick Fereira Eduardo",
+      "detail": "On: Donat Barany"
+    },
+    {
+      "id": "67-0-substitution-othniel-raterink",
+      "anchor": "e-67-0-substitution-othniel-raterink",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Othniël Raterink",
+      "detail": "On: Daryl van Mieghem"
+    },
+    {
+      "id": "69-0-substitution-sondre-holmlund-orjasaeter",
+      "anchor": "e-69-0-substitution-sondre-holmlund-orjasaeter",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "detail": "On: Daan Rots"
+    },
+    {
+      "id": "69-0-substitution-younes-taha-el-idrissi",
+      "anchor": "e-69-0-substitution-younes-taha-el-idrissi",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Younes Taha El Idrissi",
+      "detail": "On: Thomas Van den Belt"
+    },
+    {
+      "id": "74-0-substitution-milan-hokke",
+      "anchor": "e-74-0-substitution-milan-hokke",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Milan Hokke",
+      "detail": "On: Sekou Sylla"
+    },
+    {
+      "id": "74-0-goal-robin-propper",
+      "anchor": "e-74-0-goal-robin-propper",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Robin Propper",
+      "assist": "Daouda Weidmann",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-daouda-weidmann",
+      "anchor": "e-76-0-substitution-daouda-weidmann",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Daouda Weidmann",
+      "detail": "On: Jordy Bawuah"
+    },
+    {
+      "id": "76-0-substitution-wout-weghorst",
+      "anchor": "e-76-0-substitution-wout-weghorst",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Wout Weghorst",
+      "detail": "On: Lucas hesselink of vennegoor"
+    },
+    {
+      "id": "79-0-yellow_card-max-bruns",
+      "anchor": "e-79-0-yellow-card-max-bruns",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Max Bruns"
+    },
+    {
+      "id": "87-0-yellow_card-sekou-sylla",
+      "anchor": "e-87-0-yellow-card-sekou-sylla",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "ADO Den Haag",
+      "player": "Sekou Sylla"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Twente",
+      "team_slug": "twente",
+      "formation": "4-2-3-1",
+      "coach": "J. van den Brom",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Unnerstall",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "B. van Rooij",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "M. Bruns",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Pröpper",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Nijstad",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Zerrouki",
+          "position": "MF",
+          "slug": "ramiz-zerrouki"
+        },
+        {
+          "number": 8,
+          "name": "D. Weidmann",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Pjaca",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Y. Taha",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Ørjasæter",
+          "position": "MF",
+          "slug": "s-orjasaeter"
+        },
+        {
+          "number": 9,
+          "name": "W. Weghorst",
+          "position": "FW",
+          "slug": "wout-weghorst"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "A. Adelgaard",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Jordy Bawuah",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "J. Drommel",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "K. Kurowski",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "R. Pasveer",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "M. Rosiak",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "D. Rots",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "F. Thorvaldsen",
+          "position": "FW",
+          "slug": "f-thorvaldsen"
+        },
+        {
+          "number": 25,
+          "name": "Lucas Vennegoor of Hesselink",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "T. van den Belt",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "N. Ünüvar",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "ADO Den Haag",
+      "team_slug": "ado-den-haag",
+      "formation": "5-3-2",
+      "coach": "R. Peter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Nikiéma",
+          "position": "GK",
+          "slug": "k-nikiema"
+        },
+        {
+          "number": 2,
+          "name": "O. Raterink",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Mulder",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Waem",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Jensen-Abbew",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Hokke",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "F. de Bruin",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "E. Rottier",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "J. Kilo",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "Y. Eduardo",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "J. Hawkins",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "M. Šín",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "D. van Mieghem",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Illaijh de Ruijter",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "L. Wilhelm",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "N. Thomas",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "N. Thiede",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "S. Sylla",
+          "position": "DF",
+          "slug": "s-sylla"
+        },
+        {
+          "number": 19,
+          "name": "L. Reischl",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "S. Puljhun",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "D. Bárány",
+          "position": "FW",
+          "slug": "d-barany"
+        },
+        {
+          "number": 9,
+          "name": "J. Bal",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "J. Žambůrek",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 12,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 12,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 546,
+      "away": 351,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

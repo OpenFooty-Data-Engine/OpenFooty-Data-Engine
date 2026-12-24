@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "id": "cornerflick:match:twente-vs-telstar-eredivisie-2026-09-09",
+    "url": "https://cornerflick.com/football/eredivisie/matches/twente-vs-telstar-eredivisie-2026-09-09",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:45+00:00",
+    "last_updated_at": "2026-09-12T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:twente-vs-telstar-eredivisie-2026-09-09",
+    "slug": "twente-vs-telstar-eredivisie-2026-09-09",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-09T16:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "De Grolsch Veste",
+      "city": "Enschede"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "R. Martens"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Twente",
+      "slug": "twente",
+      "code": "TWE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/twente"
+    },
+    "away": {
+      "name": "Telstar",
+      "slug": "telstar",
+      "code": "TEL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/telstar"
+    }
+  },
+  "goals": [
+    {
+      "id": "65-0-goal-sondre-holmlund-orjasaeter",
+      "anchor": "e-65-0-goal-sondre-holmlund-orjasaeter",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "assist": "Younes Taha El Idrissi",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-yellow_card-younes-taha-el-idrissi",
+      "anchor": "e-23-0-yellow-card-younes-taha-el-idrissi",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Younes Taha El Idrissi"
+    },
+    {
+      "id": "46-0-yellow_card-nokkvi-theyr-thorisson",
+      "anchor": "e-46-0-yellow-card-nokkvi-theyr-thorisson",
+      "minute": 46,
+      "clock": "46'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Nökkvi Þeyr Þórisson"
+    },
+    {
+      "id": "55-0-yellow_card-marvin-peersman",
+      "anchor": "e-55-0-yellow-card-marvin-peersman",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Marvin Peersman"
+    },
+    {
+      "id": "61-0-substitution-tyrone-owusu",
+      "anchor": "e-61-0-substitution-tyrone-owusu",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Tyrone Owusu",
+      "detail": "On: Noach Shenkman"
+    },
+    {
+      "id": "61-0-substitution-nokkvi-theyr-thorisson",
+      "anchor": "e-61-0-substitution-nokkvi-theyr-thorisson",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Nökkvi Þeyr Þórisson",
+      "detail": "On: Jelani Seedorf"
+    },
+    {
+      "id": "62-0-substitution-gerald-alders",
+      "anchor": "e-62-0-substitution-gerald-alders",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Gerald Alders",
+      "detail": "On: Rojendro Oudsten"
+    },
+    {
+      "id": "62-0-substitution-daan-rots",
+      "anchor": "e-62-0-substitution-daan-rots",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Daan Rots",
+      "detail": "On: Filip Erik Thorvaldsen"
+    },
+    {
+      "id": "62-0-yellow_card-sem-valk",
+      "anchor": "e-62-0-yellow-card-sem-valk",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Sem valk"
+    },
+    {
+      "id": "65-0-goal-sondre-holmlund-orjasaeter",
+      "anchor": "e-65-0-goal-sondre-holmlund-orjasaeter",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "assist": "Younes Taha El Idrissi",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-substitution-younes-taha-el-idrissi",
+      "anchor": "e-73-0-substitution-younes-taha-el-idrissi",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Younes Taha El Idrissi",
+      "detail": "On: Robin Propper"
+    },
+    {
+      "id": "73-0-substitution-aske-emil-berg-adelgaard",
+      "anchor": "e-73-0-substitution-aske-emil-berg-adelgaard",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Aske Emil Berg Adelgaard",
+      "detail": "On: Thomas Van den Belt"
+    },
+    {
+      "id": "74-0-substitution-jeff-hardeveld",
+      "anchor": "e-74-0-substitution-jeff-hardeveld",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Jeff Hardeveld",
+      "detail": "On: Harrie Kuster"
+    },
+    {
+      "id": "79-0-substitution-sondre-holmlund-orjasaeter",
+      "anchor": "e-79-0-substitution-sondre-holmlund-orjasaeter",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Sondre Holmlund Orjasaeter",
+      "detail": "On: Marko Pjaca"
+    },
+    {
+      "id": "81-0-missed_penalty-wout-weghorst",
+      "anchor": "e-81-0-missed-penalty-wout-weghorst",
+      "minute": 81,
+      "clock": "81'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Twente",
+      "player": "Wout Weghorst"
+    },
+    {
+      "id": "82-0-substitution-rui-mendes",
+      "anchor": "e-82-0-substitution-rui-mendes",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Telstar",
+      "player": "Rui Mendes",
+      "detail": "On: Ar'jany Martha"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Twente",
+      "team_slug": "twente",
+      "formation": "4-2-3-1",
+      "coach": "J. van den Brom",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Unnerstall",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "B. van Rooij",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "M. Bruns",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Nijstad",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "A. Adelgaard",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Zerrouki",
+          "position": "MF",
+          "slug": "ramiz-zerrouki"
+        },
+        {
+          "number": 8,
+          "name": "D. Weidmann",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Rots",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Y. Taha",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Ørjasæter",
+          "position": "MF",
+          "slug": "s-orjasaeter"
+        },
+        {
+          "number": 9,
+          "name": "W. Weghorst",
+          "position": "FW",
+          "slug": "wout-weghorst"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "Jordy Bawuah",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "R. Pasveer",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "R. Pröpper",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "M. Rosiak",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "F. Thorvaldsen",
+          "position": "FW",
+          "slug": "f-thorvaldsen"
+        },
+        {
+          "number": 25,
+          "name": "Lucas Vennegoor of Hesselink",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "T. van den Belt",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "N. Ünüvar",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "K. Kurowski",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "J. Drommel",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "M. Pjaca",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Telstar",
+      "team_slug": "telstar",
+      "formation": "3-4-2-1",
+      "coach": "H. Brugge",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Koeman",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "S. Valk",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Soualhia",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "M. Peersman",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gerald Alders",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "N. Rossen",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Owusu",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Hardeveld",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Rui Mendes",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "P. Brouwer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N. Þórisson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "E. Demircan",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "H. Kuster",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "A. Martha",
+          "position": "DF",
+          "slug": "arjany-martha"
+        },
+        {
+          "number": 13,
+          "name": "Finn Mulder",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "N. Nwankwo",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "R. Oudsten",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "D. Reiziger",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "Jelani Seedorf",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "N. Shenkman",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "F. Turay",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "P. Aning",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Isaiah Ahmed",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 605,
+      "away": 364,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

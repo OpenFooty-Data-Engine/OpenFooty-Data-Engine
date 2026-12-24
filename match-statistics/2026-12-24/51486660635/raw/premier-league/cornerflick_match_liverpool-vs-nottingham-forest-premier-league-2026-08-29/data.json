@@ -1,0 +1,605 @@
+{
+  "meta": {
+    "id": "cornerflick:match:liverpool-vs-nottingham-forest-premier-league-2026-08-29",
+    "url": "https://cornerflick.com/football/premier-league/matches/liverpool-vs-nottingham-forest-premier-league-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:47:17+00:00",
+    "last_updated_at": "2026-09-01T23:00:03+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:liverpool-vs-nottingham-forest-premier-league-2026-08-29",
+    "slug": "liverpool-vs-nottingham-forest-premier-league-2026-08-29",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Liverpool",
+      "slug": "liverpool",
+      "code": "LIV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/liverpool"
+    },
+    "away": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    }
+  },
+  "goals": [
+    {
+      "id": "24-0-goal-dan-ndoye",
+      "anchor": "e-24-0-goal-dan-ndoye",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "assist": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-alexander-isak",
+      "anchor": "e-60-0-goal-alexander-isak",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Alexander Isak",
+      "assist": "Cody Gakpo",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-penalty-morgan-gibbs-white",
+      "anchor": "e-70-0-penalty-morgan-gibbs-white",
+      "minute": 70,
+      "clock": "70'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-goal-victor-munoz",
+      "anchor": "e-82-0-goal-victor-munoz",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Víctor Muñoz",
+      "assist": "Florian Wirtz",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "24-0-goal-dan-ndoye",
+      "anchor": "e-24-0-goal-dan-ndoye",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "assist": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "32-0-var-florian-wirtz",
+      "anchor": "e-32-0-var-florian-wirtz",
+      "minute": 32,
+      "clock": "32'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Florian Wirtz",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "44-0-yellow_card-igor-jesus",
+      "anchor": "e-44-0-yellow-card-igor-jesus",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Igor Jesus"
+    },
+    {
+      "id": "50-0-yellow_card-ola-aina",
+      "anchor": "e-50-0-yellow-card-ola-aina",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ola Aina"
+    },
+    {
+      "id": "54-0-yellow_card-victor-munoz",
+      "anchor": "e-54-0-yellow-card-victor-munoz",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Víctor Muñoz"
+    },
+    {
+      "id": "58-0-yellow_card-florian-wirtz",
+      "anchor": "e-58-0-yellow-card-florian-wirtz",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Florian Wirtz"
+    },
+    {
+      "id": "60-0-goal-alexander-isak",
+      "anchor": "e-60-0-goal-alexander-isak",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Alexander Isak",
+      "assist": "Cody Gakpo",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-dan-ndoye",
+      "anchor": "e-66-0-substitution-dan-ndoye",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Liam Delap"
+    },
+    {
+      "id": "69-0-yellow_card-alisson-becker",
+      "anchor": "e-69-0-yellow-card-alisson-becker",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Alisson Becker"
+    },
+    {
+      "id": "70-0-penalty-morgan-gibbs-white",
+      "anchor": "e-70-0-penalty-morgan-gibbs-white",
+      "minute": 70,
+      "clock": "70'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-substitution-cody-gakpo",
+      "anchor": "e-71-0-substitution-cody-gakpo",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Cody Gakpo",
+      "detail": "On: Rio Ngumoha"
+    },
+    {
+      "id": "71-0-substitution-milos-kerkez",
+      "anchor": "e-71-0-substitution-milos-kerkez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Milos Kerkez",
+      "detail": "On: Konstantinos Tsimikas"
+    },
+    {
+      "id": "71-0-substitution-jeremie-frimpong",
+      "anchor": "e-71-0-substitution-jeremie-frimpong",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Jeremie Frimpong",
+      "detail": "On: Ryan Gravenberch"
+    },
+    {
+      "id": "77-0-substitution-jeremy-jacquet",
+      "anchor": "e-77-0-substitution-jeremy-jacquet",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Jérémy Jacquet",
+      "detail": "On: Ronald Araujo"
+    },
+    {
+      "id": "77-0-substitution-alexis-mac-allister",
+      "anchor": "e-77-0-substitution-alexis-mac-allister",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Alexis Mac Allister",
+      "detail": "On: Treymaurice Nyoni"
+    },
+    {
+      "id": "79-0-yellow_card-ronald-araujo",
+      "anchor": "e-79-0-yellow-card-ronald-araujo",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Ronald Araujo"
+    },
+    {
+      "id": "82-0-goal-victor-munoz",
+      "anchor": "e-82-0-goal-victor-munoz",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Liverpool",
+      "player": "Víctor Muñoz",
+      "assist": "Florian Wirtz",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-substitution-ola-aina",
+      "anchor": "e-86-0-substitution-ola-aina",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ola Aina",
+      "detail": "On: Luca Netz"
+    },
+    {
+      "id": "90-2-substitution-james-mcatee",
+      "anchor": "e-90-2-substitution-james-mcatee",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "James Mcatee",
+      "detail": "On: Callum Hudson-Odoi"
+    },
+    {
+      "id": "90-2-substitution-igor-jesus",
+      "anchor": "e-90-2-substitution-igor-jesus",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Igor Jesus",
+      "detail": "On: Nicolás Domínguez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Liverpool",
+      "team_slug": "liverpool",
+      "formation": "4-2-3-1",
+      "coach": "Andoni Iraola",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alisson Becker",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "J. Frimpong",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Jacquet",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "V. van Dijk",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "M. Kerkez",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "D. Szoboszlai",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Mac Allister",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Muñoz",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "F. Wirtz",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "C. Gakpo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Isak",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 73,
+          "name": "R. Ngumoha",
+          "position": "FW"
+        },
+        {
+          "number": 67,
+          "name": "L. Koumas",
+          "position": "FW"
+        },
+        {
+          "number": 53,
+          "name": "J. McConnell",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "T. Nyoni",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "R. Gravenberch",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "W. Endo",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "R. Araújo",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "K. Tsimikas",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "G. Mamardashvili",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "N. Milenković",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Igor Jesus",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Z. Abbott",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "N. Domínguez",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 625,
+      "away": 281,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

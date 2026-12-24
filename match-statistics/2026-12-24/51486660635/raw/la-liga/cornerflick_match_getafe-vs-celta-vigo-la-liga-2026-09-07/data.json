@@ -1,0 +1,599 @@
+{
+  "meta": {
+    "id": "cornerflick:match:getafe-vs-celta-vigo-la-liga-2026-09-07",
+    "url": "https://cornerflick.com/football/la-liga/matches/getafe-vs-celta-vigo-la-liga-2026-09-07",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:05+00:00",
+    "last_updated_at": "2026-09-10T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:getafe-vs-celta-vigo-la-liga-2026-09-07",
+    "slug": "getafe-vs-celta-vigo-la-liga-2026-09-07",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-07T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Coliseum Alfonso Pérez",
+      "city": "Getafe"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "César Soto Grado"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Getafe",
+      "slug": "getafe",
+      "code": "GET",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/getafe"
+    },
+    "away": {
+      "name": "Celta Vigo",
+      "slug": "celta-vigo",
+      "code": "CEL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/celta-vigo"
+    }
+  },
+  "goals": [
+    {
+      "id": "21-0-goal-martin-satriano",
+      "anchor": "e-21-0-goal-martin-satriano",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-carl-starfelt",
+      "anchor": "e-57-0-goal-carl-starfelt",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Carl Starfelt",
+      "assist": "Hugo González",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-substitution-kiko-femenia",
+      "anchor": "e-8-0-substitution-kiko-femenia",
+      "minute": 8,
+      "clock": "8'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Kiko Femenia",
+      "detail": "On: Andrés García"
+    },
+    {
+      "id": "21-0-goal-martin-satriano",
+      "anchor": "e-21-0-goal-martin-satriano",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-6-yellow_card-johan-mojica",
+      "anchor": "e-45-6-yellow-card-johan-mojica",
+      "minute": 45,
+      "extra": 6,
+      "clock": "45+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Johan Mojica"
+    },
+    {
+      "id": "55-0-yellow_card-zaid-romero",
+      "anchor": "e-55-0-yellow-card-zaid-romero",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Zaid Romero"
+    },
+    {
+      "id": "57-0-goal-carl-starfelt",
+      "anchor": "e-57-0-goal-carl-starfelt",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Carl Starfelt",
+      "assist": "Hugo González",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-substitution-javi-galan",
+      "anchor": "e-64-0-substitution-javi-galan",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Javi Galán",
+      "detail": "On: Javier Rueda García"
+    },
+    {
+      "id": "64-0-substitution-iago-aspas",
+      "anchor": "e-64-0-substitution-iago-aspas",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Iago Aspas",
+      "detail": "On: Sergio Carreira Vilarino"
+    },
+    {
+      "id": "64-0-substitution-jones-el-abdellaoui",
+      "anchor": "e-64-0-substitution-jones-el-abdellaoui",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Jones El-Abdellaoui",
+      "detail": "On: Couhaib Driouech"
+    },
+    {
+      "id": "67-0-red_card-zaid-romero",
+      "anchor": "e-67-0-red-card-zaid-romero",
+      "minute": 67,
+      "clock": "67'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Zaid Romero"
+    },
+    {
+      "id": "69-0-substitution-pablo-duran-fernandez",
+      "anchor": "e-69-0-substitution-pablo-duran-fernandez",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Pablo Durán Fernández",
+      "detail": "On: Borja Iglesias"
+    },
+    {
+      "id": "73-0-substitution-martin-satriano",
+      "anchor": "e-73-0-substitution-martin-satriano",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Martin Satriano",
+      "detail": "On: Iván Azón"
+    },
+    {
+      "id": "77-0-yellow_card-carl-starfelt",
+      "anchor": "e-77-0-yellow-card-carl-starfelt",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Carl Starfelt"
+    },
+    {
+      "id": "83-0-substitution-hugo-gonzalez",
+      "anchor": "e-83-0-substitution-hugo-gonzalez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Hugo González",
+      "detail": "On: Ferran Jutglà"
+    },
+    {
+      "id": "85-0-yellow_card-ramon-terrats",
+      "anchor": "e-85-0-yellow-card-ramon-terrats",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats"
+    },
+    {
+      "id": "85-0-yellow_card-marcos-alonso",
+      "anchor": "e-85-0-yellow-card-marcos-alonso",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Marcos Alonso"
+    },
+    {
+      "id": "90-4-substitution-ramon-terrats",
+      "anchor": "e-90-4-substitution-ramon-terrats",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Ramón Terrats",
+      "detail": "On: oscar lopez"
+    },
+    {
+      "id": "90-4-substitution-orel-mangala",
+      "anchor": "e-90-4-substitution-orel-mangala",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Getafe",
+      "player": "Orel Mangala",
+      "detail": "On: Juan Sebastian Boselli Graf"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Getafe",
+      "team_slug": "getafe",
+      "formation": "5-3-2",
+      "coach": "Pepe Bordalás",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "David Soria",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Kiko Femenía",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "N. Gudelj",
+          "position": "DF",
+          "slug": "n-gudelj"
+        },
+        {
+          "number": 2,
+          "name": "D. Dakonam",
+          "position": "DF",
+          "slug": "d-dakonam"
+        },
+        {
+          "number": 24,
+          "name": "Z. Romero",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Mojica",
+          "position": "DF",
+          "slug": "johan-mojica"
+        },
+        {
+          "number": 11,
+          "name": "Ramón Terrats",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "O. Mangala",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Mario Martín",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Ünal",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Satriano",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "J. Valou",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "O. Lopez",
+          "position": "MF",
+          "slug": "o-lopez"
+        },
+        {
+          "number": 9,
+          "name": "Borja Mayoral",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Davinchi",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Boselli",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Iván Azón",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Ebrahima Drammeh",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Diego Ferrer",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Andrés García",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Hamdoune",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Letáček",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "S. Sazonov",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Celta Vigo",
+      "team_slug": "celta-vigo",
+      "formation": "3-4-3",
+      "coach": "Claudio Giráldez",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "I. Radu",
+          "position": "GK",
+          "slug": "i-radu"
+        },
+        {
+          "number": 18,
+          "name": "Yoel Lago",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Starfelt",
+          "position": "DF",
+          "slug": "carl-starfelt"
+        },
+        {
+          "number": 3,
+          "name": "Marcos Alonso",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "J. El Abdellaoui",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "I. Moriba",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Miguel Román",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Javi Galán",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Iago Aspas",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Pablo Durán",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "Hugo González",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "Sergio Carreira",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "S. Cáceres",
+          "position": "DF",
+          "slug": "sebastian-caceres"
+        },
+        {
+          "number": 24,
+          "name": "C. Driouech",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Borja Iglesias",
+          "position": "FW",
+          "slug": "borja-iglesias"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Jutglà",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Núñez",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Javi Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Javi Rueda",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "W. Swedberg",
+          "position": "MF",
+          "slug": "w-swedberg"
+        },
+        {
+          "number": 23,
+          "name": "Hugo Álvarez",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "H. Burcio",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Bayındır",
+          "position": "GK",
+          "slug": "altay-bayindir"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 30,
+      "away": 70,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 254,
+      "away": 590,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

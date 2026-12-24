@@ -1,0 +1,572 @@
+{
+  "meta": {
+    "id": "cornerflick:match:telstar-vs-ajax-eredivisie-2026-08-30",
+    "url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-ajax-eredivisie-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:53+00:00",
+    "last_updated_at": "2026-09-02T23:00:07+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:telstar-vs-ajax-eredivisie-2026-08-30",
+    "slug": "telstar-vs-ajax-eredivisie-2026-08-30",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T14:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 4
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Telstar",
+      "slug": "telstar",
+      "code": "TEL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/telstar"
+    },
+    "away": {
+      "name": "Ajax",
+      "slug": "ajax",
+      "code": "AJA",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/ajax"
+    }
+  },
+  "goals": [
+    {
+      "id": "37-0-goal-d-klaassen",
+      "anchor": "e-37-0-goal-d-klaassen",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "D. Klaassen",
+      "assist": "S. Berghuis",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-s-berghuis",
+      "anchor": "e-56-0-goal-s-berghuis",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "S. Berghuis",
+      "assist": "O. Gloukh",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-t-arokodare",
+      "anchor": "e-60-0-goal-t-arokodare",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "T. Arokodare",
+      "assist": "S. Berghuis",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-goal-marcos-leonardo",
+      "anchor": "e-78-0-goal-marcos-leonardo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Marcos Leonardo",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "37-0-goal-d-klaassen",
+      "anchor": "e-37-0-goal-d-klaassen",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "D. Klaassen",
+      "assist": "S. Berghuis",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-var-j-brandt",
+      "anchor": "e-44-0-var-j-brandt",
+      "minute": 44,
+      "clock": "44'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "J. Brandt",
+      "detail": "Goal Disallowed - offside"
+    },
+    {
+      "id": "56-0-goal-s-berghuis",
+      "anchor": "e-56-0-goal-s-berghuis",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "S. Berghuis",
+      "assist": "O. Gloukh",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-t-arokodare",
+      "anchor": "e-60-0-goal-t-arokodare",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "T. Arokodare",
+      "assist": "S. Berghuis",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-substitution-d-klaassen",
+      "anchor": "e-65-0-substitution-d-klaassen",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "D. Klaassen",
+      "detail": "On: A. Ouazane"
+    },
+    {
+      "id": "65-0-substitution-r-mendes",
+      "anchor": "e-65-0-substitution-r-mendes",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "R. Mendes",
+      "detail": "On: F. Rust"
+    },
+    {
+      "id": "65-0-substitution-j-seedorf",
+      "anchor": "e-65-0-substitution-j-seedorf",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "J. Seedorf",
+      "detail": "On: F. Turay"
+    },
+    {
+      "id": "65-0-substitution-j-hardeveld",
+      "anchor": "e-65-0-substitution-j-hardeveld",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "J. Hardeveld",
+      "detail": "On: P. Aning"
+    },
+    {
+      "id": "66-0-substitution-j-brandt",
+      "anchor": "e-66-0-substitution-j-brandt",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "J. Brandt",
+      "detail": "On: Y. Baas"
+    },
+    {
+      "id": "73-0-substitution-s-berghuis",
+      "anchor": "e-73-0-substitution-s-berghuis",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "S. Berghuis",
+      "detail": "On: Marcos Leonardo"
+    },
+    {
+      "id": "73-0-substitution-o-gloukh",
+      "anchor": "e-73-0-substitution-o-gloukh",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "O. Gloukh",
+      "detail": "On: O. Edvardsen"
+    },
+    {
+      "id": "74-0-substitution-g-alders",
+      "anchor": "e-74-0-substitution-g-alders",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "G. Alders",
+      "detail": "On: G. Caschili"
+    },
+    {
+      "id": "77-0-substitution-m-peersman",
+      "anchor": "e-77-0-substitution-m-peersman",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "M. Peersman",
+      "detail": "On: E. Demircan"
+    },
+    {
+      "id": "78-0-goal-marcos-leonardo",
+      "anchor": "e-78-0-goal-marcos-leonardo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Marcos Leonardo",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-caio-henrique",
+      "anchor": "e-82-0-substitution-caio-henrique",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Caio Henrique",
+      "detail": "On: J. Torrents"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Telstar",
+      "team_slug": "telstar",
+      "formation": "3-4-2-1",
+      "coach": "Henk Brugge",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Ronald Koeman Jr",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Sem Valk",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "Marvin Peersman",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Abdelnour Soualhia",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gerald Alders",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Nils Rossen",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Tyrone Owusu",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Jeff Hardeveld",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Rui Mendes",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Patrick Brouwer",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Jelani Seedorf",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Finn Mulder",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Daan Reiziger",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "Gabi Caschili",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Prince Aning",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Nigel Ogidi Nwankwo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Noach Shenkman",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Isaiah Ahmed",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Harrie Kuster",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Rojendro Oudsten",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Fabiano Rust",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Emirhan Demircan",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Fofin Turay",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Ajax",
+      "team_slug": "ajax",
+      "formation": "4-3-3",
+      "coach": "Michel",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Marc-André Ter Stegen",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Anton Gaaei",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Aaron Bouwman",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "Dies Janse",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Caio Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Davy Klaassen",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Jorthy Mokio",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Julian Brandt",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Steven Berghuis",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "Tolu Arokodare",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Oscar Gloukh",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "Joeri Heerkens",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Maarten Paes",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Youri Baas",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jofre Torrents",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Owen Wijndal",
+          "position": "DF"
+        },
+        {
+          "number": 68,
+          "name": "Abdellah Ouazane",
+          "position": "MF"
+        },
+        {
+          "number": 67,
+          "name": "Mohamed Abdalla",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Oliver Valaker Edvardsen",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "Marcos Leonardo",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Kasper Dolberg",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.13,
+      "away": 2.06,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 393,
+      "away": 525,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 83,
+      "away": 89,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 13,
+      "unit": "count"
+    }
+  ]
+}

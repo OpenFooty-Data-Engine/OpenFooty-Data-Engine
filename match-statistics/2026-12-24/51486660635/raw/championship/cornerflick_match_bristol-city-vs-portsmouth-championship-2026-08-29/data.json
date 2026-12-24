@@ -1,0 +1,544 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bristol-city-vs-portsmouth-championship-2026-08-29",
+    "url": "https://cornerflick.com/football/championship/matches/bristol-city-vs-portsmouth-championship-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:30+00:00",
+    "last_updated_at": "2026-09-01T23:01:02+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bristol-city-vs-portsmouth-championship-2026-08-29",
+    "slug": "bristol-city-vs-portsmouth-championship-2026-08-29",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Bristol City",
+      "slug": "bristol-city",
+      "code": "BRI",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bristol-city"
+    },
+    "away": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    }
+  },
+  "goals": [
+    {
+      "id": "31-0-goal-lorent-tolaj",
+      "anchor": "e-31-0-goal-lorent-tolaj",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "lorent tolaj",
+      "assist": "Jed Wallace",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-goal-jason-knight",
+      "anchor": "e-56-0-goal-jason-knight",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Jason Knight",
+      "assist": "Rio Cardines",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-penalty-marko-milovanovic",
+      "anchor": "e-90-5-penalty-marko-milovanovic",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Marko Milovanović",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "31-0-goal-lorent-tolaj",
+      "anchor": "e-31-0-goal-lorent-tolaj",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "lorent tolaj",
+      "assist": "Jed Wallace",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-rocco-robert-shein",
+      "anchor": "e-45-0-substitution-rocco-robert-shein",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Rocco Robert Shein",
+      "detail": "On: Ebou Adams"
+    },
+    {
+      "id": "49-0-yellow_card-rio-cardines",
+      "anchor": "e-49-0-yellow-card-rio-cardines",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Rio Cardines"
+    },
+    {
+      "id": "56-0-goal-jason-knight",
+      "anchor": "e-56-0-goal-jason-knight",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Jason Knight",
+      "assist": "Rio Cardines",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-ryan-kavuma-mcqueen",
+      "anchor": "e-63-0-substitution-ryan-kavuma-mcqueen",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Ryan Kavuma-McQueen",
+      "detail": "On: Harvey Blair"
+    },
+    {
+      "id": "63-0-substitution-colbybishop",
+      "anchor": "e-63-0-substitution-colbybishop",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Colby·Bishop",
+      "detail": "On: Marko Milovanović"
+    },
+    {
+      "id": "67-0-yellow_card-jason-knight",
+      "anchor": "e-67-0-yellow-card-jason-knight",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Jason Knight"
+    },
+    {
+      "id": "68-0-substitution-scott-twine",
+      "anchor": "e-68-0-substitution-scott-twine",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Scott Twine",
+      "detail": "On: Sam Greenwood"
+    },
+    {
+      "id": "68-0-substitution-jed-wallace",
+      "anchor": "e-68-0-substitution-jed-wallace",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Jed Wallace",
+      "detail": "On: Tomi Horvat"
+    },
+    {
+      "id": "69-0-substitution-benjamin-arthur",
+      "anchor": "e-69-0-substitution-benjamin-arthur",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Benjamin Arthur",
+      "detail": "On: Madiodio Dia"
+    },
+    {
+      "id": "74-0-substitution-yu-hirakawa",
+      "anchor": "e-74-0-substitution-yu-hirakawa",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Yu Hirakawa",
+      "detail": "On: Cameron Pring"
+    },
+    {
+      "id": "74-0-substitution-lorent-tolaj",
+      "anchor": "e-74-0-substitution-lorent-tolaj",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "lorent tolaj",
+      "detail": "On: Dominic Ballard"
+    },
+    {
+      "id": "74-0-substitution-marlon-pack",
+      "anchor": "e-74-0-substitution-marlon-pack",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Marlon Pack",
+      "detail": "On: John Swift"
+    },
+    {
+      "id": "77-0-yellow_card-robert-dickie",
+      "anchor": "e-77-0-yellow-card-robert-dickie",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "Robert Dickie"
+    },
+    {
+      "id": "85-0-substitution-george-tanner",
+      "anchor": "e-85-0-substitution-george-tanner",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bristol City",
+      "player": "George Tanner",
+      "detail": "On: N.Eile"
+    },
+    {
+      "id": "90-5-penalty-marko-milovanovic",
+      "anchor": "e-90-5-penalty-marko-milovanovic",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Marko Milovanović",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bristol City",
+      "team_slug": "bristol-city",
+      "formation": "4-2-3-1",
+      "coach": "Michael Skubala",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Tickle",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "G. Tanner",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "R. Dickie",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "L. Eissat",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Rio Cardines",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. Knight",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Williams",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Y. Hirakawa",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Wallace",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Twine",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Tolaj",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "R. Atkinson",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "D. Ballard",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "B. Collins",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "N. Eile",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "S. Greenwood",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "T. Horvat",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "C. Pring",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Randell",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "G. Yah",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Portsmouth",
+      "team_slug": "portsmouth",
+      "formation": "4-2-3-1",
+      "coach": "John Mousinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Schmid",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Devlin",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Benjamin Arthur",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Shaughnessy",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Z. Swanson",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "M. Pack",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Shein",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Segecic",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Kavuma McQueen",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Bishop",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "D. Bielica",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "H. Blair",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "L. Brooke-Smith",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "M. Milovanović",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "R. Poole",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Swift",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "O. Bailey",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "E. Adams",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 321,
+      "away": 370,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

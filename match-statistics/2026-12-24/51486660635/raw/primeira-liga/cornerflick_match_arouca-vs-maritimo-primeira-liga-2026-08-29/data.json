@@ -1,0 +1,556 @@
+{
+  "meta": {
+    "id": "cornerflick:match:arouca-vs-maritimo-primeira-liga-2026-08-29",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/arouca-vs-maritimo-primeira-liga-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:22+00:00",
+    "last_updated_at": "2026-09-01T23:00:07+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:arouca-vs-maritimo-primeira-liga-2026-08-29",
+    "slug": "arouca-vs-maritimo-primeira-liga-2026-08-29",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Arouca",
+      "slug": "arouca",
+      "code": "ARO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/arouca"
+    },
+    "away": {
+      "name": "Maritimo",
+      "slug": "maritimo",
+      "code": "MAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/maritimo"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-goal-martin-tejon",
+      "anchor": "e-27-0-goal-martin-tejon",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-goal-espen-van-ee",
+      "anchor": "e-44-0-goal-espen-van-ee",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Espen van Ee",
+      "assist": "Alfonso Trezza",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-ivan-barbero",
+      "anchor": "e-55-0-goal-ivan-barbero",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "assist": "Pablo Gozálbez",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-goal-martin-tejon",
+      "anchor": "e-27-0-goal-martin-tejon",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón",
+      "credited_side": "away"
+    },
+    {
+      "id": "44-0-goal-espen-van-ee",
+      "anchor": "e-44-0-goal-espen-van-ee",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Espen van Ee",
+      "assist": "Alfonso Trezza",
+      "credited_side": "home"
+    },
+    {
+      "id": "44-0-yellow_card-raphael-guzzo",
+      "anchor": "e-44-0-yellow-card-raphael-guzzo",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Raphael Guzzo"
+    },
+    {
+      "id": "55-0-goal-ivan-barbero",
+      "anchor": "e-55-0-goal-ivan-barbero",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "assist": "Pablo Gozálbez",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-bryan-limbombe",
+      "anchor": "e-62-0-substitution-bryan-limbombe",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Bryan Limbombe",
+      "detail": "On: Samuel Bamba"
+    },
+    {
+      "id": "70-0-substitution-alfonso-trezza",
+      "anchor": "e-70-0-substitution-alfonso-trezza",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Alfonso Trezza",
+      "detail": "On: Dylan Nandín"
+    },
+    {
+      "id": "70-0-substitution-ivan-barbero",
+      "anchor": "e-70-0-substitution-ivan-barbero",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Iván Barbero",
+      "detail": "On: Brian Mansilla"
+    },
+    {
+      "id": "75-0-yellow_card-dylan-nandin",
+      "anchor": "e-75-0-yellow-card-dylan-nandin",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Dylan Nandín"
+    },
+    {
+      "id": "78-0-substitution-adrian-butzke",
+      "anchor": "e-78-0-substitution-adrian-butzke",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Adrián Butzke",
+      "detail": "On: Israel Isaac Ayuma"
+    },
+    {
+      "id": "78-0-substitution-vladan-danilovic",
+      "anchor": "e-78-0-substitution-vladan-danilovic",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "detail": "On: Maurice Boakye"
+    },
+    {
+      "id": "79-0-substitution-pablo-gozalbez",
+      "anchor": "e-79-0-substitution-pablo-gozalbez",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Pablo Gozálbez",
+      "detail": "On: Mateo Flores"
+    },
+    {
+      "id": "79-0-substitution-espen-van-ee",
+      "anchor": "e-79-0-substitution-espen-van-ee",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Espen van Ee",
+      "detail": "On: Pedro Santos"
+    },
+    {
+      "id": "87-0-substitution-nais-djouahra",
+      "anchor": "e-87-0-substitution-nais-djouahra",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Näis Djouahra",
+      "detail": "On: Mario Climent"
+    },
+    {
+      "id": "87-0-substitution-rafael-fernandes",
+      "anchor": "e-87-0-substitution-rafael-fernandes",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rafael Fernandes",
+      "detail": "On: Nilton Varela"
+    },
+    {
+      "id": "90-2-yellow_card-javi-sanchez",
+      "anchor": "e-90-2-yellow-card-javi-sanchez",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Arouca",
+      "player": "Javi Sánchez"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Arouca",
+      "team_slug": "arouca",
+      "formation": "4-2-3-1",
+      "coach": "Vasco Seabra",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "I. de Arruabarrena",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Tiago Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Javi Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "José Fontán",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "O. Lebedenko",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. van Ee",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Fukui",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Trezza",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Pablo Gozálbez",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "N. Djouahra",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Barbero",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "Mario Climent",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Vinarčík",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "B. Popović",
+          "position": "DF"
+        },
+        {
+          "number": 89,
+          "name": "Pedro Santos",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "S. Park",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Nandín",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Diogo Monteiro",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Mateo Flores",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Lee Hyun-Ju",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "B. Mansilla",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "F. Mayulu",
+          "position": "FW"
+        },
+        {
+          "number": 71,
+          "name": "M. Duarte",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Maritimo",
+      "team_slug": "maritimo",
+      "formation": "4-3-3",
+      "coach": "Mitchell van der Gaag",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Alfonso Pastor",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Igor Julião",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Rafael Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Romain Correia",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Paulo Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Raphael Guzzo",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Rodrigo Andrade",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "V. Danilović",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Diouri",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Adrián Butzke",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Martín Tejón",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "Fran Vieites",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "I. Alani",
+          "position": "MF"
+        },
+        {
+          "number": 66,
+          "name": "I. Ayuma",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Bamba",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "B. Limbombe",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Nilton Varela",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "G. Szalai",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "Gonçalo Tabuaço",
+          "position": "GK"
+        },
+        {
+          "number": 90,
+          "name": "Maurice Osei Boakye",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "F. Silva",
+          "position": "MF"
+        },
+        {
+          "number": 68,
+          "name": "N. Batista",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 491,
+      "away": 455,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

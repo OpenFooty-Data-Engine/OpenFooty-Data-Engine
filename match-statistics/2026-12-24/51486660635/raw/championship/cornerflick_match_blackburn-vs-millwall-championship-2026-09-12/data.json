@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "id": "cornerflick:match:blackburn-vs-millwall-championship-2026-09-12",
+    "url": "https://cornerflick.com/football/championship/matches/blackburn-vs-millwall-championship-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:08+00:00",
+    "last_updated_at": "2026-09-15T23:00:53+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:blackburn-vs-millwall-championship-2026-09-12",
+    "slug": "blackburn-vs-millwall-championship-2026-09-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-12T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Ewood Park",
+      "city": "Blackburn"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "J. Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    },
+    "away": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    }
+  },
+  "goals": [
+    {
+      "id": "41-0-goal-oladapo-afolayan",
+      "anchor": "e-41-0-goal-oladapo-afolayan",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "assist": "Sam Morsy",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-penalty-lyndon-dykes",
+      "anchor": "e-51-0-penalty-lyndon-dykes",
+      "minute": 51,
+      "clock": "51'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-goal-oladapo-afolayan",
+      "anchor": "e-58-0-goal-oladapo-afolayan",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "assist": "Tom Atcheson",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-andri-gudjohnsen",
+      "anchor": "e-90-3-goal-andri-gudjohnsen",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "assist": "J. Fevrier",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-hayden-carter",
+      "anchor": "e-13-0-yellow-card-hayden-carter",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Hayden Carter"
+    },
+    {
+      "id": "16-0-substitution-yuri-ribeiro",
+      "anchor": "e-16-0-substitution-yuri-ribeiro",
+      "minute": 16,
+      "clock": "16'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Yuri Ribeiro",
+      "detail": "On: Harry Pickering"
+    },
+    {
+      "id": "38-0-yellow_card-sam-morsy",
+      "anchor": "e-38-0-yellow-card-sam-morsy",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Sam Morsy"
+    },
+    {
+      "id": "41-0-goal-oladapo-afolayan",
+      "anchor": "e-41-0-goal-oladapo-afolayan",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "assist": "Sam Morsy",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-yellow_card-harry-pickering",
+      "anchor": "e-45-0-yellow-card-harry-pickering",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Harry Pickering"
+    },
+    {
+      "id": "45-4-yellow_card-zak-sturge",
+      "anchor": "e-45-4-yellow-card-zak-sturge",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Zak Sturge"
+    },
+    {
+      "id": "45-0-substitution-ryan-alebiosu",
+      "anchor": "e-45-0-substitution-ryan-alebiosu",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Ryan Alebiosu",
+      "detail": "On: Gady Beyuku"
+    },
+    {
+      "id": "45-0-substitution-jordi-osei-tutu",
+      "anchor": "e-45-0-substitution-jordi-osei-tutu",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jordi Osei-Tutu",
+      "detail": "On: Mark Sykes"
+    },
+    {
+      "id": "45-0-substitution-romain-esse",
+      "anchor": "e-45-0-substitution-romain-esse",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Romain Esse",
+      "detail": "On: Yanis Ali Issoufou"
+    },
+    {
+      "id": "50-0-yellow_card-gady-beyuku",
+      "anchor": "e-50-0-yellow-card-gady-beyuku",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Gady Beyuku"
+    },
+    {
+      "id": "51-0-penalty-lyndon-dykes",
+      "anchor": "e-51-0-penalty-lyndon-dykes",
+      "minute": 51,
+      "clock": "51'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-goal-oladapo-afolayan",
+      "anchor": "e-58-0-goal-oladapo-afolayan",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "assist": "Tom Atcheson",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-oladapo-afolayan",
+      "anchor": "e-69-0-substitution-oladapo-afolayan",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "detail": "On: J. Fevrier"
+    },
+    {
+      "id": "70-0-substitution-todd-cantwell",
+      "anchor": "e-70-0-substitution-todd-cantwell",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "detail": "On: Andri Guðjohnsen"
+    },
+    {
+      "id": "76-0-substitution-derek-mazou-sacko",
+      "anchor": "e-76-0-substitution-derek-mazou-sacko",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Derek Mazou Sacko",
+      "detail": "On: D. Kelly"
+    },
+    {
+      "id": "81-0-yellow_card-jenson-metcalfe",
+      "anchor": "e-81-0-yellow-card-jenson-metcalfe",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe"
+    },
+    {
+      "id": "82-0-substitution-jenson-metcalfe",
+      "anchor": "e-82-0-substitution-jenson-metcalfe",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe",
+      "detail": "On: Elkan Baggott"
+    },
+    {
+      "id": "82-0-substitution-jake-cooper",
+      "anchor": "e-82-0-substitution-jake-cooper",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jake Cooper",
+      "detail": "On: Zakariya Lovelace"
+    },
+    {
+      "id": "86-0-yellow_card-j-fevrier",
+      "anchor": "e-86-0-yellow-card-j-fevrier",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "J. Fevrier"
+    },
+    {
+      "id": "90-2-yellow_card-mark-sykes",
+      "anchor": "e-90-2-yellow-card-mark-sykes",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mark Sykes"
+    },
+    {
+      "id": "90-3-goal-andri-gudjohnsen",
+      "anchor": "e-90-3-goal-andri-gudjohnsen",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "assist": "J. Fevrier",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "4-2-3-1",
+      "coach": "Tony Mowbray",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Tóth",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "R. Alebiosu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF",
+          "slug": "tom-atcheson"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Yuri Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Sam Morsy",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "H. Carter",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 45,
+          "name": "Harvey Higgins",
+          "position": "MF"
+        },
+        {
+          "number": 53,
+          "name": "F. Vare",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Esse",
+          "position": "MF",
+          "slug": "r-esse"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW",
+          "slug": "lyndon-dykes"
+        }
+      ],
+      "bench": [
+        {
+          "number": 35,
+          "name": "Y. Issoufou",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Z. Lovelace",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "F. Marschall",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "Alfie Massey",
+          "position": "MF"
+        },
+        {
+          "number": 55,
+          "name": "Tristan Parkes",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF",
+          "slug": "e-baggott"
+        },
+        {
+          "number": 23,
+          "name": "D. Batth",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 351,
+      "away": 435,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

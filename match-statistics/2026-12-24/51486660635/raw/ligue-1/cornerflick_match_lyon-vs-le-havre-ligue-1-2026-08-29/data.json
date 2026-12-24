@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lyon-vs-le-havre-ligue-1-2026-08-29",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-le-havre-ligue-1-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:21:29+00:00",
+    "last_updated_at": "2026-09-01T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lyon-vs-le-havre-ligue-1-2026-08-29",
+    "slug": "lyon-vs-le-havre-ligue-1-2026-08-29",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Lyon",
+      "slug": "lyon",
+      "code": "LYO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lyon"
+    },
+    "away": {
+      "name": "Le Havre",
+      "slug": "le-havre",
+      "code": "LEH",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/le-havre"
+    }
+  },
+  "goals": [
+    {
+      "id": "74-0-goal-a-samatta",
+      "anchor": "e-74-0-goal-a-samatta",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "A. Samatta",
+      "assist": "F. Doucoure",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-l-openda",
+      "anchor": "e-87-0-goal-l-openda",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "L. Openda",
+      "assist": "Z. Athekame",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "41-0-yellow_card-a-seko",
+      "anchor": "e-41-0-yellow-card-a-seko",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "A. Seko"
+    },
+    {
+      "id": "61-0-substitution-k-boudache",
+      "anchor": "e-61-0-substitution-k-boudache",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "K. Boudache",
+      "detail": "On: M. Fofana"
+    },
+    {
+      "id": "62-0-substitution-m-bidstrup",
+      "anchor": "e-62-0-substitution-m-bidstrup",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "M. Bidstrup",
+      "detail": "On: N. Nartey"
+    },
+    {
+      "id": "65-0-substitution-d-ouziad",
+      "anchor": "e-65-0-substitution-d-ouziad",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "D. Ouziad",
+      "detail": "On: F. Doucoure"
+    },
+    {
+      "id": "65-0-substitution-k-mizuta",
+      "anchor": "e-65-0-substitution-k-mizuta",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "K. Mizuta",
+      "detail": "On: J. Maja"
+    },
+    {
+      "id": "65-0-var-c-tolisso",
+      "anchor": "e-65-0-var-c-tolisso",
+      "minute": 65,
+      "clock": "65'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "C. Tolisso",
+      "detail": "Goal Disallowed - offside"
+    },
+    {
+      "id": "74-0-goal-a-samatta",
+      "anchor": "e-74-0-goal-a-samatta",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "A. Samatta",
+      "assist": "F. Doucoure",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-substitution-t-pembele",
+      "anchor": "e-76-0-substitution-t-pembele",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "T. Pembele",
+      "detail": "On: E. K. Vinette"
+    },
+    {
+      "id": "76-0-substitution-s-ebonog",
+      "anchor": "e-76-0-substitution-s-ebonog",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "S. Ebonog",
+      "detail": "On: S. Nakamura"
+    },
+    {
+      "id": "80-0-substitution-e-nuamah",
+      "anchor": "e-80-0-substitution-e-nuamah",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "E. Nuamah",
+      "detail": "On: P. Sulc"
+    },
+    {
+      "id": "80-0-substitution-n-tagliafico",
+      "anchor": "e-80-0-substitution-n-tagliafico",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "N. Tagliafico",
+      "detail": "On: Abner Vinicius"
+    },
+    {
+      "id": "87-0-goal-l-openda",
+      "anchor": "e-87-0-goal-l-openda",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "L. Openda",
+      "assist": "Z. Athekame",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-var-s-nakamura",
+      "anchor": "e-90-2-var-s-nakamura",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "S. Nakamura",
+      "detail": "Goal Disallowed - handball"
+    },
+    {
+      "id": "90-7-yellow_card-f-doucoure",
+      "anchor": "e-90-7-yellow-card-f-doucoure",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "F. Doucoure"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lyon",
+      "team_slug": "lyon",
+      "formation": "4-2-3-1",
+      "coach": "Paulo Fonseca",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Greif",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Z. Athekame",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "F. Bacher",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "M. Niakhaté",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Tagliafico",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "M. Bidstrup",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Morton",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "E. Nuamah",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Tolisso",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "K. Boudache",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Openda",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 98,
+          "name": "A. Maitland-Niles",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "R. Descamps",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Clinton Mata",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "K. Merah",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "T. Tessmann",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "N. Nartey",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Abner",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "P. Šulc",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Le Havre",
+      "team_slug": "le-havre",
+      "formation": "3-4-2-1",
+      "coach": "D. Digard",
+      "starting_xi": [
+        {
+          "number": 77,
+          "name": "L. Mpasi",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "T. Pembélé",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Seko",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Touba",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "R. Ndiaye",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Ebonog",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Mwanga",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Richardson",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "K. Mizuta",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Samatta",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "V. Sasso",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "I. Bouneb",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "F. Doucouré",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "J. Maja",
+          "position": "FW"
+        },
+        {
+          "number": 93,
+          "name": "G. Gallon",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "E. Jelert",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "E. Koffi Vinette",
+          "position": "FW"
+        },
+        {
+          "number": 78,
+          "name": "D. Mosengo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Nakamura",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.61,
+      "away": 0.66,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 457,
+      "away": 345,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 85,
+      "away": 83,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "id": "cornerflick:match:angers-vs-rennes-ligue-1-2026-09-06",
+    "url": "https://cornerflick.com/football/ligue-1/matches/angers-vs-rennes-ligue-1-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:21:31+00:00",
+    "last_updated_at": "2026-09-09T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:angers-vs-rennes-ligue-1-2026-09-06",
+    "slug": "angers-vs-rennes-ligue-1-2026-09-06",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-06T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stade Raymond-Kopa",
+      "city": "Angers"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Geoffrey Kubler"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/angers"
+    },
+    "away": {
+      "name": "Rennes",
+      "slug": "rennes",
+      "code": "REN",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/rennes"
+    }
+  },
+  "goals": [
+    {
+      "id": "9-0-goal-przemyslaw-frankowski",
+      "anchor": "e-9-0-goal-przemyslaw-frankowski",
+      "minute": 9,
+      "clock": "9'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Przemysław Frankowski",
+      "assist": "Sebastian Szymański",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-own_goal-jordan-lefort",
+      "anchor": "e-17-0-own-goal-jordan-lefort",
+      "minute": 17,
+      "clock": "17'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Jordan Lefort",
+      "credited_side": "away"
+    },
+    {
+      "id": "35-0-goal-carlens-arcus",
+      "anchor": "e-35-0-goal-carlens-arcus",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus",
+      "assist": "Branco Van den Boomen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "9-0-goal-przemyslaw-frankowski",
+      "anchor": "e-9-0-goal-przemyslaw-frankowski",
+      "minute": 9,
+      "clock": "9'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Przemysław Frankowski",
+      "assist": "Sebastian Szymański",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-own_goal-jordan-lefort",
+      "anchor": "e-17-0-own-goal-jordan-lefort",
+      "minute": 17,
+      "clock": "17'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Jordan Lefort",
+      "credited_side": "away"
+    },
+    {
+      "id": "35-0-goal-carlens-arcus",
+      "anchor": "e-35-0-goal-carlens-arcus",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus",
+      "assist": "Branco Van den Boomen",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-anthony-bermont",
+      "anchor": "e-45-0-substitution-anthony-bermont",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Anthony Bermont",
+      "detail": "On: Bané Diatta"
+    },
+    {
+      "id": "58-0-yellow_card-charlie-cresswell",
+      "anchor": "e-58-0-yellow-card-charlie-cresswell",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Charlie Cresswell"
+    },
+    {
+      "id": "68-0-substitution-mousa-al-tamari",
+      "anchor": "e-68-0-substitution-mousa-al-tamari",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Mousa Al-Tamari",
+      "detail": "On: Issa Soumaré"
+    },
+    {
+      "id": "68-0-substitution-quentin-merlin",
+      "anchor": "e-68-0-substitution-quentin-merlin",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Quentin Merlin",
+      "detail": "On: Mahamadou Nagida"
+    },
+    {
+      "id": "76-0-substitution-jim-allevinah",
+      "anchor": "e-76-0-substitution-jim-allevinah",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Jim Allevinah",
+      "detail": "On: Harouna Djibirin"
+    },
+    {
+      "id": "76-0-substitution-amine-el-ouazzani",
+      "anchor": "e-76-0-substitution-amine-el-ouazzani",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "detail": "On: Prosper Peter"
+    },
+    {
+      "id": "77-0-substitution-sebastian-szymanski",
+      "anchor": "e-77-0-substitution-sebastian-szymanski",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Sebastian Szymański",
+      "detail": "On: Adrien Thomasson"
+    },
+    {
+      "id": "77-0-substitution-ludovic-blas",
+      "anchor": "e-77-0-substitution-ludovic-blas",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Ludovic Blas",
+      "detail": "On: Eliezer Mayenda"
+    },
+    {
+      "id": "83-0-substitution-amine-sbai",
+      "anchor": "e-83-0-substitution-amine-sbai",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine Sbaï",
+      "detail": "On: Usman Simbakoli"
+    },
+    {
+      "id": "83-0-substitution-carlens-arcus",
+      "anchor": "e-83-0-substitution-carlens-arcus",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus",
+      "detail": "On: Lillian Rao-Lisoa"
+    },
+    {
+      "id": "89-0-substitution-esteban-lepaul",
+      "anchor": "e-89-0-substitution-esteban-lepaul",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Rennes",
+      "player": "Esteban Lepaul",
+      "detail": "On: Boulaye Dia"
+    },
+    {
+      "id": "90-3-yellow_card-joseph-kalulu",
+      "anchor": "e-90-3-yellow-card-joseph-kalulu",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Joseph Kalulu"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "4-2-3-1",
+      "coach": "S. Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Allevinah",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "A. Bermont",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. El Ouazzani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "Oumar Pona",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Rao-Lisoa",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "U. Simbakoli",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "M. Gernigon",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "Bane Diatta",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Rennes",
+      "team_slug": "rennes",
+      "formation": "4-3-3",
+      "coach": "F. Haise",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "B. Samba",
+          "position": "GK"
+        },
+        {
+          "number": 95,
+          "name": "P. Frankowski",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Cresswell",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "A. Rouault",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Q. Merlin",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Szymański",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "V. Rongier",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "M. Camara",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Mousa Tamari",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Lepaul",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "L. Blas",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 90,
+          "name": "I. Soumaré",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "A. Nordin",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "B. Dia",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Eliezer Mayenda",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "A. Thomasson",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "B. Reynolds",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Gonçalo Oliveira",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Nagida",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "N. Lemaître",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 44,
+      "away": 56,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 12,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 393,
+      "away": 533,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

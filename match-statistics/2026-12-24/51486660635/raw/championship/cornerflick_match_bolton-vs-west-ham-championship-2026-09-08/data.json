@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bolton-vs-west-ham-championship-2026-09-08",
+    "url": "https://cornerflick.com/football/championship/matches/bolton-vs-west-ham-championship-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:47+00:00",
+    "last_updated_at": "2026-09-11T23:01:00+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bolton-vs-west-ham-championship-2026-09-08",
+    "slug": "bolton-vs-west-ham-championship-2026-09-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-08T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Toughsheet Community Stadium",
+      "city": "Bolton"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "David Webb"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    },
+    "away": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    }
+  },
+  "goals": [
+    {
+      "id": "13-0-goal-jarrod-bowen",
+      "anchor": "e-13-0-goal-jarrod-bowen",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "credited_side": "away"
+    },
+    {
+      "id": "18-0-goal-ethan-erhahon",
+      "anchor": "e-18-0-goal-ethan-erhahon",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ethan Erhahon",
+      "credited_side": "home"
+    },
+    {
+      "id": "27-0-penalty-ruben-rodrigues",
+      "anchor": "e-27-0-penalty-ruben-rodrigues",
+      "minute": 27,
+      "clock": "27'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "credited_side": "home"
+    },
+    {
+      "id": "31-0-goal-konstantinos-mavropanos",
+      "anchor": "e-31-0-goal-konstantinos-mavropanos",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "assist": "Arne Engels",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-goal-jarrod-bowen",
+      "anchor": "e-77-0-goal-jarrod-bowen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "assist": "Joël Veltman",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-yellow_card-ollie-scarles",
+      "anchor": "e-7-0-yellow-card-ollie-scarles",
+      "minute": 7,
+      "clock": "7'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Ollie Scarles"
+    },
+    {
+      "id": "13-0-goal-jarrod-bowen",
+      "anchor": "e-13-0-goal-jarrod-bowen",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "credited_side": "away"
+    },
+    {
+      "id": "18-0-goal-ethan-erhahon",
+      "anchor": "e-18-0-goal-ethan-erhahon",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ethan Erhahon",
+      "credited_side": "home"
+    },
+    {
+      "id": "27-0-penalty-ruben-rodrigues",
+      "anchor": "e-27-0-penalty-ruben-rodrigues",
+      "minute": 27,
+      "clock": "27'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "credited_side": "home"
+    },
+    {
+      "id": "31-0-goal-konstantinos-mavropanos",
+      "anchor": "e-31-0-goal-konstantinos-mavropanos",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "assist": "Arne Engels",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-kyle-walker-peters",
+      "anchor": "e-57-0-substitution-kyle-walker-peters",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Kyle Walker-Peters",
+      "detail": "On: Joël Veltman"
+    },
+    {
+      "id": "58-0-substitution-edvin-austbo",
+      "anchor": "e-58-0-substitution-edvin-austbo",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Edvin Austbö",
+      "detail": "On: Manor Solomon"
+    },
+    {
+      "id": "62-0-yellow_card-konstantinos-mavropanos",
+      "anchor": "e-62-0-yellow-card-konstantinos-mavropanos",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos"
+    },
+    {
+      "id": "66-0-substitution-pablo-felipe-pereira-de-jesus",
+      "anchor": "e-66-0-substitution-pablo-felipe-pereira-de-jesus",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Pablo Felipe Pereira de Jesus",
+      "detail": "On: Joel Piroe"
+    },
+    {
+      "id": "67-0-substitution-samuel-iling",
+      "anchor": "e-67-0-substitution-samuel-iling",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Samuel Iling",
+      "detail": "On: Thierry Gale"
+    },
+    {
+      "id": "67-0-substitution-divine-mukasa",
+      "anchor": "e-67-0-substitution-divine-mukasa",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Divine Mukasa",
+      "detail": "On: Lewis Orford"
+    },
+    {
+      "id": "73-0-substitution-kyliane-dong",
+      "anchor": "e-73-0-substitution-kyliane-dong",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Kyliane Dong",
+      "detail": "On: Jayden Nelson"
+    },
+    {
+      "id": "77-0-goal-jarrod-bowen",
+      "anchor": "e-77-0-goal-jarrod-bowen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "assist": "Joël Veltman",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-substitution-ollie-scarles",
+      "anchor": "e-84-0-substitution-ollie-scarles",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Ollie Scarles",
+      "detail": "On: Felipe Morato"
+    },
+    {
+      "id": "84-0-substitution-sam-dalby",
+      "anchor": "e-84-0-substitution-sam-dalby",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "detail": "On: Ryan Hardie"
+    },
+    {
+      "id": "84-0-substitution-ethan-erhahon",
+      "anchor": "e-84-0-substitution-ethan-erhahon",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ethan Erhahon",
+      "detail": "On: John Mcatee"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "G. Bazunu",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "E. Toal",
+          "position": "DF",
+          "slug": "e-toal"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF",
+          "slug": "j-sheehan"
+        },
+        {
+          "number": 21,
+          "name": "E. Erhahon",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "K. Dong",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Dalby",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "J. Nelson",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "J. McAtee",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "R. Hardie",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-4-1-1",
+      "coach": "Nuno Espírito Santo",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker-Peters",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "K. Mavropanos",
+          "position": "DF",
+          "slug": "k-mavropanos"
+        },
+        {
+          "number": 3,
+          "name": "M. Kilman",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "O. Scarles",
+          "position": "DF",
+          "slug": "o-scarles"
+        },
+        {
+          "number": 20,
+          "name": "J. Bowen",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "MF",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 19,
+          "name": "Pablo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "J. Veltman",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "FW",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        },
+        {
+          "number": 61,
+          "name": "L. Orford",
+          "position": "MF",
+          "slug": "l-orford"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "K. Lamadrid",
+          "position": "MF",
+          "slug": "k-lamadrid"
+        },
+        {
+          "number": 49,
+          "name": "F. Herrick",
+          "position": "GK",
+          "slug": "f-herrick"
+        },
+        {
+          "number": 18,
+          "name": "A. Boiro",
+          "position": "DF"
+        },
+        {
+          "number": 66,
+          "name": "J. Ajala",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 428,
+      "away": 410,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

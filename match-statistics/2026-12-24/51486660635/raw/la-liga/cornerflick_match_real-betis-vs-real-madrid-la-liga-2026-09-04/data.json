@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-betis-vs-real-madrid-la-liga-2026-09-04",
+    "url": "https://cornerflick.com/football/la-liga/matches/real-betis-vs-real-madrid-la-liga-2026-09-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:14+00:00",
+    "last_updated_at": "2026-09-07T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-betis-vs-real-madrid-la-liga-2026-09-04",
+    "slug": "real-betis-vs-real-madrid-la-liga-2026-09-04",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-04T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Estadio de la Cartuja",
+      "city": "Seville"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alejandro Hernandez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    },
+    "away": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    }
+  },
+  "goals": [
+    {
+      "id": "81-0-goal-troy-parrott",
+      "anchor": "e-81-0-goal-troy-parrott",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Troy Parrott",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "39-0-substitution-diego-llorente",
+      "anchor": "e-39-0-substitution-diego-llorente",
+      "minute": 39,
+      "clock": "39'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Diego Llorente",
+      "detail": "On: Marc Bartra"
+    },
+    {
+      "id": "45-3-yellow_card-arda-guler",
+      "anchor": "e-45-3-yellow-card-arda-guler",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Arda Güler"
+    },
+    {
+      "id": "54-0-yellow_card-ibrahima-konate",
+      "anchor": "e-54-0-yellow-card-ibrahima-konate",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Ibrahima Konaté"
+    },
+    {
+      "id": "54-0-yellow_card-jose-mario-dos-santos-mourinho-felix",
+      "anchor": "e-54-0-yellow-card-jose-mario-dos-santos-mourinho-felix",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "José Mário dos Santos Mourinho Félix"
+    },
+    {
+      "id": "60-0-substitution-isco",
+      "anchor": "e-60-0-substitution-isco",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "detail": "On: Álvaro Fidalgo"
+    },
+    {
+      "id": "61-0-yellow_card-eduardo-camavinga",
+      "anchor": "e-61-0-yellow-card-eduardo-camavinga",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Eduardo Camavinga"
+    },
+    {
+      "id": "64-0-yellow_card-facundo-bernal",
+      "anchor": "e-64-0-yellow-card-facundo-bernal",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Facundo Bernal"
+    },
+    {
+      "id": "64-0-substitution-eduardo-camavinga",
+      "anchor": "e-64-0-substitution-eduardo-camavinga",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Eduardo Camavinga",
+      "detail": "On: Bernardo Silva"
+    },
+    {
+      "id": "64-0-substitution-denzel-dumfries",
+      "anchor": "e-64-0-substitution-denzel-dumfries",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Denzel Dumfries",
+      "detail": "On: Trent Alexander-Arnold"
+    },
+    {
+      "id": "64-0-substitution-arda-guler",
+      "anchor": "e-64-0-substitution-arda-guler",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Arda Güler",
+      "detail": "On: Yan Diomande"
+    },
+    {
+      "id": "68-0-substitution-facundo-bernal",
+      "anchor": "e-68-0-substitution-facundo-bernal",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Facundo Bernal",
+      "detail": "On: Nelson Deossa"
+    },
+    {
+      "id": "68-0-substitution-cucho-hernandez",
+      "anchor": "e-68-0-substitution-cucho-hernandez",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "detail": "On: Troy Parrott"
+    },
+    {
+      "id": "77-0-substitution-antony-matheus-dos-santos",
+      "anchor": "e-77-0-substitution-antony-matheus-dos-santos",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Antony Matheus dos Santos",
+      "detail": "On: Rodrigo Riquelme"
+    },
+    {
+      "id": "81-0-goal-troy-parrott",
+      "anchor": "e-81-0-goal-troy-parrott",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Troy Parrott",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-substitution-federico-valverde",
+      "anchor": "e-82-0-substitution-federico-valverde",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Federico Valverde",
+      "detail": "On: Carlos Espí"
+    },
+    {
+      "id": "83-0-yellow_card-marc-roca",
+      "anchor": "e-83-0-yellow-card-marc-roca",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Marc Roca"
+    },
+    {
+      "id": "88-0-substitution-marc-cucurella",
+      "anchor": "e-88-0-substitution-marc-cucurella",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Marc Cucurella",
+      "detail": "On: Álvaro Fernández Carreras"
+    },
+    {
+      "id": "89-0-var-carlos-espi",
+      "anchor": "e-89-0-var-carlos-espi",
+      "minute": 89,
+      "clock": "89'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Carlos Espí",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "90-3-yellow_card-natan-bernardo-de-souza",
+      "anchor": "e-90-3-yellow-card-natan-bernardo-de-souza",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Natan Bernardo de Souza"
+    },
+    {
+      "id": "90-4-missed_penalty-kylian-mbappe",
+      "anchor": "e-90-4-missed-penalty-kylian-mbappe",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "Real Madrid",
+      "player": "Kylian Mbappé"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Diego Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "F. Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Hernández",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "A. de Pablo",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Junior Firpo",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "V. Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Manu González",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Iker Losada",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "J. A. Morante",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-2-3-1",
+      "coach": "José Mourinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Courtois",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "D. Dumfries",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "I. Konaté",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "D. Huijsen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "F. Valverde",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "E. Camavinga",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Güler",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Bellingham",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Vinícius Júnior",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "Bernardo Silva",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Y. Diomande",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "A. Rüdiger",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Mario Rivas",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Javier Navarro",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "S. Martinez",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "A. Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Cestero Sancho",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro Fernández",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "T. Alexander-Arnold",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 412,
+      "away": 586,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

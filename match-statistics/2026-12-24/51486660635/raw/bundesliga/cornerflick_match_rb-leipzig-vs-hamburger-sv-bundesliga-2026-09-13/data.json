@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rb-leipzig-vs-hamburger-sv-bundesliga-2026-09-13",
+    "url": "https://cornerflick.com/football/bundesliga/matches/rb-leipzig-vs-hamburger-sv-bundesliga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:30+00:00",
+    "last_updated_at": "2026-09-16T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rb-leipzig-vs-hamburger-sv-bundesliga-2026-09-13",
+    "slug": "rb-leipzig-vs-hamburger-sv-bundesliga-2026-09-13",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-13T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 0
+    },
+    "venue": {
+      "name": "Leipzig Red Bull Arena",
+      "city": "Leipzig"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Florian Badstubner"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    },
+    "away": {
+      "name": "Hamburger SV",
+      "slug": "hamburger-sv",
+      "code": "HAM",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/hamburger-sv"
+    }
+  },
+  "goals": [
+    {
+      "id": "17-0-goal-tidiam-gomis",
+      "anchor": "e-17-0-goal-tidiam-gomis",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "assist": "Ezechiel Banzuzi",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-antonio-nusa",
+      "anchor": "e-28-0-goal-antonio-nusa",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-goal-willi-orban",
+      "anchor": "e-72-0-goal-willi-orban",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Willi Orbán",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-christopher-nkunku",
+      "anchor": "e-74-0-goal-christopher-nkunku",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-goal-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-77-0-goal-romulo-jose-cardoso-da-cruz",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-yellow_card-nicolas-capaldo",
+      "anchor": "e-6-0-yellow-card-nicolas-capaldo",
+      "minute": 6,
+      "clock": "6'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Nicolás Capaldo"
+    },
+    {
+      "id": "17-0-goal-tidiam-gomis",
+      "anchor": "e-17-0-goal-tidiam-gomis",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "assist": "Ezechiel Banzuzi",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-antonio-nusa",
+      "anchor": "e-28-0-goal-antonio-nusa",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-substitution-assan-ouedraogo",
+      "anchor": "e-35-0-substitution-assan-ouedraogo",
+      "minute": 35,
+      "clock": "35'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Assan Ouedraogo",
+      "detail": "On: Christopher Nkunku"
+    },
+    {
+      "id": "45-0-substitution-yussuf-poulsen",
+      "anchor": "e-45-0-substitution-yussuf-poulsen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Yussuf Poulsen",
+      "detail": "On: Terem Moffi"
+    },
+    {
+      "id": "48-0-yellow_card-castello-junior-lukeba",
+      "anchor": "e-48-0-yellow-card-castello-junior-lukeba",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Castello Junior Lukeba"
+    },
+    {
+      "id": "71-0-yellow_card-shafiq-nandja",
+      "anchor": "e-71-0-yellow-card-shafiq-nandja",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Shafiq Nandja"
+    },
+    {
+      "id": "72-0-goal-willi-orban",
+      "anchor": "e-72-0-goal-willi-orban",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Willi Orbán",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-substitution-patson-daka",
+      "anchor": "e-73-0-substitution-patson-daka",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Patson Daka",
+      "detail": "On: Fábio Vieira"
+    },
+    {
+      "id": "73-0-substitution-shafiq-nandja",
+      "anchor": "e-73-0-substitution-shafiq-nandja",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Shafiq Nandja",
+      "detail": "On: Warmed Omari"
+    },
+    {
+      "id": "74-0-substitution-benjamin-henrichs",
+      "anchor": "e-74-0-substitution-benjamin-henrichs",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Benjamin Henrichs",
+      "detail": "On: Ridle Baku"
+    },
+    {
+      "id": "74-0-substitution-tidiam-gomis",
+      "anchor": "e-74-0-substitution-tidiam-gomis",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "detail": "On: Rômulo José Cardoso da Cruz"
+    },
+    {
+      "id": "74-0-substitution-castello-junior-lukeba",
+      "anchor": "e-74-0-substitution-castello-junior-lukeba",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Castello Junior Lukeba",
+      "detail": "On: Maxime Esteve"
+    },
+    {
+      "id": "74-0-goal-christopher-nkunku",
+      "anchor": "e-74-0-goal-christopher-nkunku",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "assist": "Antonio Nusa",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-goal-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-77-0-goal-romulo-jose-cardoso-da-cruz",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-substitution-antonio-nusa",
+      "anchor": "e-78-0-substitution-antonio-nusa",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Antonio Nusa",
+      "detail": "On: Max Finkgräfe"
+    },
+    {
+      "id": "78-0-substitution-albert-sambi-lokonga",
+      "anchor": "e-78-0-substitution-albert-sambi-lokonga",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Albert Sambi Lokonga",
+      "detail": "On: Otto Emerson Stange"
+    },
+    {
+      "id": "89-0-substitution-zakaria-el-ouahdi",
+      "anchor": "e-89-0-substitution-zakaria-el-ouahdi",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Zakaria El Ouahdi",
+      "detail": "On: Bakery Jatta"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-3-3",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF",
+          "slug": "w-orban"
+        },
+        {
+          "number": 23,
+          "name": "C. Lukeba",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF",
+          "slug": "david-raum"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF",
+          "slug": "neil-el-aynaoui"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF",
+          "slug": "e-banzuzi"
+        },
+        {
+          "number": 8,
+          "name": "A. Ouédraogo",
+          "position": "MF",
+          "slug": "a-ouedraogo"
+        },
+        {
+          "number": 10,
+          "name": "B. Gruda",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "FW",
+          "slug": "antonio-nusa"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "Rômulo",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "M. Estève",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Marc Guiu",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK",
+          "slug": "orjan-nyland"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF",
+          "slug": "a-maksimovia"
+        },
+        {
+          "number": 28,
+          "name": "C. Nkunku",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "N. Seiwald",
+          "position": "MF",
+          "slug": "nicolas-seiwald"
+        }
+      ]
+    },
+    "away": {
+      "team": "Hamburger SV",
+      "team_slug": "hamburger-sv",
+      "formation": "3-4-2-1",
+      "coach": "M. Polzin",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Heuer Fernandes",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "N. Capaldo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "J. Torunarigha",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "S. Nandja",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Z. El Ouahdi",
+          "position": "MF",
+          "slug": "zakaria-el-ouahdi"
+        },
+        {
+          "number": 6,
+          "name": "A. Sambi Lokonga",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "N. Remberg",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "D. Møller Wolfe",
+          "position": "MF",
+          "slug": "david-moller-wolfe"
+        },
+        {
+          "number": 27,
+          "name": "P. Daka",
+          "position": "MF",
+          "slug": "p-daka"
+        },
+        {
+          "number": 11,
+          "name": "A. Grønbæk",
+          "position": "MF",
+          "slug": "a-gronbaek"
+        },
+        {
+          "number": 15,
+          "name": "Y. Poulsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "M. Adeline",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. Jatta",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Lemke",
+          "position": "DF",
+          "slug": "l-lemke"
+        },
+        {
+          "number": 9,
+          "name": "T. Moffi",
+          "position": "FW",
+          "slug": "t-moffi"
+        },
+        {
+          "number": 4,
+          "name": "B. Nadir",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "W. Omari",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Otto Emerson Stange",
+          "position": "FW",
+          "slug": "otto-emerson-stange"
+        },
+        {
+          "number": 12,
+          "name": "S. Tangvik",
+          "position": "GK",
+          "slug": "sander-tangvik"
+        },
+        {
+          "number": 20,
+          "name": "Fábio Vieira",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 623,
+      "away": 350,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

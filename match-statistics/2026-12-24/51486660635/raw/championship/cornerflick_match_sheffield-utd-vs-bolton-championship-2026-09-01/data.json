@@ -1,0 +1,316 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sheffield-utd-vs-bolton-championship-2026-09-01",
+    "url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-bolton-championship-2026-09-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:30+00:00",
+    "last_updated_at": "2026-09-04T23:01:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sheffield-utd-vs-bolton-championship-2026-09-01",
+    "slug": "sheffield-utd-vs-bolton-championship-2026-09-01",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-09-01T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    },
+    "away": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    }
+  },
+  "goals": [
+    {
+      "id": "1-0-goal-x-simons",
+      "anchor": "e-1-0-goal-x-simons",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "X. Simons",
+      "credited_side": "away"
+    },
+    {
+      "id": "4-0-goal-j-tanganga",
+      "anchor": "e-4-0-goal-j-tanganga",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "J. Tanganga",
+      "assist": "S. Peck",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-goal-s-dalby",
+      "anchor": "e-67-0-goal-s-dalby",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "S. Dalby",
+      "assist": "T. Gale",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-goal-p-bamford",
+      "anchor": "e-68-0-goal-p-bamford",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "P. Bamford",
+      "assist": "S. McCallum",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-r-donovan",
+      "anchor": "e-90-3-goal-r-donovan",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "R. Donovan",
+      "assist": "K. Phillips",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-goal-x-simons",
+      "anchor": "e-1-0-goal-x-simons",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "X. Simons",
+      "credited_side": "away"
+    },
+    {
+      "id": "4-0-goal-j-tanganga",
+      "anchor": "e-4-0-goal-j-tanganga",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "J. Tanganga",
+      "assist": "S. Peck",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-yellow_card-g-larrazabal",
+      "anchor": "e-39-0-yellow-card-g-larrazabal",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "G. Larrazabal"
+    },
+    {
+      "id": "46-0-substitution-g-larrazabal",
+      "anchor": "e-46-0-substitution-g-larrazabal",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "G. Larrazabal",
+      "detail": "On: L. Brunt"
+    },
+    {
+      "id": "49-0-yellow_card-j-mcatee",
+      "anchor": "e-49-0-yellow-card-j-mcatee",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "J. McAtee"
+    },
+    {
+      "id": "61-0-substitution-j-riedewald",
+      "anchor": "e-61-0-substitution-j-riedewald",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "J. Riedewald",
+      "detail": "On: K. Phillips"
+    },
+    {
+      "id": "61-0-substitution-t-campbell",
+      "anchor": "e-61-0-substitution-t-campbell",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "T. Campbell",
+      "detail": "On: T. Cannon"
+    },
+    {
+      "id": "62-0-substitution-s-peck",
+      "anchor": "e-62-0-substitution-s-peck",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "S. Peck",
+      "detail": "On: O. Arblaster"
+    },
+    {
+      "id": "67-0-goal-s-dalby",
+      "anchor": "e-67-0-goal-s-dalby",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "S. Dalby",
+      "assist": "T. Gale",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-goal-p-bamford",
+      "anchor": "e-68-0-goal-p-bamford",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "P. Bamford",
+      "assist": "S. McCallum",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-j-mcatee",
+      "anchor": "e-75-0-substitution-j-mcatee",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "J. McAtee",
+      "detail": "On: R. Rodrigues"
+    },
+    {
+      "id": "80-0-substitution-b-brereton-diaz",
+      "anchor": "e-80-0-substitution-b-brereton-diaz",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "B. Brereton Diaz",
+      "detail": "On: J. Shackleton"
+    },
+    {
+      "id": "81-0-substitution-a-famewo",
+      "anchor": "e-81-0-substitution-a-famewo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "A. Famewo",
+      "detail": "On: M. Conway"
+    },
+    {
+      "id": "81-0-substitution-t-gale",
+      "anchor": "e-81-0-substitution-t-gale",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "T. Gale",
+      "detail": "On: J. Nelson"
+    },
+    {
+      "id": "86-0-substitution-s-mccallum",
+      "anchor": "e-86-0-substitution-s-mccallum",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "S. McCallum",
+      "detail": "On: R. Norrington-Davies"
+    },
+    {
+      "id": "90-0-substitution-x-simons",
+      "anchor": "e-90-0-substitution-x-simons",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "X. Simons",
+      "detail": "On: E. Erhahon"
+    },
+    {
+      "id": "90-3-goal-r-donovan",
+      "anchor": "e-90-3-goal-r-donovan",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "R. Donovan",
+      "assist": "K. Phillips",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-yellow_card-c-wilder",
+      "anchor": "e-90-4-yellow-card-c-wilder",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "C. Wilder"
+    }
+  ],
+  "lineups": null,
+  "statistics": null
+}

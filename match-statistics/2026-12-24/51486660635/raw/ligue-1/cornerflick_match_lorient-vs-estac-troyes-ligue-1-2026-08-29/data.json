@@ -1,0 +1,506 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lorient-vs-estac-troyes-ligue-1-2026-08-29",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lorient-vs-estac-troyes-ligue-1-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:06:29+00:00",
+    "last_updated_at": "2026-09-01T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lorient-vs-estac-troyes-ligue-1-2026-08-29",
+    "slug": "lorient-vs-estac-troyes-ligue-1-2026-08-29",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Lorient",
+      "slug": "lorient",
+      "code": "LOR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lorient"
+    },
+    "away": {
+      "name": "Estac Troyes",
+      "slug": "estac-troyes",
+      "code": "EST",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/estac-troyes"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-penalty-renaud-ripart",
+      "anchor": "e-29-0-penalty-renaud-ripart",
+      "minute": 29,
+      "clock": "29'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Renaud Ripart",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-goal-lucas-maronnier",
+      "anchor": "e-38-0-goal-lucas-maronnier",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Lucas Maronnier",
+      "assist": "Antoine Mille",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-jean-victor-makengo",
+      "anchor": "e-51-0-goal-jean-victor-makengo",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Jean-Victor Makengo",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "26-0-var-antoine-mille",
+      "anchor": "e-26-0-var-antoine-mille",
+      "minute": 26,
+      "clock": "26'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "29-0-penalty-renaud-ripart",
+      "anchor": "e-29-0-penalty-renaud-ripart",
+      "minute": 29,
+      "clock": "29'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Renaud Ripart",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-goal-lucas-maronnier",
+      "anchor": "e-38-0-goal-lucas-maronnier",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Lucas Maronnier",
+      "assist": "Antoine Mille",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-jean-victor-makengo",
+      "anchor": "e-51-0-goal-jean-victor-makengo",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Jean-Victor Makengo",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-mamadou-kone",
+      "anchor": "e-66-0-substitution-mamadou-kone",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Mamadou Kone",
+      "detail": "On: Aiyegun Tosin"
+    },
+    {
+      "id": "66-0-substitution-gabin-bernardeau",
+      "anchor": "e-66-0-substitution-gabin-bernardeau",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Gabin Bernardeau",
+      "detail": "On: Isak Jensen"
+    },
+    {
+      "id": "67-0-substitution-hugo-picard",
+      "anchor": "e-67-0-substitution-hugo-picard",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Hugo Picard",
+      "detail": "On: Kandet Diawara"
+    },
+    {
+      "id": "73-0-substitution-jean-victor-makengo",
+      "anchor": "e-73-0-substitution-jean-victor-makengo",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Jean-Victor Makengo",
+      "detail": "On: Panos Katseris"
+    },
+    {
+      "id": "73-0-substitution-theo-le-bris",
+      "anchor": "e-73-0-substitution-theo-le-bris",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Théo Le Bris",
+      "detail": "On: Souleymane Faye"
+    },
+    {
+      "id": "78-0-substitution-antoine-mille",
+      "anchor": "e-78-0-substitution-antoine-mille",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille",
+      "detail": "On: Dermane Karim"
+    },
+    {
+      "id": "84-0-substitution-noah-cadiou",
+      "anchor": "e-84-0-substitution-noah-cadiou",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Cadiou",
+      "detail": "On: Noah Mbamba"
+    },
+    {
+      "id": "85-0-substitution-iron-gomis",
+      "anchor": "e-85-0-substitution-iron-gomis",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Iron Gomis",
+      "detail": "On: Alexandre Philiponeau"
+    },
+    {
+      "id": "86-0-substitution-renaud-ripart",
+      "anchor": "e-86-0-substitution-renaud-ripart",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Renaud Ripart",
+      "detail": "On: Yacouba Koné"
+    },
+    {
+      "id": "86-0-substitution-lucas-maronnier",
+      "anchor": "e-86-0-substitution-lucas-maronnier",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estac Troyes",
+      "player": "Lucas Maronnier",
+      "detail": "On: Noah Donkor"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lorient",
+      "team_slug": "lorient",
+      "formation": "3-4-2-1",
+      "coach": "Alexandre Dujeux",
+      "starting_xi": [
+        {
+          "number": 38,
+          "name": "Y. Mvogo",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "M. Talbi",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "N. Adjei",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "D. Sylla",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "T. Le Bris",
+          "position": "MF"
+        },
+        {
+          "number": 62,
+          "name": "A. Avom",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Cadiou",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "K. Kouassi",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "G. Bernardeau",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Makengo",
+          "position": "MF"
+        }
+      ],
+      "bench": [
+        {
+          "number": 95,
+          "name": "S. Touré",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Tosin",
+          "position": "FW"
+        },
+        {
+          "number": 55,
+          "name": "N. Obaretin",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "N. Mbamba",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "P. Katseris",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "B. Kamara",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "I. Jensen",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Georgen",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "S. Faye",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estac Troyes",
+      "team_slug": "estac-troyes",
+      "formation": "4-3-3",
+      "coach": "S. Dumont",
+      "starting_xi": [
+        {
+          "number": 33,
+          "name": "P. Beach",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "L. Maronnier",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Monfray",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "M. Diaz",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Ouzenadji",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "I. Gomis",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "H. Picard",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Ifnaoui",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "R. Ripart",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Mille",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "K. Diawara",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "P. Gozzi",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "D. Karim",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "H. Konaté",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "A. Phliponeau",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "I. Soukouna",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 67,
+      "away": 33,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 674,
+      "away": 320,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

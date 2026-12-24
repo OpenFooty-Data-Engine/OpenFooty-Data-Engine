@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-united-vs-sabah-fa-champions-league-2026-09-10",
+    "url": "https://cornerflick.com/football/champions-league/matches/manchester-united-vs-sabah-fa-champions-league-2026-09-10",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:17:27+00:00",
+    "last_updated_at": "2026-09-13T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-united-vs-sabah-fa-champions-league-2026-09-10",
+    "slug": "manchester-united-vs-sabah-fa-champions-league-2026-09-10",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-10T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Old Trafford",
+      "city": "Manchester"
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    },
+    "away": {
+      "name": "Sabah FA",
+      "slug": "sabah-fa",
+      "code": "SAB",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sabah-fa"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-goal-matheus-cunha",
+      "anchor": "e-27-0-goal-matheus-cunha",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Patrick Dorgu",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-bruno-fernandes",
+      "anchor": "e-42-0-goal-bruno-fernandes",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "assist": "Youri Tielemans",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-goal-benjamin-sesko",
+      "anchor": "e-45-0-goal-benjamin-sesko",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Benjamin Šeško",
+      "assist": "Bryan Mbeumo",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-lisandro-martinez",
+      "anchor": "e-68-0-goal-lisandro-martinez",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Lisandro Martínez",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-goal-matheus-cunha",
+      "anchor": "e-27-0-goal-matheus-cunha",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Patrick Dorgu",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-goal-bruno-fernandes",
+      "anchor": "e-42-0-goal-bruno-fernandes",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "assist": "Youri Tielemans",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-goal-benjamin-sesko",
+      "anchor": "e-45-0-goal-benjamin-sesko",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Benjamin Šeško",
+      "assist": "Bryan Mbeumo",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-youri-tielemans",
+      "anchor": "e-45-0-substitution-youri-tielemans",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Youri Tielemans",
+      "detail": "On: Mason Mount"
+    },
+    {
+      "id": "45-0-substitution-christian-nwachukwu",
+      "anchor": "e-45-0-substitution-christian-nwachukwu",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sabah FA",
+      "player": "Christian Nwachukwu",
+      "detail": "On: Patrick Orphe Mbina"
+    },
+    {
+      "id": "62-0-yellow_card-patrick-dorgu",
+      "anchor": "e-62-0-yellow-card-patrick-dorgu",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Patrick Dorgu"
+    },
+    {
+      "id": "63-0-substitution-kaheem-parris",
+      "anchor": "e-63-0-substitution-kaheem-parris",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sabah FA",
+      "player": "Kaheem Parris",
+      "detail": "On: Aleksey Isaev"
+    },
+    {
+      "id": "64-0-substitution-benjamin-sesko",
+      "anchor": "e-64-0-substitution-benjamin-sesko",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Benjamin Šeško",
+      "detail": "On: Joshua Zirkzee"
+    },
+    {
+      "id": "64-0-substitution-kobbie-mainoo",
+      "anchor": "e-64-0-substitution-kobbie-mainoo",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Kobbie Mainoo",
+      "detail": "On: Andrey Santos"
+    },
+    {
+      "id": "67-0-yellow_card-ivan-lepinjica",
+      "anchor": "e-67-0-yellow-card-ivan-lepinjica",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sabah FA",
+      "player": "Ivan Lepinjica"
+    },
+    {
+      "id": "68-0-goal-lisandro-martinez",
+      "anchor": "e-68-0-goal-lisandro-martinez",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Lisandro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-umarali-rakhmonaliev",
+      "anchor": "e-71-0-substitution-umarali-rakhmonaliev",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sabah FA",
+      "player": "Umarali Rakhmonaliev",
+      "detail": "On: Abdulakh khaybulaev"
+    },
+    {
+      "id": "72-0-substitution-bryan-mbeumo",
+      "anchor": "e-72-0-substitution-bryan-mbeumo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo",
+      "detail": "On: Shea Lacey"
+    },
+    {
+      "id": "72-0-substitution-patrick-dorgu",
+      "anchor": "e-72-0-substitution-patrick-dorgu",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Patrick Dorgu",
+      "detail": "On: Harry Amass"
+    },
+    {
+      "id": "75-0-substitution-veljko-simic",
+      "anchor": "e-75-0-substitution-veljko-simic",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sabah FA",
+      "player": "Veljko Simić",
+      "detail": "On: Du Queiroz"
+    },
+    {
+      "id": "76-0-substitution-akim-zedadka",
+      "anchor": "e-76-0-substitution-akim-zedadka",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sabah FA",
+      "player": "Akim Zedadka",
+      "detail": "On: Diogo Almeida"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Carrick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 15,
+          "name": "L. Yoro",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Lisandro Martínez",
+          "position": "DF",
+          "slug": "lisandro-martinez"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF",
+          "slug": "p-dorgu"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF",
+          "slug": "youri-tielemans"
+        },
+        {
+          "number": 37,
+          "name": "K. Mainoo",
+          "position": "MF",
+          "slug": "kobbie-mainoo"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "MF",
+          "slug": "estevao"
+        },
+        {
+          "number": 30,
+          "name": "B. Šeško",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 41,
+          "name": "H. Amass",
+          "position": "DF",
+          "slug": "h-amass"
+        },
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 39,
+          "name": "T. Fletcher",
+          "position": "MF",
+          "slug": "t-fletcher"
+        },
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF",
+          "slug": "a-heaven"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "Dermot William Mee",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Rashford",
+          "position": "FW",
+          "slug": "marcus-rashford"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sabah FA",
+      "team_slug": "sabah-fa",
+      "formation": "4-2-3-1",
+      "coach": "V. Dambrauskas",
+      "starting_xi": [
+        {
+          "number": 92,
+          "name": "S. Pokatilov",
+          "position": "GK"
+        },
+        {
+          "number": 80,
+          "name": "A. Zedadka",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "R. Daşdəmirov",
+          "position": "DF",
+          "slug": "r-dasdemirov"
+        },
+        {
+          "number": 4,
+          "name": "A. McCarthy",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "T. Puchacz",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "U. Rahmonaliyev",
+          "position": "MF",
+          "slug": "u-rahmonaliyev"
+        },
+        {
+          "number": 13,
+          "name": "I. Lepinjica",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "K. Parris",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "V. Simić",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Nwachukwu",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "J. Mickels",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "R. Rüstəmli",
+          "position": "MF",
+          "slug": "r-rustemli"
+        },
+        {
+          "number": 1,
+          "name": "A. Ramazanov",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "T. Mütəllimov",
+          "position": "DF"
+        },
+        {
+          "number": 94,
+          "name": "R. Mirzəmmədov",
+          "position": "GK",
+          "slug": "r-mirzemmedov"
+        },
+        {
+          "number": 99,
+          "name": "P. Mbina",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "A. Xaybulayev",
+          "position": "MF",
+          "slug": "a-xaybulayev"
+        },
+        {
+          "number": 33,
+          "name": "Erivaldo Almeida",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "A. Isaev",
+          "position": "MF",
+          "slug": "a-isaev"
+        },
+        {
+          "number": 88,
+          "name": "Rodrigo Fernandes",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Du Queiroz",
+          "position": "MF"
+        },
+        {
+          "number": 89,
+          "name": "Cafar Mukhtarov",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 626,
+      "away": 456,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "meta": {
+    "id": "cornerflick:match:marseille-vs-paris-fc-ligue-1-2026-09-06",
+    "url": "https://cornerflick.com/football/ligue-1/matches/marseille-vs-paris-fc-ligue-1-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:21:31+00:00",
+    "last_updated_at": "2026-09-09T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:marseille-vs-paris-fc-ligue-1-2026-09-06",
+    "slug": "marseille-vs-paris-fc-ligue-1-2026-09-06",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-06T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "CEPAC Vélodrome",
+      "city": "Marseille"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Clement Turpin"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Marseille",
+      "slug": "marseille",
+      "code": "MAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/marseille"
+    },
+    "away": {
+      "name": "Paris FC",
+      "slug": "paris-fc",
+      "code": "PAR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/paris-fc"
+    }
+  },
+  "goals": [
+    {
+      "id": "1-0-goal-lassine-sinayoko",
+      "anchor": "e-1-0-goal-lassine-sinayoko",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "assist": "Luca Koleosho",
+      "credited_side": "away"
+    },
+    {
+      "id": "8-0-goal-amine-gouiri",
+      "anchor": "e-8-0-goal-amine-gouiri",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "19-0-goal-lassine-sinayoko",
+      "anchor": "e-19-0-goal-lassine-sinayoko",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "assist": "Pablo Pagis",
+      "credited_side": "away"
+    },
+    {
+      "id": "53-0-goal-amine-gouiri",
+      "anchor": "e-53-0-goal-amine-gouiri",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "assist": "Amine Harit",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-penalty-lassine-sinayoko",
+      "anchor": "e-86-0-penalty-lassine-sinayoko",
+      "minute": 86,
+      "clock": "86'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-goal-lassine-sinayoko",
+      "anchor": "e-1-0-goal-lassine-sinayoko",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "assist": "Luca Koleosho",
+      "credited_side": "away"
+    },
+    {
+      "id": "8-0-goal-amine-gouiri",
+      "anchor": "e-8-0-goal-amine-gouiri",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "19-0-goal-lassine-sinayoko",
+      "anchor": "e-19-0-goal-lassine-sinayoko",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "assist": "Pablo Pagis",
+      "credited_side": "away"
+    },
+    {
+      "id": "53-0-goal-amine-gouiri",
+      "anchor": "e-53-0-goal-amine-gouiri",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "assist": "Amine Harit",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-pablo-pagis",
+      "anchor": "e-64-0-substitution-pablo-pagis",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Pablo Pagis",
+      "detail": "On: Rudy Matondo"
+    },
+    {
+      "id": "65-0-yellow_card-rudy-matondo",
+      "anchor": "e-65-0-yellow-card-rudy-matondo",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Rudy Matondo"
+    },
+    {
+      "id": "72-0-substitution-igor-paixao",
+      "anchor": "e-72-0-substitution-igor-paixao",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Igor Paixão",
+      "detail": "On: Tadjidine Mmadi"
+    },
+    {
+      "id": "73-0-substitution-angel-gomes",
+      "anchor": "e-73-0-substitution-angel-gomes",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Angel Gomes",
+      "detail": "On: Keyliane Abdallah"
+    },
+    {
+      "id": "73-0-substitution-nayef-aguerd",
+      "anchor": "e-73-0-substitution-nayef-aguerd",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Nayef Aguerd",
+      "detail": "On: Derek Cornelius"
+    },
+    {
+      "id": "78-0-substitution-luca-koleosho",
+      "anchor": "e-78-0-substitution-luca-koleosho",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Luca Koleosho",
+      "detail": "On: Moses Simon"
+    },
+    {
+      "id": "78-0-substitution-ilan-kebbal",
+      "anchor": "e-78-0-substitution-ilan-kebbal",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Ilan Kebbal",
+      "detail": "On: Patrick Zabi"
+    },
+    {
+      "id": "83-0-var-moses-simon",
+      "anchor": "e-83-0-var-moses-simon",
+      "minute": 83,
+      "clock": "83'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Moses Simon",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "86-0-penalty-lassine-sinayoko",
+      "anchor": "e-86-0-penalty-lassine-sinayoko",
+      "minute": 86,
+      "clock": "86'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-yellow_card-lassine-sinayoko",
+      "anchor": "e-87-0-yellow-card-lassine-sinayoko",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko"
+    },
+    {
+      "id": "90-1-substitution-maxime-lopez",
+      "anchor": "e-90-1-substitution-maxime-lopez",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Maxime López",
+      "detail": "On: Moustapha Mbow"
+    },
+    {
+      "id": "90-1-substitution-lassine-sinayoko",
+      "anchor": "e-90-1-substitution-lassine-sinayoko",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris FC",
+      "player": "Lassine Sinayoko",
+      "detail": "On: Omar Sissoko"
+    },
+    {
+      "id": "90-1-substitution-emerson-palmieri",
+      "anchor": "e-90-1-substitution-emerson-palmieri",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Emerson Palmieri",
+      "detail": "On: Ulisses Garcia"
+    },
+    {
+      "id": "90-1-substitution-himad-abdelli",
+      "anchor": "e-90-1-substitution-himad-abdelli",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Himad Abdelli",
+      "detail": "On: Faris Moumbagna"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Marseille",
+      "team_slug": "marseille",
+      "formation": "4-2-3-1",
+      "coach": "Bruno Genesio",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. de Lange",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Weah",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Egan-Riley",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "N. Aguerd",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Emerson",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "P. Højbjerg",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Abdelli",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "A. Harit",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Igor Paixão",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Gouiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 43,
+          "name": "T. Mmadi",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Bamo Meite",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "N. Maupay",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "U. Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "D. Cornelius",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "K. Abdallah",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "F. Moumbagna",
+          "position": "FW"
+        },
+        {
+          "number": 92,
+          "name": "T. Vermot",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "Nouhoum Kamissoko",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Paris FC",
+      "team_slug": "paris-fc",
+      "formation": "4-2-3-1",
+      "coach": "L. Rosenior",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Trapp",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "A. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "H. Traoré",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "D. Coppola",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "S. Chergui",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "M. Lopez",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "P. Lees-Melou",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "I. Kebbal",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Pagis",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Koleosho",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Sinayoko",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "E. Zabi",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Y. Koré",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "J. Krasso",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "V. Marchetti",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "R. Matondo",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Mbow",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "O. Nkambadio",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. Simon",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "O. Sissoko",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 644,
+      "away": 421,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

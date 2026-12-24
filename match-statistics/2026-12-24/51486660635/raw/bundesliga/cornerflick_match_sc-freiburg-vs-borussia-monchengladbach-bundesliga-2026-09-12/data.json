@@ -1,0 +1,631 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-freiburg-vs-borussia-monchengladbach-bundesliga-2026-09-12",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-borussia-monchengladbach-bundesliga-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:17+00:00",
+    "last_updated_at": "2026-09-15T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-freiburg-vs-borussia-monchengladbach-bundesliga-2026-09-12",
+    "slug": "sc-freiburg-vs-borussia-monchengladbach-bundesliga-2026-09-12",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-12T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 0
+    },
+    "venue": {
+      "name": "Europa-Park-Stadion",
+      "city": "Freiburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Richard Hempel"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    },
+    "away": {
+      "name": "Borussia Mönchengladbach",
+      "slug": "borussia-monchengladbach",
+      "code": "BOR",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/borussia-monchengladbach"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-yannick-engelhardt",
+      "anchor": "e-23-0-goal-yannick-engelhardt",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yannick Engelhardt",
+      "assist": "Derry Lionel Scherhant",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-goal-igor-matanovic",
+      "anchor": "e-29-0-goal-igor-matanovic",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "assist": "Matthias Ginter",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-goal-igor-matanovic",
+      "anchor": "e-77-0-goal-igor-matanovic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "assist": "Jordy Makengo",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-goal-yannick-engelhardt",
+      "anchor": "e-79-0-goal-yannick-engelhardt",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yannick Engelhardt",
+      "assist": "Matthias Ginter",
+      "credited_side": "home"
+    },
+    {
+      "id": "86-0-goal-maximilian-eggestein",
+      "anchor": "e-86-0-goal-maximilian-eggestein",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-tim-kleindienst",
+      "anchor": "e-13-0-yellow-card-tim-kleindienst",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Tim Kleindienst"
+    },
+    {
+      "id": "14-0-yellow_card-kevin-diks",
+      "anchor": "e-14-0-yellow-card-kevin-diks",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Kevin Diks"
+    },
+    {
+      "id": "23-0-goal-yannick-engelhardt",
+      "anchor": "e-23-0-goal-yannick-engelhardt",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yannick Engelhardt",
+      "assist": "Derry Lionel Scherhant",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-goal-igor-matanovic",
+      "anchor": "e-29-0-goal-igor-matanovic",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "assist": "Matthias Ginter",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-hugo-bolin",
+      "anchor": "e-45-0-substitution-hugo-bolin",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Hugo Bolin",
+      "detail": "On: Shuto Machino"
+    },
+    {
+      "id": "52-0-red_card-tim-kleindienst",
+      "anchor": "e-52-0-red-card-tim-kleindienst",
+      "minute": 52,
+      "clock": "52'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Tim Kleindienst"
+    },
+    {
+      "id": "67-0-substitution-robin-hack",
+      "anchor": "e-67-0-substitution-robin-hack",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Robin Hack",
+      "detail": "On: Wael Mohya"
+    },
+    {
+      "id": "67-0-substitution-franck-honorat",
+      "anchor": "e-67-0-substitution-franck-honorat",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Franck Honorat",
+      "detail": "On: Isac Lidberg"
+    },
+    {
+      "id": "67-0-substitution-derry-lionel-scherhant",
+      "anchor": "e-67-0-substitution-derry-lionel-scherhant",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Derry Lionel Scherhant",
+      "detail": "On: Vincenzo Grifo"
+    },
+    {
+      "id": "77-0-goal-igor-matanovic",
+      "anchor": "e-77-0-goal-igor-matanovic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "assist": "Jordy Makengo",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-substitution-igor-matanovic",
+      "anchor": "e-78-0-substitution-igor-matanovic",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanovic",
+      "detail": "On: Lucas Höler"
+    },
+    {
+      "id": "78-0-substitution-yuito-suzuki",
+      "anchor": "e-78-0-substitution-yuito-suzuki",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "detail": "On: Keisuke Goto"
+    },
+    {
+      "id": "79-0-goal-yannick-engelhardt",
+      "anchor": "e-79-0-goal-yannick-engelhardt",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yannick Engelhardt",
+      "assist": "Matthias Ginter",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-substitution-jan-niklas-beste",
+      "anchor": "e-82-0-substitution-jan-niklas-beste",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Cyriaque Irié"
+    },
+    {
+      "id": "82-0-substitution-philipp-treu",
+      "anchor": "e-82-0-substitution-philipp-treu",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Philipp Treu",
+      "detail": "On: Lukas Kübler"
+    },
+    {
+      "id": "83-0-substitution-kevin-stoger",
+      "anchor": "e-83-0-substitution-kevin-stoger",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Kevin Stöger",
+      "detail": "On: mathieu nguefack"
+    },
+    {
+      "id": "86-0-goal-maximilian-eggestein",
+      "anchor": "e-86-0-goal-maximilian-eggestein",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-yellow_card-cyriaque-irie",
+      "anchor": "e-90-2-yellow-card-cyriaque-irie",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Cyriaque Irié"
+    },
+    {
+      "id": "90-2-yellow_card-joe-scally",
+      "anchor": "e-90-2-yellow-card-joe-scally",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Joe Scally"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 33,
+          "name": "J. Makengo",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Y. Engelhardt",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Suzuki",
+          "position": "MF",
+          "slug": "yuito-suzuki"
+        },
+        {
+          "number": 7,
+          "name": "D. Scherhant",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "FW",
+          "slug": "keisuke-goto"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "F. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Berkay Yilmaz",
+          "position": "DF",
+          "slug": "berkay-yilmaz"
+        }
+      ]
+    },
+    "away": {
+      "team": "Borussia Mönchengladbach",
+      "team_slug": "borussia-monchengladbach",
+      "formation": "4-4-2",
+      "coach": "E. Polanski",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Nicolas",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "J. Scally",
+          "position": "DF",
+          "slug": "joe-scally"
+        },
+        {
+          "number": 6,
+          "name": "K. Itakura",
+          "position": "DF",
+          "slug": "ko-itakura"
+        },
+        {
+          "number": 4,
+          "name": "K. Diks",
+          "position": "DF",
+          "slug": "k-diks"
+        },
+        {
+          "number": 20,
+          "name": "D. Herold",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "F. Honorat",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "P. Sander",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "K. Stöger",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Hack",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "H. Bolin",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "T. Kleindienst",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "S. Machino",
+          "position": "FW",
+          "slug": "s-machino"
+        },
+        {
+          "number": 36,
+          "name": "W. Mohya",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Neuhaus",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "M. Nguefack",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "L. Ullrich",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "I. Lidberg",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "J. Leszczyński",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "F. Chiarodia",
+          "position": "DF",
+          "slug": "f-chiarodia"
+        },
+        {
+          "number": 33,
+          "name": "D. Batz",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 521,
+      "away": 335,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}

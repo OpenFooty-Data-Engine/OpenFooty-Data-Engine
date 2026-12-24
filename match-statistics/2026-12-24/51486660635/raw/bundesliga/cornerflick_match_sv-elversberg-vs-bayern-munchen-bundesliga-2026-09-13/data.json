@@ -1,0 +1,563 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sv-elversberg-vs-bayern-munchen-bundesliga-2026-09-13",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sv-elversberg-vs-bayern-munchen-bundesliga-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:26+00:00",
+    "last_updated_at": "2026-09-16T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sv-elversberg-vs-bayern-munchen-bundesliga-2026-09-13",
+    "slug": "sv-elversberg-vs-bayern-munchen-bundesliga-2026-09-13",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-13T15:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Ursapharm-Arena an der Kaiserlinde",
+      "city": "Spiesen-Elversberg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sascha Stegemann"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SV Elversberg",
+      "slug": "sv-elversberg",
+      "code": "SVE",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sv-elversberg"
+    },
+    "away": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    }
+  },
+  "goals": [
+    {
+      "id": "26-0-goal-lennart-karl",
+      "anchor": "e-26-0-goal-lennart-karl",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "assist": "Harry Kane",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-goal-maurice-krattenmacher",
+      "anchor": "e-61-0-goal-maurice-krattenmacher",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Maurice Krattenmacher",
+      "assist": "Noah Darvich",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-goal-harry-kane",
+      "anchor": "e-72-0-goal-harry-kane",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Harry Kane",
+      "assist": "Aleksandar Pavlović",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-yellow_card-francis-onyeka",
+      "anchor": "e-7-0-yellow-card-francis-onyeka",
+      "minute": 7,
+      "clock": "7'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Francis Onyeka"
+    },
+    {
+      "id": "11-0-substitution-francis-onyeka",
+      "anchor": "e-11-0-substitution-francis-onyeka",
+      "minute": 11,
+      "clock": "11'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Francis Onyeka",
+      "detail": "On: Noah Darvich"
+    },
+    {
+      "id": "26-0-goal-lennart-karl",
+      "anchor": "e-26-0-goal-lennart-karl",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "assist": "Harry Kane",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-cole-campbell",
+      "anchor": "e-45-0-substitution-cole-campbell",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Cole Campbell",
+      "detail": "On: Maurice Krattenmacher"
+    },
+    {
+      "id": "61-0-goal-maurice-krattenmacher",
+      "anchor": "e-61-0-goal-maurice-krattenmacher",
+      "minute": 61,
+      "clock": "61'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Maurice Krattenmacher",
+      "assist": "Noah Darvich",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-yellow_card-felix-keidel",
+      "anchor": "e-63-0-yellow-card-felix-keidel",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Felix Keidel"
+    },
+    {
+      "id": "65-0-substitution-nathaniel-brown",
+      "anchor": "e-65-0-substitution-nathaniel-brown",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "detail": "On: Alphonso Davies"
+    },
+    {
+      "id": "65-0-substitution-tom-bischof",
+      "anchor": "e-65-0-substitution-tom-bischof",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Tom Bischof",
+      "detail": "On: Joshua Kimmich"
+    },
+    {
+      "id": "65-0-substitution-ismael-saibari",
+      "anchor": "e-65-0-substitution-ismael-saibari",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Ismael Saibari",
+      "detail": "On: Luis Díaz"
+    },
+    {
+      "id": "65-0-substitution-lennart-karl",
+      "anchor": "e-65-0-substitution-lennart-karl",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "detail": "On: Jamal Musiala"
+    },
+    {
+      "id": "72-0-goal-harry-kane",
+      "anchor": "e-72-0-goal-harry-kane",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Harry Kane",
+      "assist": "Aleksandar Pavlović",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-felix-keidel",
+      "anchor": "e-73-0-substitution-felix-keidel",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Felix Keidel",
+      "detail": "On: Amara Condé"
+    },
+    {
+      "id": "73-0-substitution-david-mokwa",
+      "anchor": "e-73-0-substitution-david-mokwa",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "David Mokwa",
+      "detail": "On: Noel Futkeu"
+    },
+    {
+      "id": "83-0-substitution-lukas-petkov",
+      "anchor": "e-83-0-substitution-lukas-petkov",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SV Elversberg",
+      "player": "Lukas Petkov",
+      "detail": "On: Luca Schnellbacher"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SV Elversberg",
+      "team_slug": "sv-elversberg",
+      "formation": "4-2-3-1",
+      "coach": "V. Wagner",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "N. Kristof",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "J. Gyamerah",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "L. Pinckert",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Rohr",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "L. Günther",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "F. Keidel",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Ł. Poręba",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "L. Petkov",
+          "position": "MF",
+          "slug": "l-petkov"
+        },
+        {
+          "number": 40,
+          "name": "Francis-Ikechukwu Onyeka",
+          "position": "MF",
+          "slug": "francis-ikechukwu-onyeka"
+        },
+        {
+          "number": 39,
+          "name": "William Cole Campbell",
+          "position": "MF",
+          "slug": "william-cole-campbell"
+        },
+        {
+          "number": 42,
+          "name": "D. Mokwa",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "T. Boss",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "A. Condé",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Noah Darvich",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "N. Futkeu",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "M. Krattenmacher",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "F. Le Joncour",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "N. Mickelson",
+          "position": "DF",
+          "slug": "n-mickelson"
+        },
+        {
+          "number": 24,
+          "name": "L. Schnellbacher",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "L. Sirch",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "J. Urbig",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 2,
+          "name": "D. Upamecano",
+          "position": "DF",
+          "slug": "dayot-upamecano"
+        },
+        {
+          "number": 3,
+          "name": "Kim Min-Jae",
+          "position": "DF",
+          "slug": "kim-min-jae"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "DF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "A. Pavlović",
+          "position": "MF",
+          "slug": "aleksandar-pavlovic"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "MF",
+          "slug": "l-karl"
+        },
+        {
+          "number": 17,
+          "name": "M. Olise",
+          "position": "MF",
+          "slug": "michael-olise"
+        },
+        {
+          "number": 34,
+          "name": "I. Saibari",
+          "position": "MF",
+          "slug": "ismael-saibari"
+        },
+        {
+          "number": 9,
+          "name": "H. Kane",
+          "position": "FW",
+          "slug": "harry-kane"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "M. Neuer",
+          "position": "GK",
+          "slug": "manuel-neuer"
+        },
+        {
+          "number": 10,
+          "name": "J. Musiala",
+          "position": "MF",
+          "slug": "jamal-musiala"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        },
+        {
+          "number": 27,
+          "name": "K. Laimer",
+          "position": "MF",
+          "slug": "konrad-laimer"
+        },
+        {
+          "number": 6,
+          "name": "J. Kimmich",
+          "position": "MF",
+          "slug": "joshua-kimmich"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 7,
+          "name": "S. Gnabry",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "L. Díaz",
+          "position": "FW",
+          "slug": "luis-diaz"
+        },
+        {
+          "number": 19,
+          "name": "A. Davies",
+          "position": "DF",
+          "slug": "alphonso-davies"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 28,
+      "away": 72,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 5,
+      "away": 28,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 320,
+      "away": 822,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

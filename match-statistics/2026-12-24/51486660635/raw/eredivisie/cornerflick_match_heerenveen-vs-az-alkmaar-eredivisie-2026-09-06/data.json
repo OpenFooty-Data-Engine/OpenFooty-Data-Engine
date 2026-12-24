@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "id": "cornerflick:match:heerenveen-vs-az-alkmaar-eredivisie-2026-09-06",
+    "url": "https://cornerflick.com/football/eredivisie/matches/heerenveen-vs-az-alkmaar-eredivisie-2026-09-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:57:27+00:00",
+    "last_updated_at": "2026-09-09T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:heerenveen-vs-az-alkmaar-eredivisie-2026-09-06",
+    "slug": "heerenveen-vs-az-alkmaar-eredivisie-2026-09-06",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-09-06T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Abe Lenstra Stadion",
+      "city": "Heerenveen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeroen Manschot"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Heerenveen",
+      "slug": "heerenveen",
+      "code": "HEE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/heerenveen"
+    },
+    "away": {
+      "name": "AZ Alkmaar",
+      "slug": "az-alkmaar",
+      "code": "AZA",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/az-alkmaar"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-ro-zangelo-daal",
+      "anchor": "e-7-0-goal-ro-zangelo-daal",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal",
+      "assist": "Wouter Goes",
+      "credited_side": "away"
+    },
+    {
+      "id": "21-0-goal-nolhan-courtens",
+      "anchor": "e-21-0-goal-nolhan-courtens",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "assist": "Dylan Vente",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-ringo-meerveld",
+      "anchor": "e-30-0-goal-ringo-meerveld",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Ringo Meerveld",
+      "assist": "Dirk Proper",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-mexx-meerdink",
+      "anchor": "e-69-0-goal-mexx-meerdink",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "assist": "Valdemar Byskov Andreasen",
+      "credited_side": "away"
+    },
+    {
+      "id": "83-0-goal-ayoub-oufkir",
+      "anchor": "e-83-0-goal-ayoub-oufkir",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ayoub Oufkir",
+      "assist": "Mexx Meerdink",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-ro-zangelo-daal",
+      "anchor": "e-7-0-goal-ro-zangelo-daal",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal",
+      "assist": "Wouter Goes",
+      "credited_side": "away"
+    },
+    {
+      "id": "21-0-goal-nolhan-courtens",
+      "anchor": "e-21-0-goal-nolhan-courtens",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "assist": "Dylan Vente",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-yellow_card-nolhan-courtens",
+      "anchor": "e-28-0-yellow-card-nolhan-courtens",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens"
+    },
+    {
+      "id": "30-0-goal-ringo-meerveld",
+      "anchor": "e-30-0-goal-ringo-meerveld",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Ringo Meerveld",
+      "assist": "Dirk Proper",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-mateo-chavez",
+      "anchor": "e-45-0-substitution-mateo-chavez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Mateo Chávez",
+      "detail": "On: Mees de Wit"
+    },
+    {
+      "id": "45-0-substitution-weslley-pinto-batista",
+      "anchor": "e-45-0-substitution-weslley-pinto-batista",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Weslley Pinto Batista",
+      "detail": "On: Calvin Stengs"
+    },
+    {
+      "id": "54-0-yellow_card-ro-zangelo-daal",
+      "anchor": "e-54-0-yellow-card-ro-zangelo-daal",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal"
+    },
+    {
+      "id": "64-0-substitution-jordy-clasie",
+      "anchor": "e-64-0-substitution-jordy-clasie",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Jordy Clasie",
+      "detail": "On: Valdemar Byskov Andreasen"
+    },
+    {
+      "id": "68-0-substitution-dylan-vente",
+      "anchor": "e-68-0-substitution-dylan-vente",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Dylan Vente",
+      "detail": "On: Roberts Uldriķis"
+    },
+    {
+      "id": "68-0-substitution-maxence-rivera",
+      "anchor": "e-68-0-substitution-maxence-rivera",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Maxence Rivera",
+      "detail": "On: Luca Oyen"
+    },
+    {
+      "id": "68-0-substitution-elijah-dijkstra",
+      "anchor": "e-68-0-substitution-elijah-dijkstra",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Elijah Dijkstra",
+      "detail": "On: Seiya Maikuma"
+    },
+    {
+      "id": "69-0-goal-mexx-meerdink",
+      "anchor": "e-69-0-goal-mexx-meerdink",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "assist": "Valdemar Byskov Andreasen",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-substitution-dirk-proper",
+      "anchor": "e-74-0-substitution-dirk-proper",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Dirk Proper",
+      "detail": "On: Levi Smans"
+    },
+    {
+      "id": "82-0-substitution-ro-zangelo-daal",
+      "anchor": "e-82-0-substitution-ro-zangelo-daal",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ro Zangelo Daal",
+      "detail": "On: Ayoub Oufkir"
+    },
+    {
+      "id": "83-0-goal-ayoub-oufkir",
+      "anchor": "e-83-0-goal-ayoub-oufkir",
+      "minute": 83,
+      "clock": "83'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ayoub Oufkir",
+      "assist": "Mexx Meerdink",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-substitution-nolhan-courtens",
+      "anchor": "e-88-0-substitution-nolhan-courtens",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "detail": "On: Hristiyan Petrov"
+    },
+    {
+      "id": "90-1-yellow_card-ayoub-oufkir",
+      "anchor": "e-90-1-yellow-card-ayoub-oufkir",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AZ Alkmaar",
+      "player": "Ayoub Oufkir"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Heerenveen",
+      "team_slug": "heerenveen",
+      "formation": "4-2-3-1",
+      "coach": "R. Veldeman",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "B. Klaverboer",
+          "position": "GK"
+        },
+        {
+          "number": 45,
+          "name": "O. Braude",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Kersten",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Willemsen",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "V. Zagaritis",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "N. Courtens",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "D. Proper",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "J. Trenskow",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Meerveld",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Rivera",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "D. Vente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "Anass Bouziane",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Bladi",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "M. Farji",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "H. Petrov",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Machine",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "A. Noppert",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "L. Oyen",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "J. Scholten",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "T. Schreuder",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "L. Smans",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "R. Uldriķis",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "AZ Alkmaar",
+      "team_slug": "az-alkmaar",
+      "formation": "4-2-3-1",
+      "coach": "L. Echteld",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "J. De Busser",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "E. Dijkstra",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "W. Goes",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "L. Schouten",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Chávez",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Clasie",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "P. Koopmeiners",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Weslley Patati",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "D. Kwakman",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Daal",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Meerdink",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 75,
+          "name": "H. de Wit",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "C. Stengs",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "R. Owusu-Oduro",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "A. Oufkir",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "A. Natali",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "S. Maikuma",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "B. Kovacs",
+          "position": "FW"
+        },
+        {
+          "number": 71,
+          "name": "I. Ka",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "R. Ichihara",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "J. Hornkamp",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "V. Byskov",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "M. de Wit",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 416,
+      "away": 508,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

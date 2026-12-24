@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "id": "cornerflick:match:portsmouth-vs-derby-championship-2026-09-01",
+    "url": "https://cornerflick.com/football/championship/matches/portsmouth-vs-derby-championship-2026-09-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:28+00:00",
+    "last_updated_at": "2026-09-04T23:01:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:portsmouth-vs-derby-championship-2026-09-01",
+    "slug": "portsmouth-vs-derby-championship-2026-09-01",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-09-01T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    },
+    "away": {
+      "name": "Derby",
+      "slug": "derby",
+      "code": "DER",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/derby"
+    }
+  },
+  "goals": [
+    {
+      "id": "16-0-goal-s-szmodics",
+      "anchor": "e-16-0-goal-s-szmodics",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "S. Szmodics",
+      "assist": "B. Clark",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-goal-l-salvesen",
+      "anchor": "e-62-0-goal-l-salvesen",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "L. Salvesen",
+      "assist": "O. Fraulo",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-goal-s-szmodics",
+      "anchor": "e-16-0-goal-s-szmodics",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "S. Szmodics",
+      "assist": "B. Clark",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-yellow_card-s-langas",
+      "anchor": "e-51-0-yellow-card-s-langas",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "S. Langas"
+    },
+    {
+      "id": "59-0-substitution-r-brewster",
+      "anchor": "e-59-0-substitution-r-brewster",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "R. Brewster",
+      "detail": "On: L. Salvesen"
+    },
+    {
+      "id": "62-0-goal-l-salvesen",
+      "anchor": "e-62-0-goal-l-salvesen",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "L. Salvesen",
+      "assist": "O. Fraulo",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-substitution-r-kavuma-mcqueen",
+      "anchor": "e-65-0-substitution-r-kavuma-mcqueen",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "R. Kavuma McQueen",
+      "detail": "On: L. Brooke-Smith"
+    },
+    {
+      "id": "66-0-substitution-marezi",
+      "anchor": "e-66-0-substitution-marezi",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Marezi",
+      "detail": "On: C. Bishop"
+    },
+    {
+      "id": "69-0-yellow_card-t-devlin",
+      "anchor": "e-69-0-yellow-card-t-devlin",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "T. Devlin"
+    },
+    {
+      "id": "72-0-substitution-m-pack",
+      "anchor": "e-72-0-substitution-m-pack",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "M. Pack",
+      "detail": "On: I. Mohamed"
+    },
+    {
+      "id": "72-0-substitution-e-adams",
+      "anchor": "e-72-0-substitution-e-adams",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "E. Adams",
+      "detail": "On: R. R. Shein"
+    },
+    {
+      "id": "80-0-substitution-c-forsyth",
+      "anchor": "e-80-0-substitution-c-forsyth",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "C. Forsyth",
+      "detail": "On: R. Nyambe"
+    },
+    {
+      "id": "81-0-substitution-b-clark",
+      "anchor": "e-81-0-substitution-b-clark",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "B. Clark",
+      "detail": "On: J. Ward"
+    },
+    {
+      "id": "83-0-yellow_card-c-taylor",
+      "anchor": "e-83-0-yellow-card-c-taylor",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "C. Taylor"
+    },
+    {
+      "id": "85-0-substitution-z-swanson",
+      "anchor": "e-85-0-substitution-z-swanson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Z. Swanson",
+      "detail": "On: O. Bailey"
+    },
+    {
+      "id": "86-0-substitution-r-hedges",
+      "anchor": "e-86-0-substitution-r-hedges",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "R. Hedges",
+      "detail": "On: M. Johnston"
+    },
+    {
+      "id": "86-0-substitution-s-szmodics",
+      "anchor": "e-86-0-substitution-s-szmodics",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "S. Szmodics",
+      "detail": "On: F. Bilbija"
+    }
+  ],
+  "lineups": null,
+  "statistics": null
+}

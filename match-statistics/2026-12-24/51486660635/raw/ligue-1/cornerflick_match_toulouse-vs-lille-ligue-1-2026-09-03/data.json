@@ -1,0 +1,491 @@
+{
+  "meta": {
+    "id": "cornerflick:match:toulouse-vs-lille-ligue-1-2026-09-03",
+    "url": "https://cornerflick.com/football/ligue-1/matches/toulouse-vs-lille-ligue-1-2026-09-03",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:01:54+00:00",
+    "last_updated_at": "2026-09-06T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:toulouse-vs-lille-ligue-1-2026-09-03",
+    "slug": "toulouse-vs-lille-ligue-1-2026-09-03",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-09-03T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Toulouse",
+      "slug": "toulouse",
+      "code": "TOU",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/toulouse"
+    },
+    "away": {
+      "name": "Lille",
+      "slug": "lille",
+      "code": "LIL",
+      "country_code": "FR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lille"
+    }
+  },
+  "goals": [
+    {
+      "id": "73-0-goal-ayase-ueda",
+      "anchor": "e-73-0-goal-ayase-ueda",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-yellow_card-santiago-hidalgo",
+      "anchor": "e-20-0-yellow-card-santiago-hidalgo",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Santiago Hidalgo"
+    },
+    {
+      "id": "34-0-var-thomas-jorgensen",
+      "anchor": "e-34-0-var-thomas-jorgensen",
+      "minute": 34,
+      "clock": "34'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Thomas Jorgensen",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "45-0-substitution-osame-sahraoui",
+      "anchor": "e-45-0-substitution-osame-sahraoui",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Osame Sahraoui",
+      "detail": "On: Dilane Bakwa"
+    },
+    {
+      "id": "45-0-substitution-calvin-verdonk",
+      "anchor": "e-45-0-substitution-calvin-verdonk",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Calvin Verdonk",
+      "detail": "On: Romain Perraud"
+    },
+    {
+      "id": "57-0-substitution-santiago-hidalgo",
+      "anchor": "e-57-0-substitution-santiago-hidalgo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Santiago Hidalgo",
+      "detail": "On: Julián Vignolo"
+    },
+    {
+      "id": "57-0-substitution-olivier-giroud",
+      "anchor": "e-57-0-substitution-olivier-giroud",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Olivier Giroud",
+      "detail": "On: Ayase Ueda"
+    },
+    {
+      "id": "57-0-substitution-ethan-mbappe",
+      "anchor": "e-57-0-substitution-ethan-mbappe",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ethan Mbappe",
+      "detail": "On: Ngal'ayel Mukau"
+    },
+    {
+      "id": "65-0-substitution-jacen-russell-rowe",
+      "anchor": "e-65-0-substitution-jacen-russell-rowe",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Jacen Russell-Rowe",
+      "detail": "On: Casper Tengstedt"
+    },
+    {
+      "id": "66-0-substitution-rafik-messali",
+      "anchor": "e-66-0-substitution-rafik-messali",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Rafik Messali",
+      "detail": "On: Ismaïl Diallo"
+    },
+    {
+      "id": "71-0-substitution-nabil-bentaleb",
+      "anchor": "e-71-0-substitution-nabil-bentaleb",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Nabil Bentaleb",
+      "detail": "On: Basar Onal"
+    },
+    {
+      "id": "71-0-substitution-guillaume-restes",
+      "anchor": "e-71-0-substitution-guillaume-restes",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Guillaume Restes",
+      "detail": "On: Mathys Niflore"
+    },
+    {
+      "id": "72-0-substitution-alexis-vossah",
+      "anchor": "e-72-0-substitution-alexis-vossah",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Toulouse",
+      "player": "Alexis Vossah",
+      "detail": "On: Niklas Schmidt"
+    },
+    {
+      "id": "73-0-goal-ayase-ueda",
+      "anchor": "e-73-0-goal-ayase-ueda",
+      "minute": 73,
+      "clock": "73'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Toulouse",
+      "team_slug": "toulouse",
+      "formation": "4-2-3-1",
+      "coach": "Jens Berthel Askou",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "G. Restes",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "R. Messali",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. McKenzie",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "R. Nicolaisen",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "C. Tapé",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Vossah",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "C. Cásseres",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "S. Hidalgo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "T. Jørgensen",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Y. Azizi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "J. Russell-Rowe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "Julián Vignolo",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "S. Koumbassa",
+          "position": "DF"
+        },
+        {
+          "number": 94,
+          "name": "I. Diallo",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Amougou",
+          "position": "MF"
+        },
+        {
+          "number": 60,
+          "name": "M. Niflore",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "S. Oppong",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "N. Schmidt",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "N. Sigur",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "C. Tengstedt",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lille",
+      "team_slug": "lille",
+      "formation": "4-2-3-1",
+      "coach": "Davide Ancelotti",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Özer",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Tiago Santos",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Ngoy",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "C. Verdonk",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "B. André",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "N. Bentaleb",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Mbappé",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "H. Haraldsson",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "O. Sahraoui",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "O. Giroud",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "I. Cossier",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "O. Gill",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "M. Kjærgaard",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "N. Mukau",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "R. Perraud",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "G. Perrin",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "A. Ueda",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "D. Bakwa",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "B. Önal",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 514,
+      "away": 461,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

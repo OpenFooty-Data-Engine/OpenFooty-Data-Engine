@@ -1,0 +1,508 @@
+{
+  "meta": {
+    "id": "cornerflick:match:strasbourg-vs-monaco-ligue-1-2026-09-12",
+    "url": "https://cornerflick.com/football/ligue-1/matches/strasbourg-vs-monaco-ligue-1-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:21:30+00:00",
+    "last_updated_at": "2026-09-15T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:strasbourg-vs-monaco-ligue-1-2026-09-12",
+    "slug": "strasbourg-vs-monaco-ligue-1-2026-09-12",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T15:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade de la Meinau",
+      "city": "Strasbourg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Eric Wattellier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Strasbourg",
+      "slug": "strasbourg",
+      "code": "STR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/strasbourg"
+    },
+    "away": {
+      "name": "Monaco",
+      "slug": "monaco",
+      "code": "MON",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/monaco"
+    }
+  },
+  "goals": [
+    {
+      "id": "52-0-own_goal-sadibou-sane",
+      "anchor": "e-52-0-own-goal-sadibou-sane",
+      "minute": 52,
+      "clock": "52'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Sadibou Sane",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-goal-paris-brunner",
+      "anchor": "e-71-0-goal-paris-brunner",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Paris Brunner",
+      "assist": "Lamine Camara",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-substitution-anis-soubeir",
+      "anchor": "e-22-0-substitution-anis-soubeir",
+      "minute": 22,
+      "clock": "22'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Anis Soubeir",
+      "detail": "On: Matthis Abline"
+    },
+    {
+      "id": "45-0-substitution-diogo-sousa",
+      "anchor": "e-45-0-substitution-diogo-sousa",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Diogo Sousa",
+      "detail": "On: Dario Essugo"
+    },
+    {
+      "id": "52-0-own_goal-sadibou-sane",
+      "anchor": "e-52-0-own-goal-sadibou-sane",
+      "minute": 52,
+      "clock": "52'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Sadibou Sane",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-jacobo-ortega",
+      "anchor": "e-69-0-substitution-jacobo-ortega",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Jacobo Ortega",
+      "detail": "On: Conrad Harder"
+    },
+    {
+      "id": "71-0-goal-paris-brunner",
+      "anchor": "e-71-0-goal-paris-brunner",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Paris Brunner",
+      "assist": "Lamine Camara",
+      "credited_side": "away"
+    },
+    {
+      "id": "72-0-substitution-stanis-idumbo",
+      "anchor": "e-72-0-substitution-stanis-idumbo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Stanis Idumbo",
+      "detail": "On: Mathys Detourbet"
+    },
+    {
+      "id": "78-0-yellow_card-pape-demba-diop",
+      "anchor": "e-78-0-yellow-card-pape-demba-diop",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Pape Demba Diop"
+    },
+    {
+      "id": "81-0-substitution-giovanni-reyna",
+      "anchor": "e-81-0-substitution-giovanni-reyna",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Giovanni Reyna",
+      "detail": "On: Samir El-Mourabet"
+    },
+    {
+      "id": "82-0-substitution-sebastian-nanasi",
+      "anchor": "e-82-0-substitution-sebastian-nanasi",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Sebastian Nanasi",
+      "detail": "On: Samuel Amo-Ameyaw"
+    },
+    {
+      "id": "90-0-yellow_card-aleksandr-golovin",
+      "anchor": "e-90-0-yellow-card-aleksandr-golovin",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Aleksandr Golovin"
+    },
+    {
+      "id": "90-2-substitution-gessime-yassine",
+      "anchor": "e-90-2-substitution-gessime-yassine",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "detail": "On: Abdoul Karim Coulibaly"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Strasbourg",
+      "team_slug": "strasbourg",
+      "formation": "4-2-3-1",
+      "coach": "Hugo Oliveira",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Jörgensen",
+          "position": "GK",
+          "slug": "f-jorgensen"
+        },
+        {
+          "number": 16,
+          "name": "G. Antwi",
+          "position": "DF",
+          "slug": "g-antwi"
+        },
+        {
+          "number": 4,
+          "name": "J. Mitchell",
+          "position": "DF",
+          "slug": "j-mitchell"
+        },
+        {
+          "number": 6,
+          "name": "I. Doukouré",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "Oso",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Diogo Sousa",
+          "position": "MF",
+          "slug": "diogo-sousa"
+        },
+        {
+          "number": 21,
+          "name": "P. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Nanasi",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "G. Reyna",
+          "position": "MF",
+          "slug": "giovanni-reyna"
+        },
+        {
+          "number": 80,
+          "name": "Gessime Yassine",
+          "position": "MF",
+          "slug": "gessime-yassine"
+        },
+        {
+          "number": 30,
+          "name": "J. Ortega",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "M. Piekutowski",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "L. Høgsberg",
+          "position": "DF",
+          "slug": "l-hogsberg"
+        },
+        {
+          "number": 31,
+          "name": "Abdoul Karim Coulibaly",
+          "position": "DF",
+          "slug": "abdoul-karim-coulibaly"
+        },
+        {
+          "number": 28,
+          "name": "Tyrese Noubissie",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Dário Essugo",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "S. El Mourabet",
+          "position": "MF",
+          "slug": "samir-el-mourabet"
+        },
+        {
+          "number": 45,
+          "name": "B. Brantlind",
+          "position": "MF",
+          "slug": "b-brantlind"
+        },
+        {
+          "number": 7,
+          "name": "S. Amo-Ameyaw",
+          "position": "FW",
+          "slug": "s-amo-ameyaw"
+        },
+        {
+          "number": 40,
+          "name": "C. Harder",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Monaco",
+      "team_slug": "monaco",
+      "formation": "4-2-3-1",
+      "coach": "Filipe Luís",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Hrádecký",
+          "position": "GK",
+          "slug": "l-hradecky"
+        },
+        {
+          "number": 2,
+          "name": "Vanderson",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Dier",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Sadibou Sané",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Flávio Nazinho",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "L. Camara",
+          "position": "MF",
+          "slug": "lamine-camara"
+        },
+        {
+          "number": 17,
+          "name": "S. Idumbo-Muzambo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Golovin",
+          "position": "MF",
+          "slug": "a-golovin"
+        },
+        {
+          "number": 6,
+          "name": "D. Zakaria",
+          "position": "MF",
+          "slug": "denis-zakaria"
+        },
+        {
+          "number": 46,
+          "name": "A. Soubeir",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Paris Josua  Brunner",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "M. Biereth",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "S. Benzahra",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Abline",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Pape Cabral",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Detourbet",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "P. Köhn",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "C. Mawissa Elebi",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Salisu",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "I. Touré",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 44,
+      "away": 56,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 438,
+      "away": 555,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

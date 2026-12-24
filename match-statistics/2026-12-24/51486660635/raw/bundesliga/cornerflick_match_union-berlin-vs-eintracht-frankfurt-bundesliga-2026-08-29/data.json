@@ -1,0 +1,635 @@
+{
+  "meta": {
+    "id": "cornerflick:match:union-berlin-vs-eintracht-frankfurt-bundesliga-2026-08-29",
+    "url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-eintracht-frankfurt-bundesliga-2026-08-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:59:36+00:00",
+    "last_updated_at": "2026-09-01T23:00:05+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:union-berlin-vs-eintracht-frankfurt-bundesliga-2026-08-29",
+    "slug": "union-berlin-vs-eintracht-frankfurt-bundesliga-2026-08-29",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-29T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 3
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    },
+    "away": {
+      "name": "Eintracht Frankfurt",
+      "slug": "eintracht-frankfurt",
+      "code": "EIN",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/eintracht-frankfurt"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-emmanuel-latte-lath",
+      "anchor": "e-3-0-goal-emmanuel-latte-lath",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "assist": "Josip Juranović",
+      "credited_side": "home"
+    },
+    {
+      "id": "10-0-goal-younes-ebnoutalib",
+      "anchor": "e-10-0-goal-younes-ebnoutalib",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "credited_side": "away"
+    },
+    {
+      "id": "11-0-goal-younes-ebnoutalib",
+      "anchor": "e-11-0-goal-younes-ebnoutalib",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "credited_side": "away"
+    },
+    {
+      "id": "67-0-goal-younes-ebnoutalib",
+      "anchor": "e-67-0-goal-younes-ebnoutalib",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "assist": "Elias Niklas Baum",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-goal-leopold-querfeld",
+      "anchor": "e-79-0-goal-leopold-querfeld",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Leopold Querfeld",
+      "assist": "Josip Juranović",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-tim-skarke",
+      "anchor": "e-90-2-goal-tim-skarke",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke",
+      "assist": "Leopold Querfeld",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-emmanuel-latte-lath",
+      "anchor": "e-3-0-goal-emmanuel-latte-lath",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "assist": "Josip Juranović",
+      "credited_side": "home"
+    },
+    {
+      "id": "10-0-goal-younes-ebnoutalib",
+      "anchor": "e-10-0-goal-younes-ebnoutalib",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "credited_side": "away"
+    },
+    {
+      "id": "11-0-goal-younes-ebnoutalib",
+      "anchor": "e-11-0-goal-younes-ebnoutalib",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "credited_side": "away"
+    },
+    {
+      "id": "11-0-yellow_card-younes-ebnoutalib",
+      "anchor": "e-11-0-yellow-card-younes-ebnoutalib",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib"
+    },
+    {
+      "id": "13-0-yellow_card-jeremiaha-maluze",
+      "anchor": "e-13-0-yellow-card-jeremiaha-maluze",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jeremiaha Maluze"
+    },
+    {
+      "id": "23-0-yellow_card-michel-aebischer",
+      "anchor": "e-23-0-yellow-card-michel-aebischer",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer"
+    },
+    {
+      "id": "61-0-substitution-michel-aebischer",
+      "anchor": "e-61-0-substitution-michel-aebischer",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer",
+      "detail": "On: Livan Burcu"
+    },
+    {
+      "id": "61-0-substitution-andras-schafer",
+      "anchor": "e-61-0-substitution-andras-schafer",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "András Schäfer",
+      "detail": "On: Woo-Yeong Jeong"
+    },
+    {
+      "id": "61-0-substitution-emmanuel-latte-lath",
+      "anchor": "e-61-0-substitution-emmanuel-latte-lath",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "detail": "On: Tim Skarke"
+    },
+    {
+      "id": "66-0-substitution-jonathan-burkardt",
+      "anchor": "e-66-0-substitution-jonathan-burkardt",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "detail": "On: Malik Pimpong"
+    },
+    {
+      "id": "67-0-goal-younes-ebnoutalib",
+      "anchor": "e-67-0-goal-younes-ebnoutalib",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "assist": "Elias Niklas Baum",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-substitution-aljoscha-kemlein",
+      "anchor": "e-76-0-substitution-aljoscha-kemlein",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Aljoscha Kemlein",
+      "detail": "On: Janik Haberer"
+    },
+    {
+      "id": "79-0-goal-leopold-querfeld",
+      "anchor": "e-79-0-goal-leopold-querfeld",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Leopold Querfeld",
+      "assist": "Josip Juranović",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-substitution-ayoube-amaimouni-echghouyab",
+      "anchor": "e-79-0-substitution-ayoube-amaimouni-echghouyab",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Ayoube Amaimouni-Echghouyab",
+      "detail": "On: Oscar Winther Hojlund"
+    },
+    {
+      "id": "79-0-substitution-can-yilmaz-uzun",
+      "anchor": "e-79-0-substitution-can-yilmaz-uzun",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Can Yilmaz Uzun",
+      "detail": "On: Love Arrhov"
+    },
+    {
+      "id": "81-0-yellow_card-zeno-van-den-bosch",
+      "anchor": "e-81-0-yellow-card-zeno-van-den-bosch",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Zeno Van Den Bosch"
+    },
+    {
+      "id": "82-0-substitution-marin-ljubicic",
+      "anchor": "e-82-0-substitution-marin-ljubicic",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Marin Ljubičić",
+      "detail": "On: Derrick Köhn"
+    },
+    {
+      "id": "84-0-yellow_card-raphael-onyedika-nwadike",
+      "anchor": "e-84-0-yellow-card-raphael-onyedika-nwadike",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Raphael Onyedika Nwadike"
+    },
+    {
+      "id": "85-0-substitution-younes-ebnoutalib",
+      "anchor": "e-85-0-substitution-younes-ebnoutalib",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "detail": "On: Otávio Manoel Galdino Fernandes"
+    },
+    {
+      "id": "90-0-yellow_card-otavio-manoel-galdino-fernandes",
+      "anchor": "e-90-0-yellow-card-otavio-manoel-galdino-fernandes",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Otávio Manoel Galdino Fernandes"
+    },
+    {
+      "id": "90-2-goal-tim-skarke",
+      "anchor": "e-90-2-goal-tim-skarke",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Tim Skarke",
+      "assist": "Leopold Querfeld",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "4-4-2",
+      "coach": "Mauro Lustrinelli",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "J. Juranović",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "R. Khedira",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "C. Klaus",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "F. Uduokhai",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Eintracht Frankfurt",
+      "team_slug": "eintracht-frankfurt",
+      "formation": "4-4-2",
+      "coach": "Adi Hütter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Atubolu",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "K. Kosugi",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Koch",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "J. Maluze",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Elias Baum",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "F. Chaïbi",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "A. Amaimouni",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Onyedika",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "C. Uzun",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Y. Ebnoutalib",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Burkardt",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "Kauã Santos",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. Götze",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Otávio",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Pimpong",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "T. Chandler",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "J. Bahoya",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "N. Aséko Nkili",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "L. Arrhov",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "O. HÃ¸jlund",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 350,
+      "away": 391,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

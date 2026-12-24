@@ -1,0 +1,618 @@
+{
+  "meta": {
+    "id": "cornerflick:match:vfb-stuttgart-vs-1-fc-koln-bundesliga-2026-09-04",
+    "url": "https://cornerflick.com/football/bundesliga/matches/vfb-stuttgart-vs-1-fc-koln-bundesliga-2026-09-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:47:22+00:00",
+    "last_updated_at": "2026-09-07T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:vfb-stuttgart-vs-1-fc-koln-bundesliga-2026-09-04",
+    "slug": "vfb-stuttgart-vs-1-fc-koln-bundesliga-2026-09-04",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-09-04T18:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "MHPArena",
+      "city": "Stuttgart"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Christian Dingert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "VfB Stuttgart",
+      "slug": "vfb-stuttgart",
+      "code": "VFB",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/vfb-stuttgart"
+    },
+    "away": {
+      "name": "1. FC Köln",
+      "slug": "1-fc-koln",
+      "code": "1FC",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/1-fc-koln"
+    }
+  },
+  "goals": [
+    {
+      "id": "39-0-goal-bilal-el-khannouss",
+      "anchor": "e-39-0-goal-bilal-el-khannouss",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "assist": "Josha Vagnoman",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-goal-grischa-promel",
+      "anchor": "e-60-0-goal-grischa-promel",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Grischa Prömel",
+      "assist": "Maximilian Mittelstädt",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-ermedin-demirovic",
+      "anchor": "e-75-0-goal-ermedin-demirovic",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Ermedin Demirović",
+      "assist": "Finn Jeltsch",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-own_goal-ramon-hendriks",
+      "anchor": "e-81-0-own-goal-ramon-hendriks",
+      "minute": 81,
+      "clock": "81'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Ramon Hendriks",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-goal-josha-vagnoman",
+      "anchor": "e-90-0-goal-josha-vagnoman",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Josha Vagnoman",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "39-0-goal-bilal-el-khannouss",
+      "anchor": "e-39-0-goal-bilal-el-khannouss",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "assist": "Josha Vagnoman",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-yellow_card-jahmai-simpson-pusey",
+      "anchor": "e-41-0-yellow-card-jahmai-simpson-pusey",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Jahmai Simpson-Pusey"
+    },
+    {
+      "id": "45-0-substitution-paul-okon-engstler",
+      "anchor": "e-45-0-substitution-paul-okon-engstler",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Paul Okon-Engstler",
+      "detail": "On: Ellyes Skhiri"
+    },
+    {
+      "id": "45-0-substitution-jan-thielmann",
+      "anchor": "e-45-0-substitution-jan-thielmann",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Jan Thielmann",
+      "detail": "On: Mikey Moore"
+    },
+    {
+      "id": "51-0-yellow_card-maximilian-mittelstadt",
+      "anchor": "e-51-0-yellow-card-maximilian-mittelstadt",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Maximilian Mittelstädt"
+    },
+    {
+      "id": "60-0-goal-grischa-promel",
+      "anchor": "e-60-0-goal-grischa-promel",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Grischa Prömel",
+      "assist": "Maximilian Mittelstädt",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-chris-fuhrich",
+      "anchor": "e-70-0-substitution-chris-fuhrich",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Chris Führich",
+      "detail": "On: Jamie Leweling"
+    },
+    {
+      "id": "70-0-substitution-deniz-undav",
+      "anchor": "e-70-0-substitution-deniz-undav",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Deniz Undav",
+      "detail": "On: Ermedin Demirović"
+    },
+    {
+      "id": "75-0-substitution-ragnar-ache",
+      "anchor": "e-75-0-substitution-ragnar-ache",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Ragnar Ache",
+      "detail": "On: Marius Bülter"
+    },
+    {
+      "id": "75-0-substitution-linton-maina",
+      "anchor": "e-75-0-substitution-linton-maina",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Linton Maina",
+      "detail": "On: Reigan Heskey"
+    },
+    {
+      "id": "75-0-goal-ermedin-demirovic",
+      "anchor": "e-75-0-goal-ermedin-demirovic",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Ermedin Demirović",
+      "assist": "Finn Jeltsch",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-substitution-bilal-el-khannouss",
+      "anchor": "e-78-0-substitution-bilal-el-khannouss",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "detail": "On: Leo Sauer"
+    },
+    {
+      "id": "78-0-substitution-maximilian-mittelstadt",
+      "anchor": "e-78-0-substitution-maximilian-mittelstadt",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Maximilian Mittelstädt",
+      "detail": "On: Ramon Hendriks"
+    },
+    {
+      "id": "81-0-own_goal-ramon-hendriks",
+      "anchor": "e-81-0-own-goal-ramon-hendriks",
+      "minute": 81,
+      "clock": "81'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Ramon Hendriks",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-yellow_card-tom-krauss",
+      "anchor": "e-85-0-yellow-card-tom-krauss",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Tom Krauß"
+    },
+    {
+      "id": "86-0-yellow_card-alessio-castro-montes",
+      "anchor": "e-86-0-yellow-card-alessio-castro-montes",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Alessio Castro-Montes"
+    },
+    {
+      "id": "90-0-substitution-tom-krauss",
+      "anchor": "e-90-0-substitution-tom-krauss",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Tom Krauß",
+      "detail": "On: Imad Rondić"
+    },
+    {
+      "id": "90-0-goal-josha-vagnoman",
+      "anchor": "e-90-0-goal-josha-vagnoman",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Josha Vagnoman",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-substitution-angelo-stiller",
+      "anchor": "e-90-2-substitution-angelo-stiller",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Angelo Stiller",
+      "detail": "On: Yanik Spalt"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "VfB Stuttgart",
+      "team_slug": "vfb-stuttgart",
+      "formation": "4-4-2",
+      "coach": "S. Hoeneb",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Bredlow",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "J. Vagnoman",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Finn Jeltsch",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Chabot",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "M. Mittelstädt",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "B. El Khannouss",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "G. Prömel",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Stiller",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Führich",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "D. Pejčinović",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "D. Undav",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "R. Hendriks",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "Y. Spalt",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "A. Karazor",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "L. Sauer",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "J. Leweling",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Al Dakhil",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "E. Demirović",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "L. Stergiou",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "M. Funk",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "1. FC Köln",
+      "team_slug": "1-fc-koln",
+      "formation": "4-3-3",
+      "coach": "René Wagner",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Schwäbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "A. Castro-Montes",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Jahmai Simpson-Pusey",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "L. Lochoshvili",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "G. Mensah",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Í. Bergmann Jóhannesson",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "T. Krauß",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Paul Michael Junior Okon-Engstler",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Thielmann",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "R. Ache",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "L. Maina",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Reigan Heskey",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "I. Rondić",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "J. Schmied",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Skhiri",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "B. Sosa",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "R. van den Berg",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Zieler",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "M. Bülter",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "M. Moore",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 517,
+      "away": 375,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

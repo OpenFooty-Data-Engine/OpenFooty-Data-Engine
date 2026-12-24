@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "id": "cornerflick:match:inter-vs-napoli-serie-a-2026-09-05",
+    "url": "https://cornerflick.com/football/serie-a/matches/inter-vs-napoli-serie-a-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:47:21+00:00",
+    "last_updated_at": "2026-09-08T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:inter-vs-napoli-serie-a-2026-09-05",
+    "slug": "inter-vs-napoli-serie-a-2026-09-05",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 3",
+    "matchday": 3,
+    "kickoff_at": "2026-09-05T16:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "San Siro/Giuseppe Meazza",
+      "city": "Milano"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Simone Sozza"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Inter",
+      "slug": "inter",
+      "code": "INT",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/inter"
+    },
+    "away": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    }
+  },
+  "goals": [
+    {
+      "id": "50-0-goal-matteo-politano",
+      "anchor": "e-50-0-goal-matteo-politano",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Matteo Politano",
+      "credited_side": "away"
+    },
+    {
+      "id": "53-0-goal-rasmus-hojlund",
+      "anchor": "e-53-0-goal-rasmus-hojlund",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "assist": "Giovanni Di Lorenzo",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-lautaro-martinez",
+      "anchor": "e-56-0-goal-lautaro-martinez",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "assist": "Federico Dimarco",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-marcus-thuram",
+      "anchor": "e-82-0-goal-marcus-thuram",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "assist": "Carlos Augusto",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-lautaro-martinez",
+      "anchor": "e-90-1-goal-lautaro-martinez",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "assist": "Manuel Akanji",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "35-0-yellow_card-antonio-vergara",
+      "anchor": "e-35-0-yellow-card-antonio-vergara",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Antonio Vergara"
+    },
+    {
+      "id": "45-0-substitution-pio-esposito",
+      "anchor": "e-45-0-substitution-pio-esposito",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Pio Esposito",
+      "detail": "On: Marcus Thuram"
+    },
+    {
+      "id": "45-0-substitution-petar-sucic",
+      "anchor": "e-45-0-substitution-petar-sucic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Petar Sučić",
+      "detail": "On: Curtis Jones"
+    },
+    {
+      "id": "50-0-goal-matteo-politano",
+      "anchor": "e-50-0-goal-matteo-politano",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Matteo Politano",
+      "credited_side": "away"
+    },
+    {
+      "id": "53-0-goal-rasmus-hojlund",
+      "anchor": "e-53-0-goal-rasmus-hojlund",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "assist": "Giovanni Di Lorenzo",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-lautaro-martinez",
+      "anchor": "e-56-0-goal-lautaro-martinez",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "assist": "Federico Dimarco",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-antonio-vergara",
+      "anchor": "e-62-0-substitution-antonio-vergara",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Antonio Vergara",
+      "detail": "On: Kevin De Bruyne"
+    },
+    {
+      "id": "62-0-substitution-matteo-politano",
+      "anchor": "e-62-0-substitution-matteo-politano",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Matteo Politano",
+      "detail": "On: David Neres"
+    },
+    {
+      "id": "62-0-substitution-federico-dimarco",
+      "anchor": "e-62-0-substitution-federico-dimarco",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Federico Dimarco",
+      "detail": "On: Carlos Augusto"
+    },
+    {
+      "id": "68-0-yellow_card-lautaro-martinez",
+      "anchor": "e-68-0-yellow-card-lautaro-martinez",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez"
+    },
+    {
+      "id": "72-0-substitution-piotr-zielinski",
+      "anchor": "e-72-0-substitution-piotr-zielinski",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Piotr Zieliński",
+      "detail": "On: Hakan Çalhanoğlu"
+    },
+    {
+      "id": "72-0-substitution-rasmus-hojlund",
+      "anchor": "e-72-0-substitution-rasmus-hojlund",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "detail": "On: Lorenzo Lucca"
+    },
+    {
+      "id": "77-0-yellow_card-rafael-marin-zamora",
+      "anchor": "e-77-0-yellow-card-rafael-marin-zamora",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rafael Marin Zamora"
+    },
+    {
+      "id": "79-0-substitution-alessandro-bastoni",
+      "anchor": "e-79-0-substitution-alessandro-bastoni",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Alessandro Bastoni",
+      "detail": "On: Ange-Yoan Bonny"
+    },
+    {
+      "id": "79-0-substitution-stanislav-lobotka",
+      "anchor": "e-79-0-substitution-stanislav-lobotka",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Stanislav Lobotka",
+      "detail": "On: Billy Gilmour"
+    },
+    {
+      "id": "80-0-substitution-alisson-santos",
+      "anchor": "e-80-0-substitution-alisson-santos",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Alisson Santos",
+      "detail": "On: Benoît Badiashile"
+    },
+    {
+      "id": "82-0-goal-marcus-thuram",
+      "anchor": "e-82-0-goal-marcus-thuram",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "assist": "Carlos Augusto",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-goal-lautaro-martinez",
+      "anchor": "e-90-1-goal-lautaro-martinez",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "assist": "Manuel Akanji",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Inter",
+      "team_slug": "inter",
+      "formation": "3-5-2",
+      "coach": "C. Chivu",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Josep Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Y. Bisseck",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Akanji",
+          "position": "DF"
+        },
+        {
+          "number": 95,
+          "name": "A. Bastoni",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Diouf",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "N. Barella",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Zieliński",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "P. Sučić",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Dimarco",
+          "position": "MF"
+        },
+        {
+          "number": 94,
+          "name": "F. Esposito",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Lautaro Martínez",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "I. Provedel",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "B. Pavard",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Stones",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Stanković",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "A. Bonny",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "H. Çalhanoğlu",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Carlos Augusto",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "R. Di Gennaro",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "C. Jones",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Thuram",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Luis Henrique",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "H. Mkhitaryan",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "4-3-3",
+      "coach": "M. Allegri",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Meret",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "G. Di Lorenzo",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Amir Rrahmani",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Rafa Marín",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Spinazzola",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "A. Zambo Anguissa",
+          "position": "MF"
+        },
+        {
+          "number": 68,
+          "name": "S. Lobotka",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "A. Vergara",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "M. Politano",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "R. Højlund",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Alisson Santos",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "M. Olivera",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "V. Milinković-Savić",
+          "position": "GK"
+        },
+        {
+          "number": 70,
+          "name": "N. Lang",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "B. Gilmour",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "C. Favasuli",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "K. De Bruyne",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "David Neres",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "N. Contini",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "S. Beukema",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Badiashile",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "L. Lucca",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 29,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 541,
+      "away": 339,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

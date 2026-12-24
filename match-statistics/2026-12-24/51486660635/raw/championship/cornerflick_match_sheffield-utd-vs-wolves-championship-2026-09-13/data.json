@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sheffield-utd-vs-wolves-championship-2026-09-13",
+    "url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-wolves-championship-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:37+00:00",
+    "last_updated_at": "2026-09-16T23:00:50+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sheffield-utd-vs-wolves-championship-2026-09-13",
+    "slug": "sheffield-utd-vs-wolves-championship-2026-09-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-13T11:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Bramall Lane",
+      "city": "Sheffield"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "R. Jones"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    },
+    "away": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    }
+  },
+  "goals": [
+    {
+      "id": "90-0-goal-raul-jimenez",
+      "anchor": "e-90-0-goal-raul-jimenez",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Raúl Jiménez",
+      "assist": "Thomas Doyle",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-yellow_card-sam-mccallum",
+      "anchor": "e-2-0-yellow-card-sam-mccallum",
+      "minute": 2,
+      "clock": "2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Sam McCallum"
+    },
+    {
+      "id": "17-0-yellow_card-ladislav-krejci",
+      "anchor": "e-17-0-yellow-card-ladislav-krejci",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Ladislav Krejčí"
+    },
+    {
+      "id": "23-0-yellow_card-paulo-cesar-da-silva-peixoto",
+      "anchor": "e-23-0-yellow-card-paulo-cesar-da-silva-peixoto",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Paulo César da Silva Peixoto"
+    },
+    {
+      "id": "48-0-yellow_card-japhet-tanganga",
+      "anchor": "e-48-0-yellow-card-japhet-tanganga",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Japhet Tanganga"
+    },
+    {
+      "id": "63-0-substitution-marshall-munetsi",
+      "anchor": "e-63-0-substitution-marshall-munetsi",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Marshall Munetsi",
+      "detail": "On: Jordan James"
+    },
+    {
+      "id": "63-0-substitution-rodrigo-gomes",
+      "anchor": "e-63-0-substitution-rodrigo-gomes",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rodrigo Gomes",
+      "detail": "On: Raúl Jiménez"
+    },
+    {
+      "id": "64-0-substitution-ben-brereton",
+      "anchor": "e-64-0-substitution-ben-brereton",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Ben Brereton",
+      "detail": "On: Jordan Ayew"
+    },
+    {
+      "id": "64-0-substitution-kalvin-phillips",
+      "anchor": "e-64-0-substitution-kalvin-phillips",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Kalvin Phillips",
+      "detail": "On: Thomas Cannon"
+    },
+    {
+      "id": "70-0-substitution-fer-lopez",
+      "anchor": "e-70-0-substitution-fer-lopez",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Fer López",
+      "detail": "On: Thomas Doyle"
+    },
+    {
+      "id": "70-0-substitution-jackson-tchatchoua",
+      "anchor": "e-70-0-substitution-jackson-tchatchoua",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Jackson Tchatchoua",
+      "detail": "On: Kieran Trippier"
+    },
+    {
+      "id": "70-0-substitution-yacouba-nasser-djiga",
+      "anchor": "e-70-0-substitution-yacouba-nasser-djiga",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Yacouba Nasser Djiga",
+      "detail": "On: Toti Gomes"
+    },
+    {
+      "id": "81-0-substitution-hamza-choudhury",
+      "anchor": "e-81-0-substitution-hamza-choudhury",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Hamza Choudhury",
+      "detail": "On: Matt Doherty"
+    },
+    {
+      "id": "81-0-substitution-oliver-arblaster",
+      "anchor": "e-81-0-substitution-oliver-arblaster",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Oliver Arblaster",
+      "detail": "On: Joe Rothwell"
+    },
+    {
+      "id": "85-0-substitution-sam-mccallum",
+      "anchor": "e-85-0-substitution-sam-mccallum",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Sam McCallum",
+      "detail": "On: Rhys Norrington-Davies"
+    },
+    {
+      "id": "90-0-goal-raul-jimenez",
+      "anchor": "e-90-0-goal-raul-jimenez",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Raúl Jiménez",
+      "assist": "Thomas Doyle",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "3-5-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "J. Tanganga",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. McGuinness",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Kitching",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "H. Choudhury",
+          "position": "MF",
+          "slug": "h-choudhury"
+        },
+        {
+          "number": 42,
+          "name": "Sydie Peck",
+          "position": "MF",
+          "slug": "sydie-peck"
+        },
+        {
+          "number": 27,
+          "name": "K. Phillips",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "O. Arblaster",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "P. Bamford",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "B. Brereton",
+          "position": "FW",
+          "slug": "b-brereton"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "J. Ayew",
+          "position": "FW",
+          "slug": "jordan-ayew"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW",
+          "slug": "t-cannon"
+        },
+        {
+          "number": 17,
+          "name": "A. Davies",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "M. Doherty",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "R. Donovan",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF",
+          "slug": "r-norrington-davies"
+        },
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Rothwell",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "J. Shackleton",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "N. Djiga",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        },
+        {
+          "number": 21,
+          "name": "Rodrigo Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "MF",
+          "slug": "m-mane"
+        },
+        {
+          "number": 10,
+          "name": "A. Armstrong",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        },
+        {
+          "number": 24,
+          "name": "Toti Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "K. Trippier",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "R. Jiménez",
+          "position": "FW",
+          "slug": "raul-jimenez"
+        },
+        {
+          "number": 33,
+          "name": "G. Konan",
+          "position": "DF",
+          "slug": "g-konan"
+        },
+        {
+          "number": 8,
+          "name": "J. James",
+          "position": "MF",
+          "slug": "j-james"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "B. Traoré",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 0,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 286,
+      "away": 495,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

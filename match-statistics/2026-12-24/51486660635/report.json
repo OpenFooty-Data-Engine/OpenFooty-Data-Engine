@@ -1,0 +1,2818 @@
+{
+  "schema_version": 2,
+  "source_id": "cornerflick",
+  "parser_version": "cornerflick-live-v2",
+  "generated_at_utc": "2026-12-24T01:55:15Z",
+  "source_permission": {
+    "source_id": "cornerflick",
+    "source_enabled": true,
+    "global_enabled": true,
+    "status": "DOWNSTREAM_USE_APPROVED",
+    "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
+    "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
+    "activity_permissions": {
+      "discovery": true,
+      "technical_evaluation": true,
+      "quarantine_retention": true,
+      "collection_retention": true,
+      "canonical_ingestion": true,
+      "analytics": true,
+      "training": true,
+      "evaluation": true,
+      "prediction": true,
+      "redistribution": true,
+      "commercial_use": true
+    },
+    "owner_authorized_use": false,
+    "project_owner_public_use_authorization": {
+      "authorized": true,
+      "authorization_date": "2026-11-30",
+      "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
+    },
+    "public_access_evidence_present": true,
+    "excluded_operations": [],
+    "model_readiness": {
+      "training": false,
+      "prediction": false
+    }
+  },
+  "competitions_requested": [
+    "premier-league",
+    "la-liga",
+    "serie-a",
+    "bundesliga",
+    "ligue-1",
+    "championship",
+    "primeira-liga",
+    "eredivisie",
+    "champions-league"
+  ],
+  "season_indexes_fetched": 9,
+  "matches_discovered": 1491,
+  "matches_pending": 471,
+  "matches_skipped_existing": 1020,
+  "matches_fetched": 250,
+  "existing_observations": 1020,
+  "resume_enabled": true,
+  "matches_with_statistics": 238,
+  "statistics_rows": 2408,
+  "errors": [],
+  "observations": [
+    {
+      "source_record_id": "cornerflick:match:sv-elversberg-vs-bayern-munchen-bundesliga-2026-09-13",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/sv-elversberg-vs-bayern-munchen-bundesliga-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "db0eb3efe57ffc79c5fa449dc2aceeafbfb7ed71460e594052ff443c238dcfde",
+      "stats_csv_sha256": "064add592697bb3d26ccd278ffa9b0104e004b89fdb4baa5700a0bbe35e7238d"
+    },
+    {
+      "source_record_id": "cornerflick:match:le-mans-vs-lens-ligue-1-2026-09-13",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/le-mans-vs-lens-ligue-1-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "35b79191a65da59005ce44c14e410778cadfaeffcfa3e2ac9d1839760f373e4c",
+      "stats_csv_sha256": "54a0b74b4d5803a40dbc81145a11310d979b9a6d4863eaa5e2da4359a71c9083"
+    },
+    {
+      "source_record_id": "cornerflick:match:pec-zwolle-vs-feyenoord-eredivisie-2026-09-13",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/pec-zwolle-vs-feyenoord-eredivisie-2026-09-13",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "a6dd1f95270ae7464d73af9954d9e838c4386937e318afa260b2b48fbce201df",
+      "stats_csv_sha256": "50487cf4879cfe0a257c9975c0c7b273ca5544d2f77a715eeab1d48ee6971c5e"
+    },
+    {
+      "source_record_id": "cornerflick:match:levante-vs-barcelona-la-liga-2026-09-13",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/levante-vs-barcelona-la-liga-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "52ceb394e27ee6b6526cbdaac85838d66c3e2128f9796bd6b93462de17efc2c7",
+      "stats_csv_sha256": "408b2d8d82b3588478e2920fd4fee167288b183992c9e89bf10c2369f0003fae"
+    },
+    {
+      "source_record_id": "cornerflick:match:rb-leipzig-vs-hamburger-sv-bundesliga-2026-09-13",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/rb-leipzig-vs-hamburger-sv-bundesliga-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "a69533edfeb05c78cda100e7b924c981bdabd5cedc8b8e69113ce6205a9ebe04",
+      "stats_csv_sha256": "c5c23e03555a2fcc10fac329b5c6f8c7ed2b2e89dd845132a6e35fbffb883b18"
+    },
+    {
+      "source_record_id": "cornerflick:match:coventry-vs-brighton-premier-league-2026-09-13",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/coventry-vs-brighton-premier-league-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "2e67050ff79e5ec3b7efb75220028c0481abe07ee9120f36264e28eb15d7252f",
+      "stats_csv_sha256": "899f7036311f9cac035c75bce6cdc6502cb507e5d581c39e3cbe3e82ccce1707"
+    },
+    {
+      "source_record_id": "cornerflick:match:lecce-vs-monza-serie-a-2026-09-13",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-monza-serie-a-2026-09-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "031fe5319473b47a963e670da79ee6aa8e407de1db08da13f2028569e796c3ae",
+      "stats_csv_sha256": "26c49355dab15a4a6c64bae080b15527adb5fcf7c53bb3edbf2538536804570e"
+    },
+    {
+      "source_record_id": "cornerflick:match:lille-vs-estac-troyes-ligue-1-2026-09-13",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lille-vs-estac-troyes-ligue-1-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "804ffcba4e532e0f9884252569fa303ff4c8511da1deaf5f3ca04431117a0ab1",
+      "stats_csv_sha256": "78d36e5776f9a2ca43adf387640cd4204764538288c76abeeb12094df5f48ef3"
+    },
+    {
+      "source_record_id": "cornerflick:match:heerenveen-vs-telstar-eredivisie-2026-09-13",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/heerenveen-vs-telstar-eredivisie-2026-09-13",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "24b74d843b562d573eee320282d3835ccee7536f4c35ff208dcdb79e8d9700cd",
+      "stats_csv_sha256": "385463ddf40b1250119ecfbf5775b99408e5624aaa1787e51c0c87bc59cea593"
+    },
+    {
+      "source_record_id": "cornerflick:match:celta-vigo-vs-malaga-la-liga-2026-09-13",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/celta-vigo-vs-malaga-la-liga-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "d32a23d57c1d3297b96918a0728c93573dc238de6537690bf6973e8629966612",
+      "stats_csv_sha256": "603a3abae6b7b3af064822bfbc43c103bbfcefc393441adfe6d54cc5b0723975"
+    },
+    {
+      "source_record_id": "cornerflick:match:sheffield-utd-vs-wolves-championship-2026-09-13",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-wolves-championship-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "d13a357b44b02df99dac3761859be2953076cf61fbcd9c44481f40f50402bfb9",
+      "stats_csv_sha256": "a6dbc55513e6b2b966a6ae0687bc55237f6e38d4ed5c9dffff3693629ecc16fb"
+    },
+    {
+      "source_record_id": "cornerflick:match:excelsior-vs-utrecht-eredivisie-2026-09-13",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/excelsior-vs-utrecht-eredivisie-2026-09-13",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "aa8020601be7e6c07b694b5123d1991d2e3636559ede8560a578a3e1c7dded0e",
+      "stats_csv_sha256": "3d48f07fa0014c4d5590a16bc13a4aa62b922eba59e7f7391522a9f0739b63aa"
+    },
+    {
+      "source_record_id": "cornerflick:match:academico-viseu-vs-guimaraes-primeira-liga-2026-09-12",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/academico-viseu-vs-guimaraes-primeira-liga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "1e48042552bc7f74eeaed62a0743f6e0001e329840608a8083656056925df8ea",
+      "stats_csv_sha256": "637ab6bed7c56af77899303a8e5fd241c3742643e88ce087aed33e85c7b0e3d4"
+    },
+    {
+      "source_record_id": "cornerflick:match:sunderland-vs-arsenal-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/sunderland-vs-arsenal-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "f0a7ce53eaba04d24761890c8f9077b96e297fd9f87abc93425139977bf01896",
+      "stats_csv_sha256": "15f5a131466079299bc3a962b48f34cc19c6164d20e7d2c5d15a9109324ed9f3"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-madrid-vs-rayo-vallecano-la-liga-2026-09-12",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-rayo-vallecano-la-liga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b679b95e250a77e1c83c009633b3ef0de1e968f5fad45d7a94e700c369cfc4bf",
+      "stats_csv_sha256": "873910b25b49af1b967dd2e8ade291408d1f00e48fa0e0a7da713a74e5beca89"
+    },
+    {
+      "source_record_id": "cornerflick:match:cambuur-vs-nec-nijmegen-eredivisie-2026-09-12",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/cambuur-vs-nec-nijmegen-eredivisie-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9d32013f4f1198ea5ed925fafa5b51fa4ed8c0ff93029513a3bd9af0506469f0",
+      "stats_csv_sha256": "37a338207a3af06bbe4b5a5f10c0556acf1a463562dd8830d4ac1952a9c453d1"
+    },
+    {
+      "source_record_id": "cornerflick:match:atalanta-vs-cagliari-serie-a-2026-09-12",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-cagliari-serie-a-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9e84aac5df476265393ae9d8197660fa802c48ea398589f00e3f281c4789cd30",
+      "stats_csv_sha256": "e3ba333a31fa12f0413234814682a32a2018d5a8bf43a3ff6cd15acc900869dd"
+    },
+    {
+      "source_record_id": "cornerflick:match:paris-fc-vs-lyon-ligue-1-2026-09-12",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/paris-fc-vs-lyon-ligue-1-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6837a5612a5fbc1d94aa9fa5cb7b4a130d83f9782492fa3f6cb4f394aa195657",
+      "stats_csv_sha256": "885907099078c107c0aa80756b091c05c2b027da951c697ce78698475e6f5a6a"
+    },
+    {
+      "source_record_id": "cornerflick:match:le-havre-vs-angers-ligue-1-2026-09-12",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/le-havre-vs-angers-ligue-1-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "f5737a2cf4008613e0cde5562e3a76de9a5f6a257cf37837b39773be37431602",
+      "stats_csv_sha256": "4e02e01649ecd332ad487ea516be01c732aa601eecd75e3d316d6d80d6b1f956"
+    },
+    {
+      "source_record_id": "cornerflick:match:auxerre-vs-nice-ligue-1-2026-09-12",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/auxerre-vs-nice-ligue-1-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "bd2e4ad67acf225791b318041c75f4a77217b77d64a6c1827482dbdf0eb23704",
+      "stats_csv_sha256": "ac8e6e1ee666499adcc0f0318c19e9e15487e5a53d7c1d008c89cea45c1b0c0b"
+    },
+    {
+      "source_record_id": "cornerflick:match:lorient-vs-toulouse-ligue-1-2026-09-12",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lorient-vs-toulouse-ligue-1-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ad1edf517e6ba388cc54f4e5411e19cc032422991965c147d672d55873e22f64",
+      "stats_csv_sha256": "2496cb33d9de105ee299e07b81a883af54865c99008cb6ee0a27f8e2e0d3fe85"
+    },
+    {
+      "source_record_id": "cornerflick:match:fortuna-sittard-vs-ajax-eredivisie-2026-09-12",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/fortuna-sittard-vs-ajax-eredivisie-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "40796845886d227bc9edcf547460d919e2a636175ec1cc3a68784a355c2d0211",
+      "stats_csv_sha256": "40fa14b6eef7f8e2d64ba008f3a9ff5b0d2a5cafc94125803980b33dbefa05a0"
+    },
+    {
+      "source_record_id": "cornerflick:match:casa-pia-vs-fc-porto-primeira-liga-2026-09-12",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/casa-pia-vs-fc-porto-primeira-liga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "e4de43099250734470174cbc69816db94fecaa7e06e27ff0c079336092fd8144",
+      "stats_csv_sha256": "8fa079159139ef025f920c708f4b96d15d81411dfb1e8a695d97e78b879289c5"
+    },
+    {
+      "source_record_id": "cornerflick:match:go-ahead-eagles-vs-groningen-eredivisie-2026-09-12",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/go-ahead-eagles-vs-groningen-eredivisie-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b988db7204e0cc0abf3936c2b57912574b74cf5e979c17ab9b678391245ebdd3",
+      "stats_csv_sha256": "dd34043633a329ee45efa1135294e7e7911ff73be2d9f7848e1c652af7baac9c"
+    },
+    {
+      "source_record_id": "cornerflick:match:tottenham-vs-everton-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/tottenham-vs-everton-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b979705a090de6b368647f4b30a8791488b27512e72434dacf8505234fb4e4b8",
+      "stats_csv_sha256": "aad80e4cd07e9eda4ad11ab10afd7c502084ffc12487bd6b75cd30a2b4e40b24"
+    },
+    {
+      "source_record_id": "cornerflick:match:athletic-club-vs-elche-la-liga-2026-09-12",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/athletic-club-vs-elche-la-liga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4428a85bf5587833bbe7f0c4088e4e19733b98faed484b6369632b37c0e97323",
+      "stats_csv_sha256": "8fb2e15ac1156be6cd638def83bbd02e116f8e5fb365c4c945c82a83680ee9d6"
+    },
+    {
+      "source_record_id": "cornerflick:match:1-fc-koln-vs-werder-bremen-bundesliga-2026-09-12",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/1-fc-koln-vs-werder-bremen-bundesliga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "55cf6a71b2ad0786dd07066c6627a4a0177435e49c24f3ad86ac5d3fc557ed5f",
+      "stats_csv_sha256": "ca19330b33d4beb1bae2af26b208b84497c904a61405a281d413be3c1c296654"
+    },
+    {
+      "source_record_id": "cornerflick:match:lazio-vs-ac-milan-serie-a-2026-09-12",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/lazio-vs-ac-milan-serie-a-2026-09-12",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "988dc02cce08370473715e2c8b79b0d2074c4f8286c12ec3d1a93e59c6ccf875",
+      "stats_csv_sha256": "652bcf57407ba2b554f10f0a335cce35988e1a5b1b605348f400792e2d6ad95f"
+    },
+    {
+      "source_record_id": "cornerflick:match:strasbourg-vs-monaco-ligue-1-2026-09-12",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/strasbourg-vs-monaco-ligue-1-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "5f7460c9136040cb497a7150418741825c8669adf59ed9f29d0668a9d4c68fae",
+      "stats_csv_sha256": "24612f37a79123e2e9e24ca9b90c2815f575e0d96502cd417c46765136402a68"
+    },
+    {
+      "source_record_id": "cornerflick:match:nacional-vs-alverca-primeira-liga-2026-09-12",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/nacional-vs-alverca-primeira-liga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "210aa61a35a908eef15d23ff210d89e24220bbfd3417f2da1f65b126cca5dd96",
+      "stats_csv_sha256": "5037cc41f8eeecff98793b639912f77f65660ec9fdaeaf5838e4a33ca29a3373"
+    },
+    {
+      "source_record_id": "cornerflick:match:twente-vs-ado-den-haag-eredivisie-2026-09-12",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/twente-vs-ado-den-haag-eredivisie-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "414591257730c3dc4926f55804bb02107b60457d9b797cbb203c85178ea2f1bc",
+      "stats_csv_sha256": "2d1c8f0b1bdd46737c45927ad82613c30c5085191d153a0ecacc896676b7eea5"
+    },
+    {
+      "source_record_id": "cornerflick:match:osasuna-vs-espanyol-la-liga-2026-09-12",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/osasuna-vs-espanyol-la-liga-2026-09-12",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "e6ca8e6e7911341e1e3c2f6a8792cf45b74393121a050901bb018f0f9f35b08b",
+      "stats_csv_sha256": "7bf7c0dd8b36f6464027e570cbd7fdd152852adb21a77103239541bb7bada40c"
+    },
+    {
+      "source_record_id": "cornerflick:match:aston-villa-vs-nottingham-forest-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/aston-villa-vs-nottingham-forest-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "95c48f688be621c55d54a8b45a62dc4fec39d30523323a0d980fe3a2fe651eee",
+      "stats_csv_sha256": "ee08247601f69cfced12e236d0b8fe8cc69ac62ebf0655dcd383b64bff0c615d"
+    },
+    {
+      "source_record_id": "cornerflick:match:crystal-palace-vs-ipswich-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-ipswich-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6e563b9a4ea873d767308cc53f681172bb3dff5e3591bee7e79a3e69efe84d28",
+      "stats_csv_sha256": "ef8bcb2f64b692e2c469d7c80a5393e88ca8a15d713bd3e60d394e1a46cc776a"
+    },
+    {
+      "source_record_id": "cornerflick:match:chelsea-vs-hull-city-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/chelsea-vs-hull-city-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b61210723ec57c4891fdc9f2eeaa4c64e462a302e3d63a47fd3e4f36022feaa4",
+      "stats_csv_sha256": "c8c233d1b101fc3a1a916ad9bd315372f68924ba518865d4c90e56f8e768b225"
+    },
+    {
+      "source_record_id": "cornerflick:match:liverpool-vs-fulham-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/liverpool-vs-fulham-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c36fdc68a96f9f00519f75bd5a50c08b16a0d0a171f1bf8c476cc3de269ae964",
+      "stats_csv_sha256": "07eed11e76898c62b594eb7fab902ac828e445a7f852b489fa5ba49632af7af5"
+    },
+    {
+      "source_record_id": "cornerflick:match:bournemouth-vs-brentford-premier-league-2026-09-12",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/bournemouth-vs-brentford-premier-league-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "556babb109d2ecb81c3d14a75bdeeea140a9df70bf4d8f087edd9c460ef825d0",
+      "stats_csv_sha256": "597e81560eee508cde6b4916b17329ca6527ad1e1c743b7659394bb4eea48a0a"
+    },
+    {
+      "source_record_id": "cornerflick:match:charlton-vs-portsmouth-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/charlton-vs-portsmouth-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "120e69c5e903b61cad8808be9529b9bba3ad56ab4d9afa710e719c40ba34eafb",
+      "stats_csv_sha256": "4ac7cc4bbdc2d3a931a5986b0932faede58194864873813b3c1bf2bf38293f7f"
+    },
+    {
+      "source_record_id": "cornerflick:match:swansea-vs-burnley-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/swansea-vs-burnley-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "fee015f2a61355ad86747c51d00dd064445b356e18cb506523bf50a8fbd976c6",
+      "stats_csv_sha256": "d8db8ef6f37bf212b26a48a5f1347c78ab8118037037fee022f13f94bbac7b1e"
+    },
+    {
+      "source_record_id": "cornerflick:match:middlesbrough-vs-norwich-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/middlesbrough-vs-norwich-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "50cdf15bb899bd3b6c0889938fbdef962d477c96ec53ffc87212231938511f0f",
+      "stats_csv_sha256": "18a20e6ee7423e5fb42629027bb4cc6b842c6c8ee54a8a7848abb6f9f39d41e3"
+    },
+    {
+      "source_record_id": "cornerflick:match:blackburn-vs-millwall-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/blackburn-vs-millwall-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "58796b48a917f13d177f98eb574da78d1a0c3d462827fb5f5005c47940c58587",
+      "stats_csv_sha256": "5c3e7c0c3591c90a08db5e85ed2dcbbcad176fc1a663fbcd39db2b9f9c131449"
+    },
+    {
+      "source_record_id": "cornerflick:match:preston-vs-lincoln-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/preston-vs-lincoln-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6643bc2741baf1fb3238b419f9d520459626bda02115b021f740bee7111db36a",
+      "stats_csv_sha256": "12e434766005406b55ee4c3b7f41f6ecbcc8985ffc91ff4010f734dfca4b0bc1"
+    },
+    {
+      "source_record_id": "cornerflick:match:southampton-vs-bristol-city-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/southampton-vs-bristol-city-championship-2026-09-12",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9c7ea458c2cac6fd8dc8ec9afa54681da99a13783a47d874d930debe83992b84",
+      "stats_csv_sha256": "ed819becb7e551d5b7e6606ca4ea3d75bf25f333cbefec1e14b23c146a59235c"
+    },
+    {
+      "source_record_id": "cornerflick:match:watford-vs-stoke-city-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/watford-vs-stoke-city-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "f5bb456761ee9980c8f7bac6f8cd38e92318aa15a81e006e826a44dcd39068d9",
+      "stats_csv_sha256": "623fd74e97667274abd1c2221e1a01815e29dfeed70a6652bcd413ede80b7ab9"
+    },
+    {
+      "source_record_id": "cornerflick:match:fc-augsburg-vs-bayer-leverkusen-bundesliga-2026-09-12",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/fc-augsburg-vs-bayer-leverkusen-bundesliga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "5e314aedc1f0c5b6c70c8826d68c74aa5fdcd37940bc4444001df8a473a02140",
+      "stats_csv_sha256": "592339e5c9f402bd080ddde616198c41f8b3f4da4d65b96c8bedd3a276a85889"
+    },
+    {
+      "source_record_id": "cornerflick:match:1899-hoffenheim-vs-vfb-stuttgart-bundesliga-2026-09-12",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/1899-hoffenheim-vs-vfb-stuttgart-bundesliga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "8cb496eba2ee21d5c092cb51dfce4c9a4c93fe04f36055c5f69448f9e0e19bcb",
+      "stats_csv_sha256": "fe9a4120860ae8551e33239b647cd77c0521e35fea2b82c97df0c35e2b717835"
+    },
+    {
+      "source_record_id": "cornerflick:match:borussia-dortmund-vs-sc-paderborn-07-bundesliga-2026-09-12",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/borussia-dortmund-vs-sc-paderborn-07-bundesliga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "fc4d59255399ec0e00b71c2c08e184a96c0ea6aede5f428bdc97aa6cbae6b499",
+      "stats_csv_sha256": "5f280542a05a82ff36b08b62e56e416dff7a011431ef981644cbd3368832f1bc"
+    },
+    {
+      "source_record_id": "cornerflick:match:fsv-mainz-05-vs-eintracht-frankfurt-bundesliga-2026-09-12",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/fsv-mainz-05-vs-eintracht-frankfurt-bundesliga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b3602e55abc5a784a2de1def847e21bd63329cf47a664d8dfc11e3b3ee20d0ae",
+      "stats_csv_sha256": "0629ce5ec6f5039a0182cd6578fed01d08ab2e50aaf502947d802b5dce121f18"
+    },
+    {
+      "source_record_id": "cornerflick:match:sc-freiburg-vs-borussia-monchengladbach-bundesliga-2026-09-12",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-borussia-monchengladbach-bundesliga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0ec0aaa0589a4b0d49a96ab78ffd01a61a99463076d1968f9ed228532d89ea8a",
+      "stats_csv_sha256": "e14a4ecda727f70e679cded7735aeaa37dd6a6de53350eb31d16ed7558deb3a6"
+    },
+    {
+      "source_record_id": "cornerflick:match:genoa-vs-frosinone-serie-a-2026-09-12",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/genoa-vs-frosinone-serie-a-2026-09-12",
+      "statistics_count": 12,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4f6ce4cbd0c8f6cd59bfeeaac5f5daee6e4464443bd81be0eaa140e87bcd1019",
+      "stats_csv_sha256": "111a8a2797e8fb34ab810aae7bcda6704fef45f725c2a90b0679bd9cb65a3889"
+    },
+    {
+      "source_record_id": "cornerflick:match:racing-santander-vs-alaves-la-liga-2026-09-12",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/racing-santander-vs-alaves-la-liga-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "d3aef76a9873f9f527833790bbbf1a5f2f08e7402b8a0611c1e1d1a834360358",
+      "stats_csv_sha256": "33f6778fc17dbc02de65f671031267b7bce898a19e5b0e0267b416b005ea0cf5"
+    },
+    {
+      "source_record_id": "cornerflick:match:derby-vs-birmingham-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/derby-vs-birmingham-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b8152b43abe2752ee05af976842677d85a886a2015c58b44850d282b2317a557",
+      "stats_csv_sha256": "da3a422dc21efe97f83be8e99256ef33651d315bb09fdd10ec47ef41102ce8a2"
+    },
+    {
+      "source_record_id": "cornerflick:match:bolton-vs-cardiff-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/bolton-vs-cardiff-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0a65085dcff07365c2216b37e9955c8e86f5237fedb8e7703bfaead0e8f26f6d",
+      "stats_csv_sha256": "ac5138b0264210ba721a4d8694482183aed6a06e0efa052c3fe968f0c456ac9c"
+    },
+    {
+      "source_record_id": "cornerflick:match:west-brom-vs-qpr-championship-2026-09-12",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-qpr-championship-2026-09-12",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "5802c9fc28affeb93e861b7ca7c2a529952fdb191d658dd2b74e3d6ace037997",
+      "stats_csv_sha256": "3e4bc73daaef532196152b542920c27a27755e87f9d12593d8dd66d65d13c47d"
+    },
+    {
+      "source_record_id": "cornerflick:match:sevilla-vs-valencia-la-liga-2026-09-11",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/sevilla-vs-valencia-la-liga-2026-09-11",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6a1440ba747dba692922a21b1d04d64f0573853a8e669fd5d803f9dc05d5480a",
+      "stats_csv_sha256": "603901f041b47c49f10ce9bee099f5c5de96503a86fd28db4c872db5db31d32a"
+    },
+    {
+      "source_record_id": "cornerflick:match:west-ham-vs-wrexham-championship-2026-09-11",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-ham-vs-wrexham-championship-2026-09-11",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "47e7519a243fd288006c67834a5e6851feafa8142c1661904dafa65557691232",
+      "stats_csv_sha256": "76dd8f5f70e84e4645a22997f269040fcd24fbec351752dcea3f566841c70696"
+    },
+    {
+      "source_record_id": "cornerflick:match:venezia-vs-fiorentina-serie-a-2026-09-11",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/venezia-vs-fiorentina-serie-a-2026-09-11",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4eafd3fe81e34b65fe0906cb618e4b6c0176db0f94e4960333502742db436775",
+      "stats_csv_sha256": "6d0084bd3d9a488a0ba1048c9d390c6679821735703a63d866dbe9ffc6717306"
+    },
+    {
+      "source_record_id": "cornerflick:match:rennes-vs-marseille-ligue-1-2026-09-11",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/rennes-vs-marseille-ligue-1-2026-09-11",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6a8519b110a4675fa43ee81cd6eec828c098d63a359a49b453cb2844e8658ee2",
+      "stats_csv_sha256": "f964ac32ca04413a0255b16412fc7f0ba6618b118fd048b5f56966610bd58b78"
+    },
+    {
+      "source_record_id": "cornerflick:match:union-berlin-vs-fc-schalke-04-bundesliga-2026-09-11",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-fc-schalke-04-bundesliga-2026-09-11",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "06c27be7282d6cd6c5c50a0f34a071ca537165a20db30eac06c87dad1ca22b75",
+      "stats_csv_sha256": "6e66c57f4fb6e90eaf53853e96b10214ee06fa00e71d7b131a59f21dfb268031"
+    },
+    {
+      "source_record_id": "cornerflick:match:az-alkmaar-vs-willem-ii-eredivisie-2026-09-11",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/az-alkmaar-vs-willem-ii-eredivisie-2026-09-11",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c12833fb164e08fb6249e8a8c8dc9a63184be02e2866e1b33b2db7f36475e51f",
+      "stats_csv_sha256": "0e5a50bd0afada2a50a1cfe91c0fe1965bc2ef5ce487e39ab37e77c161c1b2c5"
+    },
+    {
+      "source_record_id": "cornerflick:match:estrela-vs-sc-braga-primeira-liga-2026-09-10",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/estrela-vs-sc-braga-primeira-liga-2026-09-10",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "cf2045e86e24c761977566f0f35fe648ddf7e67284dc295a5cc7ced9c02e41fc",
+      "stats_csv_sha256": "98ace52cb8a04201eb7249437737843dc477069c6e2b7a179a09fb27bf60ed64"
+    },
+    {
+      "source_record_id": "cornerflick:match:como-vs-rb-leipzig-champions-league-2026-09-10",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/como-vs-rb-leipzig-champions-league-2026-09-10",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4063e1860b7742c4255471caf470abf2aa2a8ccbfcfd66dbbf10c04bc6255c44",
+      "stats_csv_sha256": "36d9f31e39982061dcaa712d0c8303f70c53fca093af5123043118adb5c9b5e2"
+    },
+    {
+      "source_record_id": "cornerflick:match:slavia-praha-vs-lens-champions-league-2026-09-10",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/slavia-praha-vs-lens-champions-league-2026-09-10",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "79e94513a2b44c22df2c7271d299833d4ce0315108f6fa470fdb09d0c34ca640",
+      "stats_csv_sha256": "dcd20760e9db194670b216cbe982c8c52565642b8cec87d36f92dd616608a284"
+    },
+    {
+      "source_record_id": "cornerflick:match:bayern-munchen-vs-bodoglimt-champions-league-2026-09-10",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/bayern-munchen-vs-bodoglimt-champions-league-2026-09-10",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4da06543985515e278693a9107660dea7f631e38140119847936e34f98dbf4ca",
+      "stats_csv_sha256": "86f2d9fec2220cf40decaf39a9ea004f178b14392f19464691347e5e6a9323b0"
+    },
+    {
+      "source_record_id": "cornerflick:match:manchester-united-vs-sabah-fa-champions-league-2026-09-10",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/manchester-united-vs-sabah-fa-champions-league-2026-09-10",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ea72dd6ff43da6d0b73e8c4171c7a894ff81a41f2f41a52d6da2782ba23a4d9b",
+      "stats_csv_sha256": "00858bde153eb72ccc8ae0ec69c40e738f2b1d957517b3ddaf61615714125a6d"
+    },
+    {
+      "source_record_id": "cornerflick:match:fenerbahce-vs-as-roma-champions-league-2026-09-10",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/fenerbahce-vs-as-roma-champions-league-2026-09-10",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "aa0ca75be8056440f6a24f29eb84bb6e6851f39684ef9a980227a8c0f6710f5b",
+      "stats_csv_sha256": "a8c95fe58e9085ddcd4d9d5bfa13a703af934aaba31579efadf067ef36ad1ad1"
+    },
+    {
+      "source_record_id": "cornerflick:match:psv-eindhoven-vs-shakhtar-donetsk-champions-league-2026-09-10",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/psv-eindhoven-vs-shakhtar-donetsk-champions-league-2026-09-10",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0e0474e474679724ecca1ee6e01dc5442e307fbe190a3277296ca49e10b36d34",
+      "stats_csv_sha256": "74a2b6f1cfb8147c5768cc44be4de6e3321d0ca47375d1f0f1ce62c86bfbf998"
+    },
+    {
+      "source_record_id": "cornerflick:match:moreirense-vs-benfica-primeira-liga-2026-09-09",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/moreirense-vs-benfica-primeira-liga-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "adfc51be305bac52eee18b95ef920ec099a9bb7d12d9ec46617adc8640d2da0c",
+      "stats_csv_sha256": "955ce457b3becf74667a2d84000c101719c28cc4ad072186f5f22db7f761c7d0"
+    },
+    {
+      "source_record_id": "cornerflick:match:charlton-vs-qpr-championship-2026-09-09",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/charlton-vs-qpr-championship-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0af23908da2ee7fc4fcf0eeb76b3f3177abb3af09cf0c6348f3891fc68200652",
+      "stats_csv_sha256": "8e22d1cea6a9ecc0fff03cf70f51e0fc1967a2a5768e5ccee4cc7066c3f7b990"
+    },
+    {
+      "source_record_id": "cornerflick:match:napoli-vs-arsenal-champions-league-2026-09-09",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/napoli-vs-arsenal-champions-league-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ec39308ba14a02636bffd7700f47e62ed3289c1b3007c14b97487cabd02c3f3e",
+      "stats_csv_sha256": "0e3f02f5d827d62d81021ee900cea9b7e5bc87a48e366f6da869174726e46d04"
+    },
+    {
+      "source_record_id": "cornerflick:match:sporting-cp-vs-galatasaray-champions-league-2026-09-09",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/sporting-cp-vs-galatasaray-champions-league-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "debc5ca56502df4153b0cf7acf73e4b8fd448f82193d7a797690a2018f033de4",
+      "stats_csv_sha256": "e54aa622d1a0767b159a5a5e60a9fb70197485d14bccbe42b440132a14ae066c"
+    },
+    {
+      "source_record_id": "cornerflick:match:paris-saint-germain-vs-slovan-bratislava-champions-league-2026-09-09",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/paris-saint-germain-vs-slovan-bratislava-champions-league-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "09c8b16f7549c7803e52e354a5be1f8fa07b7290d3574ca97ffe6c75e1abd3a4",
+      "stats_csv_sha256": "147c4972334f2aad7491aac83c02a85d6ac2e0a1f3a35cc8ee3b28026d3ffdab"
+    },
+    {
+      "source_record_id": "cornerflick:match:liverpool-vs-atletico-madrid-champions-league-2026-09-09",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/liverpool-vs-atletico-madrid-champions-league-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "2944a6ac879d033928a75c029fc90e5dab0f94bd2c4e05f76c11138501649d20",
+      "stats_csv_sha256": "4ccfead4e01481fe4062b8d1949e563a1cc20797a96c9720d921a54283b0a9e1"
+    },
+    {
+      "source_record_id": "cornerflick:match:norwich-vs-birmingham-championship-2026-09-09",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/norwich-vs-birmingham-championship-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "5031215286f02ec6eda1c95420c25731295fa31113e9e1a4f9d266ce56011c07",
+      "stats_csv_sha256": "b749c895f64d130d381a84ed9b95da728d664f36501b3e2a4a705b0a73745d3c"
+    },
+    {
+      "source_record_id": "cornerflick:match:derby-vs-west-brom-championship-2026-09-09",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/derby-vs-west-brom-championship-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "2d84e54aa8ba1abb6f42319a9afa461b7df65f32392f7e41b8602d4981e7e5d3",
+      "stats_csv_sha256": "1e89beef6af12552ccbfadf9b8dbaf5c67e4e2358f6f2beda64731f2303c35af"
+    },
+    {
+      "source_record_id": "cornerflick:match:twente-vs-telstar-eredivisie-2026-09-09",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/twente-vs-telstar-eredivisie-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "65aae3c4c0a2b2ac9509c436ab0a4123cbaa6c5edf37f1ba203080a880daa660",
+      "stats_csv_sha256": "3d3108281a8e32124a24bb8b186883ba7928642af51cf87619aac98903ab0b8c"
+    },
+    {
+      "source_record_id": "cornerflick:match:barcelona-vs-feyenoord-champions-league-2026-09-09",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/barcelona-vs-feyenoord-champions-league-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "a451395023ac90e48d1c121d831c967661cebccdaf9c3a3a91d2b2037388b73e",
+      "stats_csv_sha256": "39aaabc426284523f3fb4f6c7d9f8bd4b448eddb5ef3ebe8f2bf2980772d6488"
+    },
+    {
+      "source_record_id": "cornerflick:match:vfb-stuttgart-vs-viking-champions-league-2026-09-09",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/vfb-stuttgart-vs-viking-champions-league-2026-09-09",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "16c06bdada5588e057420f88a64f8fd2ae0d52359bf9acc428d921d44dfad03b",
+      "stats_csv_sha256": "cb00fc412daca1f44616d5f0e1a021c5ea164cf616d88477e7c68d6a50e9a958"
+    },
+    {
+      "source_record_id": "cornerflick:match:bolton-vs-west-ham-championship-2026-09-08",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/bolton-vs-west-ham-championship-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "362cbd78714da5148de1c165efce064e694ef8dd961bf8702b4fe6f14ffef70d",
+      "stats_csv_sha256": "3c1806bf5a61a3caf477180e7c62a8d9b421a1cbc19d6ab4cf3ec631f883aeb0"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-madrid-vs-inter-champions-league-2026-09-08",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/real-madrid-vs-inter-champions-league-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "62b73f6bbbdeb7373fe786a033b065c1a7301f0663053bb43591f7c209c91594",
+      "stats_csv_sha256": "06b84e97ebe9495078e8e88179dbcb782a724e6c085f83e6ffca975a7a3ebe97"
+    },
+    {
+      "source_record_id": "cornerflick:match:fc-porto-vs-manchester-city-champions-league-2026-09-08",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/fc-porto-vs-manchester-city-champions-league-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "8b4bf37b3a548cede112e2924ea3b7f5fea66811de3fcaa8d0b591ea63f80bc6",
+      "stats_csv_sha256": "7f28473262abc848b94a3ed50e7dfdf72ac76796f16e2003953c91400eb30090"
+    },
+    {
+      "source_record_id": "cornerflick:match:borussia-dortmund-vs-villarreal-champions-league-2026-09-08",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/borussia-dortmund-vs-villarreal-champions-league-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "add2925bb483b8c7297a09e3174d984969c9ac5d772fe6738a2f1c92ce1c7d51",
+      "stats_csv_sha256": "0d9edaa56e2db5eaf5c203e28e04afc670a644258e17864f39857b9a495c9849"
+    },
+    {
+      "source_record_id": "cornerflick:match:lille-vs-real-betis-champions-league-2026-09-08",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/lille-vs-real-betis-champions-league-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c8b7d14bf35c7677595905f65f27e6ef993972cc09d00e88c3806f787f85f5ba",
+      "stats_csv_sha256": "9e322764fc1195663a32ef49328f456e9be14fed459d3a72f85dd3eeb7ef43c4"
+    },
+    {
+      "source_record_id": "cornerflick:match:wrexham-vs-burnley-championship-2026-09-08",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/wrexham-vs-burnley-championship-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "abbbbba2b6c896c5518e5fa7b9063aeae359e1040cf08c268bf1c544237c45f7",
+      "stats_csv_sha256": "d6864a6fe022ce92a41e64b38cace1befff9a9a998e6979650e52c39a727cf40"
+    },
+    {
+      "source_record_id": "cornerflick:match:blackburn-vs-sheffield-utd-championship-2026-09-08",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/blackburn-vs-sheffield-utd-championship-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b0a0b9fb73a0027d2ed9523f7f409ffa3336eccc635d09f1c2d0cf585ef15ac3",
+      "stats_csv_sha256": "3dc3ec6c1a2eda2d2b07502342f44f147735a99f0b7e99842c628e739157faac"
+    },
+    {
+      "source_record_id": "cornerflick:match:cardiff-vs-stoke-city-championship-2026-09-08",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/cardiff-vs-stoke-city-championship-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "72ccd06a6a7470f3fc162f30694a866b324424bbe12d6f79d82d2c9c61b62363",
+      "stats_csv_sha256": "0d50ae8ff8182688de083a4be95f00708ad6a64f9778180c5b15d64601bad64a"
+    },
+    {
+      "source_record_id": "cornerflick:match:southampton-vs-swansea-championship-2026-09-08",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/southampton-vs-swansea-championship-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "7e6a0bba1d686b6d41e7d5134f75715b67b5d475f2a93b95156483eb28ab55ba",
+      "stats_csv_sha256": "6fcda04b152d0c2c44869bf544b7c81cf55db9ffca4463676740ee9966ee2436"
+    },
+    {
+      "source_record_id": "cornerflick:match:watford-vs-preston-championship-2026-09-08",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/watford-vs-preston-championship-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "599db6db31f25aed8f6f3babfc356c018e2d5fc95ff7acb737d99ddc00156c39",
+      "stats_csv_sha256": "923af45e8c03c2a9bc729dc41d5a4f0cc5e0fbd39fb99c02ae8c3fd9ee46f7b1"
+    },
+    {
+      "source_record_id": "cornerflick:match:nec-nijmegen-vs-excelsior-eredivisie-2026-09-08",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/nec-nijmegen-vs-excelsior-eredivisie-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "e2eed0fab85367e74abc11556f29abd296fe9000012ea2013b02d2dcff3bc5ac",
+      "stats_csv_sha256": "b6df952abe079035f4636fa31d55f1e10d67c9d3f125ec182f809ab1ad65fc3e"
+    },
+    {
+      "source_record_id": "cornerflick:match:aek-athens-fc-vs-lask-linz-champions-league-2026-09-08",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/aek-athens-fc-vs-lask-linz-champions-league-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b1cf1f78c45606d39bf9f1b2e4d3963a6adb1fc6e55ed4d23223c94be7afce43",
+      "stats_csv_sha256": "6e573ced9221ec0269fa7fca04379534823b0e6d3094b6232f1f907533374131"
+    },
+    {
+      "source_record_id": "cornerflick:match:club-brugge-kv-vs-aston-villa-champions-league-2026-09-08",
+      "competition_slug": "champions-league",
+      "competition_id": "uefa-champions-league",
+      "source_url": "https://cornerflick.com/football/champions-league/matches/club-brugge-kv-vs-aston-villa-champions-league-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "980e6115ed4853517f6787eb9b7d4029c10d0efb9d46befbc2d171005d9ce249",
+      "stats_csv_sha256": "b88cba532bcac617854fc5b6fc4cac0c83d36ed14dd13c3189b04962d75f9251"
+    },
+    {
+      "source_record_id": "cornerflick:match:utrecht-vs-go-ahead-eagles-eredivisie-2026-09-08",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/utrecht-vs-go-ahead-eagles-eredivisie-2026-09-08",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "d933bb82a6e8bb08fe826d42c784905ba00a36af372dcd84e69964f394d3dc57",
+      "stats_csv_sha256": "97a7937cd7fb8935c707f42fc1ee13083b82c48046d2b68b74e2d3b982d24a59"
+    },
+    {
+      "source_record_id": "cornerflick:match:elche-vs-real-sociedad-la-liga-2026-09-07",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/elche-vs-real-sociedad-la-liga-2026-09-07",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "96bbf0db24d1e9df7b375be4d3a57f14b0ce1a98ef940736741e39791262a06a",
+      "stats_csv_sha256": "5b8d84b8e4fb4403c5af8fe2d90646a59e27a875aee9b4e4e7adb7424607ec95"
+    },
+    {
+      "source_record_id": "cornerflick:match:estoril-vs-arouca-primeira-liga-2026-09-07",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/estoril-vs-arouca-primeira-liga-2026-09-07",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "59fda718b050ce66962845a49fffecf6f6876f669da448cd66e64b63aa844a7b",
+      "stats_csv_sha256": "adfb08df241897613e591f567d7c5708b8492e010da9b32dce8043d665a324f1"
+    },
+    {
+      "source_record_id": "cornerflick:match:udinese-vs-lazio-serie-a-2026-09-07",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/udinese-vs-lazio-serie-a-2026-09-07",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3fd09b532a57348e9648b852d2a71e8bad2f145fccd37eedfd67722ae537b215",
+      "stats_csv_sha256": "5d3118cd613dd88944e7e22e3367646c1a657d53c1b9a2f67fe782d7024080af"
+    },
+    {
+      "source_record_id": "cornerflick:match:getafe-vs-celta-vigo-la-liga-2026-09-07",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/getafe-vs-celta-vigo-la-liga-2026-09-07",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "44f58d7e93531cd81cf4d76bd1867e80f314f779556c4e2076e14ec604c39590",
+      "stats_csv_sha256": "0f623b3d663bc00afc3fa4be7b45484380db659cbf303e6ae661eed2c37749a6"
+    },
+    {
+      "source_record_id": "cornerflick:match:cagliari-vs-lecce-serie-a-2026-09-07",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/cagliari-vs-lecce-serie-a-2026-09-07",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "42e2a5e83daeabfe12cc5882118888308b5058434e779a6a7038660e239cfe08",
+      "stats_csv_sha256": "45004b0b9111484cb8602f5768fb026c2317e6519d022a5096a5396ced65df14"
+    },
+    {
+      "source_record_id": "cornerflick:match:gil-vicente-vs-academico-viseu-primeira-liga-2026-09-06",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/gil-vicente-vs-academico-viseu-primeira-liga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "29c2738f9267bb9bb05348369920e91b03072a657213fb2a676943f769c8a537",
+      "stats_csv_sha256": "5ea26edb4e88ff872252355b4ff8c22c07f9325d20e9ecd6387a5aa685eee913"
+    },
+    {
+      "source_record_id": "cornerflick:match:espanyol-vs-sevilla-la-liga-2026-09-06",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/espanyol-vs-sevilla-la-liga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "31fc86992e6fb4fd46d7392d8bee68a6e9968c2066c0b7645ad2a40d5a2467e1",
+      "stats_csv_sha256": "48de3de91d1cd2e0f2c2aafa57fdfcb346e8109204f3f642f88b37c8d4deb090"
+    },
+    {
+      "source_record_id": "cornerflick:match:juventus-vs-ac-milan-serie-a-2026-09-06",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-ac-milan-serie-a-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "aa66bfe53a804d10b2671b2a5be191a8f4e26be69aa554f8426612cccf2eb52a",
+      "stats_csv_sha256": "43970c0c11a9927480534f7143a3b10c0406f583339c5f9f65e084aeffe0ae43"
+    },
+    {
+      "source_record_id": "cornerflick:match:marseille-vs-paris-fc-ligue-1-2026-09-06",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/marseille-vs-paris-fc-ligue-1-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "74634d63fd844faf8b40a1f8f73e783b051b3c653f35af4b035da92c2b2c4d2a",
+      "stats_csv_sha256": "6cd15a18aabf9483e64534e0dc718f563770bf0da09071620d04497bc776fe74"
+    },
+    {
+      "source_record_id": "cornerflick:match:guimaraes-vs-casa-pia-primeira-liga-2026-09-06",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/guimaraes-vs-casa-pia-primeira-liga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4346af5c4d7907a7e46f5133115e9054eba71636bd9557812624def57215f295",
+      "stats_csv_sha256": "94869b121ea3377cd095ed2b7e87622e8643211b5b8c3f3d9a95dfd3b49c8c74"
+    },
+    {
+      "source_record_id": "cornerflick:match:alaves-vs-osasuna-la-liga-2026-09-06",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/alaves-vs-osasuna-la-liga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "7354cc058bd9daf2c7b06e819c74992c1b3b26cf0255a207be13994ce742e2e8",
+      "stats_csv_sha256": "10dae6d29d1a8b2f5e40be23fe14a6eb2bac5985aa644e5ae9124307a0f4c228"
+    },
+    {
+      "source_record_id": "cornerflick:match:malaga-vs-levante-la-liga-2026-09-06",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/malaga-vs-levante-la-liga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "d667a863d725e1bb55041c7305e864f692fa45045907a5ec1fb23fb5a2df4db7",
+      "stats_csv_sha256": "4cdd5354b8e78874d22d577cc0cd28638b9378c1b6e6336e3406f33aaf0c4e05"
+    },
+    {
+      "source_record_id": "cornerflick:match:bologna-vs-sassuolo-serie-a-2026-09-06",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/bologna-vs-sassuolo-serie-a-2026-09-06",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "347b6775453b09831f79cdff30912f35c5c87c85407a9f5ba3ca8b8486b71a5b",
+      "stats_csv_sha256": "00b2e86498fde49854f54ba6a46e0a33711c9854cd332e85f4e387f16b8a8b3c"
+    },
+    {
+      "source_record_id": "cornerflick:match:arsenal-vs-chelsea-premier-league-2026-09-06",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/arsenal-vs-chelsea-premier-league-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "8080509dc4024c18364b3046b1a64a8eec21736aa9418b0424eb8d6420446996",
+      "stats_csv_sha256": "dc1e110b55e54461af071d960977b4ca4dbffbad6935432cd9227e761423075d"
+    },
+    {
+      "source_record_id": "cornerflick:match:eintracht-frankfurt-vs-fc-augsburg-bundesliga-2026-09-06",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/eintracht-frankfurt-vs-fc-augsburg-bundesliga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9c6992894e6321b129c1308ae62841d8e4c17223fda2f54e94deaeedb14b54d9",
+      "stats_csv_sha256": "7d2667f728e4cb5d8a05ff09e6a336bc4eb4495195e76e59ce6851b076942157"
+    },
+    {
+      "source_record_id": "cornerflick:match:angers-vs-rennes-ligue-1-2026-09-06",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/angers-vs-rennes-ligue-1-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0ab467eae0a0d156fb143c8f7e39d78e7cc112dee460e58539def0452ffcf86e",
+      "stats_csv_sha256": "aa2756fd60268f598e13679fa51b88047dcb135c9cee303112e89eabdf516f0e"
+    },
+    {
+      "source_record_id": "cornerflick:match:ado-den-haag-vs-fortuna-sittard-eredivisie-2026-09-06",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/ado-den-haag-vs-fortuna-sittard-eredivisie-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b515ea2e0d805c384d953018d1869405ddb8c81dac51036e00b482b5be1e5a71",
+      "stats_csv_sha256": "3815d7e374f363f6610fff18eccaf25a388f321e0fbf6aef44a10980ae61c8a8"
+    },
+    {
+      "source_record_id": "cornerflick:match:santa-clara-vs-rio-ave-primeira-liga-2026-09-06",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/santa-clara-vs-rio-ave-primeira-liga-2026-09-06",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9e78d9fd3e9dbd3877a58a4119f6b6fe895043744332eae02ae80ce385501500",
+      "stats_csv_sha256": "f6948fce7e8d7e2ba19d65118e5bf60e5226faeb476b215d755f8354d72a66f5"
+    },
+    {
+      "source_record_id": "cornerflick:match:valencia-vs-barcelona-la-liga-2026-09-06",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/valencia-vs-barcelona-la-liga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "5308d89eb132152d01d7fbef528c90153136c2ae6fc2cb8243f132181308ed01",
+      "stats_csv_sha256": "b640d8e58984afeb92f7151f67f69d0b350490727791b94198f47852449d8472"
+    },
+    {
+      "source_record_id": "cornerflick:match:hamburger-sv-vs-fsv-mainz-05-bundesliga-2026-09-06",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/hamburger-sv-vs-fsv-mainz-05-bundesliga-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "bdc5ce31beaa4d73fd6f6bf0a5ec482ff12ed844a44bcf34709faa0657828f14",
+      "stats_csv_sha256": "3bb5a06954594ee0619ce1fb5f2ca20ac7557c7cc7e54fb3f1d50201f3eb13f6"
+    },
+    {
+      "source_record_id": "cornerflick:match:everton-vs-manchester-united-premier-league-2026-09-06",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/everton-vs-manchester-united-premier-league-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6926b202c15d8428fd8b49b34ab1d43762f65f480848f576adceff90c38cd5f9",
+      "stats_csv_sha256": "e27723ad298babb7d385d30d3128ad3e85f1c4b1748a072149dfa66ad9f75c51"
+    },
+    {
+      "source_record_id": "cornerflick:match:parma-vs-monza-serie-a-2026-09-06",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/parma-vs-monza-serie-a-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "8802ee098b0e6ad4b4f19cf716b4d59ac0056f27107864a898a39fa524734cb2",
+      "stats_csv_sha256": "60ddae1081ea4ec0155cc90eaa960878258b9d67fb240bbd95de2b51ec65a90a"
+    },
+    {
+      "source_record_id": "cornerflick:match:frosinone-vs-venezia-serie-a-2026-09-06",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/frosinone-vs-venezia-serie-a-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "508c4fcf9d6ad2c8a573a56da242b083ce206cc7058e3a411c5e0abd685a5d86",
+      "stats_csv_sha256": "2a61d93d3d54ccd30643c918c08710f7ce21e9e56d5fd97efa7e8c2cbcd20777"
+    },
+    {
+      "source_record_id": "cornerflick:match:estac-troyes-vs-strasbourg-ligue-1-2026-09-06",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/estac-troyes-vs-strasbourg-ligue-1-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "f08b2e324ee486fb8e2755ad865daa04bc51583d2fb3eded07ece6d79fbecff0",
+      "stats_csv_sha256": "9b8ddd1af2508ee2e9d3f39b980615109fd5aeea508f89dc0ff533cb84421157"
+    },
+    {
+      "source_record_id": "cornerflick:match:telstar-vs-cambuur-eredivisie-2026-09-06",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-cambuur-eredivisie-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "7921d7eba2afa1cdf2789343ad1ef82db4b28787faab689c99145356bbf1b595",
+      "stats_csv_sha256": "2ecc5db7cf4510aa4fe970e8e4748f8696ce58fa56a0befc02b477f3fe0290ec"
+    },
+    {
+      "source_record_id": "cornerflick:match:heerenveen-vs-az-alkmaar-eredivisie-2026-09-06",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/heerenveen-vs-az-alkmaar-eredivisie-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3555f52ac2fa497bb7be9ecbfccf022dc8b0725c644fe55d2bf8025e20f52ae2",
+      "stats_csv_sha256": "142dd41a19de2d99678e0aaeb9cf6959f3608b1f06c6aa421cd7c387925901d7"
+    },
+    {
+      "source_record_id": "cornerflick:match:birmingham-vs-wolves-championship-2026-09-06",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/birmingham-vs-wolves-championship-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "1d65df2ae54169e5c324fbe2644fb2fe9277697d173ae78fb11f4dadc2f9c01a",
+      "stats_csv_sha256": "6deb7baf0ada446bd2e725de4b928443dde9748ffd6e9e2c0fa8ea81a24ad294"
+    },
+    {
+      "source_record_id": "cornerflick:match:groningen-vs-twente-eredivisie-2026-09-06",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/groningen-vs-twente-eredivisie-2026-09-06",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "a4294f877d30019811df0376f863ce6be787c1468a9efbb3c38e8bee3028ab76",
+      "stats_csv_sha256": "74d6f60db0f15ce1298bd9ca317882c204d6050b19ec851cf645c5428556a2f2"
+    },
+    {
+      "source_record_id": "cornerflick:match:sporting-cp-vs-nacional-primeira-liga-2026-09-05",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/sporting-cp-vs-nacional-primeira-liga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4d74c7f041e4f479be71ede7abbd899857b808242724608c3809f25393b41c18",
+      "stats_csv_sha256": "c4ec063619753488daf0b41f8eb0f2b8245f9fb94df093dd185128537b911fdd"
+    },
+    {
+      "source_record_id": "cornerflick:match:villarreal-vs-deportivo-la-coruna-la-liga-2026-09-05",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/villarreal-vs-deportivo-la-coruna-la-liga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ef126ede9ac79576f56d725c65a38b513536d02c8b6635b3c0bfb575ed5d169e",
+      "stats_csv_sha256": "f24ee7ac974bdae729c873960182305ce55edc50fb0cfe950f7a38d0b6f32603"
+    },
+    {
+      "source_record_id": "cornerflick:match:swansea-vs-wrexham-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/swansea-vs-wrexham-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0c3c8ff1311566e29ce0ca04d100a5e79b73962653e464f218c371b713f9f1e3",
+      "stats_csv_sha256": "b228f83b79bd347c51d2e5f6e62b125fe7b07511d16a38860253104faa2bcf3e"
+    },
+    {
+      "source_record_id": "cornerflick:match:willem-ii-vs-excelsior-eredivisie-2026-09-05",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/willem-ii-vs-excelsior-eredivisie-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "822cb7beb6c56a4a83dd2a58d17bf557e5bec56f16b1eb6d775ed4f8df390894",
+      "stats_csv_sha256": "005102a38a05a7c2785e2a26e53f4d255840e72c132442607254f7d1592a2c5b"
+    },
+    {
+      "source_record_id": "cornerflick:match:as-roma-vs-atalanta-serie-a-2026-09-05",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/as-roma-vs-atalanta-serie-a-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c678da5a4318789455e1f81b86149474b1298c50a02de971cb1a1ad4306de734",
+      "stats_csv_sha256": "c7cb9ba8a290af5b7f349e8138568f697b2b49568f9dce9a438c495650a8f6d0"
+    },
+    {
+      "source_record_id": "cornerflick:match:le-havre-vs-stade-brestois-29-ligue-1-2026-09-05",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/le-havre-vs-stade-brestois-29-ligue-1-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "eb77989be472d376e90565b120db68a18753f291f504103f2dd6da154059f9b5",
+      "stats_csv_sha256": "14159a453ef390d81581638372fc0090fe5c060f36b3cc0d249a4a771b80ac62"
+    },
+    {
+      "source_record_id": "cornerflick:match:nice-vs-le-mans-ligue-1-2026-09-05",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/nice-vs-le-mans-ligue-1-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "faa6d4a1a9036fb602cc46dd9b57a4d82c7295c9c731efa77028da5caafdf893",
+      "stats_csv_sha256": "b0785306e467b4de9c2cc9259155c0d0fa640888dfa059cf1977ad1ffc53d0b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:ajax-vs-psv-eindhoven-eredivisie-2026-09-05",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-psv-eindhoven-eredivisie-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9048764210283f90bbf54ad749648217ad298b8a3abdb0825eee76b25e705bbf",
+      "stats_csv_sha256": "11d7e001bd1d2bc1cfca2a4da791f1f6a904b496df117b9b1c130137d9deeb95"
+    },
+    {
+      "source_record_id": "cornerflick:match:alverca-vs-sc-braga-primeira-liga-2026-09-05",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/alverca-vs-sc-braga-primeira-liga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "aad7f4f64a3eb0f59d83a8538ea124d90ff631cda7b1a9751ffe6db35a75042c",
+      "stats_csv_sha256": "f652de3da3c689566d0a34e606f127fd48c7d33d6ea02a17feb680e3a01da478"
+    },
+    {
+      "source_record_id": "cornerflick:match:maritimo-vs-benfica-primeira-liga-2026-09-05",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/maritimo-vs-benfica-primeira-liga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "f67cbff2130a5d30400366936d3b484d58dea480b9143f444447fefe5173dad8",
+      "stats_csv_sha256": "e3bb67b2e6eea54fbd3cf3dcd0661365d37fecb8350161aeb385ebce35da860a"
+    },
+    {
+      "source_record_id": "cornerflick:match:hull-city-vs-aston-villa-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-aston-villa-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "48871f25ae3664f0b724b93f599b0caf6705a9b6596efaab6f0b0372ac537fde",
+      "stats_csv_sha256": "e140cb414ee1be8ab4174b32a05a98babfe804301a320b641a49a917b9bd90f2"
+    },
+    {
+      "source_record_id": "cornerflick:match:rayo-vallecano-vs-racing-santander-la-liga-2026-09-05",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/rayo-vallecano-vs-racing-santander-la-liga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "03f324e3c70c3f2b2ad3e870c9dcd5ce725e64d01ac0cc538f3714097e68aa81",
+      "stats_csv_sha256": "d54c9cd80253a2e5ce91b184f974377af4a4e333997430098b97f15abde9b93d"
+    },
+    {
+      "source_record_id": "cornerflick:match:fc-schalke-04-vs-bayern-munchen-bundesliga-2026-09-05",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/fc-schalke-04-vs-bayern-munchen-bundesliga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b1af5b1be82f95e1db6aabf64b24bb8c978c7bfefe0e4599d186e7260218568c",
+      "stats_csv_sha256": "aaf5e456ab1a51d82bd4580b228241bcd9e7edd4d41d3ee4e5283f306745363b"
+    },
+    {
+      "source_record_id": "cornerflick:match:inter-vs-napoli-serie-a-2026-09-05",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/inter-vs-napoli-serie-a-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "dae89395f92b5671fa38bc8e4293f0d7019f1f63bcd9c008c6909d53ef3e57d0",
+      "stats_csv_sha256": "387ec9e1a7cb8aefc07a379bc1282670dcd035faff96c5500d14231749148906"
+    },
+    {
+      "source_record_id": "cornerflick:match:lens-vs-lorient-ligue-1-2026-09-05",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lens-vs-lorient-ligue-1-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "de341e927e584ce7cf099810670c668ce81383e97df94448a79a726e2e92a667",
+      "stats_csv_sha256": "db7477d92ac69852aa47255c9df8ee44d330cbe6fca8c045f516669ae39865b8"
+    },
+    {
+      "source_record_id": "cornerflick:match:estrela-vs-famalicao-primeira-liga-2026-09-05",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/estrela-vs-famalicao-primeira-liga-2026-09-05",
+      "statistics_count": 9,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "84d8d618a2eee0800fb47c456f088c0618a8e42b196593d93dabfbb84b38985f",
+      "stats_csv_sha256": "d7f179732bd40900cca5ebc71f141546e3e4431e6b1ffc448f5ad0995924abaf"
+    },
+    {
+      "source_record_id": "cornerflick:match:nec-nijmegen-vs-feyenoord-eredivisie-2026-09-05",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/nec-nijmegen-vs-feyenoord-eredivisie-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "9c9200c3b937d2e66049a102be104ed8e9e0191f97f5f5bc58e789c06cd7bb3c",
+      "stats_csv_sha256": "ce1b0381aa3d308a71ddcf69ba0e670502d5d9ed201cf8cf6b68d8e2daec48f4"
+    },
+    {
+      "source_record_id": "cornerflick:match:athletic-club-vs-atletico-madrid-la-liga-2026-09-05",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/athletic-club-vs-atletico-madrid-la-liga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "88fe611636e7699de26077edf9df031fad639f238b3b6fb6d367817459fb529c",
+      "stats_csv_sha256": "fc7f2784265c4678ec8dff3d7a81adc71195501d99fcd33a82144300653e483f"
+    },
+    {
+      "source_record_id": "cornerflick:match:nottingham-forest-vs-tottenham-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/nottingham-forest-vs-tottenham-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "915d756a9047e2528a67f497e5efcd236190792a9cd7bc55fc50c7bc7156d0f3",
+      "stats_csv_sha256": "955fa7057060c84e9e37ed4540d559ba7dca98188b3d7e6915572b4da948012a"
+    },
+    {
+      "source_record_id": "cornerflick:match:brentford-vs-sunderland-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/brentford-vs-sunderland-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "a3b6f9aa7d14baab05b9578f1470b7cea8b63f09b223985f6afd34c4b9697287",
+      "stats_csv_sha256": "cccbdebe59c48d22eef072b4a3a12dec0991c7f93f480aea16bfa1a2310e8a9f"
+    },
+    {
+      "source_record_id": "cornerflick:match:brighton-vs-leeds-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/brighton-vs-leeds-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "60fd16808201e1cc10c58ec0f4551b3d4ebb6488eea33c177879c2028a28e587",
+      "stats_csv_sha256": "8a6e6571a75646efb229e2ffc41864a5d10e12d87699048c797c27193ec7eb10"
+    },
+    {
+      "source_record_id": "cornerflick:match:manchester-city-vs-coventry-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/manchester-city-vs-coventry-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "31354267b692b16155d6cd160594b6e40a181b4e5f53c2e6bc6753d40bf94fb5",
+      "stats_csv_sha256": "5119397d66e3abd55327e6d4a19839478cba0bdea78b4355cd3517a9ce000de4"
+    },
+    {
+      "source_record_id": "cornerflick:match:fulham-vs-crystal-palace-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/fulham-vs-crystal-palace-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "138532e94b65d2e8e6c54c9b6616c485108846d5cb1fb474fef1c0f5cf46f24d",
+      "stats_csv_sha256": "4228186af0342d00002146a94bc0a226b9b23bf2915a9d7c192d94257d7466e3"
+    },
+    {
+      "source_record_id": "cornerflick:match:portsmouth-vs-cardiff-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/portsmouth-vs-cardiff-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "aefbe80e58d43010bbdb8b48cd1429cc9436046df0c3c599fb6241ce4e303f09",
+      "stats_csv_sha256": "0865f1d2d54ea2976ea0cf43eb9abdfa5bdd4adc0f4a1da1eff31285dc71e02f"
+    },
+    {
+      "source_record_id": "cornerflick:match:qpr-vs-middlesbrough-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/qpr-vs-middlesbrough-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "6291e836bac55cfea6fca036b242a7f127ef0e7979717d186af5790a5ccf93a7",
+      "stats_csv_sha256": "5f900f7eacd15474039e314365aec776ec26480fdd45bd266393a2566ea10e2a"
+    },
+    {
+      "source_record_id": "cornerflick:match:sheffield-utd-vs-norwich-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-norwich-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "dcae124e0765efceee20e783e33c5dc9fe22bd4b8b0e8751c1b0d4424186bfe9",
+      "stats_csv_sha256": "7f79f6f7dae819e4c9ca23034c5eb4ca8fa0fa2e562a2fdc255ff8d78b03fd64"
+    },
+    {
+      "source_record_id": "cornerflick:match:west-brom-vs-watford-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-watford-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "aa553bb1453f0822d8ae73773c7967c36a9d58f391b57d51415df9326366f6ee",
+      "stats_csv_sha256": "6580cb7e1c105e49d2234de570cf812d1639fffcec7227c6ada311dbff3c2c98"
+    },
+    {
+      "source_record_id": "cornerflick:match:millwall-vs-bolton-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/millwall-vs-bolton-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c5412c08898869efc7a4049dd9ede28b2d7ab23714600b3da9496452b4170b19",
+      "stats_csv_sha256": "7493d97eab4a2f98a76ff73ee0ad1df30b2006215ad98ea9392418f3df3cfe21"
+    },
+    {
+      "source_record_id": "cornerflick:match:west-ham-vs-derby-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-ham-vs-derby-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "96343122f2f813b034476f9d5219eb55ef07cb50b2866a7fad75a7b17d857282",
+      "stats_csv_sha256": "5edc389508b1cdc1c8b5cb183f36107c5b284d993da121bc9f68722a9a353380"
+    },
+    {
+      "source_record_id": "cornerflick:match:burnley-vs-bristol-city-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/burnley-vs-bristol-city-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "acc2e6c48638c5622a504e7f9cebdeb36cb31033625382d645e658ea9ca4df11",
+      "stats_csv_sha256": "06278a5ca5491a9adbd19ff7f642759b1069f5b8981914c890745058e6c91eb5"
+    },
+    {
+      "source_record_id": "cornerflick:match:sc-paderborn-07-vs-sc-freiburg-bundesliga-2026-09-05",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/sc-paderborn-07-vs-sc-freiburg-bundesliga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "784e845e7e5d6de593431880ab5cd9578c43c2c4f9f7c6038d7251eec62907d7",
+      "stats_csv_sha256": "efb26fa5df90a0e7734262eeb9fc0221339d6449d98cf8280f13953578c598c7"
+    },
+    {
+      "source_record_id": "cornerflick:match:bayer-leverkusen-vs-union-berlin-bundesliga-2026-09-05",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/bayer-leverkusen-vs-union-berlin-bundesliga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "88e399dfdf0ead59919bdffc3a1bb0c44982d17a1af27502e5bf8be6d2608210",
+      "stats_csv_sha256": "002fb2b5542f573e3e261633d657e43119e9c0c189ef72406879635cebea9f30"
+    },
+    {
+      "source_record_id": "cornerflick:match:1899-hoffenheim-vs-borussia-dortmund-bundesliga-2026-09-05",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/1899-hoffenheim-vs-borussia-dortmund-bundesliga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "cf391cddc6a9d5f17f8f82abab0af67986b3189cacbcef35d4b140469d8aeeaf",
+      "stats_csv_sha256": "39f6abe2f8eaaa61cf979ea735dc3eb3c44b6f20cd25b8a7b618015daee3e59f"
+    },
+    {
+      "source_record_id": "cornerflick:match:borussia-monchengladbach-vs-sv-elversberg-bundesliga-2026-09-05",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/borussia-monchengladbach-vs-sv-elversberg-bundesliga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3e09f4c007d00b59283684ca7bcaf00e2b872e3dd289863a0ec824e6c9243aaa",
+      "stats_csv_sha256": "8d7ca3f7cbc3ec861505c32c371e70e28db2497a77909f34d9480172c38e5e86"
+    },
+    {
+      "source_record_id": "cornerflick:match:werder-bremen-vs-rb-leipzig-bundesliga-2026-09-05",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-rb-leipzig-bundesliga-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ce9f0e291b8ea120f68f09610f13dcce49f5c4d529a067bb2db70a236d0079bf",
+      "stats_csv_sha256": "58f970aefb9105327e485b4b4d21df2016ea23c63ff26ad035b8008a1292052e"
+    },
+    {
+      "source_record_id": "cornerflick:match:fiorentina-vs-torino-serie-a-2026-09-05",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/fiorentina-vs-torino-serie-a-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "44f49ec7d250d4430ba56b241ac4ad6477b42a47d70ac1d20be660a385dfb820",
+      "stats_csv_sha256": "006e02117fe833365ea64f78e2eef5788822f15206fb7524f94de92d8e86813d"
+    },
+    {
+      "source_record_id": "cornerflick:match:newcastle-vs-bournemouth-premier-league-2026-09-05",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/newcastle-vs-bournemouth-premier-league-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3c1b16134a939149a6e11b1187f588b19a232e926f648af01441523b8095b36b",
+      "stats_csv_sha256": "b7a056608a32f2cac37dd05d1baf87d214988cfcb736f31ca601b22047af0fa2"
+    },
+    {
+      "source_record_id": "cornerflick:match:lincoln-vs-southampton-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/lincoln-vs-southampton-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "8d51262cf375b550ecd9d5755b388433355f6f5cb2163cb20f3328c94d4aab9a",
+      "stats_csv_sha256": "4ae298fc06bbfe020c43716c7e9d4e6124c5ddc086c14e4c8118ce61ae8b0b9a"
+    },
+    {
+      "source_record_id": "cornerflick:match:stoke-city-vs-charlton-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/stoke-city-vs-charlton-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "dba81e3f524c34ec050bea4c206134d4f25f25134f649320e769a363ee419b36",
+      "stats_csv_sha256": "532a052a25a32bb9c2adc0c48569cba9f1d15e746e54476d81c09fde7431c6d9"
+    },
+    {
+      "source_record_id": "cornerflick:match:preston-vs-blackburn-championship-2026-09-05",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/preston-vs-blackburn-championship-2026-09-05",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c313fa9bdf610d79d30b296cefbe94becdfa0ca59da2245f91d0a8769fbe10b9",
+      "stats_csv_sha256": "9dfa93decf43e1e42dd49b5bd5108604d02f125844f2fc54ed7d74be12558320"
+    },
+    {
+      "source_record_id": "cornerflick:match:fc-porto-vs-moreirense-primeira-liga-2026-09-04",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/fc-porto-vs-moreirense-primeira-liga-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ea0fc9d7cdd0dd80efa7d8bd060556f801239b866f09e141670fd3dc018c7756",
+      "stats_csv_sha256": "0b1fc0bf0f4b999073d1d6244a22da4de66070259f7c34c38093a57c24859999"
+    },
+    {
+      "source_record_id": "cornerflick:match:paris-saint-germain-vs-monaco-ligue-1-2026-09-04",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/paris-saint-germain-vs-monaco-ligue-1-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ca62e0f520d7732896bb6e8af619c93c19f4a9bef92f5a26baec34fe1e6d7995",
+      "stats_csv_sha256": "09e966758d6e8997371cd5b0a637a538f167331858d9692e18b398c3db307f62"
+    },
+    {
+      "source_record_id": "cornerflick:match:ipswich-vs-liverpool-premier-league-2026-09-04",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/ipswich-vs-liverpool-premier-league-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "1b1eefbcf7f4eb9dadd33b001816d1557d1e7ceed76598e0733e66db27e89655",
+      "stats_csv_sha256": "c634f0cb34db3ed979fadc5e501eae9206d8ace5473b4bae8a51f019e8ecad90"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-betis-vs-real-madrid-la-liga-2026-09-04",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-betis-vs-real-madrid-la-liga-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "f4d624c5b20dc1893ed247eb039217517f211df893da5bbca8058bbee39cd685",
+      "stats_csv_sha256": "bf1d0f353e878d1868014fca93e9b0ab49c819ab3d99eaeaa9281f709d56c5b2"
+    },
+    {
+      "source_record_id": "cornerflick:match:genoa-vs-como-serie-a-2026-09-04",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/genoa-vs-como-serie-a-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0bf2ae19abda3cea8887694df4e4c35332087e25ef104d9bfa414295af318c70",
+      "stats_csv_sha256": "43e2901948e543391212bb4c59c2b5b45db7cb28c1858960adf4daca699de67e"
+    },
+    {
+      "source_record_id": "cornerflick:match:vfb-stuttgart-vs-1-fc-koln-bundesliga-2026-09-04",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/vfb-stuttgart-vs-1-fc-koln-bundesliga-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ccfdc468cffbaba55afab0cfd5c95a69489c61b78bf5cfd644e3f2a0a962800b",
+      "stats_csv_sha256": "f37cb0d6cbd912e86e8b0dd771d2af6a00f1489f55029c8fe9746d903c52673a"
+    },
+    {
+      "source_record_id": "cornerflick:match:sparta-rotterdam-vs-pec-zwolle-eredivisie-2026-09-04",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/sparta-rotterdam-vs-pec-zwolle-eredivisie-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3cfa759401d0749e07bb40843674b8b9949aa7d9264340ca04e064da438da82e",
+      "stats_csv_sha256": "b1e718ebd55daf2b379c238560fe6d9ff142348362777eb86e7610eb2cf04b9d"
+    },
+    {
+      "source_record_id": "cornerflick:match:lyon-vs-auxerre-ligue-1-2026-09-04",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-auxerre-ligue-1-2026-09-04",
+      "statistics_count": 10,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "20d9323a1702ab2b2baa257af85daddce8912c37c0faa83853270aad1412d546",
+      "stats_csv_sha256": "b17b628751b1b8f044e74fa31239d0c2bfee9758091ec4694821c34fe03c80b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-sociedad-vs-celta-vigo-la-liga-2026-09-03",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-celta-vigo-la-liga-2026-09-03",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "145bc08c9c1efbc4863a08b2ed6a4484da676b2caac445075eb659e6e1d77919",
+      "stats_csv_sha256": "b12204736c1f22cddeb51ac064c60e8bc5b21b9ae3c46d0568549119e85d1bf5"
+    },
+    {
+      "source_record_id": "cornerflick:match:toulouse-vs-lille-ligue-1-2026-09-03",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/toulouse-vs-lille-ligue-1-2026-09-03",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "18a094ea34e6e8b8f80aa811e836576f579babccd6868e0a3c60242e7930bf9a",
+      "stats_csv_sha256": "20f3915f6c4e60610db0701682493e9db02f482d0e4270bf451eeb621d02f11f"
+    },
+    {
+      "source_record_id": "cornerflick:match:burnley-vs-middlesbrough-championship-2026-09-02",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/burnley-vs-middlesbrough-championship-2026-09-02",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "88db5a2a953c1b558f1191e3690c5dd64c85ab040abc370fae0981af93bb571a",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:qpr-vs-cardiff-championship-2026-09-02",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/qpr-vs-cardiff-championship-2026-09-02",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "dc07bc11723548c8218ec994ea6436aa4c8a5a095ec4adda3bcec9f5797b8566",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:west-brom-vs-charlton-championship-2026-09-02",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-charlton-championship-2026-09-02",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "7bcf86d8c39ec0dcb8a1506119d3d93cdfcb8f8728f42abf26bfc45d0141a9c0",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:millwall-vs-wrexham-championship-2026-09-02",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/millwall-vs-wrexham-championship-2026-09-02",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "0f210d1ca88d8932d134d64f241156d4cbd400afaecad8ee597b204ae34dd6d0",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:stoke-city-vs-norwich-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/stoke-city-vs-norwich-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "dc843c23d3fcbfe1509eaad245bfcdc9827d48751ae2e33af0810f1a8b086234",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:birmingham-vs-southampton-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/birmingham-vs-southampton-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "13c758f6e4827b296bfbf9c068238bdc9c6301eedb23d9e42a41fd9604d57c5b",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:lincoln-vs-blackburn-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/lincoln-vs-blackburn-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "2dfb311aaddd2dce508bdc547972eee339d105a7e0fb1020c057466ea6e0e432",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:portsmouth-vs-derby-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/portsmouth-vs-derby-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "10ede51ca87c4b9b4b8b9d51d3d3fd7787ab143f02a4639e9012fd1c73925ed2",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:swansea-vs-watford-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/swansea-vs-watford-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "787ae25a006bce5ffb4f066a0df10dd046c2638c8fbf68b115de17c9833febf7",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:sheffield-utd-vs-bolton-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-bolton-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "71fd99bd74ec9374c4cb7af13aeda0d49b8670eda0f9268157c48cddd5b80353",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:preston-vs-bristol-city-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/preston-vs-bristol-city-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "49614d51c107be423d343709995dfd62b566338156f0fe4ab90f6e9192bbdf57",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:west-ham-vs-wolves-championship-2026-09-01",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-ham-vs-wolves-championship-2026-09-01",
+      "statistics_count": 0,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "25ffc3419dd0a166e9617beac8cf64fb1c5e8a815f8e25d83e303e67cf5624cc",
+      "stats_csv_sha256": "d2b0e0ba34b846f8558b77a4db2e6203717a68877fc012a7d62876755043e1b7"
+    },
+    {
+      "source_record_id": "cornerflick:match:barcelona-vs-rayo-vallecano-la-liga-2026-08-31",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/barcelona-vs-rayo-vallecano-la-liga-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "372378147bf57aaaa04d0a559ad2c6ccdbdeead24232191f63a7c3752422f952",
+      "stats_csv_sha256": "4884bb36da256217e2adf76473c877cf0edac54c3fc4d374e6cb77b855a0df3f"
+    },
+    {
+      "source_record_id": "cornerflick:match:sc-braga-vs-guimaraes-primeira-liga-2026-08-31",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/sc-braga-vs-guimaraes-primeira-liga-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "6db534492d32ef0947315f7bb0bd1aa9c657c7312b8d914a2263a5eef6057034",
+      "stats_csv_sha256": "b363fa3820ca52394d2edeef4c7ee933f591133b058e2b56735af1d479a5f1f6"
+    },
+    {
+      "source_record_id": "cornerflick:match:benfica-vs-estoril-primeira-liga-2026-08-31",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/benfica-vs-estoril-primeira-liga-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "221d112d9b1d6c9f0ff426d4d77dda63f69379cab2f26724dad7e8bd919f058f",
+      "stats_csv_sha256": "ad3419ced6fe7a96c549648bbc7dd3e39cd36e500d5bba014e172d089c634fc9"
+    },
+    {
+      "source_record_id": "cornerflick:match:aston-villa-vs-arsenal-premier-league-2026-08-31",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/aston-villa-vs-arsenal-premier-league-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "25553c45df95f16e2dd9097bedeb7c3c9c75220e8445cf54b05a1861b4a031aa",
+      "stats_csv_sha256": "4f6900f2cd0feca677062030856def8e0639775408e068d3bf68d1b45860efd1"
+    },
+    {
+      "source_record_id": "cornerflick:match:atalanta-vs-bologna-serie-a-2026-08-31",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-bologna-serie-a-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "ac8d4056ae01feee4cfdb4caafafe32155c783a2f240f30e8d8852a40e5cb818",
+      "stats_csv_sha256": "9c9501cbbf61917207dc254514f5721acfa2dbed4a17cd2bb20303832681eef3"
+    },
+    {
+      "source_record_id": "cornerflick:match:osasuna-vs-getafe-la-liga-2026-08-31",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/osasuna-vs-getafe-la-liga-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "16f14ca38abb9b6c0ad2fc43515781fd31f555fbd56b13eb1fbeece2fa33682a",
+      "stats_csv_sha256": "6990d8100841b4dabe4f5fbc3e08296b3cdd706069dc6cbbdc08dedf3a953971"
+    },
+    {
+      "source_record_id": "cornerflick:match:lecce-vs-as-roma-serie-a-2026-08-31",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-as-roma-serie-a-2026-08-31",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "cc22c865446944ca026b0c3c154ee3b772efffade8e96ce036646e0e17aa5f4d",
+      "stats_csv_sha256": "3f17755e10a983032fe4dd35700f742452f79891aa8cebd4aed5d9f28da2ea25"
+    },
+    {
+      "source_record_id": "cornerflick:match:celta-vigo-vs-athletic-club-la-liga-2026-08-30",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/celta-vigo-vs-athletic-club-la-liga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "28afb92ee981b3965ac3de8736c491be068886adfe7aaa802a68722b26315746",
+      "stats_csv_sha256": "582d28c32c2d25c90491986e9d72254b4304a9310f70e8ac45f4e49a658680cc"
+    },
+    {
+      "source_record_id": "cornerflick:match:famalicao-vs-gil-vicente-primeira-liga-2026-08-30",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/famalicao-vs-gil-vicente-primeira-liga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "8f4d5731cf661336a251994093bc65b871b31b17c997d23d689ce07f47de8a68",
+      "stats_csv_sha256": "1779f5d51efc2f3cd88be7c69ba7bc3469bb80cd63b43af3192ef88334b1a676"
+    },
+    {
+      "source_record_id": "cornerflick:match:cagliari-vs-inter-serie-a-2026-08-30",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/cagliari-vs-inter-serie-a-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "f70624a48d5cd5a32c6d2ff351380707923ee538f159039f4806b1a6bf6121e7",
+      "stats_csv_sha256": "d8a33df216174d507ddbd8960c1c32aabd9fe105f932a144e589a931e29ed8f2"
+    },
+    {
+      "source_record_id": "cornerflick:match:lazio-vs-genoa-serie-a-2026-08-30",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/lazio-vs-genoa-serie-a-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "2c0606473a676d5291dd1650306729bab9d8ea0fe5e7d8e43903994e31930228",
+      "stats_csv_sha256": "bf119647df617c47351938dce7fa71f11acd3bccd53653f0c814294053252e71"
+    },
+    {
+      "source_record_id": "cornerflick:match:monaco-vs-marseille-ligue-1-2026-08-30",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/monaco-vs-marseille-ligue-1-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "f129500ffdda3a32af77ee607f18e784f930cba1ddb98b4a3bf639ffd227bedd",
+      "stats_csv_sha256": "5c0b95d120b1833465819479f8616c509016310cc065f1cf560a6443dae6f6c5"
+    },
+    {
+      "source_record_id": "cornerflick:match:cambuur-vs-twente-eredivisie-2026-08-30",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/cambuur-vs-twente-eredivisie-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "8a5cee72a2568e6725d42126bbe297e16d38d4ed5928db1f4a35011eea85bf4b",
+      "stats_csv_sha256": "fb4e991d42e85d52859c2c2532c8a600bc7b63c9f9e57c623e0600ad380a422b"
+    },
+    {
+      "source_record_id": "cornerflick:match:deportivo-la-coruna-vs-valencia-la-liga-2026-08-30",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/deportivo-la-coruna-vs-valencia-la-liga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "4188257f5518e9c427c5bd9bba4e511bd2111315299bc3809dfaffec50d16fb3",
+      "stats_csv_sha256": "f52c15e2b38d1e453f2a78cca357fa98533c8cc522ed4a1b5eb03f5c0a91b642"
+    },
+    {
+      "source_record_id": "cornerflick:match:casa-pia-vs-moreirense-primeira-liga-2026-08-30",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/casa-pia-vs-moreirense-primeira-liga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "687a8d471c0f0db8dc3f177a6c35f6afc974d409f0cd231c3648d78d4330e6ba",
+      "stats_csv_sha256": "0529a3979422e1d493baabff5a377aaacfd30ca9ee483bb0def24e7fe748ab93"
+    },
+    {
+      "source_record_id": "cornerflick:match:napoli-vs-como-serie-a-2026-08-30",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-como-serie-a-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "383ed5f8eef73e8e91924924a8db5690ff6cef0c9c81379cde15e557f0a7db28",
+      "stats_csv_sha256": "2fa3287a0561a913660f3aacb04977f80ffb2d6bbf882d8dfb0a41f4876c5f6e"
+    },
+    {
+      "source_record_id": "cornerflick:match:manchester-united-vs-ipswich-premier-league-2026-08-30",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/manchester-united-vs-ipswich-premier-league-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "6021bd8e2337ecafbf575de27d4a5f1b3796aa0aec39d6ed99728148fa184d4e",
+      "stats_csv_sha256": "0f51dd5e5a4eeeee8e547c1b5dd32f979c8f137afd84addd4624d2e8a46b4cc7"
+    },
+    {
+      "source_record_id": "cornerflick:match:fc-augsburg-vs-fc-schalke-04-bundesliga-2026-08-30",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/fc-augsburg-vs-fc-schalke-04-bundesliga-2026-08-30",
+      "statistics_count": 12,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "ed0d1bdb3f975e54ced3bf59d3828ba847f786044d6c2d589196fc9eafee8c43",
+      "stats_csv_sha256": "16912cd4d5071a86e8fa65b8b7f842ae7a5b16bf06ed9f4fa369f14f081644c4"
+    },
+    {
+      "source_record_id": "cornerflick:match:rennes-vs-le-mans-ligue-1-2026-08-30",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/rennes-vs-le-mans-ligue-1-2026-08-30",
+      "statistics_count": 12,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "a0b83a785b51f26db1d51b9f69b1c1f67c32985df84030d23a54acbf6716c063",
+      "stats_csv_sha256": "d59e44bb1a45c611b1e1e6d310e5d3bde68725b4067e2d3c904f33318346cf5c"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-madrid-vs-malaga-la-liga-2026-08-30",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-malaga-la-liga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "f4ec79896d29a3a4a7a894e605c93d399d8b6b0b59f2e0abf32f3c5ec22de43c",
+      "stats_csv_sha256": "5ceefb1d7ec48aa475f64e1d8a3545be94de02d6b64d5fd876bfefad2ce3f76b"
+    },
+    {
+      "source_record_id": "cornerflick:match:telstar-vs-ajax-eredivisie-2026-08-30",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-ajax-eredivisie-2026-08-30",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "a09b3557bbf9a03c75ab9c7b9554a7e4bccdeb2de7b77ee0513bab9c77d6e26c",
+      "stats_csv_sha256": "89abb84e0887a003a1b323b50fc4e4e9ea685759e89df97820139cf0ea911726"
+    },
+    {
+      "source_record_id": "cornerflick:match:nacional-vs-estrela-primeira-liga-2026-08-30",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/nacional-vs-estrela-primeira-liga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "46f79ba2128f543d2d6089718c7bc8ed574b14f990ff4916c107882aa1ab65c8",
+      "stats_csv_sha256": "f43bf364aa99f5e7def8388786fc688d982ba95403ad2ccfb24ed12ed8bf4d6a"
+    },
+    {
+      "source_record_id": "cornerflick:match:sc-freiburg-vs-werder-bremen-bundesliga-2026-08-30",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-werder-bremen-bundesliga-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "caf0e61f317851dd28f20b232f76a819f30cb8a23f066286be529b9d34c742c6",
+      "stats_csv_sha256": "5947b68aa9cc74c30cadd4a7d74b367fb240cf90ff81147d9dd2643624100e77"
+    },
+    {
+      "source_record_id": "cornerflick:match:sunderland-vs-fulham-premier-league-2026-08-30",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/sunderland-vs-fulham-premier-league-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "0a58a464c5da149e21fa7254c7d1114cea52fd7654821ab4871c423a59e65513",
+      "stats_csv_sha256": "18954ee7e437555d07bc179cbff50e76bee05a0d9e23c7a252d6e19054ce4370"
+    },
+    {
+      "source_record_id": "cornerflick:match:leeds-vs-brentford-premier-league-2026-08-30",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/leeds-vs-brentford-premier-league-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "7cef2399004aee8b1e0f040c35f6bbeebc065a2b534d1e3022d5e553baa69a77",
+      "stats_csv_sha256": "9a05b869ab8513681ba7e0d779e64765b681fa8f95f9ae92bfefdc9eb588f431"
+    },
+    {
+      "source_record_id": "cornerflick:match:chelsea-vs-brighton-premier-league-2026-08-30",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/chelsea-vs-brighton-premier-league-2026-08-30",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "72edec65c790c02f6078250615e5bb1c5b6dc6ac3cdaa3af6f15fbdd5608486a",
+      "stats_csv_sha256": "f90ff86a26b20d5526db65a1993524599746141090b58b1bd40d0b150062da49"
+    },
+    {
+      "source_record_id": "cornerflick:match:paris-fc-vs-nice-ligue-1-2026-08-30",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/paris-fc-vs-nice-ligue-1-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "509eef53381d1e41d93b94cc756f463248b649badf74a3e64cb82b18d4be91e8",
+      "stats_csv_sha256": "29ec46d2a7630a516b8b6c45f57d7017ec503999a9340dc60f65c8e554fda04c"
+    },
+    {
+      "source_record_id": "cornerflick:match:feyenoord-vs-ado-den-haag-eredivisie-2026-08-30",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/feyenoord-vs-ado-den-haag-eredivisie-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "24a4d92db40c237e985cb67be07b06159885ab291f5e0a4fc9bf1a94fb22cf67",
+      "stats_csv_sha256": "54943cc9ded095ab1fd675a70fb4fc7b9d550f095dcfe6ceb8d941df6eafebbb"
+    },
+    {
+      "source_record_id": "cornerflick:match:willem-ii-vs-heerenveen-eredivisie-2026-08-30",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/willem-ii-vs-heerenveen-eredivisie-2026-08-30",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "5dd427fd3548fc8004e40c44ee7d016910d06be3a13659d9fa8d5efb2981d674",
+      "stats_csv_sha256": "d0561a832fb46c5cf9b9132de84a50d97f576cd9cc4ae9f96a3a1cae10a0420c"
+    },
+    {
+      "source_record_id": "cornerflick:match:utrecht-vs-psv-eindhoven-eredivisie-2026-08-30",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/utrecht-vs-psv-eindhoven-eredivisie-2026-08-30",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "3b74c05559d854f98607aa09bc7f2b32c685f8f35dca8ef10dd65a07a64455db",
+      "stats_csv_sha256": "9365f20d6ac671ca18c1200f7f6e346e89b26c44e1613d2de2f460a9483e50a5"
+    },
+    {
+      "source_record_id": "cornerflick:match:sevilla-vs-atletico-madrid-la-liga-2026-08-29",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/sevilla-vs-atletico-madrid-la-liga-2026-08-29",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "34710ee7ba1a9644b8aa12e3b7424425485abcdeff0300c5e3d3cf7c1d4f1902",
+      "stats_csv_sha256": "23fdabfbb51f83c4be059de0a712da786cc1a99af33588bd4a95c585af1562b6"
+    },
+    {
+      "source_record_id": "cornerflick:match:pec-zwolle-vs-nec-nijmegen-eredivisie-2026-08-29",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/pec-zwolle-vs-nec-nijmegen-eredivisie-2026-08-29",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "059d498410de5ab8280c05d688fefebf5aa63d407644d18aedce467160384aef",
+      "stats_csv_sha256": "3b8049c5403b72ce33559900ca0b4e322f04072e3320e572443d069503748986"
+    },
+    {
+      "source_record_id": "cornerflick:match:juventus-vs-parma-serie-a-2026-08-29",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-parma-serie-a-2026-08-29",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "a8341c98500a066094d3352253ae3ef08cacfae088aab753c1939109e71c3e9d",
+      "stats_csv_sha256": "ca396f6aa088fafcf7abbef437641459df28b5a969e2aa4016b6209067bf7483"
+    },
+    {
+      "source_record_id": "cornerflick:match:auxerre-vs-angers-ligue-1-2026-08-29",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/auxerre-vs-angers-ligue-1-2026-08-29",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "c569b93dbee299ac69c1359be0aad782da5e700bfb0ee3fa1c4ac06015889953",
+      "stats_csv_sha256": "5d9b54e3aedc841854c83dbf0c276be10af98a30851a8d160c97c5e0c6e5cbd1"
+    },
+    {
+      "source_record_id": "cornerflick:match:stade-brestois-29-vs-toulouse-ligue-1-2026-08-29",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/stade-brestois-29-vs-toulouse-ligue-1-2026-08-29",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "4147c99cc976ed0f846d44da079f6935fc41f993afc65e0c8994781e20838a14",
+      "stats_csv_sha256": "e79a6ecd179617358f5163e3cd2be88181c78738eab6832b26ed32ebb0645885"
+    },
+    {
+      "source_record_id": "cornerflick:match:lorient-vs-estac-troyes-ligue-1-2026-08-29",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lorient-vs-estac-troyes-ligue-1-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "538f92f5a95928259e8c192a93a2a41f1c510cea3b9cea0a27b16a365896815f",
+      "stats_csv_sha256": "6bbb4ad0dc76cfa433d22b55bfd9b521e9493200058e1a6f37ea94a2bb971fac"
+    },
+    {
+      "source_record_id": "cornerflick:match:lyon-vs-le-havre-ligue-1-2026-08-29",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-le-havre-ligue-1-2026-08-29",
+      "statistics_count": 11,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "75c41bb756b07d1c14b7e4a2e84e926893aedfaa01d109b5da3fd676b54851ef",
+      "stats_csv_sha256": "ed17dd1828878fbbf7ca3edf0187ce4ae9d5e472403b67de34a44c3d79bf83c2"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-sociedad-vs-espanyol-la-liga-2026-08-29",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-espanyol-la-liga-2026-08-29",
+      "statistics_count": 9,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "8dd1590e360dcf778847e65830145d85e3217da57ea14dbeb104be3a7d29a02d",
+      "stats_csv_sha256": "9242837d0005287e3ed7c725d34a2f040ad63d05ffcaba9a14020606e06d47d1"
+    },
+    {
+      "source_record_id": "cornerflick:match:academico-viseu-vs-fc-porto-primeira-liga-2026-08-29",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/academico-viseu-vs-fc-porto-primeira-liga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "ec53d4f14b62c08f202a1d53f7eec7a9e1ed34e18b7b761b2af07c1e54fd78e4",
+      "stats_csv_sha256": "d222535326c2b634fbcf20b2862ebd1579e8279258ae868bfb016408dd847f85"
+    },
+    {
+      "source_record_id": "cornerflick:match:az-alkmaar-vs-go-ahead-eagles-eredivisie-2026-08-29",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/az-alkmaar-vs-go-ahead-eagles-eredivisie-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "b70d1a67c3daa8d623c2d1f26abe666ceb5711ef4f29f01a84c709a69dda8f47",
+      "stats_csv_sha256": "028c3264933102b516fcec2f85a95d90a6f2475852b1e71f3ebfed58e99067f7"
+    },
+    {
+      "source_record_id": "cornerflick:match:tottenham-vs-newcastle-premier-league-2026-08-29",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/tottenham-vs-newcastle-premier-league-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "85ee9d53e1a96d7867e2fab4f738ed66bbe3b480b445a047e51af44e1a6a0fed",
+      "stats_csv_sha256": "361a9cc668b645071d2c7870879307449ec3a24488e6b26d2d14dffb51fd7034"
+    },
+    {
+      "source_record_id": "cornerflick:match:monza-vs-udinese-serie-a-2026-08-29",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/monza-vs-udinese-serie-a-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "6c0913bc7c9b6f6f52f83b826c8e2dcc347829c4364212c71a2b614f2b777095",
+      "stats_csv_sha256": "d3ab5701a870325857d7827b14fd578f7d05ea9759acd66871c550b8f75fd982"
+    },
+    {
+      "source_record_id": "cornerflick:match:fiorentina-vs-frosinone-serie-a-2026-08-29",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/fiorentina-vs-frosinone-serie-a-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "cfd978514a6a56098df27824431934a220eee8cd57eeb8e77393c3dd9653470e",
+      "stats_csv_sha256": "75f832fc1e1509851efd5e32d4ff99bb3a51243573328ef003e2153f6f83ee1a"
+    },
+    {
+      "source_record_id": "cornerflick:match:sassuolo-vs-torino-serie-a-2026-08-29",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/sassuolo-vs-torino-serie-a-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "eeb66c1aa547247183ae8d3848bb0ab29a84c035811186bcaad0a8b1f96f1917",
+      "stats_csv_sha256": "a511eb241ace2f095c891572a9a2227d5830e2706656daac71bf61b818d23306"
+    },
+    {
+      "source_record_id": "cornerflick:match:borussia-dortmund-vs-hamburger-sv-bundesliga-2026-08-29",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/borussia-dortmund-vs-hamburger-sv-bundesliga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "731ed5b5ef70ff5d399447ce6167a6c4ec940b5db3b8287b00e15e518ae6bf85",
+      "stats_csv_sha256": "e22c7defea39aeb7b664918663f33b24b7b25ca30c99c5b31d23c511cfc05415"
+    },
+    {
+      "source_record_id": "cornerflick:match:strasbourg-vs-lens-ligue-1-2026-08-29",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/strasbourg-vs-lens-ligue-1-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "19c73429efb5350f819cc42751a4f3f2d1f24caa944f523d9a053184c49b4d6d",
+      "stats_csv_sha256": "784eb279972487bb218ab98d4d44fd4c790aae0a71c8278d0fec7b4c209a37e6"
+    },
+    {
+      "source_record_id": "cornerflick:match:levante-vs-real-betis-la-liga-2026-08-29",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/levante-vs-real-betis-la-liga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "cf43d065622be001e783570eaf2d2dde4996157a7e210370d760e9052a342b00",
+      "stats_csv_sha256": "27f9ee1e3238b257eaa2712214baf02dbacc2085eb8bf0512fbc301846b1521d"
+    },
+    {
+      "source_record_id": "cornerflick:match:alverca-vs-santa-clara-primeira-liga-2026-08-29",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/alverca-vs-santa-clara-primeira-liga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "2e5c50059276cff899badcaa542d376d761e29019469b04564db200bb4fd0250",
+      "stats_csv_sha256": "0dcdf015c340c6c43f06c6999277a23ea3a39bee652669834083becd3c3f88df"
+    },
+    {
+      "source_record_id": "cornerflick:match:arouca-vs-maritimo-primeira-liga-2026-08-29",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/arouca-vs-maritimo-primeira-liga-2026-08-29",
+      "statistics_count": 9,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "04883f268f6ebc86192ce50ab3c520812e2828975456cf22998d9edc1e04945b",
+      "stats_csv_sha256": "39f24b7c7431d6da30f8c16c0934090f1ce874b4ca5d7f43fbe4a388b5a5f08d"
+    },
+    {
+      "source_record_id": "cornerflick:match:excelsior-vs-sparta-rotterdam-eredivisie-2026-08-29",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/excelsior-vs-sparta-rotterdam-eredivisie-2026-08-29",
+      "statistics_count": 9,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "611df91719cde77a697bc41f39cf4e5d85054236fa74f3870b1f22a0d89bd6de",
+      "stats_csv_sha256": "653d1b3482e8628768ef1f28b95879e4ffe3e826639bdfe5e52a519f2115eb19"
+    },
+    {
+      "source_record_id": "cornerflick:match:coventry-vs-hull-city-premier-league-2026-08-29",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/coventry-vs-hull-city-premier-league-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "50fb813b08e3c75770baaf14fe1ed3cae0e2e94b40b747df9f3b3aadc318458e",
+      "stats_csv_sha256": "e1d5b34185e163d81e3e66c6c720d665f795a767bcac469b8aae9e06b1a2e899"
+    },
+    {
+      "source_record_id": "cornerflick:match:bournemouth-vs-everton-premier-league-2026-08-29",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/bournemouth-vs-everton-premier-league-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "5faecb3121d1702f4790a8ed25093a3187a7d2153abb8296fb81fe6c31acb70b",
+      "stats_csv_sha256": "34bff787ee1583ddbca02e198886f103d008e0863692e4a8e525c70255d9aca7"
+    },
+    {
+      "source_record_id": "cornerflick:match:charlton-vs-preston-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/charlton-vs-preston-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "88b69278e0d654705695bbd7255af96fb6e9b827fbd2b79d70391b6ad693fbbd",
+      "stats_csv_sha256": "e1b38c61c19eac48327dac3a9f83966d8fff0d2020823f959cfc74ed1f3b6428"
+    },
+    {
+      "source_record_id": "cornerflick:match:norwich-vs-burnley-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/norwich-vs-burnley-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "4d1e36b2c18412b71a29b280b5b5033e145ca2ef3bcd65fffa9663bc9f866ad5",
+      "stats_csv_sha256": "01678347a7537e2fe604c873b917173567cfcc5dc2e1413ce77e08aa810c5dfe"
+    },
+    {
+      "source_record_id": "cornerflick:match:bolton-vs-lincoln-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/bolton-vs-lincoln-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "27c8125c023f765051197bf79a7a4526be3300eee96db17c0e7f026371b66467",
+      "stats_csv_sha256": "aad36dc8f05ad83dad54a6b4893475711a0b4fd5245ff22152f001e5de7f8471"
+    },
+    {
+      "source_record_id": "cornerflick:match:blackburn-vs-qpr-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/blackburn-vs-qpr-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "e7d88c391b71f5d78e027872e7f27941b8ac0b88ede610fd33035bf9ed548aa4",
+      "stats_csv_sha256": "ace2ab9c770e372ab882fd0b7070bbefa0cdfe4d6795cdef5b68cfd1d93cc0e0"
+    },
+    {
+      "source_record_id": "cornerflick:match:bristol-city-vs-portsmouth-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/bristol-city-vs-portsmouth-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "28fc11ecb3f9e61fc30dd83cec6d23ccec46ae202df9479d481ceebde83d6f49",
+      "stats_csv_sha256": "01da6727e788ca3511e7a8fd93b34daffbdc0e19ed4fe53cbc77411ff5178a60"
+    },
+    {
+      "source_record_id": "cornerflick:match:cardiff-vs-sheffield-utd-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/cardiff-vs-sheffield-utd-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "1d1e663d0c7d6469d125962b057e41bef19aa72e34e46b6e4afd752056a03d83",
+      "stats_csv_sha256": "2a64ce89963912b24bf345a7959701071ed80ae33c97d0d841b8c6cce057345f"
+    },
+    {
+      "source_record_id": "cornerflick:match:southampton-vs-millwall-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/southampton-vs-millwall-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "f37c2e0f4c879fa5a68f541c901195651ce643a072318429bead956a8f7f1a55",
+      "stats_csv_sha256": "9db2ac0403c343c803d019594e60cf61f2473f3618114defde361b6ad45bd0a6"
+    },
+    {
+      "source_record_id": "cornerflick:match:watford-vs-west-ham-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/watford-vs-west-ham-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "0e277036fb42969d6978da3fe5af27ee57409f8a159261324b4e3848e59e4c3a",
+      "stats_csv_sha256": "18957f2e61dcdb59df3de6b4771b0ddcac800e830cff23503f915b7b9fcc1a13"
+    },
+    {
+      "source_record_id": "cornerflick:match:sv-elversberg-vs-bayer-leverkusen-bundesliga-2026-08-29",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/sv-elversberg-vs-bayer-leverkusen-bundesliga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "21cada39bde711784d31583a3ac30068360cda7f18ffe98f0c7b59769d72b94d",
+      "stats_csv_sha256": "35213f331b946ea88bc7e7c0400215aa43e2e6278a42b17ae6994caac40ecd47"
+    },
+    {
+      "source_record_id": "cornerflick:match:1-fc-koln-vs-1899-hoffenheim-bundesliga-2026-08-29",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/1-fc-koln-vs-1899-hoffenheim-bundesliga-2026-08-29",
+      "statistics_count": 9,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "482eee508ee605f8aac46633a7104e0170556cdfa3c3c6d1f578ce2179d197a3",
+      "stats_csv_sha256": "79b87e9904b1688af92597296bc4baad161fc9a87b88431bd7ae868d922d3714"
+    },
+    {
+      "source_record_id": "cornerflick:match:union-berlin-vs-eintracht-frankfurt-bundesliga-2026-08-29",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-eintracht-frankfurt-bundesliga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "8fe7b29791a2a240baf8d0a216720d917f0e54e6b33cbb96219b7d6958273d36",
+      "stats_csv_sha256": "07076bf58c098a79c825c33e164d71924603cf99fa65320f74ba43e9ecfa98e7"
+    },
+    {
+      "source_record_id": "cornerflick:match:rb-leipzig-vs-borussia-monchengladbach-bundesliga-2026-08-29",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/rb-leipzig-vs-borussia-monchengladbach-bundesliga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "00b3f0c261079696204a0d8c9560dc2c95229c4488cd97fc29588cc5ed54fccc",
+      "stats_csv_sha256": "091de835f572426d5c65b717f1e2f4c2b68fbae0de4f9e1c1b1838dffa652ce8"
+    },
+    {
+      "source_record_id": "cornerflick:match:fsv-mainz-05-vs-sc-paderborn-07-bundesliga-2026-08-29",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/fsv-mainz-05-vs-sc-paderborn-07-bundesliga-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "d8a092dd2ae56e4810cd58fd9e103d628792f23937e7e1993fcee262d2d3482c",
+      "stats_csv_sha256": "b113d21caf54ff29d50642abc9bccce094d287fd1db5ed584eb3c086e114558f"
+    },
+    {
+      "source_record_id": "cornerflick:match:liverpool-vs-nottingham-forest-premier-league-2026-08-29",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/liverpool-vs-nottingham-forest-premier-league-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "4bdc3ae390d3029ff3ffb3b806f4aed797c7ed5dd4b8d50444c99827a6e59544",
+      "stats_csv_sha256": "b7abb42e33a19f013e6a1bf278f3b56d41ed12e7779e2fc6a8cc7de639801c7a"
+    },
+    {
+      "source_record_id": "cornerflick:match:middlesbrough-vs-west-brom-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/middlesbrough-vs-west-brom-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "7d702d9eb9f5a38d7f9f339d15c84d893535a8953ed970a1db0cdbc18b545fa4",
+      "stats_csv_sha256": "af53e7b6b46ee1879a3e80e13f83d067566fe7415ff5761884a9582b29ed8c45"
+    },
+    {
+      "source_record_id": "cornerflick:match:derby-vs-swansea-championship-2026-08-29",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/derby-vs-swansea-championship-2026-08-29",
+      "statistics_count": 10,
+      "upstream_provider": "API-Football",
+      "data_json_sha256": "81cd794452e433c79b28614f2ef05078dfa25dc2a011304a27473665bdb2c610",
+      "stats_csv_sha256": "1eeac6351ad28acd4a5cb9474a99b9831ac019f89e2f9427f4989f0bcb424e08"
+    }
+  ],
+  "canonical_match_statistics_written": false,
+  "attribution": "Data by Cornerflick — cornerflick.com",
+  "coverage": {
+    "expected_metrics": [
+      "ballPossession",
+      "totalShotsOnGoal",
+      "shotsOnGoal",
+      "expectedGoals",
+      "cornerKicks",
+      "offsides",
+      "saves",
+      "passes",
+      "fouls",
+      "yellowCards",
+      "redCards"
+    ],
+    "totals": {
+      "ballPossession": {
+        "matches": 1257,
+        "home_present": 1257,
+        "away_present": 1257
+      },
+      "totalShotsOnGoal": {
+        "matches": 1257,
+        "home_present": 1257,
+        "away_present": 1257
+      },
+      "shotsOnGoal": {
+        "matches": 1257,
+        "home_present": 1257,
+        "away_present": 1257
+      },
+      "expectedGoals": {
+        "matches": 968,
+        "home_present": 968,
+        "away_present": 968
+      },
+      "cornerKicks": {
+        "matches": 1257,
+        "home_present": 1257,
+        "away_present": 1257
+      },
+      "offsides": {
+        "matches": 1204,
+        "home_present": 1204,
+        "away_present": 1204
+      },
+      "saves": {
+        "matches": 1255,
+        "home_present": 1255,
+        "away_present": 1255
+      },
+      "passes": {
+        "matches": 1257,
+        "home_present": 1257,
+        "away_present": 1257
+      },
+      "fouls": {
+        "matches": 1257,
+        "home_present": 1257,
+        "away_present": 1257
+      },
+      "yellowCards": {
+        "matches": 1253,
+        "home_present": 1253,
+        "away_present": 1253
+      },
+      "redCards": {
+        "matches": 1195,
+        "home_present": 1195,
+        "away_present": 1195
+      },
+      "Pass Accuracy": {
+        "matches": 65,
+        "home_present": 65,
+        "away_present": 65
+      }
+    },
+    "by_competition": {
+      "bundesliga": {
+        "matches": 125,
+        "matches_with_statistics": 125,
+        "statistics_rows": 1340,
+        "complete_matches": 89,
+        "metrics": {
+          "ballPossession": 125,
+          "totalShotsOnGoal": 125,
+          "shotsOnGoal": 125,
+          "expectedGoals": 92,
+          "cornerKicks": 125,
+          "offsides": 122,
+          "saves": 125,
+          "passes": 125,
+          "fouls": 125,
+          "yellowCards": 125,
+          "redCards": 124
+        }
+      },
+      "champions-league": {
+        "matches": 108,
+        "matches_with_statistics": 108,
+        "statistics_rows": 1166,
+        "complete_matches": 80,
+        "metrics": {
+          "ballPossession": 108,
+          "totalShotsOnGoal": 108,
+          "shotsOnGoal": 108,
+          "expectedGoals": 90,
+          "cornerKicks": 108,
+          "offsides": 106,
+          "saves": 107,
+          "passes": 108,
+          "fouls": 108,
+          "yellowCards": 107,
+          "redCards": 99
+        }
+      },
+      "championship": {
+        "matches": 238,
+        "matches_with_statistics": 226,
+        "statistics_rows": 2424,
+        "complete_matches": 165,
+        "metrics": {
+          "ballPossession": 226,
+          "totalShotsOnGoal": 226,
+          "shotsOnGoal": 226,
+          "expectedGoals": 169,
+          "cornerKicks": 226,
+          "offsides": 222,
+          "saves": 225,
+          "passes": 226,
+          "fouls": 226,
+          "yellowCards": 226,
+          "redCards": 226
+        }
+      },
+      "eredivisie": {
+        "matches": 126,
+        "matches_with_statistics": 125,
+        "statistics_rows": 1322,
+        "complete_matches": 74,
+        "metrics": {
+          "ballPossession": 125,
+          "totalShotsOnGoal": 125,
+          "shotsOnGoal": 125,
+          "expectedGoals": 93,
+          "cornerKicks": 125,
+          "offsides": 106,
+          "saves": 125,
+          "passes": 125,
+          "fouls": 125,
+          "yellowCards": 123,
+          "redCards": 119
+        }
+      },
+      "la-liga": {
+        "matches": 150,
+        "matches_with_statistics": 150,
+        "statistics_rows": 1602,
+        "complete_matches": 99,
+        "metrics": {
+          "ballPossession": 150,
+          "totalShotsOnGoal": 150,
+          "shotsOnGoal": 150,
+          "expectedGoals": 109,
+          "cornerKicks": 150,
+          "offsides": 143,
+          "saves": 150,
+          "passes": 150,
+          "fouls": 150,
+          "yellowCards": 150,
+          "redCards": 144
+        }
+      },
+      "ligue-1": {
+        "matches": 116,
+        "matches_with_statistics": 116,
+        "statistics_rows": 1244,
+        "complete_matches": 78,
+        "metrics": {
+          "ballPossession": 116,
+          "totalShotsOnGoal": 116,
+          "shotsOnGoal": 116,
+          "expectedGoals": 87,
+          "cornerKicks": 116,
+          "offsides": 112,
+          "saves": 116,
+          "passes": 116,
+          "fouls": 116,
+          "yellowCards": 116,
+          "redCards": 111
+        }
+      },
+      "premier-league": {
+        "matches": 149,
+        "matches_with_statistics": 149,
+        "statistics_rows": 1600,
+        "complete_matches": 107,
+        "metrics": {
+          "ballPossession": 149,
+          "totalShotsOnGoal": 149,
+          "shotsOnGoal": 149,
+          "expectedGoals": 115,
+          "cornerKicks": 149,
+          "offsides": 144,
+          "saves": 149,
+          "passes": 149,
+          "fouls": 149,
+          "yellowCards": 149,
+          "redCards": 144
+        }
+      },
+      "primeira-liga": {
+        "matches": 109,
+        "matches_with_statistics": 109,
+        "statistics_rows": 1159,
+        "complete_matches": 70,
+        "metrics": {
+          "ballPossession": 109,
+          "totalShotsOnGoal": 109,
+          "shotsOnGoal": 109,
+          "expectedGoals": 77,
+          "cornerKicks": 109,
+          "offsides": 101,
+          "saves": 109,
+          "passes": 109,
+          "fouls": 109,
+          "yellowCards": 109,
+          "redCards": 104
+        }
+      },
+      "serie-a": {
+        "matches": 149,
+        "matches_with_statistics": 149,
+        "statistics_rows": 1625,
+        "complete_matches": 111,
+        "metrics": {
+          "ballPossession": 149,
+          "totalShotsOnGoal": 149,
+          "shotsOnGoal": 149,
+          "expectedGoals": 136,
+          "cornerKicks": 149,
+          "offsides": 148,
+          "saves": 149,
+          "passes": 149,
+          "fouls": 149,
+          "yellowCards": 148,
+          "redCards": 124
+        }
+      }
+    }
+  },
+  "export_path": "data/feature_snapshots/cornerflick_statistics/cornerflick_statistics.json",
+  "status": "COMPLETED",
+  "state_path": "data/feature_snapshots/cornerflick_statistics/state.json",
+  "report_path": "data/feature_snapshots/cornerflick_statistics/report.json"
+}

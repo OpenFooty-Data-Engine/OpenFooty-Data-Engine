@@ -1,0 +1,645 @@
+{
+  "meta": {
+    "id": "cornerflick:match:chelsea-vs-hull-city-premier-league-2026-09-12",
+    "url": "https://cornerflick.com/football/premier-league/matches/chelsea-vs-hull-city-premier-league-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T00:06:27+00:00",
+    "last_updated_at": "2026-09-15T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:chelsea-vs-hull-city-premier-league-2026-09-12",
+    "slug": "chelsea-vs-hull-city-premier-league-2026-09-12",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stamford Bridge",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Farai Hallam"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Chelsea",
+      "slug": "chelsea",
+      "code": "CHE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/chelsea"
+    },
+    "away": {
+      "name": "Hull City",
+      "slug": "hull-city",
+      "code": "HUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/hull-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-morgan-rogers",
+      "anchor": "e-7-0-goal-morgan-rogers",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Morgan Rogers",
+      "assist": "João Pedro",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-mohamed-belloumi",
+      "anchor": "e-28-0-goal-mohamed-belloumi",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "assist": "Ryan Giles",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-goal-mohamed-belloumi",
+      "anchor": "e-34-0-goal-mohamed-belloumi",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "assist": "Oliver McBurnie",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-joao-pedro",
+      "anchor": "e-66-0-goal-joao-pedro",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "João Pedro",
+      "assist": "Cole Palmer",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-morgan-rogers",
+      "anchor": "e-7-0-goal-morgan-rogers",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Morgan Rogers",
+      "assist": "João Pedro",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-yellow_card-oliver-mcburnie",
+      "anchor": "e-17-0-yellow-card-oliver-mcburnie",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Oliver McBurnie"
+    },
+    {
+      "id": "28-0-goal-mohamed-belloumi",
+      "anchor": "e-28-0-goal-mohamed-belloumi",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "assist": "Ryan Giles",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-goal-mohamed-belloumi",
+      "anchor": "e-34-0-goal-mohamed-belloumi",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "assist": "Oliver McBurnie",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-jorrel-hato",
+      "anchor": "e-45-0-substitution-jorrel-hato",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Jorrel Hato",
+      "detail": "On: Pep Chavarria"
+    },
+    {
+      "id": "50-0-yellow_card-john-egan",
+      "anchor": "e-50-0-yellow-card-john-egan",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "John Egan"
+    },
+    {
+      "id": "52-0-yellow_card-matt-crooks",
+      "anchor": "e-52-0-yellow-card-matt-crooks",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Matt Crooks"
+    },
+    {
+      "id": "59-0-substitution-nobel-mendy",
+      "anchor": "e-59-0-substitution-nobel-mendy",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Nobel Mendy",
+      "detail": "On: Lucas Herrington"
+    },
+    {
+      "id": "60-0-substitution-mohamed-belloumi",
+      "anchor": "e-60-0-substitution-mohamed-belloumi",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "detail": "On: Mohamed Ali Cho"
+    },
+    {
+      "id": "60-0-substitution-elliot-stroud",
+      "anchor": "e-60-0-substitution-elliot-stroud",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Elliot Stroud",
+      "detail": "On: Sorba Thomas"
+    },
+    {
+      "id": "66-0-goal-joao-pedro",
+      "anchor": "e-66-0-goal-joao-pedro",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "João Pedro",
+      "assist": "Cole Palmer",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-matt-crooks",
+      "anchor": "e-69-0-substitution-matt-crooks",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Matt Crooks",
+      "detail": "On: Tim Iroegbunam"
+    },
+    {
+      "id": "70-0-substitution-romeo-lavia",
+      "anchor": "e-70-0-substitution-romeo-lavia",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Romeo Lavia",
+      "detail": "On: Valentin Barco"
+    },
+    {
+      "id": "78-0-substitution-malo-gusto",
+      "anchor": "e-78-0-substitution-malo-gusto",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Malo Gusto",
+      "detail": "On: Danny Welbeck"
+    },
+    {
+      "id": "80-0-yellow_card-valentin-barco",
+      "anchor": "e-80-0-yellow-card-valentin-barco",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Valentin Barco"
+    },
+    {
+      "id": "82-0-substitution-oliver-mcburnie",
+      "anchor": "e-82-0-substitution-oliver-mcburnie",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Oliver McBurnie",
+      "detail": "On: Robinio Vaz"
+    },
+    {
+      "id": "82-0-substitution-lewie-coyle",
+      "anchor": "e-82-0-substitution-lewie-coyle",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Lewie Coyle",
+      "detail": "On: Brooke Norton-Cuffy"
+    },
+    {
+      "id": "86-0-substitution-pedro-neto",
+      "anchor": "e-86-0-substitution-pedro-neto",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Pedro Neto",
+      "detail": "On: Estêvão Willian Almeida de Oliveira Gonçalves"
+    },
+    {
+      "id": "86-0-substitution-wesley-fofana",
+      "anchor": "e-86-0-substitution-wesley-fofana",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Wesley Fofana",
+      "detail": "On: Maxence Lacroix"
+    },
+    {
+      "id": "88-0-yellow_card-tim-iroegbunam",
+      "anchor": "e-88-0-yellow-card-tim-iroegbunam",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Tim Iroegbunam"
+    },
+    {
+      "id": "90-6-yellow_card-brooke-norton-cuffy",
+      "anchor": "e-90-6-yellow-card-brooke-norton-cuffy",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Brooke Norton-Cuffy"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Chelsea",
+      "team_slug": "chelsea",
+      "formation": "3-4-2-1",
+      "coach": "Xabi Alonso",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "W. Fofana",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Colwill",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Hato",
+          "position": "DF",
+          "slug": "jorrel-hato"
+        },
+        {
+          "number": 7,
+          "name": "Pedro Neto",
+          "position": "MF",
+          "slug": "pedro-neto"
+        },
+        {
+          "number": 24,
+          "name": "R. James",
+          "position": "MF",
+          "slug": "reece-james"
+        },
+        {
+          "number": 45,
+          "name": "R. Lavia",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. Gusto",
+          "position": "MF",
+          "slug": "malo-gusto"
+        },
+        {
+          "number": 10,
+          "name": "C. Palmer",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "M. Rogers",
+          "position": "FW",
+          "slug": "morgan-rogers"
+        },
+        {
+          "number": 9,
+          "name": "João Pedro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "J. Bynoe-Gittens",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "M. Lacroix",
+          "position": "DF",
+          "slug": "maxence-lacroix"
+        },
+        {
+          "number": 18,
+          "name": "D. Welbeck",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Geovany Tcherno Quenda",
+          "position": "MF",
+          "slug": "geovany-tcherno-quenda"
+        },
+        {
+          "number": 39,
+          "name": "M. Penders",
+          "position": "GK",
+          "slug": "mike-penders"
+        },
+        {
+          "number": 29,
+          "name": "Pep Chavarría",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Joshua Kofi Acheampong",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "V. Barco",
+          "position": "MF",
+          "slug": "valentin-barco"
+        },
+        {
+          "number": 41,
+          "name": "Estêvão",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Hull City",
+      "team_slug": "hull-city",
+      "formation": "5-4-1",
+      "coach": "S. Jakirović",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "K. Tzolakis",
+          "position": "GK",
+          "slug": "k-tzolakis"
+        },
+        {
+          "number": 2,
+          "name": "L. Coyle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Ajayi",
+          "position": "DF",
+          "slug": "s-ajayi"
+        },
+        {
+          "number": 15,
+          "name": "J. Egan",
+          "position": "DF",
+          "slug": "j-egan"
+        },
+        {
+          "number": 32,
+          "name": "N. Mendy",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Giles",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "M. Belloumi",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Crooks",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "R. Slater",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "E. Stroud",
+          "position": "MF",
+          "slug": "elliot-stroud"
+        },
+        {
+          "number": 9,
+          "name": "O. McBurnie",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "M. Targett",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "S. Thomas",
+          "position": "FW",
+          "slug": "s-thomas"
+        },
+        {
+          "number": 18,
+          "name": "B. Norton-Cuffy",
+          "position": "DF",
+          "slug": "b-norton-cuffy"
+        },
+        {
+          "number": 29,
+          "name": "L. Gourna-Douath",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "T. Iroegbunam",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "R. Vaz",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "L. Herrington",
+          "position": "DF",
+          "slug": "lucas-herrington"
+        },
+        {
+          "number": 50,
+          "name": "M. Cho",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "D. Phillips",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 68,
+      "away": 32,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 552,
+      "away": 258,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

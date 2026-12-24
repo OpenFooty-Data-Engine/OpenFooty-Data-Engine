@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "id": "cornerflick:match:atalanta-vs-bologna-serie-a-2026-08-31",
+    "url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-bologna-serie-a-2026-08-31",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:37+00:00",
+    "last_updated_at": "2026-09-03T23:00:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:atalanta-vs-bologna-serie-a-2026-08-31",
+    "slug": "atalanta-vs-bologna-serie-a-2026-08-31",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-31T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Atalanta",
+      "slug": "atalanta",
+      "code": "ATA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/atalanta"
+    },
+    "away": {
+      "name": "Bologna",
+      "slug": "bologna",
+      "code": "BOL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bologna"
+    }
+  },
+  "goals": [
+    {
+      "id": "90-6-goal-l-samardzic",
+      "anchor": "e-90-6-goal-l-samardzic",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "L. Samardzic",
+      "assist": "N. Zalewski",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "55-0-substitution-c-de-ketelaere",
+      "anchor": "e-55-0-substitution-c-de-ketelaere",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "C. De Ketelaere",
+      "detail": "On: N. Zalewski"
+    },
+    {
+      "id": "56-0-substitution-g-raspadori",
+      "anchor": "e-56-0-substitution-g-raspadori",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "G. Raspadori",
+      "detail": "On: E. Elmas"
+    },
+    {
+      "id": "60-0-substitution-j-odgaard",
+      "anchor": "e-60-0-substitution-j-odgaard",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "J. Odgaard",
+      "detail": "On: R. Orsolini"
+    },
+    {
+      "id": "60-0-substitution-r-piccoli",
+      "anchor": "e-60-0-substitution-r-piccoli",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "R. Piccoli",
+      "detail": "On: A. Dovbyk"
+    },
+    {
+      "id": "61-0-yellow_card-d-tedesco",
+      "anchor": "e-61-0-yellow-card-d-tedesco",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "D. Tedesco"
+    },
+    {
+      "id": "68-0-substitution-g-scamacca",
+      "anchor": "e-68-0-substitution-g-scamacca",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "G. Scamacca",
+      "detail": "On: N. Krstovic"
+    },
+    {
+      "id": "68-0-substitution-ederson",
+      "anchor": "e-68-0-substitution-ederson",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Ederson",
+      "detail": "On: L. Samardzic"
+    },
+    {
+      "id": "72-0-substitution-e-holm",
+      "anchor": "e-72-0-substitution-e-holm",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "E. Holm",
+      "detail": "On: N. Zortea"
+    },
+    {
+      "id": "72-0-substitution-t-pobega",
+      "anchor": "e-72-0-substitution-t-pobega",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "T. Pobega",
+      "detail": "On: M. Amondarain"
+    },
+    {
+      "id": "73-0-yellow_card-n-krstovic",
+      "anchor": "e-73-0-yellow-card-n-krstovic",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "N. Krstovic"
+    },
+    {
+      "id": "78-0-substitution-s-kolasinac",
+      "anchor": "e-78-0-substitution-s-kolasinac",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "S. Kolasinac",
+      "detail": "On: R. Bellanova"
+    },
+    {
+      "id": "80-0-substitution-r-orsolini",
+      "anchor": "e-80-0-substitution-r-orsolini",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bologna",
+      "player": "R. Orsolini",
+      "detail": "On: N. Moro"
+    },
+    {
+      "id": "90-6-goal-l-samardzic",
+      "anchor": "e-90-6-goal-l-samardzic",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "L. Samardzic",
+      "assist": "N. Zalewski",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Atalanta",
+      "team_slug": "atalanta",
+      "formation": "4-3-3",
+      "coach": "Maurizio Sarri",
+      "starting_xi": [
+        {
+          "number": 29,
+          "name": "Marco Carnesecchi",
+          "position": "GK"
+        },
+        {
+          "number": 77,
+          "name": "Davide Zappacosta",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Odilon Kossounou",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Giorgio Scalvini",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Sead Kolašinac",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Mario Pašalić",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "Gianluca Gaetano",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Éderson",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Charles De Ketelaere",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Gianluca Scamacca",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Giacomo Raspadori",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 57,
+          "name": "Marco Sportiello",
+          "position": "GK"
+        },
+        {
+          "number": 95,
+          "name": "Paolo Vismara",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Relja Obrić",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Lazar Samardžić",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Eljif Elmas",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Raoul Bellanova",
+          "position": "DF"
+        },
+        {
+          "number": 59,
+          "name": "Nicola Zalewski",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Ibrahim Sulemana",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "Federico Cassa",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Lorenzo Bernasconi",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "Nikola Krstović",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bologna",
+      "team_slug": "bologna",
+      "formation": "4-2-3-1",
+      "coach": "Domenico Tedesco",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Łukasz Skorupski",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Abdel Rahim",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Eivind Helland",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Torbjørn Heggem",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Emil Holm",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Tommaso Pobega",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Lewis Ferguson",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Federico Bernardeschi",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Jens Odgaard",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Nicolò Cambiaghi",
+          "position": "MF"
+        },
+        {
+          "number": 91,
+          "name": "Roberto Piccoli",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Massimo Pessina",
+          "position": "GK"
+        },
+        {
+          "number": 72,
+          "name": "Ukko Happonen",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Nadir Zortea",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Juan Miranda",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Nicolò Casale",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Lorenzo De Silvestri",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Arthur Theate",
+          "position": "DF"
+        },
+        {
+          "number": 41,
+          "name": "Martin Vitík",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Riccardo Orsolini",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Nikola Moro",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Marco Libra",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Mikel Amondarain",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Artem Dovbyk",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.16,
+      "away": 1.29,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 478,
+      "away": 680,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 86,
+      "away": 91,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

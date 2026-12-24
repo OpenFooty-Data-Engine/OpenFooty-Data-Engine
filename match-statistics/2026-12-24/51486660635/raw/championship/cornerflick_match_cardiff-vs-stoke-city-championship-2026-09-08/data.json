@@ -1,0 +1,494 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cardiff-vs-stoke-city-championship-2026-09-08",
+    "url": "https://cornerflick.com/football/championship/matches/cardiff-vs-stoke-city-championship-2026-09-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:55+00:00",
+    "last_updated_at": "2026-09-11T23:01:00+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cardiff-vs-stoke-city-championship-2026-09-08",
+    "slug": "cardiff-vs-stoke-city-championship-2026-09-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-08T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Cardiff City Stadium",
+      "city": "Cardiff"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sam Allison"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    },
+    "away": {
+      "name": "Stoke City",
+      "slug": "stoke-city",
+      "code": "STO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/stoke-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "22-0-goal-ben-johnson",
+      "anchor": "e-22-0-goal-ben-johnson",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ben Johnson",
+      "assist": "Róbert Boženík",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-goal-joel-colwill",
+      "anchor": "e-63-0-goal-joel-colwill",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Joel Colwill",
+      "assist": "Christopher Willock",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-goal-ben-johnson",
+      "anchor": "e-22-0-goal-ben-johnson",
+      "minute": 22,
+      "clock": "22'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ben Johnson",
+      "assist": "Róbert Boženík",
+      "credited_side": "away"
+    },
+    {
+      "id": "27-0-yellow_card-ben-wilmot",
+      "anchor": "e-27-0-yellow-card-ben-wilmot",
+      "minute": 27,
+      "clock": "27'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ben Wilmot"
+    },
+    {
+      "id": "45-2-yellow_card-perry-tian-hee-ng",
+      "anchor": "e-45-2-yellow-card-perry-tian-hee-ng",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Perry Tian Hee Ng"
+    },
+    {
+      "id": "59-0-substitution-luca-bombino",
+      "anchor": "e-59-0-substitution-luca-bombino",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Luca Bombino",
+      "detail": "On: Eric Junior Bocat"
+    },
+    {
+      "id": "59-0-substitution-george-hirst",
+      "anchor": "e-59-0-substitution-george-hirst",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "detail": "On: Bae Jun-ho"
+    },
+    {
+      "id": "63-0-goal-joel-colwill",
+      "anchor": "e-63-0-goal-joel-colwill",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Joel Colwill",
+      "assist": "Christopher Willock",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-justin-devenny",
+      "anchor": "e-69-0-substitution-justin-devenny",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Justin Devenny",
+      "detail": "On: Lamine Cissé"
+    },
+    {
+      "id": "69-0-substitution-robert-bozenik",
+      "anchor": "e-69-0-substitution-robert-bozenik",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Róbert Boženík",
+      "detail": "On: Jack Mcglynn"
+    },
+    {
+      "id": "81-0-yellow_card-luke-graham",
+      "anchor": "e-81-0-yellow-card-luke-graham",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Luke Graham"
+    },
+    {
+      "id": "82-0-substitution-christopher-willock",
+      "anchor": "e-82-0-substitution-christopher-willock",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "detail": "On: C. Ashford"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-2-3-1",
+      "coach": "B. Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "P. Ng",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "K. Bielik",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "G. Osho",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Robertson",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "MF",
+          "slug": "j-colwill"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "MF",
+          "slug": "j-moylan"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Salech",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "N. Anyadike",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF",
+          "slug": "r-kpakio"
+        },
+        {
+          "number": 43,
+          "name": "P. Moreno",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "C. Robinson",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "R. Tankiewicz",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stoke City",
+      "team_slug": "stoke-city",
+      "formation": "3-5-2",
+      "coach": "M. Robins",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "V. Johansson",
+          "position": "GK",
+          "slug": "viktor-johansson"
+        },
+        {
+          "number": 16,
+          "name": "B. Wilmot",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Talovierov",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Graham",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "J. Devenny",
+          "position": "MF",
+          "slug": "j-devenny"
+        },
+        {
+          "number": 27,
+          "name": "El Hadji Djibril Soumaré",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Galbraith",
+          "position": "MF",
+          "slug": "e-galbraith"
+        },
+        {
+          "number": 21,
+          "name": "L. Bombino",
+          "position": "MF",
+          "slug": "l-bombino"
+        },
+        {
+          "number": 9,
+          "name": "R. Boženík",
+          "position": "FW",
+          "slug": "r-bozenik"
+        },
+        {
+          "number": 15,
+          "name": "G. Hirst",
+          "position": "FW",
+          "slug": "george-hirst"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "Bae Jun-Ho",
+          "position": "MF",
+          "slug": "bae-jun-ho"
+        },
+        {
+          "number": 17,
+          "name": "E. Bocat",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "L. Cissé",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "J. Griffiths",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "M. Manhoef",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "J. McGlynn",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "B. Pearson",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "T. Rigo",
+          "position": "MF",
+          "slug": "t-rigo"
+        },
+        {
+          "number": 43,
+          "name": "F. Anderson",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 71,
+      "away": 29,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 26,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 561,
+      "away": 231,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

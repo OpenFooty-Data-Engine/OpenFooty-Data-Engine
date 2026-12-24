@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bayer-leverkusen-vs-union-berlin-bundesliga-2026-09-05",
+    "url": "https://cornerflick.com/football/bundesliga/matches/bayer-leverkusen-vs-union-berlin-bundesliga-2026-09-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:58:02+00:00",
+    "last_updated_at": "2026-09-08T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bayer-leverkusen-vs-union-berlin-bundesliga-2026-09-05",
+    "slug": "bayer-leverkusen-vs-union-berlin-bundesliga-2026-09-05",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 2",
+    "matchday": 2,
+    "kickoff_at": "2026-09-05T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "BayArena",
+      "city": "Leverkusen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robin Braun"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bayer Leverkusen",
+      "slug": "bayer-leverkusen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/bayer-leverkusen"
+    },
+    "away": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    }
+  },
+  "goals": [
+    {
+      "id": "1-0-goal-ignacio-ezequiel-agustin-fernandez-carballo",
+      "anchor": "e-1-0-goal-ignacio-ezequiel-agustin-fernandez-carballo",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ignacio Ezequiel Agustín Fernández Carballo",
+      "assist": "Miguel Gutiérrez",
+      "credited_side": "home"
+    },
+    {
+      "id": "28-0-goal-facundo-medina",
+      "anchor": "e-28-0-goal-facundo-medina",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Facundo Medina",
+      "assist": "Miguel Gutiérrez",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-patrik-schick",
+      "anchor": "e-48-0-goal-patrik-schick",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "assist": "Jarell Quansah",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-ibrahim-maza",
+      "anchor": "e-66-0-goal-ibrahim-maza",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza",
+      "assist": "Patrik Schick",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-goal-ignacio-ezequiel-agustin-fernandez-carballo",
+      "anchor": "e-1-0-goal-ignacio-ezequiel-agustin-fernandez-carballo",
+      "minute": 1,
+      "clock": "1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ignacio Ezequiel Agustín Fernández Carballo",
+      "assist": "Miguel Gutiérrez",
+      "credited_side": "home"
+    },
+    {
+      "id": "4-0-yellow_card-felix-uduokhai",
+      "anchor": "e-4-0-yellow-card-felix-uduokhai",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Felix Uduokhai"
+    },
+    {
+      "id": "28-0-goal-facundo-medina",
+      "anchor": "e-28-0-goal-facundo-medina",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Facundo Medina",
+      "assist": "Miguel Gutiérrez",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-yellow_card-zeno-van-den-bosch",
+      "anchor": "e-47-0-yellow-card-zeno-van-den-bosch",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Zeno Van Den Bosch"
+    },
+    {
+      "id": "48-0-goal-patrik-schick",
+      "anchor": "e-48-0-goal-patrik-schick",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "assist": "Jarell Quansah",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-yellow_card-miguel-gutierrez",
+      "anchor": "e-61-0-yellow-card-miguel-gutierrez",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Miguel Gutiérrez"
+    },
+    {
+      "id": "63-0-substitution-emmanuel-latte-lath",
+      "anchor": "e-63-0-substitution-emmanuel-latte-lath",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "detail": "On: Tim Skarke"
+    },
+    {
+      "id": "63-0-substitution-michel-aebischer",
+      "anchor": "e-63-0-substitution-michel-aebischer",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer",
+      "detail": "On: Woo-Yeong Jeong"
+    },
+    {
+      "id": "63-0-substitution-aljoscha-kemlein",
+      "anchor": "e-63-0-substitution-aljoscha-kemlein",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Aljoscha Kemlein",
+      "detail": "On: Janik Haberer"
+    },
+    {
+      "id": "66-0-goal-ibrahim-maza",
+      "anchor": "e-66-0-goal-ibrahim-maza",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza",
+      "assist": "Patrik Schick",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-patrik-schick",
+      "anchor": "e-67-0-substitution-patrik-schick",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "detail": "On: Christian Kofane"
+    },
+    {
+      "id": "67-0-substitution-malik-tillman",
+      "anchor": "e-67-0-substitution-malik-tillman",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Malik Tillman",
+      "detail": "On: Moussa Diaby"
+    },
+    {
+      "id": "71-0-substitution-ignacio-ezequiel-agustin-fernandez-carballo",
+      "anchor": "e-71-0-substitution-ignacio-ezequiel-agustin-fernandez-carballo",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ignacio Ezequiel Agustín Fernández Carballo",
+      "detail": "On: Robert Andrich"
+    },
+    {
+      "id": "71-0-substitution-facundo-medina",
+      "anchor": "e-71-0-substitution-facundo-medina",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Facundo Medina",
+      "detail": "On: Loic Bade"
+    },
+    {
+      "id": "74-0-substitution-josip-juranovic",
+      "anchor": "e-74-0-substitution-josip-juranovic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Josip Juranović",
+      "detail": "On: Christopher Trimmel"
+    },
+    {
+      "id": "79-0-substitution-livan-burcu",
+      "anchor": "e-79-0-substitution-livan-burcu",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Livan Burcu",
+      "detail": "On: András Schäfer"
+    },
+    {
+      "id": "83-0-substitution-miguel-gutierrez",
+      "anchor": "e-83-0-substitution-miguel-gutierrez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Miguel Gutiérrez",
+      "detail": "On: Lucas Vázquez"
+    },
+    {
+      "id": "88-0-yellow_card-ibrahim-maza",
+      "anchor": "e-88-0-yellow-card-ibrahim-maza",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bayer Leverkusen",
+      "team_slug": "bayer-leverkusen",
+      "formation": "4-2-3-1",
+      "coach": "Carles Martínez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Flekken",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "J. Quansah",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "F. Medina",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "E. Tapsoba",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Miguel Gutiérrez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Aleix García",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "I. Maza",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Tillman",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Afonso Moreira",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "P. Schick",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "R. Andrich",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "L. Badé",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "J. Blaswich",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "V. Boniface",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "M. Diaby",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "J. Hofmann",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Christian Kofane",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "Lucas Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Oermann",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "4-1-2-1-2",
+      "coach": "M. Lustrinelli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "J. Juranović",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "F. Uduokhai",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "R. Khedira",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "R. Skov",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 581,
+      "away": 323,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sporting-cp-vs-galatasaray-champions-league-2026-09-09",
+    "url": "https://cornerflick.com/football/champions-league/matches/sporting-cp-vs-galatasaray-champions-league-2026-09-09",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:40+00:00",
+    "last_updated_at": "2026-09-12T23:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sporting-cp-vs-galatasaray-champions-league-2026-09-09",
+    "slug": "sporting-cp-vs-galatasaray-champions-league-2026-09-09",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 1",
+    "matchday": 1,
+    "kickoff_at": "2026-09-09T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estádio José Alvalade",
+      "city": "Lisbon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Espen Eskas"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sporting CP",
+      "slug": "sporting-cp",
+      "code": "SPO",
+      "country_code": "PR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/sporting-cp"
+    },
+    "away": {
+      "name": "Galatasaray",
+      "slug": "galatasaray",
+      "code": "GAL",
+      "country_code": "TR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/galatasaray"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-own_goal-goncalo-inacio",
+      "anchor": "e-5-0-own-goal-goncalo-inacio",
+      "minute": 5,
+      "clock": "5'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Gonçalo Inácio",
+      "credited_side": "away"
+    },
+    {
+      "id": "27-0-goal-geny-catamo",
+      "anchor": "e-27-0-goal-geny-catamo",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Geny Catamo",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-penalty-luis-suarez",
+      "anchor": "e-57-0-penalty-luis-suarez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-goal-rodrigo-zalazar",
+      "anchor": "e-63-0-goal-rodrigo-zalazar",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Rodrigo Zalazar",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-own_goal-goncalo-inacio",
+      "anchor": "e-5-0-own-goal-goncalo-inacio",
+      "minute": 5,
+      "clock": "5'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Gonçalo Inácio",
+      "credited_side": "away"
+    },
+    {
+      "id": "22-0-yellow_card-sergi-altimira",
+      "anchor": "e-22-0-yellow-card-sergi-altimira",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Sergi Altimira"
+    },
+    {
+      "id": "27-0-goal-geny-catamo",
+      "anchor": "e-27-0-goal-geny-catamo",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Geny Catamo",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-yellow_card-luis-suarez",
+      "anchor": "e-43-0-yellow-card-luis-suarez",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez"
+    },
+    {
+      "id": "52-0-yellow_card-eren-elmali",
+      "anchor": "e-52-0-yellow-card-eren-elmali",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Eren Elmalı"
+    },
+    {
+      "id": "57-0-penalty-luis-suarez",
+      "anchor": "e-57-0-penalty-luis-suarez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-leroy-sane",
+      "anchor": "e-58-0-substitution-leroy-sane",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Leroy Sané",
+      "detail": "On: Rafael Leão"
+    },
+    {
+      "id": "63-0-goal-rodrigo-zalazar",
+      "anchor": "e-63-0-goal-rodrigo-zalazar",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Rodrigo Zalazar",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-substitution-aleksey-batrakov",
+      "anchor": "e-64-0-substitution-aleksey-batrakov",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Aleksey Batrakov",
+      "detail": "On: Deniz Gül"
+    },
+    {
+      "id": "66-0-substitution-rodrigo-zalazar",
+      "anchor": "e-66-0-substitution-rodrigo-zalazar",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Rodrigo Zalazar",
+      "detail": "On: Flávio Gonçalves"
+    },
+    {
+      "id": "74-0-substitution-luis-suarez",
+      "anchor": "e-74-0-substitution-luis-suarez",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "detail": "On: Fotis Ioannidis"
+    },
+    {
+      "id": "74-0-substitution-issa-doumbia",
+      "anchor": "e-74-0-substitution-issa-doumbia",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Issa Doumbia",
+      "detail": "On: Silas Andersen"
+    },
+    {
+      "id": "80-0-yellow_card-deniz-gul",
+      "anchor": "e-80-0-yellow-card-deniz-gul",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Deniz Gül"
+    },
+    {
+      "id": "83-0-yellow_card-okan-buruk",
+      "anchor": "e-83-0-yellow-card-okan-buruk",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Okan Buruk"
+    },
+    {
+      "id": "84-0-substitution-eduardo-quaresma",
+      "anchor": "e-84-0-substitution-eduardo-quaresma",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Eduardo Quaresma",
+      "detail": "On: Zeno Debast"
+    },
+    {
+      "id": "84-0-substitution-georgios-vagiannidis",
+      "anchor": "e-84-0-substitution-georgios-vagiannidis",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Georgios Vagiannidis",
+      "detail": "On: Iván Fresneda"
+    },
+    {
+      "id": "84-0-substitution-gabriel",
+      "anchor": "e-84-0-substitution-gabriel",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Gabriel",
+      "detail": "On: Renato Nhaga"
+    },
+    {
+      "id": "85-0-substitution-yunus-akgun",
+      "anchor": "e-85-0-substitution-yunus-akgun",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Yunus Akgün",
+      "detail": "On: İlkay Gündoğan"
+    },
+    {
+      "id": "85-0-substitution-lucas-torreira",
+      "anchor": "e-85-0-substitution-lucas-torreira",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Galatasaray",
+      "player": "Lucas Torreira",
+      "detail": "On: Lesley Ugochukwu"
+    },
+    {
+      "id": "90-5-yellow_card-flavio-goncalves",
+      "anchor": "e-90-5-yellow-card-flavio-goncalves",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Flávio Gonçalves"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sporting CP",
+      "team_slug": "sporting-cp",
+      "formation": "4-2-3-1",
+      "coach": "Rui Borges",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Rui Silva",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "G. Vagiannidis",
+          "position": "DF",
+          "slug": "g-vagiannidis"
+        },
+        {
+          "number": 72,
+          "name": "Eduardo Quaresma",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Gonçalo Inácio",
+          "position": "DF",
+          "slug": "goncalo-inacio"
+        },
+        {
+          "number": 20,
+          "name": "M. Araújo",
+          "position": "DF",
+          "slug": "maxi-araujo"
+        },
+        {
+          "number": 5,
+          "name": "Sergi Altimira",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "I. Doumbia",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Geny Catamo",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "R. Zalazar",
+          "position": "MF",
+          "slug": "rodrigo-zalazar"
+        },
+        {
+          "number": 31,
+          "name": "Luis Guilherme",
+          "position": "MF"
+        },
+        {
+          "number": 97,
+          "name": "L. Suárez",
+          "position": "FW",
+          "slug": "luis-suarez"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "Z. Debast",
+          "position": "DF",
+          "slug": "zeno-debast"
+        },
+        {
+          "number": 28,
+          "name": "J. Derry",
+          "position": "FW",
+          "slug": "j-derry"
+        },
+        {
+          "number": 50,
+          "name": "Rodrigo Dias",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Andersen",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "Eduardo Felicíssimo",
+          "position": "MF",
+          "slug": "eduardo-felicissimo"
+        },
+        {
+          "number": 22,
+          "name": "Iván Fresneda",
+          "position": "DF"
+        },
+        {
+          "number": 58,
+          "name": "Flávio Gonçalves",
+          "position": "FW",
+          "slug": "flavio-goncalves"
+        },
+        {
+          "number": 7,
+          "name": "F. Ioannidis",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "N. Irankunda",
+          "position": "FW",
+          "slug": "nestory-irankunda"
+        },
+        {
+          "number": 30,
+          "name": "Kaique",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "Rafael Ferreira Nel",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Pedro Lima",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Galatasaray",
+      "team_slug": "galatasaray",
+      "formation": "4-2-3-1",
+      "coach": "O. Buruk",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "U. Çakır",
+          "position": "GK",
+          "slug": "ugurcan-cakir"
+        },
+        {
+          "number": 7,
+          "name": "R. Sallai",
+          "position": "DF",
+          "slug": "r-sallai"
+        },
+        {
+          "number": 6,
+          "name": "D. Sánchez",
+          "position": "DF",
+          "slug": "davinson-sanchez"
+        },
+        {
+          "number": 17,
+          "name": "E. Elmalı",
+          "position": "DF",
+          "slug": "eren-elmali"
+        },
+        {
+          "number": 4,
+          "name": "I. Jakobs",
+          "position": "DF",
+          "slug": "ismail-jakobs"
+        },
+        {
+          "number": 34,
+          "name": "L. Torreira",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Gabriel Sara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "L. Sané",
+          "position": "MF",
+          "slug": "leroy-sane"
+        },
+        {
+          "number": 11,
+          "name": "Y. Akgün",
+          "position": "MF",
+          "slug": "yunus-akgun"
+        },
+        {
+          "number": 53,
+          "name": "B. Yılmaz",
+          "position": "MF",
+          "slug": "baris-alper-yilmaz"
+        },
+        {
+          "number": 83,
+          "name": "A. Batrakov",
+          "position": "FW",
+          "slug": "a-batrakov"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "A. Bardakcı",
+          "position": "DF",
+          "slug": "abdulkerim-bardakci"
+        },
+        {
+          "number": 24,
+          "name": "J. Yılmaz",
+          "position": "GK",
+          "slug": "j-yilmaz"
+        },
+        {
+          "number": 3,
+          "name": "E. Bitshiabu",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "D. Gül",
+          "position": "FW",
+          "slug": "deniz-gul"
+        },
+        {
+          "number": 20,
+          "name": "İ. Gündoğan",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Rafael Leão",
+          "position": "FW",
+          "slug": "rafael-leao"
+        },
+        {
+          "number": 73,
+          "name": "Berat Luş",
+          "position": "FW"
+        },
+        {
+          "number": 74,
+          "name": "Renato Nhaga",
+          "position": "MF",
+          "slug": "renato-nhaga"
+        },
+        {
+          "number": 18,
+          "name": "L. Ugochukwu",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "E. Büyük",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 370,
+      "away": 580,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lecce-vs-monza-serie-a-2026-09-13",
+    "url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-monza-serie-a-2026-09-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:33+00:00",
+    "last_updated_at": "2026-09-16T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lecce-vs-monza-serie-a-2026-09-13",
+    "slug": "lecce-vs-monza-serie-a-2026-09-13",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-13T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Via del Mare",
+      "city": "Lecce"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Valerio Crezzini"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lecce",
+      "slug": "lecce",
+      "code": "LEC",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/lecce"
+    },
+    "away": {
+      "name": "Monza",
+      "slug": "monza",
+      "code": "MON",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/monza"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-l-coulibaly",
+      "anchor": "e-3-0-goal-l-coulibaly",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "L. Coulibaly",
+      "assist": "I. Ilic",
+      "credited_side": "home"
+    },
+    {
+      "id": "10-0-goal-tiago-gabriel",
+      "anchor": "e-10-0-goal-tiago-gabriel",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Tiago Gabriel",
+      "assist": "I. Ilic",
+      "credited_side": "home"
+    },
+    {
+      "id": "20-0-goal-r-mangas",
+      "anchor": "e-20-0-goal-r-mangas",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "R. Mangas",
+      "assist": "S. Birindelli",
+      "credited_side": "away"
+    },
+    {
+      "id": "21-0-goal-l-coulibaly",
+      "anchor": "e-21-0-goal-l-coulibaly",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "L. Coulibaly",
+      "assist": "D. Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-goal-e-zeballos",
+      "anchor": "e-89-0-goal-e-zeballos",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "E. Zeballos",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-l-coulibaly",
+      "anchor": "e-3-0-goal-l-coulibaly",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "L. Coulibaly",
+      "assist": "I. Ilic",
+      "credited_side": "home"
+    },
+    {
+      "id": "10-0-goal-tiago-gabriel",
+      "anchor": "e-10-0-goal-tiago-gabriel",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Tiago Gabriel",
+      "assist": "I. Ilic",
+      "credited_side": "home"
+    },
+    {
+      "id": "20-0-goal-r-mangas",
+      "anchor": "e-20-0-goal-r-mangas",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "R. Mangas",
+      "assist": "S. Birindelli",
+      "credited_side": "away"
+    },
+    {
+      "id": "21-0-goal-l-coulibaly",
+      "anchor": "e-21-0-goal-l-coulibaly",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "L. Coulibaly",
+      "assist": "D. Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-yellow_card-k-ndri",
+      "anchor": "e-38-0-yellow-card-k-ndri",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "K. Ndri"
+    },
+    {
+      "id": "46-0-substitution-r-mangas",
+      "anchor": "e-46-0-substitution-r-mangas",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "R. Mangas",
+      "detail": "On: A. Bakoune"
+    },
+    {
+      "id": "46-0-substitution-k-ndri",
+      "anchor": "e-46-0-substitution-k-ndri",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "K. Ndri",
+      "detail": "On: S. Pierotti"
+    },
+    {
+      "id": "64-0-substitution-j-robinson",
+      "anchor": "e-64-0-substitution-j-robinson",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "J. Robinson",
+      "detail": "On: P. Cutrone"
+    },
+    {
+      "id": "64-0-substitution-a-colpani",
+      "anchor": "e-64-0-substitution-a-colpani",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "A. Colpani",
+      "detail": "On: E. Zeballos"
+    },
+    {
+      "id": "66-0-substitution-i-ilic",
+      "anchor": "e-66-0-substitution-i-ilic",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "I. Ilic",
+      "detail": "On: O. Ngom"
+    },
+    {
+      "id": "74-0-substitution-j-monteiro",
+      "anchor": "e-74-0-substitution-j-monteiro",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "J. Monteiro",
+      "detail": "On: A. Fatah"
+    },
+    {
+      "id": "74-0-substitution-n-stulic",
+      "anchor": "e-74-0-substitution-n-stulic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "N. Stulic",
+      "detail": "On: P. Esteban"
+    },
+    {
+      "id": "75-0-substitution-g-varela",
+      "anchor": "e-75-0-substitution-g-varela",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "G. Varela",
+      "detail": "On: O. Forson"
+    },
+    {
+      "id": "84-0-substitution-e-akinsanmiro",
+      "anchor": "e-84-0-substitution-e-akinsanmiro",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "E. Akinsanmiro",
+      "detail": "On: M. Mout"
+    },
+    {
+      "id": "85-0-substitution-y-maleh",
+      "anchor": "e-85-0-substitution-y-maleh",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "Y. Maleh",
+      "detail": "On: M. Kaba"
+    },
+    {
+      "id": "89-0-goal-e-zeballos",
+      "anchor": "e-89-0-goal-e-zeballos",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monza",
+      "player": "E. Zeballos",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-yellow_card-d-veiga",
+      "anchor": "e-90-0-yellow-card-d-veiga",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lecce",
+      "player": "D. Veiga"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lecce",
+      "team_slug": "lecce",
+      "formation": "4-3-3",
+      "coach": "Eusebio Di Francesco",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Wladimiro Falcone",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Danilo Veiga",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Jamil Siebert",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Tiago Gabriel",
+          "position": "DF",
+          "slug": "tiago-gabriel"
+        },
+        {
+          "number": 25,
+          "name": "Antonino Gallo",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Lassana Coulibaly",
+          "position": "MF",
+          "slug": "l-coulibaly"
+        },
+        {
+          "number": 14,
+          "name": "Youssef Maleh",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Ivan Ilić",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N'Dri Konan",
+          "position": "FW",
+          "slug": "k-ndri"
+        },
+        {
+          "number": 9,
+          "name": "Nikola Štulić",
+          "position": "FW",
+          "slug": "n-stulic"
+        },
+        {
+          "number": 99,
+          "name": "Joël Monteiro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "Alexandru Borbei",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Marco Bleve",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Kialonda Gaspar",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Corrie Ndaba",
+          "position": "DF",
+          "slug": "c-ndaba"
+        },
+        {
+          "number": 18,
+          "name": "Gaby Jean",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Ali Dembélé",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Elijah Scott",
+          "position": "DF"
+        },
+        {
+          "number": 79,
+          "name": "Oumar Ngom",
+          "position": "MF",
+          "slug": "o-ngom"
+        },
+        {
+          "number": 77,
+          "name": "Mohamed Kaba",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Sadik Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Olaf Gorter",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Santiago Pierotti",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Amar Fatah",
+          "position": "FW",
+          "slug": "a-ahmed-fatah"
+        },
+        {
+          "number": 22,
+          "name": "Paco Esteban",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Monza",
+      "team_slug": "monza",
+      "formation": "3-4-2-1",
+      "coach": "Ivan Juric",
+      "starting_xi": [
+        {
+          "number": 20,
+          "name": "Demba Thiam",
+          "position": "GK"
+        },
+        {
+          "number": 60,
+          "name": "Eddy Kouadio",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Lorenzo Lucchesi",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Andrea Carboni",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Samuele Birindelli",
+          "position": "MF"
+        },
+        {
+          "number": 90,
+          "name": "Michael Folorunsho",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Ebenezer Akinsanmiro",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ricardo Mangas",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Andrea Colpani",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "Jay Robinson",
+          "position": "FW",
+          "slug": "jay-robinson"
+        },
+        {
+          "number": 9,
+          "name": "Gustavo Varela",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Noel Törnqvist",
+          "position": "GK"
+        },
+        {
+          "number": 43,
+          "name": "Aljaz Strajnar",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Yvan Maye",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Adam Bakoune",
+          "position": "DF",
+          "slug": "a-bakoune"
+        },
+        {
+          "number": 2,
+          "name": "Saba Goglichidze",
+          "position": "DF",
+          "slug": "s-goglichidze"
+        },
+        {
+          "number": 6,
+          "name": "Valentin Antov",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Manga Foe Ondoa",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Leonardo Colombo",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Mathis Mout",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Omari Forson",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Exequiel Zeballos",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Dany Mota",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Patrick Cutrone",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 39,
+      "away": 61,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.08,
+      "away": 2.74,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 315,
+      "away": 486,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 74,
+      "away": 83,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

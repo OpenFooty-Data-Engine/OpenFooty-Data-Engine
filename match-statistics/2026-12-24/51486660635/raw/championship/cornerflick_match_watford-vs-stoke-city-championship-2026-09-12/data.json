@@ -1,0 +1,548 @@
+{
+  "meta": {
+    "id": "cornerflick:match:watford-vs-stoke-city-championship-2026-09-12",
+    "url": "https://cornerflick.com/football/championship/matches/watford-vs-stoke-city-championship-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:56:12+00:00",
+    "last_updated_at": "2026-09-15T23:00:53+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:watford-vs-stoke-city-championship-2026-09-12",
+    "slug": "watford-vs-stoke-city-championship-2026-09-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 7",
+    "matchday": 7,
+    "kickoff_at": "2026-09-12T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Vicarage Road",
+      "city": "Watford"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "L. Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Watford",
+      "slug": "watford",
+      "code": "WAT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/watford"
+    },
+    "away": {
+      "name": "Stoke City",
+      "slug": "stoke-city",
+      "code": "STO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/stoke-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-4-goal-jack-mcglynn",
+      "anchor": "e-45-4-goal-jack-mcglynn",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Jack Mcglynn",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-eric-junior-bocat",
+      "anchor": "e-57-0-goal-eric-junior-bocat",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Eric Junior Bocat",
+      "assist": "Lamine Cissé",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-goal-amin-nabizada",
+      "anchor": "e-90-1-goal-amin-nabizada",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Amin Nabizada",
+      "assist": "Edo Kayembe",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-yellow_card-iker-bravo",
+      "anchor": "e-19-0-yellow-card-iker-bravo",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo"
+    },
+    {
+      "id": "33-0-yellow_card-el-hadji-soumare",
+      "anchor": "e-33-0-yellow-card-el-hadji-soumare",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "El Hadji Soumare"
+    },
+    {
+      "id": "42-0-substitution-jordan-zemura",
+      "anchor": "e-42-0-substitution-jordan-zemura",
+      "minute": 42,
+      "clock": "42'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Jordan Zemura",
+      "detail": "On: Haktab Omar Traore"
+    },
+    {
+      "id": "45-4-goal-jack-mcglynn",
+      "anchor": "e-45-4-goal-jack-mcglynn",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Jack Mcglynn",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-eric-junior-bocat",
+      "anchor": "e-57-0-goal-eric-junior-bocat",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Eric Junior Bocat",
+      "assist": "Lamine Cissé",
+      "credited_side": "away"
+    },
+    {
+      "id": "58-0-substitution-stephy-mavididi",
+      "anchor": "e-58-0-substitution-stephy-mavididi",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Stephy Mavididi",
+      "detail": "On: Rocco Vata"
+    },
+    {
+      "id": "58-0-substitution-othmane-maamma",
+      "anchor": "e-58-0-substitution-othmane-maamma",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Othmane Maamma",
+      "detail": "On: Amin Nabizada"
+    },
+    {
+      "id": "65-0-substitution-lamine-cisse",
+      "anchor": "e-65-0-substitution-lamine-cisse",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Lamine Cissé",
+      "detail": "On: George Hirst"
+    },
+    {
+      "id": "69-0-substitution-iker-bravo",
+      "anchor": "e-69-0-substitution-iker-bravo",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo",
+      "detail": "On: Luca Kjerrumgaard"
+    },
+    {
+      "id": "80-0-substitution-eric-junior-bocat",
+      "anchor": "e-80-0-substitution-eric-junior-bocat",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Eric Junior Bocat",
+      "detail": "On: Luca Bombino"
+    },
+    {
+      "id": "82-0-yellow_card-george-hirst",
+      "anchor": "e-82-0-yellow-card-george-hirst",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "George Hirst"
+    },
+    {
+      "id": "90-0-substitution-jack-mcglynn",
+      "anchor": "e-90-0-substitution-jack-mcglynn",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Jack Mcglynn",
+      "detail": "On: Ben Pearson"
+    },
+    {
+      "id": "90-1-goal-amin-nabizada",
+      "anchor": "e-90-1-goal-amin-nabizada",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Amin Nabizada",
+      "assist": "Edo Kayembe",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-amin-nabizada",
+      "anchor": "e-90-3-yellow-card-amin-nabizada",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Amin Nabizada"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Watford",
+      "team_slug": "watford",
+      "formation": "4-2-3-1",
+      "coach": "A. Dionisi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Ravaglia",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "K. Keben",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "M. Pollock",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. Coulibaly",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "J. Zemura",
+          "position": "DF",
+          "slug": "j-zemura"
+        },
+        {
+          "number": 39,
+          "name": "E. Kayembe",
+          "position": "MF",
+          "slug": "edo-kayembe"
+        },
+        {
+          "number": 5,
+          "name": "H. Kyprianou",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "O. Maamma",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Iker Bravo",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "S. Mavididi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Doumbia",
+          "position": "FW",
+          "slug": "m-doumbia"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "M. Antonio",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "D. Bachmann",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "L. Kjerrumgaard",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Amin Nabizada",
+          "position": "FW",
+          "slug": "amin-nabizada"
+        },
+        {
+          "number": 23,
+          "name": "O. Traoré",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "R. Vata",
+          "position": "FW",
+          "slug": "r-vata"
+        },
+        {
+          "number": 24,
+          "name": "S. Walker",
+          "position": "GK"
+        },
+        {
+          "number": 56,
+          "name": "Albert Eames",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stoke City",
+      "team_slug": "stoke-city",
+      "formation": "3-5-2",
+      "coach": "M. Robins",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "V. Johansson",
+          "position": "GK",
+          "slug": "viktor-johansson"
+        },
+        {
+          "number": 16,
+          "name": "B. Wilmot",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Talovierov",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Graham",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "J. Devenny",
+          "position": "MF",
+          "slug": "j-devenny"
+        },
+        {
+          "number": 27,
+          "name": "El Hadji Djibril Soumaré",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Galbraith",
+          "position": "MF",
+          "slug": "e-galbraith"
+        },
+        {
+          "number": 17,
+          "name": "E. Bocat",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "L. Cissé",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "J. McGlynn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "B. Gibson",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Griffiths",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "G. Hirst",
+          "position": "FW",
+          "slug": "george-hirst"
+        },
+        {
+          "number": 42,
+          "name": "M. Manhoef",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "B. Pearson",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "T. Rigo",
+          "position": "MF",
+          "slug": "t-rigo"
+        },
+        {
+          "number": 9,
+          "name": "R. Boženík",
+          "position": "FW",
+          "slug": "r-bozenik"
+        },
+        {
+          "number": 21,
+          "name": "L. Bombino",
+          "position": "DF",
+          "slug": "l-bombino"
+        },
+        {
+          "number": 43,
+          "name": "F. Anderson",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 40,
+      "away": 60,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 366,
+      "away": 539,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

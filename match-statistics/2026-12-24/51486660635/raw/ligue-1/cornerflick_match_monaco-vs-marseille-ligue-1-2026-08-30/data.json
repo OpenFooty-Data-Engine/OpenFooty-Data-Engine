@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "id": "cornerflick:match:monaco-vs-marseille-ligue-1-2026-08-30",
+    "url": "https://cornerflick.com/football/ligue-1/matches/monaco-vs-marseille-ligue-1-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:06:29+00:00",
+    "last_updated_at": "2026-09-02T23:00:06+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:monaco-vs-marseille-ligue-1-2026-08-30",
+    "slug": "monaco-vs-marseille-ligue-1-2026-08-30",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T18:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Monaco",
+      "slug": "monaco",
+      "code": "MON",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/monaco"
+    },
+    "away": {
+      "name": "Marseille",
+      "slug": "marseille",
+      "code": "MAR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/marseille"
+    }
+  },
+  "goals": [
+    {
+      "id": "13-0-goal-p-brunner",
+      "anchor": "e-13-0-goal-p-brunner",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "P. Brunner",
+      "assist": "A. Golovin",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-p-brunner",
+      "anchor": "e-54-0-goal-p-brunner",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "P. Brunner",
+      "assist": "E. Dier",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-goal-p-brunner",
+      "anchor": "e-13-0-goal-p-brunner",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "P. Brunner",
+      "assist": "A. Golovin",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-yellow_card-d-zakaria",
+      "anchor": "e-42-0-yellow-card-d-zakaria",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "D. Zakaria"
+    },
+    {
+      "id": "43-0-yellow_card-l-camara",
+      "anchor": "e-43-0-yellow-card-l-camara",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "L. Camara"
+    },
+    {
+      "id": "46-0-substitution-h-abdelli",
+      "anchor": "e-46-0-substitution-h-abdelli",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "H. Abdelli",
+      "detail": "On: T. Nnadi"
+    },
+    {
+      "id": "46-0-substitution-q-timber",
+      "anchor": "e-46-0-substitution-q-timber",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Q. Timber",
+      "detail": "On: K. Abdallah"
+    },
+    {
+      "id": "54-0-goal-p-brunner",
+      "anchor": "e-54-0-goal-p-brunner",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "P. Brunner",
+      "assist": "E. Dier",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-g-kondogbia",
+      "anchor": "e-59-0-substitution-g-kondogbia",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "G. Kondogbia",
+      "detail": "On: N. Aguerd"
+    },
+    {
+      "id": "74-0-substitution-t-nnadi",
+      "anchor": "e-74-0-substitution-t-nnadi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "T. Nnadi",
+      "detail": "On: N. Maupay"
+    },
+    {
+      "id": "82-0-substitution-a-golovin",
+      "anchor": "e-82-0-substitution-a-golovin",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "A. Golovin",
+      "detail": "On: M. Abline"
+    },
+    {
+      "id": "82-0-substitution-m-coulibaly",
+      "anchor": "e-82-0-substitution-m-coulibaly",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "M. Coulibaly",
+      "detail": "On: A. Soubeir"
+    },
+    {
+      "id": "82-0-substitution-p-brunner",
+      "anchor": "e-82-0-substitution-p-brunner",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "P. Brunner",
+      "detail": "On: M. Biereth"
+    },
+    {
+      "id": "85-0-substitution-s-idumbo",
+      "anchor": "e-85-0-substitution-s-idumbo",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "S. Idumbo",
+      "detail": "On: M. Detourbet"
+    },
+    {
+      "id": "85-0-substitution-a-gomes",
+      "anchor": "e-85-0-substitution-a-gomes",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "A. Gomes",
+      "detail": "On: F. Moumbagna"
+    },
+    {
+      "id": "89-0-yellow_card-nazinho",
+      "anchor": "e-89-0-yellow-card-nazinho",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "Nazinho"
+    },
+    {
+      "id": "90-2-yellow_card-l-hradecky",
+      "anchor": "e-90-2-yellow-card-l-hradecky",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monaco",
+      "player": "L. Hradecky"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Monaco",
+      "team_slug": "monaco",
+      "formation": "4-2-3-1",
+      "coach": "Luis Filipe",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Lukáš Hrádecký",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Vanderson",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Sadibou Sané",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Eric Dier",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Nazinho",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Lamine Camara",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Denis Zakaria",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Stanis Idumbo Muzambo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Aleksandr Golovin",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Mamadou Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Paris Brunner",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Philipp Köhn",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Jordan Teze",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Thilo Kehrer",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Christian Mawissa",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Mathys Detourbet",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "Anis Soubeir",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Mika Biereth",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Matthis Abline",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Safouane Benzahra",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Marseille",
+      "team_slug": "marseille",
+      "formation": "4-2-3-1",
+      "coach": "Bruno Genesio",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "Jeffrey De Lange",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Timothy Weah",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Conrad Jaden Egan-Riley",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Nayef Aguerd",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Emerson",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Pierre-Emile Højbjerg",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Geoffrey Kondogbia",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Amine Harit",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Angel Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Quinten Timber",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Amine Gouiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 92,
+          "name": "Théo Vermot",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Derek Cornelius",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Ulisses Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Himad Abdelli",
+          "position": "MF"
+        },
+        {
+          "number": 48,
+          "name": "Keyliane Abdallah",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Tochukwu Nnadi",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "Tadjidine Mmadi",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Neal Maupay",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Faris Moumbagna",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 35,
+      "away": 65,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.49,
+      "away": 1.22,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 354,
+      "away": 647,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 87,
+      "away": 91,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

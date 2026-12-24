@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lazio-vs-ac-milan-serie-a-2026-09-12",
+    "url": "https://cornerflick.com/football/serie-a/matches/lazio-vs-ac-milan-serie-a-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:36:30+00:00",
+    "last_updated_at": "2026-09-15T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lazio-vs-ac-milan-serie-a-2026-09-12",
+    "slug": "lazio-vs-ac-milan-serie-a-2026-09-12",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-09-12T16:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stadio Olimpico",
+      "city": "Rome"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matteo Marcenaro"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lazio",
+      "slug": "lazio",
+      "code": "LAZ",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lazio"
+    },
+    "away": {
+      "name": "AC Milan",
+      "slug": "ac-milan",
+      "code": "ACM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/ac-milan"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-m-cancellieri",
+      "anchor": "e-10-0-goal-m-cancellieri",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "M. Cancellieri",
+      "assist": "M. Zaccagni",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-t-noslin",
+      "anchor": "e-39-0-goal-t-noslin",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "T. Noslin",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-goal-d-moreira",
+      "anchor": "e-65-0-goal-d-moreira",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "D. Moreira",
+      "assist": "C. Pulisic",
+      "credited_side": "away"
+    },
+    {
+      "id": "67-0-goal-d-moreira",
+      "anchor": "e-67-0-goal-d-moreira",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "D. Moreira",
+      "assist": "A. Rabiot",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-goal-m-cancellieri",
+      "anchor": "e-10-0-goal-m-cancellieri",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "M. Cancellieri",
+      "assist": "M. Zaccagni",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-goal-t-noslin",
+      "anchor": "e-39-0-goal-t-noslin",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "T. Noslin",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-substitution-r-loftus-cheek",
+      "anchor": "e-46-0-substitution-r-loftus-cheek",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "R. Loftus-Cheek",
+      "detail": "On: C. Pulisic"
+    },
+    {
+      "id": "46-0-substitution-p-estupinan",
+      "anchor": "e-46-0-substitution-p-estupinan",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "P. Estupinan",
+      "detail": "On: D. Moreira"
+    },
+    {
+      "id": "46-0-substitution-l-modric",
+      "anchor": "e-46-0-substitution-l-modric",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "L. Modric",
+      "detail": "On: Y. Musah"
+    },
+    {
+      "id": "58-0-substitution-m-cancellieri",
+      "anchor": "e-58-0-substitution-m-cancellieri",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "M. Cancellieri",
+      "detail": "On: G. Isaksen"
+    },
+    {
+      "id": "58-0-substitution-t-noslin",
+      "anchor": "e-58-0-substitution-t-noslin",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "T. Noslin",
+      "detail": "On: A. Pinamonti"
+    },
+    {
+      "id": "59-0-yellow_card-c-pulisic",
+      "anchor": "e-59-0-yellow-card-c-pulisic",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "C. Pulisic"
+    },
+    {
+      "id": "63-0-yellow_card-r-belahyane",
+      "anchor": "e-63-0-yellow-card-r-belahyane",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "R. Belahyane"
+    },
+    {
+      "id": "64-0-yellow_card-s-pavlovic",
+      "anchor": "e-64-0-yellow-card-s-pavlovic",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "S. Pavlovic"
+    },
+    {
+      "id": "65-0-goal-d-moreira",
+      "anchor": "e-65-0-goal-d-moreira",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "D. Moreira",
+      "assist": "C. Pulisic",
+      "credited_side": "away"
+    },
+    {
+      "id": "67-0-goal-d-moreira",
+      "anchor": "e-67-0-goal-d-moreira",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "D. Moreira",
+      "assist": "A. Rabiot",
+      "credited_side": "away"
+    },
+    {
+      "id": "74-0-substitution-k-taylor",
+      "anchor": "e-74-0-substitution-k-taylor",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "K. Taylor",
+      "detail": "On: A. Gudmundsson"
+    },
+    {
+      "id": "77-0-substitution-a-cisse",
+      "anchor": "e-77-0-substitution-a-cisse",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "A. Cisse",
+      "detail": "On: O. Hutchinson"
+    },
+    {
+      "id": "78-0-yellow_card-m-zaccagni",
+      "anchor": "e-78-0-yellow-card-m-zaccagni",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "M. Zaccagni"
+    },
+    {
+      "id": "84-0-substitution-j-sutalo",
+      "anchor": "e-84-0-substitution-j-sutalo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "J. Sutalo",
+      "detail": "On: D. Leite"
+    },
+    {
+      "id": "84-0-substitution-r-floriani",
+      "anchor": "e-84-0-substitution-r-floriani",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lazio",
+      "player": "R. Floriani",
+      "detail": "On: M. Lazzari"
+    },
+    {
+      "id": "85-0-substitution-g-ramos",
+      "anchor": "e-85-0-substitution-g-ramos",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "G. Ramos",
+      "detail": "On: F. Camarda"
+    },
+    {
+      "id": "86-0-yellow_card-m-gila",
+      "anchor": "e-86-0-yellow-card-m-gila",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AC Milan",
+      "player": "M. Gila"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lazio",
+      "team_slug": "lazio",
+      "formation": "4-3-3",
+      "coach": "Gennaro Gattuso",
+      "starting_xi": [
+        {
+          "number": 35,
+          "name": "Christos Mandas",
+          "position": "GK",
+          "slug": "c-mandas"
+        },
+        {
+          "number": 15,
+          "name": "Romano Floriani Mussolini",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Josip Šutalo",
+          "position": "DF",
+          "slug": "josip-sutalo"
+        },
+        {
+          "number": 25,
+          "name": "Oliver Provstgaard",
+          "position": "DF",
+          "slug": "o-provstgaard"
+        },
+        {
+          "number": 17,
+          "name": "Nuno Tavares",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Davide Frattesi",
+          "position": "MF",
+          "slug": "d-frattesi"
+        },
+        {
+          "number": 21,
+          "name": "Reda Belahyane",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Kenneth Taylor",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Matteo Cancellieri",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Tijjani Noslin",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Mattia Zaccagni",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "Davide Renzetti",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "Edoardo Motta",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Ricardo Bordon",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Alfonso Pedraza",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Manuel Lazzari",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "Valerio Farcomeni",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Adrian Przyborek",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "Danilo Cataldi",
+          "position": "MF"
+        },
+        {
+          "number": 63,
+          "name": "Federico Serra",
+          "position": "FW"
+        },
+        {
+          "number": 80,
+          "name": "Albert Guðmundsson",
+          "position": "FW",
+          "slug": "a-gudmundsson"
+        },
+        {
+          "number": 11,
+          "name": "Gustav Isaksen",
+          "position": "FW",
+          "slug": "g-isaksen"
+        },
+        {
+          "number": 9,
+          "name": "Andrea Pinamonti",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "AC Milan",
+      "team_slug": "ac-milan",
+      "formation": "3-4-2-1",
+      "coach": "Ruben Amorim",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "Mike Maignan",
+          "position": "GK",
+          "slug": "mike-maignan"
+        },
+        {
+          "number": 34,
+          "name": "Mario Gila",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Koni De Winter",
+          "position": "DF",
+          "slug": "koni-de-winter"
+        },
+        {
+          "number": 31,
+          "name": "Strahinja Pavlović",
+          "position": "DF",
+          "slug": "s-pavlovic"
+        },
+        {
+          "number": 21,
+          "name": "Samuel Chukwueze",
+          "position": "MF",
+          "slug": "s-chukwueze"
+        },
+        {
+          "number": 14,
+          "name": "Luka Modrić",
+          "position": "MF",
+          "slug": "luka-modric"
+        },
+        {
+          "number": 12,
+          "name": "Adrien Rabiot",
+          "position": "MF",
+          "slug": "adrien-rabiot"
+        },
+        {
+          "number": 2,
+          "name": "Pervis Estupiñán",
+          "position": "MF",
+          "slug": "pervis-estupinan"
+        },
+        {
+          "number": 8,
+          "name": "Ruben Loftus-Cheek",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "Alphadjo Cissè",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Gonçalo Ramos",
+          "position": "FW",
+          "slug": "goncalo-ramos"
+        }
+      ],
+      "bench": [
+        {
+          "number": 96,
+          "name": "Lorenzo Torriani",
+          "position": "GK",
+          "slug": "l-torriani"
+        },
+        {
+          "number": 1,
+          "name": "Pietro Terracciano",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Sankhoun Diawara",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Filippo Terracciano",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "Matteo Gabbia",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Fikayo Tomori",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Christian Comotto",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Davide Bartesaghi",
+          "position": "DF",
+          "slug": "d-bartesaghi"
+        },
+        {
+          "number": 30,
+          "name": "Ardon Jashari",
+          "position": "MF",
+          "slug": "ardon-jashari"
+        },
+        {
+          "number": 20,
+          "name": "Omari Hutchinson",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Diego Moreira",
+          "position": "FW",
+          "slug": "diego-moreira"
+        },
+        {
+          "number": 56,
+          "name": "Alexis Saelemaekers",
+          "position": "FW",
+          "slug": "alexis-saelemaekers"
+        },
+        {
+          "number": 80,
+          "name": "Yunus Musah",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "Francesco Camarda",
+          "position": "FW",
+          "slug": "f-camarda"
+        },
+        {
+          "number": 11,
+          "name": "Christian Pulišić",
+          "position": "MF",
+          "slug": "christian-pulisic"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 34,
+      "away": 66,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.05,
+      "away": 1.08,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 313,
+      "away": 624,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 82,
+      "away": 91,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    }
+  ]
+}

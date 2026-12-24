@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nacional-vs-alverca-primeira-liga-2026-09-12",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/nacional-vs-alverca-primeira-liga-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:56+00:00",
+    "last_updated_at": "2026-09-15T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nacional-vs-alverca-primeira-liga-2026-09-12",
+    "slug": "nacional-vs-alverca-primeira-liga-2026-09-12",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-12T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "city": "Funchal"
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Nacional",
+      "slug": "nacional",
+      "code": "NAC",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/nacional"
+    },
+    "away": {
+      "name": "Alverca",
+      "slug": "alverca",
+      "code": "ALV",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/alverca"
+    }
+  },
+  "goals": [
+    {
+      "id": "34-0-goal-francisco-chissumba",
+      "anchor": "e-34-0-goal-francisco-chissumba",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Francisco Chissumba",
+      "assist": "Francisco Chiquinho",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-goal-dawda-camara-sankhare",
+      "anchor": "e-36-0-goal-dawda-camara-sankhare",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Dawda Camara Sankharé",
+      "assist": "Diogo Spencer",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-goal-dawda-camara-sankhare",
+      "anchor": "e-42-0-goal-dawda-camara-sankhare",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Dawda Camara Sankharé",
+      "assist": "Diogo Spencer",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-goal-matchoi-djalo",
+      "anchor": "e-81-0-goal-matchoi-djalo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Matchoi Djaló",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-yellow_card-yaya-bojang",
+      "anchor": "e-18-0-yellow-card-yaya-bojang",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Yaya Bojang"
+    },
+    {
+      "id": "34-0-goal-francisco-chissumba",
+      "anchor": "e-34-0-goal-francisco-chissumba",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Francisco Chissumba",
+      "assist": "Francisco Chiquinho",
+      "credited_side": "away"
+    },
+    {
+      "id": "36-0-goal-dawda-camara-sankhare",
+      "anchor": "e-36-0-goal-dawda-camara-sankhare",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Dawda Camara Sankharé",
+      "assist": "Diogo Spencer",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-goal-dawda-camara-sankhare",
+      "anchor": "e-42-0-goal-dawda-camara-sankhare",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Dawda Camara Sankharé",
+      "assist": "Diogo Spencer",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-daniel-de-melo-araujo-junior",
+      "anchor": "e-45-0-substitution-daniel-de-melo-araujo-junior",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Daniel de Melo Araujo Junior",
+      "detail": "On: Matchoi Djaló"
+    },
+    {
+      "id": "45-0-substitution-markus-jensen",
+      "anchor": "e-45-0-substitution-markus-jensen",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Markus Jensen",
+      "detail": "On: Song Min-kyu"
+    },
+    {
+      "id": "48-0-yellow_card-dawda-camara-sankhare",
+      "anchor": "e-48-0-yellow-card-dawda-camara-sankhare",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Dawda Camara Sankharé"
+    },
+    {
+      "id": "54-0-substitution-matheus-dos-santos-dias",
+      "anchor": "e-54-0-substitution-matheus-dos-santos-dias",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Matheus dos Santos Dias",
+      "detail": "On: Chiheb Labidi"
+    },
+    {
+      "id": "65-0-substitution-francisco-chiquinho",
+      "anchor": "e-65-0-substitution-francisco-chiquinho",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Francisco Chiquinho",
+      "detail": "On: Matheus Franca"
+    },
+    {
+      "id": "66-0-substitution-lucas-figueiredo-dos-santos",
+      "anchor": "e-66-0-substitution-lucas-figueiredo-dos-santos",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Lucas Figueiredo dos Santos",
+      "detail": "On: André Vidigal"
+    },
+    {
+      "id": "69-0-substitution-stavros-gavriel",
+      "anchor": "e-69-0-substitution-stavros-gavriel",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Stavros Gavriel",
+      "detail": "On: Allen Obando"
+    },
+    {
+      "id": "72-0-substitution-dawda-camara-sankhare",
+      "anchor": "e-72-0-substitution-dawda-camara-sankhare",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Dawda Camara Sankharé",
+      "detail": "On: Vivaldo Semedo"
+    },
+    {
+      "id": "73-0-yellow_card-diogo-spencer",
+      "anchor": "e-73-0-yellow-card-diogo-spencer",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Diogo Spencer"
+    },
+    {
+      "id": "78-0-substitution-pablo-ruan",
+      "anchor": "e-78-0-substitution-pablo-ruan",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Pablo Ruan",
+      "detail": "On: Fernando Nava Ortega"
+    },
+    {
+      "id": "79-0-substitution-davy-gui",
+      "anchor": "e-79-0-substitution-davy-gui",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Davy Gui",
+      "detail": "On: Rayan Lucas"
+    },
+    {
+      "id": "79-0-substitution-isaac-james",
+      "anchor": "e-79-0-substitution-isaac-james",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Alverca",
+      "player": "Isaac James",
+      "detail": "On: Cedric Nuozzi"
+    },
+    {
+      "id": "81-0-goal-matchoi-djalo",
+      "anchor": "e-81-0-goal-matchoi-djalo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nacional",
+      "player": "Matchoi Djaló",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nacional",
+      "team_slug": "nacional",
+      "formation": "3-4-3",
+      "coach": "Alexandre Santos",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Renato Bellucci",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Francisco Gonçalves",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Matheus Dias",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Zé Vitor",
+          "position": "DF"
+        },
+        {
+          "number": 52,
+          "name": "Wesley Gasolina",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "M. Jensen",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Miguel Baeza",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "W. Kokolo",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "S. Gavriel",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "Pablo Ruan",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "junior daniel",
+          "position": "MF"
+        }
+      ],
+      "bench": [
+        {
+          "number": 88,
+          "name": "Deivison",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Daniel cruz la de",
+          "position": "DF"
+        },
+        {
+          "number": 50,
+          "name": "Kevyn",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Mateus Iseppe",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "F. Nava",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "A. Obando",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "C. Labidi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Matchoi Djaló",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "João Gonçalves",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Ivanildo Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Joel da Silva",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Song Min-Kyu",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Alverca",
+      "team_slug": "alverca",
+      "formation": "3-4-3",
+      "coach": "Sérgio Ferreira",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Matheus Mendes",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Y. Bojang",
+          "position": "DF",
+          "slug": "y-bojang"
+        },
+        {
+          "number": 21,
+          "name": "Sergi Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "I. James",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Diogo Filipe Spencer Marques",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "D. Gui",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "Ian Luccas",
+          "position": "MF"
+        },
+        {
+          "number": 55,
+          "name": "Francisco Chissumba",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Chiquinho",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "D. Camara",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Figueiredo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "I. Julian",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Z. Kassary",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Matheus França",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "jr samy merheg",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "C. Nuozzi",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "André Paulo",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "Rayan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Vivaldo Semedo",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Toni Tamarit",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "André Vidigal",
+          "position": "FW"
+        },
+        {
+          "number": 93,
+          "name": "Zé Rafael",
+          "position": "MF"
+        },
+        {
+          "number": 91,
+          "name": "Jhonatan",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 468,
+      "away": 357,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

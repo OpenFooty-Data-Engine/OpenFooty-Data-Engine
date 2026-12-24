@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cambuur-vs-nec-nijmegen-eredivisie-2026-09-12",
+    "url": "https://cornerflick.com/football/eredivisie/matches/cambuur-vs-nec-nijmegen-eredivisie-2026-09-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-24T01:55:42+00:00",
+    "last_updated_at": "2026-09-15T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cambuur-vs-nec-nijmegen-eredivisie-2026-09-12",
+    "slug": "cambuur-vs-nec-nijmegen-eredivisie-2026-09-12",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-09-12T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "Kooi Stadion",
+      "city": "Leeuwarden"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "I. Oostrom"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Cambuur",
+      "slug": "cambuur",
+      "code": "CAM",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/cambuur"
+    },
+    "away": {
+      "name": "NEC Nijmegen",
+      "slug": "nec-nijmegen",
+      "code": "NEC",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nec-nijmegen"
+    }
+  },
+  "goals": [
+    {
+      "id": "21-0-goal-ilyes-hamache",
+      "anchor": "e-21-0-goal-ilyes-hamache",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ilyes Hamache",
+      "assist": "Billy van Duijl",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-ilyes-hamache",
+      "anchor": "e-54-0-goal-ilyes-hamache",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ilyes Hamache",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-iwan-henstra",
+      "anchor": "e-90-2-goal-iwan-henstra",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Iwan Henstra",
+      "assist": "Jamal Amofa",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-goal-ilyes-hamache",
+      "anchor": "e-21-0-goal-ilyes-hamache",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ilyes Hamache",
+      "assist": "Billy van Duijl",
+      "credited_side": "home"
+    },
+    {
+      "id": "32-0-yellow_card-devid-eugene-bouah",
+      "anchor": "e-32-0-yellow-card-devid-eugene-bouah",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Devid Eugene Bouah"
+    },
+    {
+      "id": "35-0-yellow_card-tobias-storm",
+      "anchor": "e-35-0-yellow-card-tobias-storm",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Tobias Storm"
+    },
+    {
+      "id": "37-0-yellow_card-philippe-sandler",
+      "anchor": "e-37-0-yellow-card-philippe-sandler",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Philippe Sandler"
+    },
+    {
+      "id": "45-0-substitution-gonzalo-alejandro-crettaz-ortega",
+      "anchor": "e-45-0-substitution-gonzalo-alejandro-crettaz-ortega",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Gonzalo Alejandro Crettaz Ortega",
+      "detail": "On: Nikolas Polster"
+    },
+    {
+      "id": "54-0-goal-ilyes-hamache",
+      "anchor": "e-54-0-goal-ilyes-hamache",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ilyes Hamache",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-adam-tahaui",
+      "anchor": "e-58-0-substitution-adam-tahaui",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Adam Tahaui",
+      "detail": "On: Emre Mor"
+    },
+    {
+      "id": "58-0-substitution-dennis-geiger",
+      "anchor": "e-58-0-substitution-dennis-geiger",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Dennis Geiger",
+      "detail": "On: Jamiro Monteiro"
+    },
+    {
+      "id": "58-0-substitution-philippe-sandler",
+      "anchor": "e-58-0-substitution-philippe-sandler",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Philippe Sandler",
+      "detail": "On: Bryan Linssen"
+    },
+    {
+      "id": "64-0-substitution-mathieu-maertens",
+      "anchor": "e-64-0-substitution-mathieu-maertens",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Mathieu Maertens",
+      "detail": "On: Jamal Amofa"
+    },
+    {
+      "id": "71-0-substitution-nicolas-binder",
+      "anchor": "e-71-0-substitution-nicolas-binder",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Nicolas Binder",
+      "detail": "On: Sami Bouhoudane"
+    },
+    {
+      "id": "72-0-substitution-fabian-kvam",
+      "anchor": "e-72-0-substitution-fabian-kvam",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Fabian Kvam",
+      "detail": "On: Iwan Henstra"
+    },
+    {
+      "id": "73-0-substitution-emre-mor",
+      "anchor": "e-73-0-substitution-emre-mor",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Emre Mor",
+      "detail": "On: Kevin Kers"
+    },
+    {
+      "id": "84-0-substitution-ilyes-hamache",
+      "anchor": "e-84-0-substitution-ilyes-hamache",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Ilyes Hamache",
+      "detail": "On: Skye Vink"
+    },
+    {
+      "id": "84-0-substitution-devid-eugene-bouah",
+      "anchor": "e-84-0-substitution-devid-eugene-bouah",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Devid Eugene Bouah",
+      "detail": "On: Wiebe Kooistra"
+    },
+    {
+      "id": "87-0-yellow_card-noe-lebreton",
+      "anchor": "e-87-0-yellow-card-noe-lebreton",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Noe Lebreton"
+    },
+    {
+      "id": "90-2-goal-iwan-henstra",
+      "anchor": "e-90-2-goal-iwan-henstra",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Iwan Henstra",
+      "assist": "Jamal Amofa",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-yellow_card-almugera-kabar",
+      "anchor": "e-90-5-yellow-card-almugera-kabar",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Almugera Kabar"
+    },
+    {
+      "id": "90-5-yellow_card-iwan-henstra",
+      "anchor": "e-90-5-yellow-card-iwan-henstra",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cambuur",
+      "player": "Iwan Henstra"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cambuur",
+      "team_slug": "cambuur",
+      "formation": "4-2-3-1",
+      "coach": "J. Plat",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Jansen",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "D. Bouah",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "I. Baouf",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "B. van Duijl",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Costarelli",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "M. Maertens",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Souren",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "F. Kvam",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. El Arguioui",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "I. Hamache",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "N. Binder",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "Ethan Apkakou",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Amofa",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Berkhout",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "S. Bouhoudane",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Iwan Henstra",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "L. Jetten",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "W. Kooistra",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "J. Meijster",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "R. Mulders",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "L. Plogmann",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "S. Vink",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "J. Çeka",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "NEC Nijmegen",
+      "team_slug": "nec-nijmegen",
+      "formation": "3-4-2-1",
+      "coach": "Dick Schreuder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Crettaz",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "T. Storm",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Sandler",
+          "position": "DF"
+        },
+        {
+          "number": 66,
+          "name": "Almugera Raouf Mohammed Kabar",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Adam Tahaui",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "D. Geiger",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "D. Nejašmić",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Clement Bischoff",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "N. Lebreton",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Chery",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "K. Sierhuis",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 77,
+          "name": "A. Thomas",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "D. Tadić",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "N. Polster",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "B. Nuytinck",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Y. Moslih",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "E. Mor",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Jamiro Monteiro",
+          "position": "MF",
+          "slug": "jamiro-monteiro"
+        },
+        {
+          "number": 30,
+          "name": "B. Linssen",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Kevin Kers",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "I. Hansen-Aarøen",
+          "position": "MF",
+          "slug": "i-hansen-aaroen"
+        },
+        {
+          "number": 73,
+          "name": "Gabriel Brás",
+          "position": "DF",
+          "slug": "gabriel-bras"
+        },
+        {
+          "number": 11,
+          "name": "W. Willumsson",
+          "position": "MF",
+          "slug": "w-willumsson"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 259,
+      "away": 428,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ]
+}

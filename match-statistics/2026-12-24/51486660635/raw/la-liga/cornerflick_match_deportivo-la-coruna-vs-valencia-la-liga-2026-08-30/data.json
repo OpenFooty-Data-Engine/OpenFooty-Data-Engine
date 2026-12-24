@@ -1,0 +1,618 @@
+{
+  "meta": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-valencia-la-liga-2026-08-30",
+    "url": "https://cornerflick.com/football/la-liga/matches/deportivo-la-coruna-vs-valencia-la-liga-2026-08-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-23T23:47:19+00:00",
+    "last_updated_at": "2026-09-02T23:00:04+00:00",
+    "source": "API-Football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:deportivo-la-coruna-vs-valencia-la-liga-2026-08-30",
+    "slug": "deportivo-la-coruna-vs-valencia-la-liga-2026-08-30",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "kickoff_at": "2026-08-30T17:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    }
+  },
+  "teams": {
+    "home": {
+      "name": "Deportivo La Coruna",
+      "slug": "deportivo-la-coruna",
+      "code": "DEP",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/deportivo-la-coruna"
+    },
+    "away": {
+      "name": "Valencia",
+      "slug": "valencia",
+      "code": "VAL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/valencia"
+    }
+  },
+  "goals": [
+    {
+      "id": "13-0-own_goal-c-tarrega",
+      "anchor": "e-13-0-own-goal-c-tarrega",
+      "minute": 13,
+      "clock": "13'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "C. Tarrega",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-goal-p-aubameyang",
+      "anchor": "e-17-0-goal-p-aubameyang",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "P. Aubameyang",
+      "assist": "M. Soriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-u-sadiq",
+      "anchor": "e-26-0-goal-u-sadiq",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "U. Sadiq",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-own_goal-m-diakhaby",
+      "anchor": "e-59-0-own-goal-m-diakhaby",
+      "minute": 59,
+      "clock": "59'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "M. Diakhaby",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-own_goal-c-tarrega",
+      "anchor": "e-13-0-own-goal-c-tarrega",
+      "minute": 13,
+      "clock": "13'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "C. Tarrega",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-goal-p-aubameyang",
+      "anchor": "e-17-0-goal-p-aubameyang",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "P. Aubameyang",
+      "assist": "M. Soriano",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-u-sadiq",
+      "anchor": "e-26-0-goal-u-sadiq",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "U. Sadiq",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-own_goal-m-diakhaby",
+      "anchor": "e-59-0-own-goal-m-diakhaby",
+      "minute": 59,
+      "clock": "59'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "M. Diakhaby",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-r-sato",
+      "anchor": "e-60-0-substitution-r-sato",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "R. Sato",
+      "detail": "On: H. Duro"
+    },
+    {
+      "id": "60-0-substitution-l-rioja",
+      "anchor": "e-60-0-substitution-l-rioja",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "L. Rioja",
+      "detail": "On: D. Otorbi"
+    },
+    {
+      "id": "60-0-substitution-j-guerra",
+      "anchor": "e-60-0-substitution-j-guerra",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "J. Guerra",
+      "detail": "On: A. Danjuma"
+    },
+    {
+      "id": "64-0-substitution-r-rodriguez",
+      "anchor": "e-64-0-substitution-r-rodriguez",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "R. Rodriguez",
+      "detail": "On: T. Gijselhart"
+    },
+    {
+      "id": "64-0-yellow_card-m-diakhaby",
+      "anchor": "e-64-0-yellow-card-m-diakhaby",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "M. Diakhaby"
+    },
+    {
+      "id": "66-0-substitution-pepelu",
+      "anchor": "e-66-0-substitution-pepelu",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "Pepelu",
+      "detail": "On: A. Dieng"
+    },
+    {
+      "id": "73-0-substitution-cruz-luismi",
+      "anchor": "e-73-0-substitution-cruz-luismi",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "Cruz Luismi",
+      "detail": "On: Y. Hernandez"
+    },
+    {
+      "id": "73-0-substitution-m-soriano",
+      "anchor": "e-73-0-substitution-m-soriano",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "M. Soriano",
+      "detail": "On: A. Altimira"
+    },
+    {
+      "id": "82-0-substitution-a-martinez",
+      "anchor": "e-82-0-substitution-a-martinez",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Valencia",
+      "player": "A. Martinez",
+      "detail": "On: D. Raba"
+    },
+    {
+      "id": "83-0-substitution-x-navarro",
+      "anchor": "e-83-0-substitution-x-navarro",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "X. Navarro",
+      "detail": "On: M. Loureiro"
+    },
+    {
+      "id": "83-0-substitution-b-nsongo",
+      "anchor": "e-83-0-substitution-b-nsongo",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "B. Nsongo",
+      "detail": "On: J. Asp"
+    },
+    {
+      "id": "90-3-yellow_card-a-altimira",
+      "anchor": "e-90-3-yellow-card-a-altimira",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "A. Altimira"
+    },
+    {
+      "id": "90-4-yellow_card-a-altimira",
+      "anchor": "e-90-4-yellow-card-a-altimira",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "A. Altimira"
+    },
+    {
+      "id": "90-4-red_card-a-altimira",
+      "anchor": "e-90-4-red-card-a-altimira",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Deportivo La Coruna",
+      "player": "A. Altimira"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Deportivo La Coruna",
+      "team_slug": "deportivo-la-coruna",
+      "formation": "4-4-2",
+      "coach": "Antonio Hidalgo",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Leo Román",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Ximo Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Lucas Noubi",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Bright Ede",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Giacomo Quagliata",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Luismi Cruz",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Riki Rodríguez",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Lorenzo Amatucci",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Mario Soriano",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Pierre-Emerick Aubameyang",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "Bil Nsongo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Álvaro Ferllo",
+          "position": "GK"
+        },
+        {
+          "number": 1,
+          "name": "Germán Parreño",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Miguel Loureiro",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Adrià Altimira",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Arnau Comas",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "David Mella",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Teun Gijselhart",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Diego Villares",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Angeliño",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Jonathan Asp Jensen",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Zakaria Eddahchouri",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Yeremay Hernández",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Valencia",
+      "team_slug": "valencia",
+      "formation": "5-3-2",
+      "coach": "Carlos Corberan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Stole Dimitrievski",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Arnau Martínez",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "César Tárrega",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Pepelu",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Mouctar Diakhaby",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Jesús Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Filip Ugrinić",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Luis Rioja",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Javier Guerra",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Umar Sadiq",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "Ryunosuke Sato",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Kayne van Oevelen",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "José Luis Gayà",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "Iker Cordoba",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Alejandro Panach Olmo",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Dimitri Foulquier",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Aliou Dieng",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Jaume Durá",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Aaron Mayol",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Arnaut Danjuma",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "David Otorbi",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Hugo Duro",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Dani Raba",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.42,
+      "away": 1.22,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 450,
+      "away": 544,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 84,
+      "away": 86,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ]
+}
