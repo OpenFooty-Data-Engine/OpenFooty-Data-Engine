@@ -53,10 +53,8 @@ def main() -> int:
     parsed = urlparse(database_url)
     print(f"Target database host: {parsed.hostname or 'unknown'}")
     print(f"Required Neon branch confirmation: {EXPECTED_BRANCH}")
-    if args.commit and not args.promote:
+    if (not args.dry_run) and not args.promote:
         raise SystemExit("--commit requires --promote; canonical writes must be explicit.")
-    if args.promote and not args.commit and not args.dry_run:
-        raise SystemExit("Invalid execution mode.")
 
     input_path = Path(args.input)
     raw = json.loads(input_path.read_text(encoding="utf-8"))
