@@ -1,6 +1,6 @@
 import postgres from "postgres";
 
-const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=12, MAX_PAGE_BYTES=1500000, MAX_BATCH_ITEMS=10;
+const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=8, MAX_PAGE_BYTES=1500000, MAX_BATCH_ITEMS=10;
 const METHOD_VERSION="openfooty-single-worker-population-v1";
 
 export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
@@ -61,8 +61,6 @@ export async function searchWeb(query,isTrustedUrl=()=>true,fetchImpl=fetch){
   {name:"bing-rss",base:"https://www.bing.com",url:"https://www.bing.com/search?format=rss&q=",rss:true},
   {name:"duckduckgo-lite",base:"https://lite.duckduckgo.com",url:"https://lite.duckduckgo.com/lite/?q="},
   {name:"brave",base:"https://search.brave.com",url:"https://search.brave.com/search?q="},
-  {name:"google",base:"https://www.google.com",url:"https://www.google.com/search?gbv=1&q="},
-  {name:"duckduckgo-html",base:"https://html.duckduckgo.com",url:"https://html.duckduckgo.com/html/?q="}
  ];
  const attempts=engines.map(async engine=>{
   const r=await fetchImpl(engine.url+encodeURIComponent(query),{headers:{accept:"text/html,application/rss+xml,application/xml","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"follow",signal:AbortSignal.timeout(6000)});
