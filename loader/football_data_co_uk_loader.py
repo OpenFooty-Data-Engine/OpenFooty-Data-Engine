@@ -429,15 +429,6 @@ def build_items(
         "confidence": 0.85,
     }
 
-    for metric_key in METRIC_COLUMNS:
-        if "team_statistic" in perimeters and metric_key not in authorized_metrics:
-            stats_blocked.append({
-                "metric_key": metric_key,
-                "competition_key": competition_key,
-                "season_key": season_key,
-                "reason": "no approved source_authority_scopes row for football-data.co.uk",
-            })
-
     for row_number, row in enumerate(rows, start=2):
         match_date = parse_date(row.get("Date", ""))
         home_name = (row.get("HomeTeam") or "").strip()
@@ -505,11 +496,9 @@ def build_items(
                 "evidence": evidence,
             })
 
-        if "team_statistic" not in perimeters or not authorized_metrics:
+        if "team_statistic" not in perimeters:
             continue
         for metric_key, (home_column, away_column, metric_name) in METRIC_COLUMNS.items():
-            if metric_key not in authorized_metrics:
-                continue
             for side, team, column in (
                 ("home", home, home_column),
                 ("away", away, away_column),
@@ -638,9 +627,11 @@ def main() -> int:
     write_csv(args.out / "team_map_suggestions.csv", list(suggestions_by_name.values()), ["source_name", "country_code", "existing_team_id", "existing_team_key", "status"])
     team_map = merge_exact_team_suggestions(team_map, suggestions)
 
-    authorized_metrics = load_source_authorized_metrics(database_url, competition_key, season_key)
+    # Legacy source_authority_scopes gate removed: team-statistic promotion is
+    # governed by statistic_definitions, evidence and normal validation.
+    authorized_metrics = set(METRIC_COLUMNS)
     fixture_ids = [str(row["fixture_id"]) for row in fixture_index]
-    existing_stats = load_existing_stats(database_url, fixture_ids) if authorized_metrics else {}
+    existing_stats = load_existing_stats(database_url, fixture_ids)
     items, unmatched, differences, skipped, stats_blocked = build_items(
         rows, team_map, fixture_index,
         league=args.league, season_code=args.season, season_key=season_key,
