@@ -251,3 +251,15 @@ def test_effective_session_count_counts_dry_run_without_database_evidence():
         [],
         ["2026-12-24T13:35:00+00:00"],
     ) == 1
+
+def test_workflow_rerun_attempt_is_blocked(monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
+    with pytest.raises(RuntimeError, match="reruns are disabled"):
+        loader.ensure_first_attempt()
+
+
+def test_first_workflow_attempt_is_allowed(monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    loader.ensure_first_attempt()
