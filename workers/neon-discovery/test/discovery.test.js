@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -107,6 +107,7 @@ test("reads ESPN scoreboard JSON into exact home-away SportsEvent identity",()=>
  assert.equal(event.awayTeam.name,"Chelsea");
  assert.equal(event.homeTeamScore,"2");
  assert.equal(extractEvent(JSON.stringify(payload),{home_team:"Arsenal",away_team:"Chelsea",need_result:true,lifecycle_status:"completed"}).away_score,1);
+ assert.equal(event.sourceEventId,"987");
 });
 
 test("combines trusted results from all successful search engines instead of stopping at the first",async()=>{
@@ -165,4 +166,13 @@ test("includes the exact kickoff date in result research queries",()=>{
  assert.ok(query.includes('"2025-02-19"'));
  assert.ok(query.includes('"19.02.2025"'));
  assert.ok(query.includes("full time final score match report"));
+});
+
+test("builds direct ESPN scoreboard URLs only for supported league scopes and exact fixture dates",()=>{
+ assert.equal(buildEspnScoreboardUrl({need_result:true,season_key:"es-segunda-division:2025-26",kickoff_utc:"2026-02-21T20:00:00Z"}),
+  "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20260221");
+ assert.equal(buildEspnScoreboardUrl({need_result:true,season_key:"uefa-champions-league:2024-25",kickoff_utc:"2024-12-10T20:00:00Z"}),
+  "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20241210");
+ assert.equal(buildEspnScoreboardUrl({need_result:true,season_key:"sco-premiership:2025-26",kickoff_utc:"2025-12-30T20:00:00Z"}),null);
+ assert.equal(buildEspnScoreboardUrl({need_result:false,season_key:"de-bundesliga:2025-26",kickoff_utc:"2025-12-30T20:00:00Z"}),null);
 });
