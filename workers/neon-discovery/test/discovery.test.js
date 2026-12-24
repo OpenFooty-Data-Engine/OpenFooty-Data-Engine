@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -64,4 +64,19 @@ test("extracts trusted direct URLs from Bing RSS results",()=>{
 test("extracts trusted direct links from Brave search pages",()=>{
  const html='<a href="https://www.laliga.com/match/123">Match report</a><a href="https://search.brave.com/settings">Settings</a>';
  assert.deepEqual(searchLinks(html,"https://search.brave.com"),["https://www.laliga.com/match/123"]);
+});
+
+test("searchWeb uses the Worker's injected fetch implementation",async()=>{
+ const calls=[];
+ const mockFetch=async url=>{
+  calls.push(String(url));
+  if(String(url).includes("bing.com/search")){
+   return new Response('<rss><channel><item><link>https://www.uefa.com/match/123</link></item></channel></rss>',{status:200,headers:{"content-type":"application/rss+xml"}});
+  }
+  throw new Error("mock_search_engine_unavailable");
+ };
+ const found=await searchWeb("Arsenal Chelsea result",url=>url.includes("uefa.com"),mockFetch);
+ assert.equal(found.engine,"bing-rss");
+ assert.deepEqual(found.links,["https://www.uefa.com/match/123"]);
+ assert.ok(calls.length>0);
 });
