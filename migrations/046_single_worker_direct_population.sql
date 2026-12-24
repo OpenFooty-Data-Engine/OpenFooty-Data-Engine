@@ -69,7 +69,7 @@ AS $function$
            WHEN lower(concat_ws(' ',s.source_family,s.publisher,s.source_key)) ~ '(espn|fbref|fotmob|sofascore|football-data|match_statistics|sports_results)' THEN 3
            WHEN lower(concat_ws(' ',s.source_family,s.publisher,s.source_key)) ~ '(openfootball|fixture_download)' THEN 4
            ELSE 10
-         END
+         END AS trust_rank
     FROM openfooty.sources s
    WHERE s.active AND s.base_url LIKE 'https://%'
      AND lower(concat_ws(' ',s.source_family,s.publisher,s.source_key)) !~ '(internal|derived|ai_research|web-results)'
