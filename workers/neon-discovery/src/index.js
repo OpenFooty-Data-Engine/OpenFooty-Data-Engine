@@ -183,7 +183,7 @@ export function jsonLdEvents(html){
      if(home?.team&&away?.team){
       out.push({"@type":"SportsEvent",name:n.name||(home.team.displayName||"")+" vs "+(away.team.displayName||""),
        sourceEventId:String(n.id),homeTeam:{name:home.team.displayName||home.team.name||""},awayTeam:{name:away.team.displayName||away.team.name||""},
-       startDate:n.date,homeTeamScore:home.score,awayTeamScore:away.score,_sourceQuote:JSON.stringify(n).slice(0,4000)});
+       startDate:n.date,homeTeamScore:home.score,awayTeamScore:away.score,status:competition?.status,_sourceQuote:JSON.stringify(n).slice(0,4000)});
      }
     }
    }
@@ -243,6 +243,15 @@ function scoreFromVisibleText(html,target){
   }
  }
  return null;
+}
+export function resultBasis(event){
+ const status=normalize([
+  event?.resultBasis,event?.status?.type?.detail,event?.status?.type?.description,
+  event?.status?.type?.name,event?.status?.detail,event?.status?.description
+ ].filter(Boolean).join(" "));
+ if(/penalt|shoot ?out|ft pens|penalties/.test(status))return "penalties";
+ if(/after extra time|extra time|aet/.test(status))return "extra_time";
+ return "regulation";
 }
 function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
 export function extractEvent(html,target){
@@ -331,7 +340,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        const isResult=x.kind==="result";
        const item={item_key:"worker-web:"+t.fixture_id+":"+x.kind+":"+x.home_score+":"+x.away_score,
         perimeter:isResult?"result":"fixture_schedule",
-        natural_key:isResult?{fixture_key:t.fixture_key,result_basis:"full_time"}:{fixture_key:t.fixture_key},
+        natural_key:isResult?{fixture_key:t.fixture_key,result_basis:resultBasis(x.event)}:{fixture_key:t.fixture_key},
         candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:new Date().toISOString()}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
         evidence:{source_id:pageSource.source_id,source_url:finalUrl,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.55",
          structured_claim:{quote:x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
@@ -355,7 +364,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        const directEvent=extractEvent(directPage.body,t);
        if(directEvent?.kind==="result"){
         const item={item_key:"worker-espn:"+t.fixture_id+":result:"+directEvent.home_score+":"+directEvent.away_score,
-         perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:"full_time"},
+         perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:resultBasis(directEvent.event)},
          candidate_payload:{home_score:directEvent.home_score,away_score:directEvent.away_score,valid_at:new Date().toISOString()},
          evidence:{source_id:directPage.source.source_id,source_url:directPage.url,source_native_id:directEvent.event?.sourceEventId||null,observed_at:new Date().toISOString(),content:directPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.65",
           structured_claim:{quote:directEvent.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,home_score:directEvent.home_score,away_score:directEvent.away_score}}};
