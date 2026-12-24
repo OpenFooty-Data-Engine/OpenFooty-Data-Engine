@@ -1,193 +1,95 @@
 import postgres from "postgres";
 
-const MAX_TARGETS = 8;
-const MAX_SEARCHES = 8;
-const MAX_PAGES = 12;
-const MAX_PAGE_BYTES = 350_000;
-const MAX_BATCH_ITEMS = 10;
-const METHOD_VERSION = "openfooty-worker-web-discovery-v1";
+const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=12, MAX_PAGE_BYTES=350000, MAX_BATCH_ITEMS=10;
+const METHOD_VERSION="openfooty-worker-web-discovery-v2";
 
-export function normalize(value) {
-  return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
-    .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+export function safeHttps(value){
+  try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||(u.port&&u.port!=="443"))return null;
+    const h=u.hostname.toLowerCase();if(h==="localhost"||h.endsWith(".localhost")||h.endsWith(".local")||h.startsWith("[")||/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(h))return null;return u;
+  }catch{return null;}
 }
-export function safeHttps(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return null;
-    const host = url.hostname.toLowerCase();
-    if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
-        host.startsWith("[") || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return null;
-    return url;
-  } catch { return null; }
+async function readLimited(response,max){
+  const reader=response.body?.getReader();if(!reader)return "";
+  const chunks=[];let size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("page_too_large");}chunks.push(value);}
+  const all=new Uint8Array(size);let off=0;for(const c of chunks){all.set(c,off);off+=c.length;}return new TextDecoder().decode(all);
 }
-async function readLimited(response, maxBytes) {
-  const reader = response.body?.getReader();
-  if (!reader) return "";
-  const chunks=[]; let size=0;
-  while(true) {
-    const {done,value}=await reader.read();
-    if(done) break;
-    size+=value.byteLength;
-    if(size>maxBytes) { await reader.cancel(); throw new Error("page_too_large"); }
-    chunks.push(value);
-  }
-  const all=new Uint8Array(size); let offset=0;
-  for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.length;}
-  return new TextDecoder().decode(all);
+function htmlText(html){return String(html).replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\\s+/g," ").trim();}
+export function searchLinks(html){
+  const out=[];for(const m of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi)){
+    try{const p=new URL(m[1].replace(/&amp;/g,"&"),"https://duckduckgo.com");const u=safeHttps(p.searchParams.get("uddg")||p.toString());if(u&&!out.includes(u.toString()))out.push(u.toString());}catch{}if(out.length>=5)break;
+  }return out;
 }
-function htmlText(html) {
-  return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
-    .replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ")
-    .replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
-    .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim();
+export function jsonLdEvents(html){
+  const out=[];for(const m of String(html).matchAll(/<script[^>]+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)){
+    try{const root=JSON.parse(m[1].trim()),q=Array.isArray(root)?[...root]:[root];while(q.length){const n=q.shift();if(!n||typeof n!=="object")continue;if(Array.isArray(n)){q.push(...n);continue;}if(n["@graph"])q.push(...(Array.isArray(n["@graph"])?n["@graph"]:[n["@graph"]]));const t=[].concat(n["@type"]||[]).map(x=>String(x).toLowerCase());if(t.includes("sportsevent")||t.includes("event"))out.push(n);}}catch{}
+  }return out;
 }
-export function searchLinks(html) {
-  const links=[];
-  for(const match of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    try {
-      const raw=match[1].replace(/&amp;/g,"&");
-      const parsed=new URL(raw,"https://duckduckgo.com");
-      const target=parsed.searchParams.get("uddg") || parsed.toString();
-      const url=safeHttps(target);
-      if(url && !links.includes(url.toString())) links.push(url.toString());
-    } catch {}
-    if(links.length>=5) break;
-  }
-  return links;
+function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.alternateName||"";return "";}
+function eventMatches(e,t){
+  const home=normalize(t.home_team),away=normalize(t.away_team);
+  const eh=normalize(teamName(e.homeTeam)),ea=normalize(teamName(e.awayTeam));
+  if(eh&&ea)return eh===home&&ea===away;
+  const names=[].concat(e.competitor||[]).map(teamName).map(normalize).filter(Boolean);
+  const title=normalize(e.name);
+  return (names.some(n=>n===home)||title.includes(home))&&(names.some(n=>n===away)||title.includes(away));
 }
-export function jsonLdEvents(html) {
-  const events=[];
-  for(const match of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-    try {
-      const parsed=JSON.parse(match[1].trim());
-      const queue=Array.isArray(parsed)?[...parsed]:[parsed];
-      while(queue.length) {
-        const node=queue.shift();
-        if(!node || typeof node!=="object") continue;
-        if(Array.isArray(node)) { queue.push(...node); continue; }
-        if(node["@graph"]) queue.push(...(Array.isArray(node["@graph"])?node["@graph"]:[node["@graph"]]));
-        const types=[].concat(node["@type"]||[]).map(x=>String(x).toLowerCase());
-        if(types.includes("sportsevent") || types.includes("event")) events.push(node);
-      }
-    } catch {}
-  }
-  return events;
+function scoreNumber(v){if(typeof v==="object"&&v!==null)v=v.value??v.name;const n=Number(String(v??"").trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
+export function extractEvent(html,target){
+  for(const e of jsonLdEvents(html)){if(!eventMatches(e,target))continue;
+    const start=e.startDate||e.startTime;const date=start?new Date(start):null;
+    const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
+    const body=htmlText(html);
+    if(target.need_result&&target.lifecycle_status==="completed"&&hs!==null&&as!==null&&body.length>=20)
+      return {kind:"result",home_score:hs,away_score:as,quote:body.slice(0,4000),event:e};
+    if(target.need_kickoff&&date&&!Number.isNaN(date.getTime())&&body.length>=20)
+      return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote:body.slice(0,4000),event:e};
+  }return null;
 }
-function eventForTarget(event,target) {
-  const competitors=[].concat(event.competitor||event.homeTeam||[],event.awayTeam||[])
-    .map(x=>normalize(typeof x==="string"?x:(x?.name||x?.alternateName)));
-  const home=normalize(target.home_team), away=normalize(target.away_team);
-  const names=competitors.filter(Boolean);
-  const eventName=normalize(event.name);
-  const hasHome=names.some(n=>n===home || n.includes(home) || home.includes(n)) || eventName.includes(home);
-  const hasAway=names.some(n=>n===away || n.includes(away) || away.includes(n)) || eventName.includes(away);
-  return hasHome && hasAway;
-}
-export function extractEvent(html,target) {
-  for(const event of jsonLdEvents(html)) {
-    if(!eventForTarget(event,target)) continue;
-    const start=event.startDate || event.startTime;
-    const kickoff=start ? new Date(start) : null;
-    if(kickoff && !Number.isNaN(kickoff.getTime())) {
-      const text=htmlText(html);
-      const quote=text.slice(0,Math.min(text.length,1200));
-      if(quote.length>=20) return {kickoff_utc:kickoff.toISOString(),quote,event};
+export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeout:5,connect_timeout:10,prepare:false}),fetchImpl=fetch,logger=console}={}){
+ async function run(env){
+  const m={targets:0,search_queries:0,search_results:0,pages_fetched:0,events_matched:0,result_candidates:0,kickoff_candidates:0,candidates_staged:0,errors:0,source_domains:[]};
+  if(!env.DISCOVERY_DB?.connectionString)throw Error("discovery_db_not_configured");
+  const sql=connect(env.DISCOVERY_DB.connectionString);
+  try{
+   const targets=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_targets($1::integer)",[MAX_TARGETS]);
+   const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources()");
+   m.targets=targets.length;
+   const sourceFor=url=>{const u=safeHttps(url);if(!u)return null;return sources.find(s=>{const b=safeHttps(s.base_url);return b&&b.origin===u.origin;})||null;};
+   const batch=[];
+   for(const t of targets){
+    if(batch.length>=MAX_BATCH_ITEMS)break;
+    const type=t.need_result?"result":"kickoff";
+    const q='"'+t.home_team+'" "'+t.away_team+'" '+t.competition_name+' '+t.season_key+' football '+(type==="result"?"final score result":"kickoff date time");
+    if(m.search_queries>=MAX_SEARCHES)break;m.search_queries++;
+    let urls=[];try{const r=await fetchImpl("https://html.duckduckgo.com/html/?q="+encodeURIComponent(q),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(12000)});if(r.status===200)urls=searchLinks(await readLimited(r,MAX_PAGE_BYTES));}
+    catch(e){m.errors++;logger.warn("discovery_search_failed",{reason:e?.message||"search_failed"});continue;}
+    m.search_results+=urls.length;
+    for(const url of urls){
+     if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
+     const source=sourceFor(url);if(!source)continue;
+     try{
+      const r=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
+      if(r.status!==200||!(r.headers.get("content-type")||"").includes("text/html"))continue;
+      const body=await readLimited(r,MAX_PAGE_BYTES);m.pages_fetched++;
+      const x=extractEvent(body,t);if(!x)continue;m.events_matched++;
+      const isResult=x.kind==="result";
+      const item={item_key:"worker-web:"+t.fixture_id+":"+x.kind+":"+x.home_score+":"+x.away_score,
+       perimeter:isResult?"result":"fixture_schedule",
+       natural_key:isResult?{fixture_key:t.fixture_key,result_basis:"full_time"}:{fixture_key:t.fixture_key},
+       candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:new Date().toISOString()}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
+       evidence:{source_id:source.source_id,source_url:url,source_native_id:null,observed_at:new Date().toISOString(),content:htmlText(body).slice(0,20000),method_version:METHOD_VERSION,confidence:"0.55",
+        structured_claim:{quote:x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
+      batch.push(item);m.source_domains.push(new URL(url).hostname);
+      if(isResult)m.result_candidates++;else m.kickoff_candidates++;
+      break;
+     }catch(e){m.errors++;logger.warn("discovery_page_failed",{reason:e?.message||"fetch_failed"});}
     }
-  }
-  return null;
-}
-function uuid() {
-  return crypto.randomUUID();
-}
-export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeout:5,connect_timeout:10,prepare:false}),fetchImpl=fetch,logger=console}={}) {
-  async function run(env) {
-    const metrics={targets:0,search_queries:0,search_results:0,pages_fetched:0,events_matched:0,candidates_staged:0,errors:0,source_domains:[]};
-    if(!env.DISCOVERY_DB?.connectionString) throw new Error("discovery_db_not_configured");
-    const sql=connect(env.DISCOVERY_DB.connectionString);
-    try {
-      const readiness=await sql.unsafe("SELECT EXISTS(SELECT 1 FROM openfooty.schema_migrations WHERE version='044') AS ready");
-      if(!readiness[0]?.ready) throw new Error("migration_044_not_applied");
-      const targets=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_targets($1::integer)",[MAX_TARGETS]);
-      const sources=await sql.unsafe("SELECT source_id,source_key,base_url FROM openfooty.sources WHERE active=true AND base_url IS NOT NULL");
-      metrics.targets=targets.length;
-      const sourceFor=url=>{
-        const candidate=safeHttps(url); if(!candidate) return null;
-        return sources.find(s=>{const base=safeHttps(s.base_url);return base && base.origin===candidate.origin;})||null;
-      };
-      const batch=[];
-      for(const target of targets) {
-        if(batch.length>=MAX_BATCH_ITEMS) break;
-        if(!target.need_kickoff) continue; // Score extraction is a separate, fail-closed adapter.
-        const query='"'+target.home_team+'" "'+target.away_team+'" '+target.competition_name+' '+target.season_key+' football kickoff date time';
-        if(metrics.search_queries>=MAX_SEARCHES) break;
-        metrics.search_queries++;
-        let results=[];
-        try {
-          const response=await fetchImpl("https://html.duckduckgo.com/html/?q="+encodeURIComponent(query),{
-            headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/1.0"},
-            redirect:"manual",signal:AbortSignal.timeout(12000)
-          });
-          if(response.status!==200) continue;
-          results=searchLinks(await readLimited(response,MAX_PAGE_BYTES));
-        } catch(error) {metrics.errors++;logger.warn("discovery_search_failed",{reason:error?.message||"search_failed"});continue;}
-        metrics.search_results+=results.length;
-        for(const resultUrl of results) {
-          if(metrics.pages_fetched>=MAX_PAGES || batch.length>=MAX_BATCH_ITEMS) break;
-          const source=sourceFor(resultUrl);
-          if(!source) continue;
-          try {
-            const response=await fetchImpl(resultUrl,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
-            if(response.status!==200 || !(response.headers.get("content-type")||"").includes("text/html")) continue;
-            const body=await readLimited(response,MAX_PAGE_BYTES); metrics.pages_fetched++;
-            const extracted=extractEvent(body,target);
-            if(!extracted) continue;
-            metrics.events_matched++;
-            const evidenceText=htmlText(body).slice(0,20000);
-            const item={
-              item_key:"web-discovery:"+target.fixture_id+":schedule",
-              perimeter:"fixture_schedule",
-              natural_key:{fixture_id:target.fixture_id,competition_key:target.competition_key,season_key:target.season_key},
-              candidate_payload:{kickoff_utc:extracted.kickoff_utc,schedule_status:"scheduled",home_team:target.home_team,away_team:target.away_team},
-              evidence:{
-                source_id:source.source_id,source_url:resultUrl,source_native_id:null,
-                observed_at:new Date().toISOString(),content:evidenceText,
-                method_version:METHOD_VERSION,
-                confidence:"0.70",
-                structured_claim:{quote:extracted.quote,home_team:target.home_team,away_team:target.away_team,kickoff_utc:extracted.kickoff_utc}
-              }
-            };
-            batch.push(item);
-            metrics.source_domains.push(new URL(resultUrl).hostname);
-            break;
-          } catch(error) {metrics.errors++;logger.warn("discovery_page_failed",{reason:error?.message||"page_fetch_failed"});}
-        }
-      }
-      if(batch.length) {
-        const staged=await sql.unsafe("SELECT * FROM openfooty.stage_ai_ingestion_batch($1::uuid,$2::jsonb)",[uuid(),sql.json(batch)]);
-        metrics.candidates_staged=staged[0]?.staged_items||0;
-        metrics.batch_status=staged[0]?.batch_status||"unknown";
-      }
-      metrics.source_domains=[...new Set(metrics.source_domains)];
-      return metrics;
-    } finally {await sql.end({timeout:1}).catch(()=>{});}
-  }
-  return {
-    async scheduled(_controller,env) {
-      try { const metrics=await run(env); logger.info("openfooty_worker_discovery_complete",metrics); }
-      catch(error){logger.error("openfooty_worker_discovery_failed",{reason:error?.message||"discovery_failed"});}
-    },
-    async fetch(request,env) {
-      const url=new URL(request.url);
-      if(request.method==="GET" && url.pathname==="/healthz") return new Response(JSON.stringify({ok:true,service:"openfooty-worker-discovery",mode:"scheduled-independent-web-search"}),{headers:{"content-type":"application/json","cache-control":"no-store"}});
-      if(request.method==="POST" && url.pathname==="/internal/run" && env.DISCOVERY_RUN_TOKEN) {
-        const supplied=request.headers.get("authorization")||"";
-        if(supplied!=="Bearer "+env.DISCOVERY_RUN_TOKEN) return new Response("unauthorized",{status:401});
-        try {return Response.json(await run(env));} catch(error){return Response.json({ok:false,error:error?.message||"discovery_failed"},{status:503});}
-      }
-      return new Response("not_found",{status:404});
-    }
-  };
+   }
+   if(batch.length){const staged=await sql.unsafe("SELECT * FROM openfooty.stage_ai_ingestion_batch($1::uuid,$2::jsonb)",[crypto.randomUUID(),sql.json(batch)]);m.candidates_staged=staged[0]?.staged_items||0;m.batch_status=staged[0]?.batch_status||"unknown";}
+   m.source_domains=[...new Set(m.source_domains)];return m;
+  }finally{await sql.end({timeout:1}).catch(()=>{});}
+ }
+ return {async scheduled(_c,env){try{const m=await run(env);logger.info("openfooty_worker_discovery_complete",m);}catch(e){logger.error("openfooty_worker_discovery_failed",{reason:e?.message||"run_failed"});}},async fetch(req,env){const u=new URL(req.url);if(req.method==="GET"&&u.pathname==="/healthz")return Response.json({ok:true,service:"openfooty-worker-discovery",mode:"independent-public-web-search"});if(req.method==="POST"&&u.pathname==="/internal/run"&&env.DISCOVERY_RUN_TOKEN){if(req.headers.get("authorization")!=="Bearer "+env.DISCOVERY_RUN_TOKEN)return new Response("unauthorized",{status:401});try{return Response.json(await run(env));}catch(e){return Response.json({ok:false,error:e?.message||"run_failed"},{status:503});}}return new Response("not_found",{status:404});}};
 }
 export default createDiscoveryWorker();
