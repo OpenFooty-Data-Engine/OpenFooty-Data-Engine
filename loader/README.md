@@ -1,9 +1,9 @@
 # OpenFooty Universal Bulk Loader
 
-The loader accepts normalized, evidence-bound JSON batches from **any HTTPS
-football-data source**. Source eligibility/authority allowlists are not used
-by this loader. Every item still needs a source URL, retrieval time, structured
-claim and evidence hash. Data is never fabricated.
+The loader accepts normalized, evidence-bound JSON batches from permitted HTTPS
+football-data sources. Every item needs a source URL, retrieval time, structured
+claim and evidence hash. Data is never fabricated. Do not interpret the lack of
+a code-level source allowlist as permission to disregard a publisher's terms.
 
 ## Safety model
 
@@ -95,3 +95,32 @@ retrieval/parsing belongs in adapters that produce this contract; adapters can
 be added without changing the Neon promotion path. The included team map is a
 header-only starter because a complete team export has not been attached to
 this branch. Unknown team identities must remain unmatched, not guessed.
+
+
+## Source policy and Phase 1 mapping
+
+The initial pilot uses OpenFootball's football.json dataset for fixtures and
+full-time results. Its repository dedicates its data and scripts to the public
+domain (CC0-style unrestricted use). The adapter must retain the exact raw JSON
+URL, retrieval timestamp and SHA-256 of downloaded bytes.
+
+The original brief names football-data.co.uk as its preferred CSV source.
+However, the publisher's current site states that its free datasets are for
+private individual use and excludes commercial use and data-training products
+using automated bots/scrapers/AI. Because this project is an automated
+prediction-data pipeline, this source is not used by the automated loader.
+Reassess only if the publisher provides explicit written permission or a
+license covering this use.
+
+The team_name_map.csv currently covers the 20 Premier League team names
+in OpenFootball's 2025-26 dataset. Each mapped ID is the result of
+openfooty.canonical_team_id() and has an existing canonical team key.
+This is pilot coverage, not a complete map for all competitions. Extend the
+map league-by-league from the corresponding public-domain OpenFootball data;
+ambiguous or missing identities remain unmatched. No team rows or keys are
+created by the mapping process.
+
+OpenFootball match data supplies fixtures, dates and scores, not the detailed
+team-statistic fields in the original brief. Statistics must come from a
+separately permitted source and must not be promoted until the database's
+specific source/competition/season/metric authority scope is approved.
