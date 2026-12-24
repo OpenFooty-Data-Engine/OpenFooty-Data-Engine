@@ -1,27 +1,7 @@
 name: Collect PitchAPI match statistics
 
 on:
-  schedule:
-    # Run before the daily canonical collection so the ingestion step can pick
-    # up the newest successful artifact.
-    - cron: "30 20 * * *"
-  workflow_dispatch:
-    inputs:
-      lookback_days:
-        description: "Completed-match lookback window in days"
-        required: false
-        default: "7"
-        type: string
-      max_matches:
-        description: "Maximum matches to fetch statistics for"
-        required: false
-        default: "220"
-        type: string
-      max_requests:
-        description: "Hard request budget for the run"
-        required: false
-        default: "260"
-        type: string
+  # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
 
 permissions:
   actions: read
