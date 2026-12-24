@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl, resultBasis } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -179,4 +179,19 @@ test("builds direct ESPN scoreboard URLs only for supported league scopes and ex
   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20241210");
  assert.equal(buildEspnScoreboardUrl({need_result:true,season_key:"sco-premiership:2025-26",kickoff_utc:"2025-12-30T20:00:00Z"}),null);
  assert.equal(buildEspnScoreboardUrl({need_result:false,season_key:"de-bundesliga:2025-26",kickoff_utc:"2025-12-30T20:00:00Z"}),null);
+});
+
+test("maps full-time, extra-time and penalty results to allowed canonical result bases",()=>{
+ assert.equal(resultBasis({}),"regulation");
+ assert.equal(resultBasis({status:{type:{detail:"AET",description:"After Extra Time"}}}),"extra_time");
+ assert.equal(resultBasis({status:{type:{detail:"FT-Pens",description:"After Penalties"}}}),"penalties");
+});
+
+test("preserves ESPN match completion status for result-basis mapping",()=>{
+ const payload={events:[{id:"987",name:"Arsenal vs Chelsea",date:"2026-12-24T18:00:00Z",competitions:[{status:{type:{detail:"AET",description:"After Extra Time"}},competitors:[
+  {homeAway:"home",score:"2",team:{id:"1",displayName:"Arsenal"}},
+  {homeAway:"away",score:"1",team:{id:"2",displayName:"Chelsea"}}
+ ]}]}]};
+ const event=jsonLdEvents(JSON.stringify(payload))[0];
+ assert.equal(resultBasis(event),"extra_time");
 });
