@@ -15,6 +15,7 @@ import io
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from datetime import date, datetime, timezone
@@ -36,7 +37,6 @@ from loader.football_data_org_loader import (
 
 EXPECTED_BRANCH = "br-polished-block-biwg82yd"
 SOURCE_KEY = "football-data-co-uk"
-SOURCE_ID = "a428ff63-9e39-49f3-8716-1df913f906fa"
 CONFIG_PATH = Path("loader/fdcouk_competitions.json")
 TEAM_MAP_PATH = Path("loader/team_name_map.csv")
 OUTPUT = Path("loader/out")
@@ -455,7 +455,7 @@ def main() -> int:
     source_url = f"{config['base_url']}/mmz4281/{args.season}/{args.league}.csv"
 
     cadence = check_download_window(database_url)
-    print(f"Target database host: {urllib.request.urlparse(database_url).hostname if hasattr(urllib.request, 'urlparse') else 'configured Neon endpoint'}")
+    print(f"Target database host: {urllib.parse.urlparse(database_url).hostname or 'unknown'}")
     print(f"Required Neon branch confirmation: {EXPECTED_BRANCH}")
     print(f"Source: {SOURCE_KEY}; collection days used in rolling week: {cadence['retrieval_days_used']}")
     print(f"League/season: {args.league} / {season_key}")
