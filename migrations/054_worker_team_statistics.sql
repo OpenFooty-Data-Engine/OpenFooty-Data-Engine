@@ -34,6 +34,7 @@ DECLARE
     v_away_id UUID;
     v_venue_id UUID;
     v_statistic_id UUID;
+    v_new_statistic_id UUID;
     v_stat_value NUMERIC;
     v_stat_value_type TEXT;
     v_existing_stat_value NUMERIC;
@@ -515,10 +516,10 @@ BEGIN
                      WHERE entity_type='fixture' AND entity_key=v_item.natural_key->>'fixture_key';
                     v_home_id := NULLIF(v_item.natural_key->>'team_id','')::uuid;
                     v_stat_value := NULLIF(v_item.candidate_payload->>'numeric_value','')::numeric;
-                    v_statistic_id := NULL;
+                    v_new_statistic_id := NULL;
                     v_stat_value_type := NULL;
                     v_source_rank := NULL;
-                    SELECT statistic_id,value_type INTO v_statistic_id,v_stat_value_type
+                    SELECT statistic_id,value_type INTO v_new_statistic_id,v_stat_value_type
                       FROM openfooty.statistic_definitions
                      WHERE metric_key=v_item.natural_key->>'metric_key'
                        AND version=COALESCE(NULLIF(v_item.natural_key->>'version','')::integer,1)
@@ -534,7 +535,7 @@ BEGIN
                            AND v_home_id IN (f.home_team_id,f.away_team_id)
                     ) THEN
                         v_status:='conflicted'; v_detail:='TEAM_STATISTIC_TEAM_NOT_FIXTURE_PARTICIPANT';
-                    ELSIF v_statistic_id IS NULL THEN
+                    ELSIF v_new_statistic_id IS NULL THEN
                         v_status:='conflicted'; v_detail:='TEAM_STATISTIC_DEFINITION_NOT_FOUND';
                     ELSIF v_stat_value IS NULL OR v_stat_value<0 THEN
                         v_status:='conflicted'; v_detail:='TEAM_STATISTIC_VALUE_INVALID';
@@ -551,18 +552,21 @@ BEGIN
                         v_existing_stat_value := NULL;
                         v_existing_stat_valid_at := NULL;
                         v_existing_source_rank := 999;
+                        v_statistic_id := NULL;
                         SELECT s.team_stat_id,s.numeric_value,s.valid_at,
-                               COALESCE(src.trust_rank,999)
-                          INTO v_existing,v_existing_stat_value,v_existing_stat_valid_at,v_existing_source_rank
+                               COALESCE(src.trust_rank,999),s.statistic_id
+                          INTO v_existing,v_existing_stat_value,v_existing_stat_valid_at,v_existing_source_rank,v_statistic_id
                           FROM openfooty.fixture_team_statistics s
+                          JOIN openfooty.statistic_definitions d ON d.statistic_id=s.statistic_id
                           JOIN openfooty.evidence_records e ON e.evidence_id=s.evidence_id
                           LEFT JOIN LATERAL (
                               SELECT trust_rank FROM openfooty.get_worker_discovery_sources()
                                WHERE source_id=e.source_id LIMIT 1
                           ) src ON TRUE
                          WHERE s.fixture_id=v_fixture_id AND s.team_id=v_home_id
-                           AND s.statistic_id=v_statistic_id AND s.status='accepted'
-                         ORDER BY s.recorded_at DESC LIMIT 1;
+                           AND d.metric_key=v_item.natural_key->>'metric_key'
+                           AND d.scope='team' AND d.active IS TRUE AND s.status='accepted'
+                         ORDER BY d.version DESC,s.recorded_at DESC LIMIT 1;
                         IF v_existing IS NOT NULL THEN
                             IF v_existing_stat_value=v_stat_value
                                AND v_existing_stat_valid_at=NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz THEN
@@ -578,7 +582,7 @@ BEGIN
                                     fixture_id,team_id,statistic_id,evidence_id,numeric_value,valid_at,status
                                 )
                                 VALUES(
-                                    v_fixture_id,v_home_id,v_statistic_id,v_item.evidence_id,v_stat_value,
+                                    v_fixture_id,v_home_id,v_new_statistic_id,v_item.evidence_id,v_stat_value,
                                     NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz,'accepted'
                                 )
                                 RETURNING team_stat_id INTO v_id;
@@ -592,7 +596,7 @@ BEGIN
                                 fixture_id,team_id,statistic_id,evidence_id,numeric_value,valid_at,status
                             )
                             VALUES(
-                                v_fixture_id,v_home_id,v_statistic_id,v_item.evidence_id,v_stat_value,
+                                v_fixture_id,v_home_id,v_new_statistic_id,v_item.evidence_id,v_stat_value,
                                 NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz,'accepted'
                             )
                             RETURNING team_stat_id INTO v_id;
