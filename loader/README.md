@@ -1,0 +1,97 @@
+# OpenFooty Universal Bulk Loader
+
+The loader accepts normalized, evidence-bound JSON batches from **any HTTPS
+football-data source**. Source eligibility/authority allowlists are not used
+by this loader. Every item still needs a source URL, retrieval time, structured
+claim and evidence hash. Data is never fabricated.
+
+## Safety model
+
+- Development branch only: `rebuild-schema-dev` /
+  `br-polished-block-biwg82yd`.
+- Requires `CONFIRM_BRANCH=br-polished-block-biwg82yd`.
+- Reads the database URL from `NEON_DATABASE_URL` (or the existing
+  `OPENFOOTY_CANONICAL_DATABASE_URL`); never put credentials in files.
+- Canonical writes are made only by
+  `openfooty.promote_ingestion_batch()`.
+- Promotion is opt-in with `--promote`; real commits additionally require
+  `--commit`. The default is a full dry run that rolls the transaction back.
+- Accepted results and current kickoff schedules are preflighted and skipped.
+  Conflicting incoming scores are written to `differences.csv`; existing
+  canonical results are never overwritten.
+- A promotion outcome other than `promoted` or `unchanged` aborts and rolls
+  back the entire batch.
+- Team keys are not invented or registered by this loader. Unmatched identity
+  work belongs in a reviewed mapping file.
+- No paid API, paid runner, or paid library is required.
+
+## Input format
+
+Create a JSON object following the existing
+`neon-ai-ingestion-v1` contract. Each item has `item_key`, `perimeter`,
+`natural_key`, `payload`, and `evidence`. Example:
+
+```json
+{
+  "batch_id": "c2c95e31-1e54-5b7c-94a8-60788e5a57f1",
+  "submitted_by": "openfooty-universal-loader",
+  "items": [{
+    "item_key": "fixture-result-001",
+    "perimeter": "result",
+    "natural_key": {
+      "fixture_key": "eng-premier-league:2026-27:home-away-md1",
+      "result_basis": "regulation"
+    },
+    "payload": {"home_score": 2, "away_score": 1},
+    "evidence": {
+      "source_url": "https://example.org/match/123",
+      "retrieved_at": "2026-12-24T10:00:00Z",
+      "observed_at": "2026-12-24T09:55:00Z",
+      "claim": {"home": "Home FC", "away": "Away FC", "score": "2-1"},
+      "excerpt": "Home FC 2-1 Away FC",
+      "method_version": "source-adapter-v1",
+      "classification": "provisional",
+      "confidence": 0.85
+    }
+  }]
+}
+```
+
+The example is a schema illustration only; replace it with real researched
+data and a real source URL. The evidence hash is generated from the captured
+evidence packet when omitted. If the adapter downloaded a file, it should
+supply the SHA-256 of the actual downloaded bytes and set
+`claim.hash_scope` accordingly.
+
+## Run locally
+
+Install the project and database extra:
+
+```bash
+pip install -e ".[database]"
+export NEON_DATABASE_URL='postgresql://...'
+export CONFIRM_BRANCH='br-polished-block-biwg82yd'
+PYTHONPATH=src python loader/openfooty_loader.py --input loader/inbox/batch.json --promote --dry-run
+```
+
+Inspect `loader/out/run_report.json`, `skipped.csv` and `differences.csv`.
+Only after a clean dry run, commit explicitly:
+
+```bash
+PYTHONPATH=src python loader/openfooty_loader.py --input loader/inbox/batch.json --promote --commit
+```
+
+## GitHub Actions
+
+The workflow is manual-only at first. Configure repository secret
+`NEON_DATABASE_URL` and repository variable `CONFIRM_BRANCH`. Keep the
+workflow on dry-run until the first development-branch run has been reviewed.
+Do not add a schedule until the owner confirms Phase 4 verification.
+
+## Current implementation boundary
+
+This first loader release consumes normalized JSON. Source-specific Internet
+retrieval/parsing belongs in adapters that produce this contract; adapters can
+be added without changing the Neon promotion path. The included team map is a
+header-only starter because a complete team export has not been attached to
+this branch. Unknown team identities must remain unmatched, not guessed.
