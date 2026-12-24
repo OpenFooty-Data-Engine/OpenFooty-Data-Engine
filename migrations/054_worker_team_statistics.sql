@@ -36,6 +36,10 @@ DECLARE
     v_statistic_id UUID;
     v_stat_value NUMERIC;
     v_stat_value_type TEXT;
+    v_existing_stat_value NUMERIC;
+    v_existing_stat_valid_at TIMESTAMPTZ;
+    v_existing_source_rank INTEGER;
+    v_source_rank INTEGER;
     v_fixture_id UUID;
     v_local TIMESTAMP;
     v_kickoff TIMESTAMPTZ;
@@ -513,11 +517,15 @@ BEGIN
                     v_stat_value := NULLIF(v_item.candidate_payload->>'numeric_value','')::numeric;
                     v_statistic_id := NULL;
                     v_stat_value_type := NULL;
+                    v_source_rank := NULL;
                     SELECT statistic_id,value_type INTO v_statistic_id,v_stat_value_type
                       FROM openfooty.statistic_definitions
                      WHERE metric_key=v_item.natural_key->>'metric_key'
                        AND version=COALESCE(NULLIF(v_item.natural_key->>'version','')::integer,1)
                        AND scope='team' AND active IS TRUE;
+                    SELECT trust_rank INTO v_source_rank
+                      FROM openfooty.get_worker_discovery_sources()
+                     WHERE source_id=v_item.source_id;
                     IF v_fixture_id IS NULL THEN
                         v_status:='provisional'; v_detail:='DEPENDENCY_FIXTURE_NOT_FOUND';
                     ELSIF v_home_id IS NULL OR NOT EXISTS (
@@ -536,22 +544,61 @@ BEGIN
                         v_status:='conflicted'; v_detail:='TEAM_STATISTIC_PERCENTAGE_OUT_OF_RANGE';
                     ELSIF NULLIF(v_item.candidate_payload->>'valid_at','') IS NULL THEN
                         v_status:='provisional'; v_detail:='TEAM_STATISTIC_VALID_TIME_MISSING';
-                    ELSIF NOT EXISTS (
-                        SELECT 1 FROM openfooty.get_worker_discovery_sources() src
-                         WHERE src.source_id=v_item.source_id AND src.trust_rank<=3
-                    ) THEN
+                    ELSIF v_source_rank IS NULL OR v_source_rank>3 THEN
                         v_status:='provisional'; v_detail:='TEAM_STATISTIC_SOURCE_NOT_HIGH_TRUST';
                     ELSE
-                        INSERT INTO openfooty.fixture_team_statistics(
-                            fixture_id,team_id,statistic_id,evidence_id,numeric_value,valid_at,status
-                        )
-                        VALUES(
-                            v_fixture_id,v_home_id,v_statistic_id,v_item.evidence_id,v_stat_value,
-                            NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz,'accepted'
-                        )
-                        RETURNING team_stat_id INTO v_id;
-                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
-                        VALUES('team_statistic',v_key,v_id,v_item.payload_sha256);
+                        v_existing := NULL;
+                        v_existing_stat_value := NULL;
+                        v_existing_stat_valid_at := NULL;
+                        v_existing_source_rank := 999;
+                        SELECT s.team_stat_id,s.numeric_value,s.valid_at,
+                               COALESCE(src.trust_rank,999)
+                          INTO v_existing,v_existing_stat_value,v_existing_stat_valid_at,v_existing_source_rank
+                          FROM openfooty.fixture_team_statistics s
+                          JOIN openfooty.evidence_records e ON e.evidence_id=s.evidence_id
+                          LEFT JOIN LATERAL (
+                              SELECT trust_rank FROM openfooty.get_worker_discovery_sources()
+                               WHERE source_id=e.source_id LIMIT 1
+                          ) src ON TRUE
+                         WHERE s.fixture_id=v_fixture_id AND s.team_id=v_home_id
+                           AND s.statistic_id=v_statistic_id AND s.status='accepted'
+                         ORDER BY s.recorded_at DESC LIMIT 1;
+                        IF v_existing IS NOT NULL THEN
+                            IF v_existing_stat_value=v_stat_value
+                               AND v_existing_stat_valid_at=NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz THEN
+                                v_status:='unchanged'; v_id:=v_existing;
+                                INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                                VALUES('team_statistic',v_key,v_existing,v_item.payload_sha256)
+                                ON CONFLICT(entity_type,entity_key) DO NOTHING;
+                            ELSIF v_source_rank<v_existing_source_rank THEN
+                                UPDATE openfooty.fixture_team_statistics
+                                   SET status='superseded'
+                                 WHERE team_stat_id=v_existing;
+                                INSERT INTO openfooty.fixture_team_statistics(
+                                    fixture_id,team_id,statistic_id,evidence_id,numeric_value,valid_at,status
+                                )
+                                VALUES(
+                                    v_fixture_id,v_home_id,v_statistic_id,v_item.evidence_id,v_stat_value,
+                                    NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz,'accepted'
+                                )
+                                RETURNING team_stat_id INTO v_id;
+                                INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                                VALUES('team_statistic',v_key,v_id,v_item.payload_sha256);
+                            ELSE
+                                v_status:='conflicted'; v_detail:='TEAM_STATISTIC_ACTIVE_VALUE_DISAGREEMENT';
+                            END IF;
+                        ELSE
+                            INSERT INTO openfooty.fixture_team_statistics(
+                                fixture_id,team_id,statistic_id,evidence_id,numeric_value,valid_at,status
+                            )
+                            VALUES(
+                                v_fixture_id,v_home_id,v_statistic_id,v_item.evidence_id,v_stat_value,
+                                NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz,'accepted'
+                            )
+                            RETURNING team_stat_id INTO v_id;
+                            INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                            VALUES('team_statistic',v_key,v_id,v_item.payload_sha256);
+                        END IF;
                     END IF;
                 END IF;
 WHEN 'player_statistic' THEN
@@ -857,7 +904,7 @@ AS $function$
      AND s.team_id=NULLIF(i.natural_key->>'team_id','')::uuid
      AND s.numeric_value=NULLIF(o.candidate_payload->>'numeric_value','')::numeric
      AND s.valid_at=NULLIF(o.candidate_payload->>'valid_at','')::timestamptz
-     AND s.evidence_id=o.evidence_id AND s.status='accepted')
+     AND s.status='accepted')
  WHEN 'fixture' THEN EXISTS(
   SELECT 1 FROM openfooty.canonical_entity_keys k JOIN openfooty.fixtures f ON f.fixture_id=k.entity_id
   WHERE k.entity_type='fixture' AND k.entity_key=i.natural_key->>'fixture_key')
