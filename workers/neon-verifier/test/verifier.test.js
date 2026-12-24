@@ -8,7 +8,12 @@ function mockSql({ pending = [], groups = [], schemaReady = true, onUnsafe = () 
     calls,
     unsafe: async (query, params) => {
       calls.push({ query, params });
-      if (query.includes("FROM openfooty.schema_migrations")) return [{ migration_applied: schemaReady, attestation_table_exists: schemaReady }];
+      if (query.includes("FROM openfooty.schema_migrations")) return [{
+        migration_applied: schemaReady,
+        attestation_table_exists: schemaReady,
+        numeric_token_function_exists: schemaReady,
+        numeric_token_function_executable: schemaReady
+      }];
       return onUnsafe(query, params, calls) ?? [];
     },
     end: async () => {}
@@ -44,6 +49,39 @@ test("scheduled verifier fetches only same registered HTTPS host and attests sou
   assert.equal(sql.calls.filter(x => x.query.includes("attest_team_statistic_source_fetch")).length, 1);
   assert.equal(sql.calls.filter(x => x.query.includes("register_team_statistic_candidate")).length, 1);
   assert.equal(sql.calls.filter(x => x.query.includes("promote_verified_team_statistic_candidate_group")).length, 1);
+  const retryQuery = sql.calls.find(x => x.query.includes("FROM openfooty.ingestion_candidate_groups"));
+  assert.equal(retryQuery.params[0], 39, "retry work should fit inside the 40-group total run cap");
+  assert.match(retryQuery.query, /verified_at IS NULL OR verified_at <= now\(\)-interval '6 hours'/);
+  assert.match(retryQuery.query, /ORDER BY COALESCE\(verified_at,created_at\)/);
+  assert.match(retryQuery.query, /verification_status='quarantined'\s+AND \(verified_at IS NULL OR verified_at < now\(\)-interval '6 hours'\)/);
+  assert.doesNotMatch(retryQuery.query, /14 days/);
+});
+
+test("scheduled verifier rejects a numeric substring that is not the claimed value", async () => {
+  const sql = mockSql({
+    onUnsafe: query => query.includes("FROM openfooty.ingestion_item_observations") ? [{
+      observation_id: "obs-number-token", evidence_id: "ev-number-token",
+      candidate_payload: { numeric_value: 1 },
+      structured_claim: { numeric_value: 1, quote: "The team recorded 10 shots in the match." },
+      source_url: "https://stats.example.test/match/number-token",
+      base_url: "https://stats.example.test",
+      is_attested: false, is_registered: false
+    }] : []
+  });
+  const worker = createVerifierWorker({
+    connect: () => sql,
+    fetchImpl: async () => new Response("The team recorded 10 shots in the match.", {
+      status: 200, headers: { "content-type": "text/plain" }
+    }),
+    logger: { info() {}, warn() {}, error() {} }
+  });
+  await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
+  assert.equal(sql.calls.some(x => x.query.includes("attest_team_statistic_source_fetch")), false);
+  assert.equal(sql.calls.some(x =>
+    x.query.includes("record_source_fetch_failure") &&
+    x.params[1] === "quote_does_not_contain_candidate_value"
+  ), true);
+  assert.equal(sql.calls.some(x => x.query.includes("register_team_statistic_candidate")), false);
 });
 
 test("scheduled verifier refuses a source URL outside its registered base path", async () => {
@@ -213,6 +251,8 @@ test("scheduled verifier fetch queue is limited to approved source scopes and ve
   assert.match(pendingQuery, /evidence_observation_fetch_attestations a ON a\.observation_id=o\.observation_id/);
   assert.match(pendingQuery, /a\.attested_numeric_value/);
   assert.match(pendingQuery, /AS is_attested/);
+  assert.match(pendingQuery, /quote_contains_numeric_token/);
+  assert.doesNotMatch(pendingQuery, /position\(/);
   assert.match(pendingQuery, /length\(btrim\(COALESCE\(e\.structured_claim->>'quote'/);
   assert.equal(fetchCount, 0);
 });
@@ -233,7 +273,7 @@ test("scheduled verifier retains raw HTML for database attestation after visible
       return [];
     }
   });
-  const html = "<html><body><p>The home side recorded 12 shots in the match.</p></body></html>";
+  const html = "<html><body><p>The home side recorded &#49;2 shots in the match.</p></body></html>";
   const worker = createVerifierWorker({
     connect: () => sql,
     fetchImpl: async () => new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }),
@@ -271,19 +311,19 @@ test("scheduled verifier fetches a shared evidence URL once for paired team obse
 });
 
 
-test("scheduled verifier waits safely when migration 040 is not applied", async () => {
+test("scheduled verifier waits safely when migration 043 is not applied", async () => {
   const sql = mockSql({ schemaReady: false });
   const warnings = [];
   const worker = createVerifierWorker({
     connect: () => sql,
-    fetchImpl: async () => { throw new Error("fetch must not run before migration 040"); },
+    fetchImpl: async () => { throw new Error("fetch must not run before migration 043"); },
     logger: { info() {}, warn: (...args) => warnings.push(args), error() {} }
   });
   await worker.scheduled({}, { VERIFIER_DB: { connectionString: "postgres://test" } });
   assert.equal(sql.calls.length, 1);
   assert.match(sql.calls[0].query, /schema_migrations/);
   assert.equal(warnings.length, 1);
-  assert.equal(warnings[0][1].reason, "migration_040_not_applied");
+  assert.equal(warnings[0][1].reason, "migration_043_not_applied");
   assert.equal(sql.calls.some(x => x.query.includes("FROM openfooty.ingestion_item_observations")), false);
 });
 

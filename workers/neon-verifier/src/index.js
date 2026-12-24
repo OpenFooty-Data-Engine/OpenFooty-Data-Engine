@@ -6,11 +6,17 @@ const MAX_RESPONSE_BYTES = 1_000_000;
 const FETCHER_VERSION = "openfooty-source-fetcher-v1";
 const SUPPORTED_CONTENT_TYPES = ["text/html", "text/plain", "application/json"];
 
+function isBlockedSourceHost(hostname) {
+  const host = String(hostname || "").toLowerCase().replace(/\.$/, "");
+  return host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
+    host.startsWith("[") || /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
+}
+
 function safeHttpsUrl(value) {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return null;
-    if (url.hostname === "localhost" || url.hostname.endsWith(".local") || /^\d{1,3}(\.\d{1,3}){3}$/.test(url.hostname)) return null;
+    if (isBlockedSourceHost(url.hostname)) return null;
     return url;
   } catch {
     return null;
@@ -26,7 +32,18 @@ function sameRegisteredOrigin(sourceUrl, baseUrl) {
 }
 
 function normalizeWhitespace(value) {
-  return String(value || "").replace(/[\t\n\r ]+/g, " ").trim();
+  return String(value || "").replace(/\s+/g, " ").trim();
+}
+
+function quoteContainsNumericToken(quote, expectedValue) {
+  const expected = Number(String(expectedValue ?? "").replace(/,/g, ""));
+  if (!Number.isFinite(expected)) return false;
+  const numericToken = /(^|[^A-Za-z0-9_])([+-]?\d+(?:,\d{3})*(?:\.\d+)?)(?=$|[^A-Za-z0-9_])/g;
+  for (const match of String(quote || "").matchAll(numericToken)) {
+    const actual = Number(match[2].replace(/,/g, ""));
+    if (Number.isFinite(actual) && actual === expected) return true;
+  }
+  return false;
 }
 
 function htmlToText(value) {
@@ -116,7 +133,7 @@ async function fetchEvidence(row, fetchImpl, logger) {
           if (resolvedUrl.protocol !== "https:") redirectRejectionReason = "non_https_scheme";
           else if (resolvedUrl.username || resolvedUrl.password) redirectRejectionReason = "embedded_credentials";
           else if (resolvedUrl.port && resolvedUrl.port !== "443") redirectRejectionReason = "non_standard_port";
-          else if (resolvedUrl.hostname === "localhost" || resolvedUrl.hostname.endsWith(".local") || /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(resolvedUrl.hostname)) {
+          else if (isBlockedSourceHost(resolvedUrl.hostname)) {
             redirectRejectionReason = "blocked_destination_host";
           } else redirectRejectionReason = "destination_url_rejected";
         }
@@ -164,7 +181,7 @@ async function fetchEvidence(row, fetchImpl, logger) {
   if (quote.length < 12 || quote.length > 4000 || !normalizedResponse.includes(quote)) {
     throw new Error("source_quote_not_found");
   }
-  if (!numericValue || !quote.includes(numericValue)) throw new Error("quote_does_not_contain_candidate_value");
+  if (!numericValue || !quoteContainsNumericToken(quote, numericValue)) throw new Error("quote_does_not_contain_candidate_value");
   const finalUrl = currentUrl.toString();
   if (!sameRegisteredOrigin(finalUrl, row.base_url)) throw new Error("redirect_origin_mismatch");
   return { finalUrl, contentType, rawResponse: body };
@@ -187,14 +204,21 @@ export function createVerifierWorker({
         sql = connect(env.VERIFIER_DB.connectionString);
         const schemaReadiness = await sql.unsafe(
           `SELECT EXISTS (
-                    SELECT 1 FROM openfooty.schema_migrations WHERE version='040'
+                    SELECT 1 FROM openfooty.schema_migrations WHERE version='043'
                   ) AS migration_applied,
                   to_regclass('openfooty.evidence_observation_fetch_attestations') IS NOT NULL
-                    AS attestation_table_exists`
+                    AS attestation_table_exists,
+                  to_regprocedure('openfooty.quote_contains_numeric_token(text,numeric)') IS NOT NULL
+                    AS numeric_token_function_exists,
+                  has_function_privilege(current_user,
+                    'openfooty.quote_contains_numeric_token(text,numeric)', 'EXECUTE')
+                    AS numeric_token_function_executable`
         );
-        if (!schemaReadiness[0]?.migration_applied || !schemaReadiness[0]?.attestation_table_exists) {
-          logger.warn("openfooty source verifier waiting for migration 040", {
-            reason: "migration_040_not_applied"
+        if (!schemaReadiness[0]?.migration_applied || !schemaReadiness[0]?.attestation_table_exists ||
+            !schemaReadiness[0]?.numeric_token_function_exists ||
+            !schemaReadiness[0]?.numeric_token_function_executable) {
+          logger.warn("openfooty source verifier waiting for migration 043", {
+            reason: "migration_043_not_applied"
           });
           return;
         }
@@ -203,7 +227,7 @@ export function createVerifierWorker({
                   e.source_url,s.base_url,
                   (a.observation_id IS NOT NULL AND a.attested_numeric_value =
                     CASE
-                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^[0-9]+([.][0-9]+)?$'
+                      WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+([.][0-9]+)?$'
                         THEN (o.candidate_payload->>'numeric_value')::numeric
                       ELSE NULL
                     END) AS is_attested,
@@ -234,9 +258,14 @@ export function createVerifierWorker({
               -- Apply the same quote-shape checks as fetchEvidence before spending a network request.
               AND length(btrim(COALESCE(e.structured_claim->>'quote',''))) BETWEEN 12 AND 4000
               AND COALESCE(o.candidate_payload->>'numeric_value','') <> ''
-              AND position(
-                    (o.candidate_payload->>'numeric_value') in (e.structured_claim->>'quote')
-                  ) > 0
+              AND CASE
+                    WHEN COALESCE(o.candidate_payload->>'numeric_value','') ~ '^-?[0-9]+([.][0-9]+)?$'
+                    THEN openfooty.quote_contains_numeric_token(
+                      e.structured_claim->>'quote',
+                      (o.candidate_payload->>'numeric_value')::numeric
+                    )
+                    ELSE false
+                  END
               AND (
                   (a.observation_id IS NULL AND (r.next_attempt_at IS NULL OR r.next_attempt_at<=now()))
                   OR (a.observation_id IS NOT NULL AND g.observation_id IS NULL)
@@ -320,14 +349,15 @@ export function createVerifierWorker({
         const retryable = await sql.unsafe(
           `SELECT candidate_group_id
              FROM openfooty.ingestion_candidate_groups
-            WHERE created_at >= now() - interval '14 days'
-              AND (
-                  verification_status IN ('collecting','eligible')
-                  OR (verification_status='quarantined' AND verified_at < now()-interval '6 hours')
+            WHERE (
+                  (verification_status IN ('collecting','eligible')
+                   AND (verified_at IS NULL OR verified_at <= now()-interval '6 hours'))
+                  OR (verification_status='quarantined'
+                      AND (verified_at IS NULL OR verified_at < now()-interval '6 hours'))
               )
-            ORDER BY created_at,candidate_group_id
+            ORDER BY COALESCE(verified_at,created_at),created_at,candidate_group_id
             LIMIT $1`,
-          [MAX_GROUPS_PER_RUN]
+          [Math.max(0, MAX_GROUPS_PER_RUN - groupIds.size)]
         );
         for (const row of retryable) groupIds.add(row.candidate_group_id);
 

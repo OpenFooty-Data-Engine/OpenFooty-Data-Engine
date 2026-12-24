@@ -19,6 +19,76 @@ async function tokenMatches(candidate, expected) {
   return diff === 0;
 }
 
+function isBlockedSourceHost(hostname) {
+  const host = String(hostname || "").toLowerCase().replace(/\.$/, "");
+  return host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.startsWith("[") ||
+    /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
+}
+
+function safeEvidenceUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return null;
+    if (isBlockedSourceHost(url.hostname)) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+function quoteContainsNumericToken(quote, expectedValue) {
+  const expected = Number(String(expectedValue ?? "").replace(/,/g, ""));
+  if (!Number.isFinite(expected)) return false;
+  const numericToken = /(^|[^A-Za-z0-9_])([+-]?\d+(?:,\d{3})*(?:\.\d+)?)(?=$|[^A-Za-z0-9_])/g;
+  for (const match of String(quote || "").matchAll(numericToken)) {
+    const actual = Number(match[2].replace(/,/g, ""));
+    if (Number.isFinite(actual) && actual === expected) return true;
+  }
+  return false;
+}
+
+function teamStatisticClaimValue(claim, teamKey) {
+  const numeric = value => /^-?[0-9]+(\.[0-9]+)?$/.test(String(value ?? ""));
+  const hasPairedFields = claim.home_team_key != null || claim.away_team_key != null ||
+    claim.home_value != null || claim.away_value != null;
+  if (hasPairedFields) {
+    if (claim.home_team_key === teamKey && numeric(claim.home_value)) return String(claim.home_value);
+    if (claim.away_team_key === teamKey && numeric(claim.away_value)) return String(claim.away_value);
+    return null;
+  }
+  if (numeric(claim.team_value)) return String(claim.team_value);
+  if (numeric(claim.numeric_value)) return String(claim.numeric_value);
+  return null;
+}
+
+async function readRequestBodyLimited(request, maxBytes) {
+  if (!request.body) return new Uint8Array();
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        try { await reader.cancel(); } catch { /* The request is already being rejected. */ }
+        throw new Error("request_too_large");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch { /* A cancelled stream may already be released. */ }
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
 function validatePacket(packet) {
   if (!packet || typeof packet !== "object" || Array.isArray(packet)) return "JSON body must be an object";
   if (!UUID_RE.test(packet.batch_id || "")) return "batch_id must be a UUID";
@@ -38,9 +108,7 @@ function validatePacket(packet) {
     const evidence = item.evidence;
     if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) return "items[" + index + "].evidence must be an object";
     if (!UUID_RE.test(evidence.source_id || "")) return "items[" + index + "].evidence.source_id must be a UUID";
-    let sourceUrl;
-    try { sourceUrl = new URL(evidence.source_url); } catch { return "items[" + index + "].evidence.source_url must be HTTPS"; }
-    if (sourceUrl.protocol !== "https:" || sourceUrl.username || sourceUrl.password) return "items[" + index + "].evidence.source_url must be HTTPS without embedded credentials";
+    if (!safeEvidenceUrl(evidence.source_url)) return "items[" + index + "].evidence.source_url must be a registered-style HTTPS URL without credentials, IP literals or a non-standard port";
     if (typeof evidence.content !== "string" || evidence.content.trim().length < 20 || evidence.content.length > 20_000) return "items[" + index + "].evidence.content must contain 20-20000 characters";
     if (typeof evidence.method_version !== "string" || !evidence.method_version.trim() || evidence.method_version.length > 200) return "items[" + index + "].evidence.method_version is required";
     if (item.perimeter === "team_statistic") {
@@ -51,8 +119,12 @@ function validatePacket(packet) {
       const claim = evidence.structured_claim;
       if (!/^-?[0-9]+(\.[0-9]+)?$/.test(value)) return "items[" + index + "].candidate_payload.numeric_value must be numeric";
       if (!claim || typeof claim !== "object" || Array.isArray(claim)) return "items[" + index + "].evidence.structured_claim is required for team statistics";
-      if (String(claim.numeric_value ?? "") !== value) return "items[" + index + "].evidence.structured_claim.numeric_value must match candidate_payload.numeric_value";
-      if (typeof claim.quote !== "string" || claim.quote.trim().length < 20 || claim.quote.length > 4000 || !claim.quote.includes(value)) return "items[" + index + "].evidence.structured_claim.quote must quote the numeric claim (20-4000 characters)";
+      const claimedValue = teamStatisticClaimValue(claim, item.natural_key.team_key);
+      if (claimedValue === null || Number(claimedValue) !== Number(value)) return "items[" + index + "].evidence.structured_claim must contain the candidate value for this team";
+      if (typeof claim.quote !== "string" || claim.quote.trim().length < 12 || claim.quote.length > 4000 ||
+          !quoteContainsNumericToken(claim.quote, value)) {
+        return "items[" + index + "].evidence.structured_claim.quote must contain the exact numeric token (12-4000 characters)";
+      }
     }
   }
   return null;
@@ -70,8 +142,13 @@ export function createWorker({ connect = connectionString => postgres(connection
       if (!(await tokenMatches(suppliedToken, env.OPENFOOTY_INGEST_TOKEN))) return json({ error: "unauthorized" }, 401);
       if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) return json({ error: "content_type_must_be_application_json" }, 415);
       if (Number(request.headers.get("content-length") || 0) > MAX_BODY_BYTES) return json({ error: "request_too_large" }, 413);
-      const bytes = await request.arrayBuffer();
-      if (bytes.byteLength > MAX_BODY_BYTES) return json({ error: "request_too_large" }, 413);
+      let bytes;
+      try {
+        bytes = await readRequestBodyLimited(request, MAX_BODY_BYTES);
+      } catch (error) {
+        if (error?.message === "request_too_large") return json({ error: "request_too_large" }, 413);
+        return json({ error: "invalid_request_body" }, 400);
+      }
       let packet;
       try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return json({ error: "invalid_json" }, 400); }
       const validationError = validatePacket(packet);

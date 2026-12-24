@@ -1,0 +1,40 @@
+name: Cloudflare Worker Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "workers/neon-ingest/**"
+      - "workers/neon-verifier/**"
+      - "migrations/043_exact_numeric_quote_tokens.sql"
+      - ".github/workflows/test-cloudflare-workers.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-worker-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  worker-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [neon-ingest, neon-verifier]
+    defaults:
+      run:
+        working-directory: workers/${{ matrix.worker }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned direct dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run Worker unit tests
+        run: npm test
+      - name: Validate Worker bundle
+        run: npm run check
