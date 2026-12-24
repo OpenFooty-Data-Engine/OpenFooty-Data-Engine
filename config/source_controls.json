@@ -311,34 +311,7 @@
         "next_review_trigger": "Re-review if source terms, metric definitions, collection cadence or provenance change; keep prediction eligibility limited to exact competition-season-metric scopes with verified evidence and accepted-result linkage.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
-        "payload_sha256": null,
-        "approved_loader_scopes": [
-          {
-            "league": "SP2",
-            "season": "2526",
-            "competition_key": "es-segunda-division"
-          },
-          {
-            "league": "F2",
-            "season": "2526",
-            "competition_key": "fr-ligue-2"
-          },
-          {
-            "league": "SC0",
-            "season": "2526",
-            "competition_key": "sco-premiership"
-          },
-          {
-            "league": "T1",
-            "season": "2526",
-            "competition_key": "tr-super-lig"
-          },
-          {
-            "league": "E0",
-            "season": "2526",
-            "competition_key": "eng-premier-league"
-          }
-        ]
+        "payload_sha256": null
       },
       "model_readiness": {
         "training": false,
