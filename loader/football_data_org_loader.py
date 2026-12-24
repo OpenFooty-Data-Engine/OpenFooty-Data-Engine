@@ -118,6 +118,7 @@ def load_fixture_index(database_url: str, season_key: str) -> tuple[list[dict[st
             cursor.execute(
                 """
                 SELECT
+                    f.fixture_id,
                     fk.entity_key AS fixture_key,
                     openfooty.canonical_team_id(f.home_team_id) AS home_team_id,
                     openfooty.canonical_team_id(f.away_team_id) AS away_team_id,
