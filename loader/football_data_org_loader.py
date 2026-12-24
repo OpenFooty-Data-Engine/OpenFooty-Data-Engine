@@ -192,13 +192,14 @@ def build_items(
     *,
     token: str,
     max_detail_requests: int = MAX_DETAIL_REQUESTS,
+    initial_last_request: float | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     items: list[dict[str, Any]] = []
     unmatched: list[dict[str, Any]] = []
     differences: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
     detail_evidence: list[dict[str, Any]] = []
-    last_request: float | None = None
+    last_request: float | None = initial_last_request
     detail_requests = 0
 
     for row in matches:
@@ -284,7 +285,6 @@ def build_items(
             "payload": {
                 "home_score": int(home_score),
                 "away_score": int(away_score),
-                "valid_at": retrieved_at,
             },
             "evidence": {
                 "source_url": detail_url,
@@ -342,7 +342,7 @@ def main() -> int:
     token = os.getenv("FOOTBALL_DATA_API_TOKEN", "").strip()
     if not token:
         raise SystemExit("FOOTBALL_DATA_API_TOKEN is missing; no provider request was sent.")
-    if args.commit and not args.promote:
+    if not args.dry_run and not args.promote:
         raise SystemExit("--commit requires --promote.")
     if not 0 <= args.max_detail_requests <= MAX_DETAIL_REQUESTS:
         raise SystemExit(f"--max-detail-requests must be between 0 and {MAX_DETAIL_REQUESTS}.")
@@ -381,6 +381,7 @@ def main() -> int:
     items, unmatched, differences, skipped, detail_evidence = build_items(
         matches, team_map, fixture_index, token=token,
         max_detail_requests=args.max_detail_requests,
+        initial_last_request=last_request,
     )
 
     batch_id = str(uuid.uuid5(
