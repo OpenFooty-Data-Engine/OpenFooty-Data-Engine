@@ -16,6 +16,7 @@ on:
       - "migrations/049_gate_new_fixtures_on_core_readiness.sql"
       - "migrations/050_worker_canonical_write_verification.sql"
       - "migrations/051_worker_match_context_and_aliases.sql"
+      - "migrations/052_idempotent_evidence_staging.sql"
       - "migrations/052_worker_result_basis_verification.sql"
       - ".github/workflows/test-cloudflare-workers.yml"
 
