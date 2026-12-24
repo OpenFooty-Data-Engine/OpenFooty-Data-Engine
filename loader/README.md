@@ -190,12 +190,28 @@ registered-alias matches that already have a lookup key. It emits
 team_map_suggestions.csv for review; needs_key and unmatched names are never
 used, and fuzzy matching is not performed.
 
-The database's source_authority_scopes currently has no approved
-football-data.co.uk metric scopes. Consequently, the adapter will report and
-skip shots, shots_on_target, corners, fouls, yellow_cards and red_cards until
-the owner approves exact scopes. It will not insert authority rows itself.
-Results remain eligible for evidence-backed promotion. Existing accepted
-results and kickoff times are never overwritten.
+The database's `source_authority_scopes` table is no longer an adapter-level
+gate. Mapped metrics are authorized from the source-control
+`canonical_ingestion` permission together with an active canonical team-scope
+statistic definition in `openfooty.statistic_definitions`. Metrics without an
+active team definition (currently `red_cards`) are reported in
+`statistics_blocked.csv` and are not submitted. The loader never inserts
+authority rows and never writes canonical tables; `openfooty.promote_ingestion_batch()`
+remains the only promotion path.
+
+Results and statistics are submitted in separate deterministic batches of at
+most 500 items (results first), so a statistics issue cannot roll back a
+successful result batch. Each team-statistic item carries the canonical
+`team_id` and a `valid_at` equal to the current fixture kickoff; a fixture
+without a kickoff has its statistics skipped with
+`fixture_kickoff_missing_no_team_statistic_valid_at` rather than submitted.
+Kickoff and accepted results are never overwritten.
+
+Because a season can exceed the contract's 500-item batch limit, a real
+(non-dry) multi-batch promotion is not globally atomic: if a later batch fails,
+earlier batches remain committed. Re-running the same CSV is safe because each
+chunk has a deterministic batch id and an idempotent replay reconciles already
+committed chunks. Always inspect a dry-run first.
 
 The football-data.org free-tier adapter remains available for current-season
 results/schedules, but it does not provide detailed match statistics and its

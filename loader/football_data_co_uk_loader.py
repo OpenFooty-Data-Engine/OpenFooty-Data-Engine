@@ -3,8 +3,10 @@
 
 One league-season CSV is downloaded per manual run. The loader reconciles
 against existing canonical fixtures, never invents teams, and stages results
-(and only statistics with an exact database authority scope) through the
-Neon ingestion contract.
+and team statistics through the Neon ingestion contract. Statistics are
+authorized from the source-control canonical-ingestion permission plus an
+active canonical team-scope definition; no source_authority_scopes row is
+required or created.
 """
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
-from openfooty.neon_ingestion import IngestionError, NeonIngestionService
+from openfooty.neon_ingestion import MAX_ITEMS, IngestionError, NeonIngestionService
 from openfooty.source_control import require_source_operation
 from loader.football_data_org_loader import (
     choose_fixture,
@@ -54,6 +56,19 @@ METRIC_COLUMNS = {
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def iso_utc(value: Any) -> str | None:
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            return None
+        return value.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return None
+
+
+def batch_id_for(source_url: str, file_hash: str, index: int) -> str:
+    """Deterministic per-chunk batch identity for idempotent replay."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{source_url}|{file_hash}|batch-{index}"))
 
 
 def read_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
@@ -339,21 +354,24 @@ def merge_exact_team_suggestions(
     return merged
 
 
-def load_source_authorized_metrics(database_url: str, competition_key: str, season_key: str) -> set[str]:
+def load_active_team_metrics(database_url: str) -> set[str]:
+    """Return canonical metric keys that have an active team-scope definition.
+
+    Authorization comes from the source-control canonical-ingestion permission
+    (checked with require_source_operation), not from the retired
+    source_authority_scopes approval table. This read only confirms that a
+    canonical statistic definition exists, so the loader never submits a metric
+    the database cannot bind.
+    """
     import psycopg
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT a.metric_key
-                FROM openfooty.source_authority_scopes a
-                JOIN openfooty.sources s ON s.source_id = a.source_id
-                WHERE s.source_key = %s
-                  AND a.competition_key = %s
-                  AND a.season_key = %s
-                  AND lower(a.approval_status) = 'approved'
-                """,
-                (SOURCE_KEY, competition_key, season_key),
+                SELECT DISTINCT metric_key
+                FROM openfooty.statistic_definitions
+                WHERE scope = 'team' AND active IS TRUE
+                """
             )
             return {str(row[0]) for row in cursor.fetchall()}
 
@@ -435,7 +453,7 @@ def build_items(
                 "metric_key": metric_key,
                 "competition_key": competition_key,
                 "season_key": season_key,
-                "reason": "no approved source_authority_scopes row for football-data.co.uk",
+                "reason": "no active canonical team-scope statistic definition",
             })
 
     for row_number, row in enumerate(rows, start=2):
@@ -507,6 +525,10 @@ def build_items(
 
         if "team_statistic" not in perimeters or not authorized_metrics:
             continue
+        stat_valid_at = iso_utc(fixture.get("kickoff_utc"))
+        if stat_valid_at is None:
+            skipped.append({"row_number": row_number, "fixture_key": fixture["fixture_key"], "reason": "fixture_kickoff_missing_no_team_statistic_valid_at"})
+            continue
         for metric_key, (home_column, away_column, metric_name) in METRIC_COLUMNS.items():
             if metric_key not in authorized_metrics:
                 continue
@@ -531,7 +553,9 @@ def build_items(
                     "perimeter": "team_statistic",
                     "natural_key": {
                         "team_key": team["team_key"],
+                        "team_id": team["team_id"],
                         "metric_key": metric_key,
+                        "version": "1",
                         "season_key": season_key,
                         "fixture_key": fixture["fixture_key"],
                         "competition_key": competition_key,
@@ -543,6 +567,7 @@ def build_items(
                         "value_type": "integer",
                         "metric_name": metric_name,
                         "numeric_value": value,
+                        "valid_at": stat_valid_at,
                         "provider_model": "Football-Data.co.uk",
                         "provider_defined": True,
                     },
@@ -638,7 +663,8 @@ def main() -> int:
     write_csv(args.out / "team_map_suggestions.csv", list(suggestions_by_name.values()), ["source_name", "country_code", "existing_team_id", "existing_team_key", "status"])
     team_map = merge_exact_team_suggestions(team_map, suggestions)
 
-    authorized_metrics = load_source_authorized_metrics(database_url, competition_key, season_key)
+    active_team_metrics = load_active_team_metrics(database_url)
+    authorized_metrics = set(METRIC_COLUMNS) & active_team_metrics
     fixture_ids = [str(row["fixture_id"]) for row in fixture_index]
     existing_stats = load_existing_stats(database_url, fixture_ids) if authorized_metrics else {}
     items, unmatched, differences, skipped, stats_blocked = build_items(
@@ -649,14 +675,37 @@ def main() -> int:
         authorized_metrics=authorized_metrics, existing_stats=existing_stats,
     )
 
-    batch_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{source_url}|{file_hash}"))
+    base_batch_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{source_url}|{file_hash}"))
     os.environ["OPENFOOTY_CANONICAL_DATABASE_URL"] = database_url
-    if items:
-        submission = {"batch_id": batch_id, "submitted_by": "fdcouk-loader", "items": items}
-        result = NeonIngestionService().submit(submission, promote=args.promote, dry_run=args.dry_run)
+    ordered_items = sorted(
+        items,
+        key=lambda item: (0 if item["perimeter"] == "result" else 1, item["item_key"]),
+    )
+    chunks = [ordered_items[index:index + MAX_ITEMS] for index in range(0, len(ordered_items), MAX_ITEMS)]
+    submissions = []
+    for index, chunk in enumerate(chunks):
+        submission = {
+            "batch_id": batch_id_for(source_url, file_hash, index),
+            "submitted_by": "fdcouk-loader",
+            "items": chunk,
+        }
+        submissions.append(
+            NeonIngestionService().submit(submission, promote=args.promote, dry_run=args.dry_run)
+        )
+    if submissions:
+        result = {
+            "status": "dry_run" if args.dry_run else "accepted",
+            "batch_ids": [row.get("batch_id") for row in submissions],
+            "item_count": sum(int(row.get("item_count") or 0) for row in submissions),
+            "skipped": [row for submission in submissions for row in submission.get("skipped", [])],
+            "promotion_outcomes": [row for submission in submissions for row in submission.get("promotion_outcomes", [])],
+            "submissions": submissions,
+            "dry_run": args.dry_run,
+            "note": f"Submitted {len(chunks)} deterministic batch(es) of at most {MAX_ITEMS} items.",
+        }
     else:
         result = {
-            "batch_id": batch_id,
+            "batch_id": base_batch_id,
             "status": "no_eligible_items",
             "item_count": 0,
             "skipped": [],
@@ -697,8 +746,13 @@ def main() -> int:
         "unmatched_rows": len(unmatched),
         "differences": len(differences),
         "skipped": len(skipped),
+        "statistics_active_team_metrics": sorted(active_team_metrics),
         "statistics_authorized_metrics": sorted(authorized_metrics),
         "statistics_blocked": len(stats_blocked),
+        "statistics_skipped_missing_valid_at": sum(
+            1 for row in skipped
+            if row.get("reason") == "fixture_kickoff_missing_no_team_statistic_valid_at"
+        ),
         "database_size_before_bytes": database_size_before,
         "database_size_after_bytes": database_size_after,
         "database_collection_session_starts": cadence["session_starts"],
@@ -722,8 +776,11 @@ def main() -> int:
         f"Unmatched rows: {len(unmatched)}",
         f"Differences: {len(differences)}",
         f"Skipped rows: {len(skipped)}",
-        f"Statistics authority-approved metrics: {sorted(authorized_metrics)}",
-        f"Statistics blocked: {len(stats_blocked)}",
+        f"Statistics active team-scope metrics: {sorted(active_team_metrics)}",
+        f"Statistics authorized metrics (source control + active definition): {sorted(authorized_metrics)}",
+        f"Statistics blocked (no active definition): {len(stats_blocked)}",
+        f"Statistics skipped (no kickoff/valid_at): {report['statistics_skipped_missing_valid_at']}",
+        f"Deterministic batches submitted: {len(result.get('batch_ids', []))}",
         f"Promotion outcomes: {result.get('promotion_outcomes', [])}",
         f"Database size before: {database_size_before} bytes",
         f"Database size after: {database_size_after} bytes",

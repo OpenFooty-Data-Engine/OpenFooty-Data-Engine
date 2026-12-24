@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -14,7 +14,7 @@ def fixture_row(**overrides):
         "home_team_id": "home-id",
         "away_team_id": "away-id",
         "fixture_date": date(2025, 8, 16),
-        "kickoff_utc": None,
+        "kickoff_utc": datetime(2025, 8, 16, 14, 0, tzinfo=timezone.utc),
         "local_kickoff": None,
         "timezone_name": None,
         "accepted_result_count": 0,
@@ -139,7 +139,7 @@ def test_unmapped_team_is_not_guessed():
     assert unmatched[0]["reason"] == "team_name_not_in_verified_map"
 
 
-def test_statistics_are_blocked_without_database_authority():
+def test_statistics_are_blocked_when_no_active_canonical_definition():
     items, _, _, _, blocked = build(
         [source_row()],
         perimeters={"team_statistic"},
@@ -147,7 +147,7 @@ def test_statistics_are_blocked_without_database_authority():
     )
     assert items == []
     assert {row["metric_key"] for row in blocked} == set(loader.METRIC_COLUMNS)
-    assert all("source_authority_scopes" in row["reason"] for row in blocked)
+    assert all("active canonical team-scope statistic definition" in row["reason"] for row in blocked)
 
 
 def test_authorized_statistics_use_existing_team_keys():
@@ -159,8 +159,29 @@ def test_authorized_statistics_use_existing_team_keys():
     assert {row["metric_key"] for row in blocked} == set(loader.METRIC_COLUMNS) - {"shots"}
     assert len(items) == 2
     assert {item["natural_key"]["team_key"] for item in items} == {"home-fc", "away-fc"}
+    assert {item["natural_key"]["team_id"] for item in items} == {"home-id", "away-id"}
     assert {item["natural_key"]["metric_key"] for item in items} == {"shots"}
     assert all(item["payload"]["semantics"] == "full_time_team_total" for item in items)
+    assert all(item["payload"]["valid_at"] == "2025-08-16T14:00:00Z" for item in items)
+
+
+def test_statistics_are_skipped_when_fixture_has_no_kickoff_valid_at():
+    items, _, _, skipped, _ = build(
+        [source_row()],
+        fixture=fixture_row(kickoff_utc=None),
+        perimeters={"team_statistic"},
+        authorized_metrics={"shots"},
+    )
+    assert items == []
+    assert skipped[0]["reason"] == "fixture_kickoff_missing_no_team_statistic_valid_at"
+
+
+def test_batch_ids_are_deterministic_and_distinct_per_chunk():
+    first = loader.batch_id_for("https://example.test/x.csv", "a" * 64, 0)
+    replay = loader.batch_id_for("https://example.test/x.csv", "a" * 64, 0)
+    second = loader.batch_id_for("https://example.test/x.csv", "a" * 64, 1)
+    assert first == replay
+    assert first != second
 
 def test_duplicate_source_rows_for_same_fixture_are_not_submitted_twice():
     rows = [source_row(), source_row()]
