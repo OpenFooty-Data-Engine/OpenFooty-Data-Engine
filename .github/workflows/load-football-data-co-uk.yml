@@ -73,7 +73,7 @@ jobs:
           ARGS=(--league "$LEAGUE" --season "$SEASON" --perimeters "$PERIMETERS")
           if [ "$PROMOTE" = "true" ]; then ARGS+=(--promote); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); else ARGS+=(--commit); fi
-          PYTHONPATH=src python loader/football_data_co_uk_loader.py "${ARGS[@]}"
+          PYTHONPATH=.:src python loader/football_data_co_uk_loader.py "${ARGS[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
