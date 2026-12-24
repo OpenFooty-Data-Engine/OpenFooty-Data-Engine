@@ -35,10 +35,10 @@ export function searchLinks(html,base="https://lite.duckduckgo.com"){
 }
 export function searchRssLinks(xml){
  const out=[];
- for(const m of String(xml).matchAll(/<link(?:\\s[^>]*)?>([\\s\\S]*?)<\\/link>/gi)){
-  const raw=m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,"").replace(/&amp;/g,"&").trim();
+ for(const m of String(xml).matchAll(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/gi)){
+  const raw=m[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/&amp;/g,"&").trim();
   const u=safeHttps(raw);
-  if(!u||/(^|\\.)(bing|microsoft)\\.com$/i.test(u.hostname))continue;
+  if(!u||/(^|\.)(bing|microsoft)\.com$/i.test(u.hostname))continue;
   if(!out.includes(u.toString()))out.push(u.toString());
   if(out.length>=5)break;
  }
