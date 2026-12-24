@@ -265,6 +265,8 @@ def build_items(
         detail_score = ((detail_row.get("score") or {}).get("fullTime") or {})
         if (
             str(detail_row.get("id") or "") != match_id
+            or str(detail_row.get("utcDate") or "") != kickoff
+            or not status_is_finished(detail_row.get("status"))
             or detail_home != home_name
             or detail_away != away_name
             or detail_score.get("home") != home_score
@@ -287,6 +289,7 @@ def build_items(
                 "away_score": int(away_score),
             },
             "evidence": {
+                "source_key": SOURCE_CONTROL_ID,
                 "source_url": detail_url,
                 "source_native_id": match_id,
                 "retrieved_at": retrieved_at,
