@@ -1,6 +1,7 @@
 import postgres from "postgres";
 
 const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=8, MAX_PAGE_BYTES=1500000, MAX_BATCH_ITEMS=10, MAX_DIRECT_SOURCE_REQUESTS=4;
+const RESULT_BASIS="regulation";
 const METHOD_VERSION="openfooty-single-worker-population-v1";
 
 export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
@@ -331,7 +332,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        const isResult=x.kind==="result";
        const item={item_key:"worker-web:"+t.fixture_id+":"+x.kind+":"+x.home_score+":"+x.away_score,
         perimeter:isResult?"result":"fixture_schedule",
-        natural_key:isResult?{fixture_key:t.fixture_key,result_basis:"full_time"}:{fixture_key:t.fixture_key},
+        natural_key:isResult?{fixture_key:t.fixture_key,result_basis:RESULT_BASIS}:{fixture_key:t.fixture_key},
         candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:new Date().toISOString()}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
         evidence:{source_id:pageSource.source_id,source_url:finalUrl,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.55",
          structured_claim:{quote:x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
@@ -355,7 +356,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        const directEvent=extractEvent(directPage.body,t);
        if(directEvent?.kind==="result"){
         const item={item_key:"worker-espn:"+t.fixture_id+":result:"+directEvent.home_score+":"+directEvent.away_score,
-         perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:"full_time"},
+         perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:RESULT_BASIS},
          candidate_payload:{home_score:directEvent.home_score,away_score:directEvent.away_score,valid_at:new Date().toISOString()},
          evidence:{source_id:directPage.source.source_id,source_url:directPage.url,source_native_id:directEvent.event?.sourceEventId||null,observed_at:new Date().toISOString(),content:directPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.65",
           structured_claim:{quote:directEvent.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,home_score:directEvent.home_score,away_score:directEvent.away_score}}};
