@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -84,4 +84,43 @@ test("searchWeb uses the Worker's injected fetch implementation",async()=>{
 test("unwraps Bing tracking URLs from RSS to trusted destination URLs",()=>{
  const xml='<rss><channel><item><link>https://www.bing.com/ck/a?u=a1aHR0cHM6Ly93d3cudWVmYS5jb20vbWF0Y2gvMTIz</link></item></channel></rss>';
  assert.deepEqual(searchRssLinks(xml),["https://www.uefa.com/match/123"]);
+});
+
+test("matches registered source domains across www aliases and path-scoped APIs",()=>{
+ const sources=[
+  {source_key:"premierleague",base_url:"https://www.premierleague.com",trust_rank:1},
+  {source_key:"espn",base_url:"https://site.api.espn.com/apis/site/v2/sports/soccer",trust_rank:3}
+ ];
+ assert.equal(findTrustedSource("https://premierleague.com/match/123",sources)?.source_key,"premierleague");
+ assert.equal(findTrustedSource("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",sources)?.source_key,"espn");
+ assert.equal(findTrustedSource("https://site.api.espn.com/other/path",sources),null);
+ assert.equal(findTrustedSource("https://evilpremierleague.com/match/123",sources),null);
+});
+
+test("reads ESPN scoreboard JSON into exact home-away SportsEvent identity",()=>{
+ const payload={events:[{id:"987",name:"Arsenal vs Chelsea",date:"2026-12-24T18:00:00Z",competitions:[{competitors:[
+  {homeAway:"home",score:"2",team:{id:"1",displayName:"Arsenal"}},
+  {homeAway:"away",score:"1",team:{id:"2",displayName:"Chelsea"}}
+ ]}]}]};
+ const event=jsonLdEvents(JSON.stringify(payload))[0];
+ assert.equal(event.homeTeam.name,"Arsenal");
+ assert.equal(event.awayTeam.name,"Chelsea");
+ assert.equal(event.homeTeamScore,"2");
+ assert.equal(extractEvent(JSON.stringify(payload),{home_team:"Arsenal",away_team:"Chelsea",need_result:true,lifecycle_status:"completed"}).away_score,1);
+});
+
+test("combines trusted results from all successful search engines instead of stopping at the first",async()=>{
+ const mockFetch=async url=>{
+  const value=String(url);
+  if(value.includes("bing.com/search")){
+   return new Response('<rss><channel><item><link>https://www.uefa.com/match/123</link></item></channel></rss>',{status:200,headers:{"content-type":"application/rss+xml"}});
+  }
+  if(value.includes("duckduckgo.com/lite")){
+   return new Response('<a class="result-link" href="https://www.premierleague.com/match/456">Match</a>',{status:200,headers:{"content-type":"text/html"}});
+  }
+  throw new Error("mock_search_engine_unavailable");
+ };
+ const found=await searchWeb("Arsenal Chelsea match",url=>/uefa.com|premierleague.com/.test(url),mockFetch);
+ assert.deepEqual(found.engines,["bing-rss","duckduckgo-lite"]);
+ assert.deepEqual(found.links,["https://www.uefa.com/match/123","https://www.premierleague.com/match/456"]);
 });
