@@ -202,7 +202,7 @@ export function jsonLdEvents(html){
  }
  return out;
 }
-function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.alternateName||"";return "";}
+function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.displayName||v.shortDisplayName||v.alternateName||"";return "";}
 function teamVariants(target,side){
  const canonical=side==="home"?target.home_team:target.away_team;
  const aliases=side==="home"?(target.home_team_aliases||[]):(target.away_team_aliases||[]);
