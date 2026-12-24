@@ -108,11 +108,14 @@ export function buildFixtureSearchQuery(target){
  const date=target.kickoff_utc?new Date(target.kickoff_utc):null;
  const dateParts=date&&!Number.isNaN(date.getTime())?[
   date.toISOString().slice(0,10),
-  String(date.getUTCDate()).padStart(2,"0")+"."+String(date.getUTCMonth()+1).padStart(2,"0")+"."+date.getUTCFullYear()
+  String(date.getUTCDate())+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][date.getUTCMonth()]+" "+date.getUTCFullYear(),
+  String(date.getUTCDate())+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][date.getUTCMonth()]+" "+date.getUTCFullYear()
  ]:[];
  const dateClause=dateParts.map(value=>'"'+value+'"').join(" ");
- const intent=target.need_result?"full time final score match report":"kickoff date time fixture";
- return '"'+target.home_team+'" "'+target.away_team+'" "'+target.competition_name+'" "'+target.season_key+'" '+dateClause+" football "+intent;
+ const intent=target.need_result?"match report full time score result":"fixture kickoff date time";
+ // Keep the search broad enough for ordinary search engines: the competition's
+ // season slug is an internal key, not language used by official match reports.
+ return '"'+target.home_team+'" "'+target.away_team+'" '+dateClause+" "+target.competition_name+" football "+intent;
 }
 async function fetchTrustedPage(url,sourceFor,fetchImpl=fetch){
  const response=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json,application/json,text/plain"},redirect:"follow",signal:AbortSignal.timeout(12000)});

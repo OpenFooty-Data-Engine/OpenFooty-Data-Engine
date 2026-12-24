@@ -163,6 +163,10 @@ test("includes the exact kickoff date in result research queries",()=>{
   season_key:"uefa-champions-league:2024-25",kickoff_utc:"2025-02-19T20:00:00.000Z",need_result:true
  });
  assert.ok(query.includes('"2025-02-19"'));
- assert.ok(query.includes('"19.02.2025"'));
- assert.ok(query.includes("full time final score match report"));
+ assert.ok(query.includes('"19 February 2025"'));
+ assert.ok(query.includes('"19 Feb 2025"'));
+ assert.ok(query.includes("UEFA Champions League"));
+ assert.ok(query.includes("match report full time score result"));
+ assert.ok(!query.includes("uefa-champions-league:2024-25"));
+ assert.ok(!query.includes('"19.02.2025"'));
 });
