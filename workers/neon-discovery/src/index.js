@@ -354,7 +354,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        const item={item_key:"worker-web:"+t.fixture_id+":"+x.kind+":"+x.home_score+":"+x.away_score,
         perimeter:isResult?"result":"fixture_schedule",
         natural_key:isResult?{fixture_key:t.fixture_key,result_basis:resultBasis(x.event)}:{fixture_key:t.fixture_key},
-        candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:new Date().toISOString()}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
+        candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:t.kickoff_utc}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
         evidence:{source_id:pageSource.source_id,source_url:finalUrl,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.55",
          structured_claim:{quote:x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
        batch.push(item);m.source_domains.push(new URL(finalUrl).hostname);matched=true;
@@ -392,7 +392,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
           if(sameResult){
            const item={item_key:"worker-espn:"+t.fixture_id+":result:"+summaryEvent.home_score+":"+summaryEvent.away_score,
             perimeter:"result",natural_key:{fixture_key:t.fixture_key,result_basis:resultBasis(summaryEvent.event)},
-            candidate_payload:{home_score:summaryEvent.home_score,away_score:summaryEvent.away_score,valid_at:new Date().toISOString()},
+            candidate_payload:{home_score:summaryEvent.home_score,away_score:summaryEvent.away_score,valid_at:t.kickoff_utc},
             evidence:{source_id:summaryPage.source.source_id,source_url:summaryPage.url,source_native_id:summaryEvent.event?.sourceEventId||null,observed_at:new Date().toISOString(),content:summaryPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.7",
              structured_claim:{quote:summaryEvent.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,home_score:summaryEvent.home_score,away_score:summaryEvent.away_score,scoreboard_source_url:directPage.url}}};
            batch.push(item);m.events_matched++;m.result_candidates++;m.direct_source_matches++;
