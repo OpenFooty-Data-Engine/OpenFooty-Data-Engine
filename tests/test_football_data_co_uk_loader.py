@@ -159,3 +159,16 @@ def test_authorized_statistics_use_existing_team_keys():
     assert {item["natural_key"]["team_key"] for item in items} == {"home-fc", "away-fc"}
     assert {item["natural_key"]["metric_key"] for item in items} == {"shots"}
     assert all(item["payload"]["semantics"] == "full_time_team_total" for item in items)
+
+def test_duplicate_source_rows_for_same_fixture_are_not_submitted_twice():
+    rows = [source_row(), source_row()]
+    items, _, _, skipped, _ = build(rows)
+    assert len(items) == 1
+    assert any(row["reason"] == "duplicate_source_fixture_row" for row in skipped)
+
+
+def test_duplicate_source_rows_with_conflicting_scores_are_reported():
+    rows = [source_row(), source_row(FTHG="3", FTAG="0")]
+    items, _, differences, _, _ = build(rows)
+    assert len(items) == 1
+    assert any(row["reason"] == "duplicate_source_fixture_rows_conflict" for row in differences)
