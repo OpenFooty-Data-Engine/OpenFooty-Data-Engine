@@ -59,7 +59,7 @@ export function extractNewFixtures(html,target,now=Date.now()){
  }
  return out;
 }
-function slug(value){return normalize(value).replace(/\\s+/g,"-");}
+function slug(value){return normalize(value).replace(/\s+/g,"-");}
 export function sourceTrustRank(source){
  const value=[source.source_family,source.publisher,source.source_key].filter(Boolean).join(" ").toLowerCase();
  if(/internal|derived|ai_research|web-results/.test(value))return 90;
