@@ -164,11 +164,41 @@ The source is approved for collection and canonical ingestion, but its current
 source-control record excludes training and prediction; ingestion does not
 automatically make those rows model-eligible.
 
-The original brief preferred football-data.co.uk CSVs. That publisher's current
-terms restrict free data to private individual use and exclude commercial use
-and data-training products using automated bots/scrapers/AI. This automated
-prediction-data pipeline therefore does not use those CSVs without a separate
-written permission covering the intended use.
+## Bounded Football-Data.co.uk historical backfill
+
+The manual workflow .github/workflows/load-football-data-co-uk.yml implements
+the brief's CSV path for exact owner-approved league-season scopes. The source
+is limited to private, non-commercial research use; no raw-data redistribution
+or AI model training is enabled. Its published guidance permits only light
+automation (no more than twice weekly), so this workflow has **no schedule**.
+The script and GitHub Actions history guard cap runs at two in any rolling
+seven-day window. Do not trigger extra runs or use a daily schedule.
+
+Current exact loader scopes are:
+- SP2 2526 — Spanish Segunda Division 2025-26
+- F2 2526 — French Ligue 2 2025-26
+- SC0 2526 — Scottish Premiership 2025-26
+- T1 2526 — Turkish Super Lig 2025-26
+- E0 2526 — Premier League 2025-26 pilot/idempotency check
+
+The first useful backfill dry run is SP2 2526 because the live readiness audit
+shows completed fixtures without accepted results in that season. The E0
+2526 plan example is already populated in Neon, so it is not the best first
+gap-filling run. The loader matches only reviewed team-map entries; it emits
+team_map_suggestions.csv for exact database-name/alias candidates and does
+not use fuzzy matching.
+
+The database's source_authority_scopes currently has no approved
+football-data.co.uk metric scopes. Consequently, the adapter will report and
+skip shots, shots_on_target, corners, fouls, yellow_cards and red_cards until
+the owner approves exact scopes. It will not insert authority rows itself.
+Results remain eligible for evidence-backed promotion. Existing accepted
+results and kickoff times are never overwritten.
+
+The football-data.org free-tier adapter remains available for current-season
+results/schedules, but it does not provide detailed match statistics and its
+source-control record excludes training and prediction use. It is not a
+replacement for the permitted historical CSV research path.
 
 ## First dry run
 
@@ -178,7 +208,9 @@ Configure these GitHub Actions values (never commit credentials):
 - Secret FOOTBALL_DATA_API_TOKEN: the existing free-tier API token.
 - Variable CONFIRM_BRANCH: br-polished-block-biwg82yd.
 
-Open the manual workflow and run competition PL, season 2026-27, promote=true,
-dry_run=true. This executes the database-owned promotion function and rolls
-back the complete transaction. Review loader/out/run_report.txt,
-run_report.json, unmatched.csv and differences.csv before any real commit.
+Open the manual workflow and run league SP2, season 2526, perimeters
+result,fixture_schedule,team_statistic, promote=true, dry_run=true. This
+executes the database-owned promotion function and rolls back the complete
+transaction. Review loader/out/run_report.txt, run_report.json,
+team_map_suggestions.csv, unmatched.csv, differences.csv,
+statistics_blocked.csv and proposed_keys.csv before any real commit.
