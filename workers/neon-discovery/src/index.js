@@ -16,17 +16,17 @@ async function readLimited(response,max){
 }
 function htmlText(html){return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim();}
 export function searchLinks(html,base="https://lite.duckduckgo.com"){
- const out=[],google=/google\\./i.test(new URL(base).hostname);
- for(const m of String(html).matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)){
-  const attrs=m[1],href=attrs.match(/\\bhref=["']([^"']+)["']/i)?.[1],klass=attrs.match(/\\bclass=["']([^"']+)["']/i)?.[1]||"";
+ const out=[],google=/google\./i.test(new URL(base).hostname);
+ for(const m of String(html).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
+  const attrs=m[1],href=attrs.match(/\bhref=["']([^"']+)["']/i)?.[1],klass=attrs.match(/\bclass=["']([^"']+)["']/i)?.[1]||"";
   if(!href||(!google&&!/(?:result__a|result-link)/i.test(klass)))continue;
   try{
    const p=new URL(href.replace(/&amp;/g,"&"),base);
    let raw=p.toString();
-   if(/duckduckgo\\.com$/i.test(p.hostname))raw=p.searchParams.get("uddg")||p.searchParams.get("url")||raw;
-   if(google&&/google\\./i.test(p.hostname)&&p.pathname==="/url")raw=p.searchParams.get("q")||p.searchParams.get("url")||raw;
+   if(/duckduckgo\.com$/i.test(p.hostname))raw=p.searchParams.get("uddg")||p.searchParams.get("url")||raw;
+   if(google&&/google\./i.test(p.hostname)&&p.pathname==="/url")raw=p.searchParams.get("q")||p.searchParams.get("url")||raw;
    const u=safeHttps(raw);if(!u)continue;
-   if(/(^|\\.)(google|duckduckgo|gstatic)\\.com$/i.test(u.hostname))continue;
+   if(/(^|\.)(google|duckduckgo|gstatic)\.com$/i.test(u.hostname))continue;
    if(!out.includes(u.toString()))out.push(u.toString());
   }catch{}
   if(out.length>=5)break;
