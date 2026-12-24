@@ -60,3 +60,8 @@ test("extracts trusted direct URLs from Bing RSS results",()=>{
  const xml='<rss><channel><item><title>Match</title><link>https://www.uefa.com/match/123</link></item><item><title>Search</title><link>https://www.bing.com/search?q=football</link></item></channel></rss>';
  assert.deepEqual(searchRssLinks(xml),["https://www.uefa.com/match/123"]);
 });
+
+test("extracts trusted direct links from Brave search pages",()=>{
+ const html='<a href="https://www.laliga.com/match/123">Match report</a><a href="https://search.brave.com/settings">Settings</a>';
+ assert.deepEqual(searchLinks(html,"https://search.brave.com"),["https://www.laliga.com/match/123"]);
+});
