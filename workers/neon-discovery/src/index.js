@@ -161,7 +161,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
        natural_key:isResult?{fixture_key:t.fixture_key,result_basis:"full_time"}:{fixture_key:t.fixture_key},
        candidate_payload:isResult?{home_score:x.home_score,away_score:x.away_score,valid_at:new Date().toISOString()}:{kickoff_utc:x.kickoff_utc,schedule_status:"scheduled"},
        evidence:{source_id:source.source_id,source_url:url,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.55",
-        structured_claim:{quote:isResult?JSON.stringify({homeTeam:t.home_team,awayTeam:t.away_team,homeTeamScore:x.home_score,awayTeamScore:x.away_score}):x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
+        structured_claim:{quote:x.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,...(isResult?{home_score:x.home_score,away_score:x.away_score}:{kickoff_utc:x.kickoff_utc})}}};
       batch.push(item);m.source_domains.push(new URL(url).hostname);
       if(isResult)m.result_candidates++;else m.kickoff_candidates++;
       break;
