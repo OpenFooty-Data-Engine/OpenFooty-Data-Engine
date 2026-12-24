@@ -171,8 +171,9 @@ the brief's CSV path for exact owner-approved league-season scopes. The source
 is limited to private, non-commercial research use; no raw-data redistribution
 or AI model training is enabled. Its published guidance permits only light
 automation (no more than twice weekly), so this workflow has **no schedule**.
-The script and GitHub Actions history guard cap runs at two in any rolling
-seven-day window. Do not trigger extra runs or use a daily schedule.
+The loader combines committed evidence timestamps with GitHub Actions workflow
+history and caps collection at two retrieval days in any rolling seven-day
+window. Do not trigger extra runs or use a daily schedule.
 
 Current exact loader scopes are:
 - SP2 2526 — Spanish Segunda Division 2025-26
