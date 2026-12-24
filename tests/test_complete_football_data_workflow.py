@@ -4,15 +4,13 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "complete-football-data.yml"
 
 
-def test_completion_workflow_selects_a_preferred_model_and_bounds_items():
+def test_completion_workflow_is_paused_and_keeps_zero_cost_provider_configuration():
     text = WORKFLOW.read_text(encoding="utf-8")
+    assert "TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition." in text
     assert "GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}" in text
-    assert "COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '600' }}" in text
-    assert "COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '1200' }}" in text
-    assert "COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '2000000' }}" in text
-    assert 'default: "600"' in text
-    assert "COMPLETION_MAX_PER_FIELD: ${{ github.event.inputs.max_per_field || '100' }}" in text
-    assert 'default: "100"' in text
+    assert 'COMPLETION_MAX_REQUESTS: "1200"' in text
+    assert 'COMPLETION_MAX_TOKENS: "2000000"' in text
+    assert "schedule:" not in text
 
 
 def test_completion_workflow_records_and_fails_on_provider_wide_errors():
