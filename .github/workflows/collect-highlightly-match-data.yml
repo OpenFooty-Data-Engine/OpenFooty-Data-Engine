@@ -2,6 +2,32 @@ name: Collect Highlightly match data
 
 on:
   # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: Comma-separated UTC dates; empty means yesterday
+        required: false
+        default: ""
+      max_requests:
+        description: Request cap (1-45); the Basic plan has a small daily quota
+        required: false
+        default: "10"
+      max_matches:
+        description: Maximum completed matches to enrich (1-12)
+        required: false
+        default: "2"
+      max_standings:
+        description: Maximum league tables to fetch (0-5)
+        required: false
+        default: "1"
+      max_competitions:
+        description: Target competitions per run (0-20); rotated by date
+        required: false
+        default: "5"
+      competitions:
+        description: Optional comma-separated target competition IDs
+        required: false
+        default: ""
 
 permissions:
   contents: read

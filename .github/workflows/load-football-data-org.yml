@@ -1,0 +1,77 @@
+name: OpenFooty Free football-data.org Loader
+
+on:
+  workflow_dispatch:
+    inputs:
+      competition:
+        description: "One configured free-tier competition"
+        required: true
+        type: choice
+        options:
+          - PL
+          - ELC
+          - PD
+          - BL1
+          - SA
+          - FL1
+          - DED
+          - PPL
+        default: PL
+      season:
+        description: "Season suffix matching the existing Neon season, e.g. 2026-27"
+        required: true
+        type: string
+        default: "2026-27"
+      promote:
+        description: "Run the database-owned promotion function"
+        required: true
+        type: boolean
+        default: true
+      dry_run:
+        description: "Roll back the entire transaction after promotion"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfooty-free-bulk-loader
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install loader dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "psycopg[binary]>=3.2"
+      - name: Run evidence-backed source loader
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          CONFIRM_BRANCH: ${{ vars.CONFIRM_BRANCH }}
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+          COMPETITION: ${{ inputs.competition }}
+          SEASON: ${{ inputs.season }}
+          PROMOTE: ${{ inputs.promote }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=(--competition "$COMPETITION" --season "$SEASON")
+          if [ "$PROMOTE" = "true" ]; then ARGS+=(--promote); fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); else ARGS+=(--commit); fi
+          PYTHONPATH=src python loader/football_data_org_loader.py "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openfooty-free-loader-${{ github.run_id }}
+          path: loader/out/*
+          if-no-files-found: warn
+          retention-days: 30
