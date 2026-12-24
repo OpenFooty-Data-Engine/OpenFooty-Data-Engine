@@ -37,6 +37,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: openfooty-fdcouk-loader
@@ -58,6 +59,9 @@ jobs:
       - name: Run bounded CSV loader
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
           CONFIRM_BRANCH: ${{ vars.CONFIRM_BRANCH }}
           LEAGUE: ${{ inputs.league }}
           SEASON: ${{ inputs.season }}
