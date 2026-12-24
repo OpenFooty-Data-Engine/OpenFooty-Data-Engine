@@ -44,7 +44,7 @@ export function searchRssLinks(xml){
  }
  return out;
 }
-async function searchWeb(query,isTrustedUrl=()=>true){
+export async function searchWeb(query,isTrustedUrl=()=>true,fetchImpl=fetch){
  const engines=[
   {name:"bing-rss",base:"https://www.bing.com",url:"https://www.bing.com/search?format=rss&q=",rss:true},
   {name:"duckduckgo-lite",base:"https://lite.duckduckgo.com",url:"https://lite.duckduckgo.com/lite/?q="},
@@ -144,7 +144,7 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
     const type=t.need_result?"result":"kickoff";
     const q='"'+t.home_team+'" "'+t.away_team+'" '+t.competition_name+' '+t.season_key+' football '+(type==="result"?"final score result":"kickoff date time");
     if(m.search_queries>=MAX_SEARCHES)break;m.search_queries++;
-    let urls=[];try{const found=await searchWeb(q,url=>Boolean(sourceFor(url)));urls=found.links;m.search_engines_used??={};m.search_engines_used[found.engine]=(m.search_engines_used[found.engine]||0)+1;}
+    let urls=[];try{const found=await searchWeb(q,url=>Boolean(sourceFor(url)),fetchImpl);urls=found.links;m.search_engines_used??={};m.search_engines_used[found.engine]=(m.search_engines_used[found.engine]||0)+1;}
     catch(e){m.errors++;logger.warn("discovery_search_failed",{reason:e?.message||"search_failed"});continue;}
     m.search_results+=urls.length;
     const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
