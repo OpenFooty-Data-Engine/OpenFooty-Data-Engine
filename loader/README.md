@@ -185,9 +185,10 @@ Current exact loader scopes are:
 The first useful backfill dry run is SP2 2526 because the live readiness audit
 shows completed fixtures without accepted results in that season. The E0
 2526 plan example is already populated in Neon, so it is not the best first
-gap-filling run. The loader matches only reviewed team-map entries; it emits
-team_map_suggestions.csv for exact database-name/alias candidates and does
-not use fuzzy matching.
+gap-filling run. The loader uses reviewed map entries plus unique exact canonical-name or
+registered-alias matches that already have a lookup key. It emits
+team_map_suggestions.csv for review; needs_key and unmatched names are never
+used, and fuzzy matching is not performed.
 
 The database's source_authority_scopes currently has no approved
 football-data.co.uk metric scopes. Consequently, the adapter will report and
