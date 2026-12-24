@@ -62,6 +62,23 @@ def read_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     return payload
 
 
+
+def check_approved_scope(league: str, season: str, competition_key: str) -> None:
+    controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+    source = controls.get("sources", {}).get(SOURCE_KEY, {})
+    approved = source.get("source_register", {}).get("approved_loader_scopes", [])
+    if not any(
+        item.get("league") == league
+        and item.get("season") == season
+        and item.get("competition_key") == competition_key
+        for item in approved
+    ):
+        raise RuntimeError(
+            f"{league}/{season} is not in the explicit football-data.co.uk loader scope; "
+            "do not broaden source coverage without an owner-approved scope update."
+        )
+
+
 def season_suffix_to_label(value: str) -> str:
     if len(value) != 4 or not value.isdigit():
         raise ValueError("Season must be a four-digit football-data.co.uk code, e.g. 2526")
@@ -450,6 +467,7 @@ def main() -> int:
         raise SystemExit(f"Season {args.season} is not yet enabled for {args.league} in the loader configuration.")
     season_label = season_suffix_to_label(args.season)
     competition_key = competition["canonical_competition_key"]
+    check_approved_scope(args.league, args.season, competition_key)
     season_key = f"{competition_key}:{season_label}"
     country_code = competition["country_code"]
     source_url = f"{config['base_url']}/mmz4281/{args.season}/{args.league}.csv"
