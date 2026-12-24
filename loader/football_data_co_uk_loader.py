@@ -147,8 +147,8 @@ def fetch_csv(url: str) -> tuple[bytes, list[dict[str, str]], str]:
 
 
 def check_download_window(database_url: str) -> dict[str, Any]:
-    import psycopg
     """Limit automated collection to two distinct UTC dates per rolling week."""
+    import psycopg
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
             cursor.execute("SELECT source_id FROM openfooty.sources WHERE source_key = %s", (SOURCE_KEY,))
@@ -215,8 +215,8 @@ def check_github_run_limit() -> dict[str, Any]:
 
 
 def load_team_suggestions(database_url: str, names: set[str], country_code: str) -> list[dict[str, str]]:
-    import psycopg
     """Suggest only exact canonical-name/alias matches; never fuzzy-match."""
+    import psycopg
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
