@@ -88,7 +88,7 @@ export function extractEvent(html,target){
     if(target.need_result&&target.lifecycle_status==="completed"&&hs!==null&&as!==null&&body.length>=20)
       return {kind:"result",home_score:hs,away_score:as,quote,event:e};
     if(target.need_kickoff&&date&&!Number.isNaN(date.getTime())&&body.length>=20)
-      return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote:body.slice(0,4000),event:e};
+      return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote,event:e};
   }return null;
 }
 export function extractNewFixtures(html,target,now=Date.now()){
