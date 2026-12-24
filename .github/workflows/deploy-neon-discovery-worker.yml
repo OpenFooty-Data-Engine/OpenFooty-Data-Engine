@@ -1,0 +1,47 @@
+name: Deploy OpenFooty independent discovery Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/neon-discovery/**"
+      - ".github/workflows/deploy-neon-discovery-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-discovery-worker-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: openfooty-dev
+    defaults:
+      run:
+        working-directory: workers/neon-discovery
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install discovery Worker dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Test discovery parsers and URL safety
+        run: npm test
+      - name: Validate Cloudflare Worker bundle
+        run: npm run check
+      - name: Deploy development discovery Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing openfooty-dev secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing openfooty-dev variable CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          npx wrangler deploy --config wrangler.toml

@@ -1,0 +1,16 @@
+name = "openfooty-worker-discovery"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+compatibility_flags = ["nodejs_compat"]
+
+# Reuses the existing DEV-only verifier Hyperdrive connection. Migration 044
+# adds only gap-read and provisional-staging function execution for this role.
+[[hyperdrive]]
+binding = "DISCOVERY_DB"
+id = "f4921ea3366e4777930a10737d81d99e"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true

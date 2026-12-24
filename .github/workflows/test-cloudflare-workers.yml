@@ -6,7 +6,9 @@ on:
     paths:
       - "workers/neon-ingest/**"
       - "workers/neon-verifier/**"
+      - "workers/neon-discovery/**"
       - "migrations/043_exact_numeric_quote_tokens.sql"
+      - "migrations/044_worker_independent_web_discovery.sql"
       - ".github/workflows/test-cloudflare-workers.yml"
 
 permissions:
@@ -23,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        worker: [neon-ingest, neon-verifier]
+        worker: [neon-ingest, neon-verifier, neon-discovery]
     defaults:
       run:
         working-directory: workers/${{ matrix.worker }}
