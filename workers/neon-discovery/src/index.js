@@ -97,6 +97,23 @@ export function findTrustedSource(url,sources){
  });
  return matches[0]||null;
 }
+export function isMatchSpecificUrl(value){
+ const u=safeHttps(value);if(!u)return false;
+ const segments=u.pathname.split("/").filter(Boolean);
+ if(segments.length<2)return false;
+ if(segments.length===2&&/^(home|index|default|landing|search|teams|clubs|news|results?)$/i.test(segments[1]))return false;
+ return true;
+}
+export function buildFixtureSearchQuery(target){
+ const date=target.kickoff_utc?new Date(target.kickoff_utc):null;
+ const dateParts=date&&!Number.isNaN(date.getTime())?[
+  date.toISOString().slice(0,10),
+  String(date.getUTCDate()).padStart(2,"0")+"."+String(date.getUTCMonth()+1).padStart(2,"0")+"."+date.getUTCFullYear()
+ ]:[];
+ const dateClause=dateParts.map(value=>'"'+value+'"').join(" ");
+ const intent=target.need_result?"full time final score match report":"kickoff date time fixture";
+ return '"'+target.home_team+'" "'+target.away_team+'" "'+target.competition_name+'" "'+target.season_key+'" '+dateClause+" football "+intent;
+}
 async function fetchTrustedPage(url,sourceFor,fetchImpl=fetch){
  const response=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json,application/json,text/plain"},redirect:"follow",signal:AbortSignal.timeout(12000)});
  const finalUrl=response.url||url;
@@ -268,12 +285,13 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
    const batch=[];
    for(const t of targets){
     if(batch.length>=MAX_BATCH_ITEMS)break;
-    const type=t.need_result?"result":"kickoff";
-    const q='"'+t.home_team+'" "'+t.away_team+'" '+t.competition_name+' '+t.season_key+' football '+(type==="result"?"final score result":"kickoff date time");
+    const q=buildFixtureSearchQuery(t);
     if(m.search_queries>=MAX_SEARCHES)break;m.search_queries++;
-    let urls=[];try{const found=await searchWeb(q,url=>Boolean(sourceFor(url)),fetchImpl);urls=found.links;m.search_engines_used??={};for(const engine of (found.engines||[found.engine]))m.search_engines_used[engine]=(m.search_engines_used[engine]||0)+1;}
-    catch(e){m.errors++;logger.warn("discovery_search_failed",{reason:e?.message||"search_failed"});continue;}
+    const searchEligible=url=>Boolean(sourceFor(url))&&isMatchSpecificUrl(url);
+    let urls=[];try{const found=await searchWeb(q,searchEligible,fetchImpl);urls=found.links;m.search_engines_used??={};for(const engine of (found.engines||[found.engine]))m.search_engines_used[engine]=(m.search_engines_used[engine]||0)+1;}
+    catch(e){m.errors++;logger.warn("discovery_search_failed",{fixture_id:t.fixture_id,query:q,reason:e?.message||"search_failed"});continue;}
     m.search_results+=urls.length;
+    logger.info("discovery_search_results",{fixture_id:t.fixture_id,query:q,result_urls:urls});
     const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
     for(const {url,source} of rankedUrls){
      if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
@@ -306,9 +324,10 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      const q='"'+season.competition_name+'" "'+season.display_name+'" upcoming fixtures football official';
      m.search_queries++;
      let urls=[];
-     try{const found=await searchWeb(q,url=>Boolean(sourceFor(url)),fetchImpl);urls=found.links;m.search_engines_used??={};for(const engine of (found.engines||[found.engine]))m.search_engines_used[engine]=(m.search_engines_used[engine]||0)+1;}
-     catch(e){m.errors++;logger.warn("new_fixture_search_failed",{reason:e?.message||"search_failed"});continue;}
+     try{const found=await searchWeb(q,url=>Boolean(sourceFor(url))&&isMatchSpecificUrl(url),fetchImpl);urls=found.links;m.search_engines_used??={};for(const engine of (found.engines||[found.engine]))m.search_engines_used[engine]=(m.search_engines_used[engine]||0)+1;}
+     catch(e){m.errors++;logger.warn("new_fixture_search_failed",{season_key:season.season_key,query:q,reason:e?.message||"search_failed"});continue;}
      m.search_results+=urls.length;
+     logger.info("new_fixture_search_results",{season_key:season.season_key,query:q,result_urls:urls});
      const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
      let foundForSeason=false;
      for(const {url,source} of rankedUrls){
