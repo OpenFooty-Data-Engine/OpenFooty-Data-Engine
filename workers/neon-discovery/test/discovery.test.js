@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -146,4 +146,23 @@ test("does not extract a score from a different date or reversed team order",()=
  const reversed="<p>CD Castellón 1 - 1 UD Las Palmas Full Time 21.02.2026</p>";
  assert.equal(extractEvent(wrongDate,target),null);
  assert.equal(extractEvent(reversed,target),null);
+});
+
+test("rejects trusted source homepages but keeps specific match and fixture pages",()=>{
+ assert.equal(isMatchSpecificUrl("https://www.psv.nl/home/"),false);
+ assert.equal(isMatchSpecificUrl("https://www.sslazio.it/it"),false);
+ assert.equal(isMatchSpecificUrl("https://www.uefa.com/uefaeuropaleague"),false);
+ assert.equal(isMatchSpecificUrl("https://www.laliga.com/en-GB/match/temporada-2025-2026-ud-las-palmas-cd-castellon"),true);
+ assert.equal(isMatchSpecificUrl("https://www.uefa.com/uefaeuropaleague/match/2042207/"),true);
+ assert.equal(isMatchSpecificUrl("https://www.laliga.com/laliga-hypermotion/results/2025-26/gameweek-27"),true);
+});
+
+test("includes the exact kickoff date in result research queries",()=>{
+ const query=buildFixtureSearchQuery({
+  home_team:"PSV",away_team:"Juventus FC",competition_name:"UEFA Champions League",
+  season_key:"uefa-champions-league:2024-25",kickoff_utc:"2025-02-19T20:00:00.000Z",need_result:true
+ });
+ assert.ok(query.includes('"2025-02-19"'));
+ assert.ok(query.includes('"19.02.2025"'));
+ assert.ok(query.includes("full time final score match report"));
 });
