@@ -18,6 +18,7 @@ on:
       - "migrations/051_worker_match_context_and_aliases.sql"
       - "migrations/052_idempotent_evidence_staging.sql"
       - "migrations/053_worker_result_valid_time.sql"
+      - "migrations/054_worker_team_statistics.sql"
       - "migrations/052_worker_result_basis_verification.sql"
       - ".github/workflows/test-cloudflare-workers.yml"
 
