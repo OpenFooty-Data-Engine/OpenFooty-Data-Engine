@@ -46,6 +46,20 @@ export function extractEvent(html,target){
       return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote:body.slice(0,4000),event:e};
   }return null;
 }
+export function extractNewFixtures(html,target,now=Date.now()){
+ const teams=Array.isArray(target.teams)?target.teams:[];
+ const byName=new Map(teams.map(t=>[normalize(t.team_name),t]));
+ const out=[];
+ for(const e of jsonLdEvents(html)){
+  const homeName=teamName(e.homeTeam),awayName=teamName(e.awayTeam);
+  const home=byName.get(normalize(homeName)),away=byName.get(normalize(awayName));
+  const start=e.startDate||e.startTime,date=start?new Date(start):null;
+  if(!home||!away||home.team_key===away.team_key||!date||Number.isNaN(date.getTime())||date.getTime()<now-86400000)continue;
+  out.push({home_name:homeName,away_name:awayName,home_team_key:home.team_key,away_team_key:away.team_key,kickoff_utc:date.toISOString(),quote:htmlText(html).slice(0,4000),event:e});
+ }
+ return out;
+}
+function slug(value){return normalize(value).replace(/\\s+/g,"-");}
 export function sourceTrustRank(source){
  const value=[source.source_family,source.publisher,source.source_key].filter(Boolean).join(" ").toLowerCase();
  if(/internal|derived|ai_research|web-results/.test(value))return 90;
@@ -93,6 +107,45 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
       if(isResult)m.result_candidates++;else m.kickoff_candidates++;
       break;
      }catch(e){m.errors++;logger.warn("discovery_page_failed",{reason:e?.message||"fetch_failed"});}
+    }
+   }
+   if(!targets.length){
+    const seasons=await sql.unsafe("SELECT * FROM openfooty.get_worker_new_fixture_targets($1::integer)",[MAX_SEARCHES]);
+    m.new_fixture_seasons=seasons.length;
+    for(const season of seasons){
+     if(batch.length>=MAX_BATCH_ITEMS||m.search_queries>=MAX_SEARCHES)break;
+     const q='"'+season.competition_name+'" "'+season.display_name+'" upcoming fixtures football official';
+     m.search_queries++;
+     let urls=[];
+     try{const r=await fetchImpl("https://html.duckduckgo.com/html/?q="+encodeURIComponent(q),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(12000)});if(r.status===200)urls=searchLinks(await readLimited(r,MAX_PAGE_BYTES));}
+     catch(e){m.errors++;logger.warn("new_fixture_search_failed",{reason:e?.message||"search_failed"});continue;}
+     m.search_results+=urls.length;
+     const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
+     let foundForSeason=false;
+     for(const {url,source} of rankedUrls){
+      if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
+      try{
+       const r=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
+       if(r.status!==200||!(r.headers.get("content-type")||"").includes("text/html"))continue;
+       const body=await readLimited(r,MAX_PAGE_BYTES);m.pages_fetched++;
+       const events=extractNewFixtures(body,season);
+       for(const x of events){
+        if(batch.length>=MAX_BATCH_ITEMS)break;
+        const date=x.kickoff_utc.slice(0,10);
+        const seasonPart=String(season.season_key).split(":").pop();
+        const fixtureKey=[season.competition_key,seasonPart,date,slug(x.home_name),slug(x.away_name)].join("-");
+        batch.push({item_key:"worker-web:new-fixture:"+fixtureKey,perimeter:"fixture",
+         natural_key:{fixture_key:fixtureKey,season_key:season.season_key,home_team_key:x.home_team_key,away_team_key:x.away_team_key},
+         candidate_payload:{lifecycle_status:"scheduled",neutral_venue:false},
+         evidence:{source_id:source.source_id,source_url:url,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.65",
+          structured_claim:{quote:x.quote,competition:season.competition_name,season:season.display_name,home_team:x.home_name,away_team:x.away_name,kickoff_utc:x.kickoff_utc}}});
+        m.new_fixture_candidates++;
+        m.source_domains.push(new URL(url).hostname);
+        foundForSeason=true;
+       }
+       if(foundForSeason)break;
+      }catch(e){m.errors++;logger.warn("new_fixture_page_failed",{reason:e?.message||"fetch_failed"});}
+     }
     }
    }
    if(batch.length){
