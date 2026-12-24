@@ -10,6 +10,7 @@ on:
       - "migrations/043_exact_numeric_quote_tokens.sql"
       - "migrations/044_worker_independent_web_discovery.sql"
       - "migrations/045_worker_result_discovery_targets.sql"
+      - "migrations/046_single_worker_direct_population.sql"
       - ".github/workflows/test-cloudflare-workers.yml"
 
 permissions:

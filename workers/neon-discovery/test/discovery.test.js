@@ -1,8 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
+test("prefers official competition sources over generic and derived sources",()=>{
+ assert.ok(sourceTrustRank({source_family:"official-league-results"})<sourceTrustRank({source_family:"sports_results"}));
+ assert.ok(sourceTrustRank({source_family:"sports_results"})<sourceTrustRank({source_family:"derived"}));
+});
 test("rejects unsafe URL shapes",()=>{
  assert.equal(safeHttps("http://example.com"),null);
  assert.equal(safeHttps("https://user:pass@example.com"),null);
@@ -32,4 +36,13 @@ test("does not treat incomplete or out-of-range score markup as a result",()=>{
 test("extracts kickoff timestamps for scheduled fixture targets",()=>{
  const result=extractEvent(page(),{home_team:"Arsenal",away_team:"Chelsea",need_kickoff:true,lifecycle_status:"scheduled"});
  assert.equal(result.kind,"fixture_schedule");assert.equal(result.kickoff_utc,"2026-12-24T18:00:00.000Z");
+});
+
+test("discovers new scheduled fixtures only when both teams are already canonical",()=>{
+ const teams=[{team_key:"arsenal",team_name:"Arsenal"},{team_key:"chelsea",team_name:"Chelsea"}];
+ const fixtures=extractNewFixtures(page(),{teams,season_key:"eng-premier-league:2026-27"});
+ assert.equal(fixtures.length,1);
+ assert.equal(fixtures[0].home_team_key,"arsenal");
+ assert.equal(fixtures[0].away_team_key,"chelsea");
+ assert.equal(fixtures[0].kickoff_utc,"2026-12-24T18:00:00.000Z");
 });

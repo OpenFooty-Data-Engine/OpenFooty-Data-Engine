@@ -1,6 +1,7 @@
 -- 045: expose result gaps and registered source origins to the independent Worker.
 BEGIN;
-CREATE OR REPLACE FUNCTION openfooty.get_worker_discovery_targets(p_limit integer DEFAULT 20)
+DROP FUNCTION IF EXISTS openfooty.get_worker_discovery_targets(integer);
+CREATE FUNCTION openfooty.get_worker_discovery_targets(p_limit integer DEFAULT 20)
 RETURNS TABLE (
   fixture_id uuid,
   fixture_key text,

@@ -1,7 +1,7 @@
 import postgres from "postgres";
 
 const MAX_TARGETS=8, MAX_SEARCHES=8, MAX_PAGES=12, MAX_PAGE_BYTES=350000, MAX_BATCH_ITEMS=10;
-const METHOD_VERSION="openfooty-worker-web-discovery-v2";
+const METHOD_VERSION="openfooty-single-worker-population-v1";
 
 export function normalize(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 export function safeHttps(value){
@@ -34,9 +34,9 @@ function eventMatches(e,t){
   const title=normalize(e.name);
   return (names.some(n=>n===home)||title.includes(home))&&(names.some(n=>n===away)||title.includes(away));
 }
-function scoreNumber(v){if(typeof v==="object"&&v!==null)v=v.value??v.name;const n=Number(String(v??"").trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
+function scoreNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;if(typeof v==="object")v=v.value??v.name;if(v===null||v===undefined||String(v).trim()==="")return null;const n=Number(String(v).trim());return Number.isInteger(n)&&n>=0&&n<=30?n:null;}
 export function extractEvent(html,target){
-  for(const e of jsonLdEvents(html)){if(!eventMatches(e,target))continue;
+  for(const e of jsonLdEvents(html)){const exactHome=normalize(teamName(e.homeTeam))===normalize(target.home_team);const exactAway=normalize(teamName(e.awayTeam))===normalize(target.away_team);if(target.need_result&&(!exactHome||!exactAway))continue;if(!eventMatches(e,target))continue;
     const start=e.startDate||e.startTime;const date=start?new Date(start):null;
     const hs=scoreNumber(e.homeTeamScore??e.homeScore),as=scoreNumber(e.awayTeamScore??e.awayScore);
     const body=htmlText(html);
@@ -46,14 +46,37 @@ export function extractEvent(html,target){
       return {kind:"fixture_schedule",kickoff_utc:date.toISOString(),quote:body.slice(0,4000),event:e};
   }return null;
 }
+export function extractNewFixtures(html,target,now=Date.now()){
+ const teams=Array.isArray(target.teams)?target.teams:[];
+ const byName=new Map(teams.map(t=>[normalize(t.team_name),t]));
+ const out=[];
+ for(const e of jsonLdEvents(html)){
+  const homeName=teamName(e.homeTeam),awayName=teamName(e.awayTeam);
+  const home=byName.get(normalize(homeName)),away=byName.get(normalize(awayName));
+  const start=e.startDate||e.startTime,date=start?new Date(start):null;
+  if(!home||!away||home.team_key===away.team_key||!date||Number.isNaN(date.getTime())||date.getTime()<now-86400000)continue;
+  out.push({home_name:homeName,away_name:awayName,home_team_key:home.team_key,away_team_key:away.team_key,kickoff_utc:date.toISOString(),quote:htmlText(html).slice(0,4000),event:e});
+ }
+ return out;
+}
+function slug(value){return normalize(value).replace(/\s+/g,"-");}
+export function sourceTrustRank(source){
+ const value=[source.source_family,source.publisher,source.source_key].filter(Boolean).join(" ").toLowerCase();
+ if(/internal|derived|ai_research|web-results/.test(value))return 90;
+ if(/official.*(league|federation|competition)|uefa|fifa|premier league|laliga|serie a|bundesliga|ligue 1/.test(value))return 1;
+ if(/official/.test(value))return 2;
+ if(/espn|fbref|fotmob|sofascore|football-data|match_statistics|sports_results/.test(value))return 3;
+ if(/openfootball|fixture_download/.test(value))return 4;
+ return 10;
+}
 export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeout:5,connect_timeout:10,prepare:false}),fetchImpl=fetch,logger=console}={}){
  async function run(env){
-  const m={targets:0,search_queries:0,search_results:0,pages_fetched:0,events_matched:0,result_candidates:0,kickoff_candidates:0,candidates_staged:0,errors:0,source_domains:[]};
+  const m={targets:0,search_queries:0,search_results:0,pages_fetched:0,events_matched:0,result_candidates:0,kickoff_candidates:0,records_saved:0,records_unchanged:0,records_conflicted:0,records_pending:0,errors:0,source_domains:[]};
   if(!env.DISCOVERY_DB?.connectionString)throw Error("discovery_db_not_configured");
   const sql=connect(env.DISCOVERY_DB.connectionString);
   try{
    const targets=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_targets($1::integer)",[MAX_TARGETS]);
-   const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources()");
+   const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources() ORDER BY trust_rank,source_key");
    m.targets=targets.length;
    const sourceFor=url=>{const u=safeHttps(url);if(!u)return null;return sources.find(s=>{const b=safeHttps(s.base_url);return b&&b.origin===u.origin;})||null;};
    const batch=[];
@@ -65,9 +88,9 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
     let urls=[];try{const r=await fetchImpl("https://html.duckduckgo.com/html/?q="+encodeURIComponent(q),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(12000)});if(r.status===200)urls=searchLinks(await readLimited(r,MAX_PAGE_BYTES));}
     catch(e){m.errors++;logger.warn("discovery_search_failed",{reason:e?.message||"search_failed"});continue;}
     m.search_results+=urls.length;
-    for(const url of urls){
+    const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
+    for(const {url,source} of rankedUrls){
      if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
-     const source=sourceFor(url);if(!source)continue;
      try{
       const r=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
       if(r.status!==200||!(r.headers.get("content-type")||"").includes("text/html"))continue;
@@ -86,7 +109,54 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      }catch(e){m.errors++;logger.warn("discovery_page_failed",{reason:e?.message||"fetch_failed"});}
     }
    }
-   if(batch.length){const staged=await sql.unsafe("SELECT * FROM openfooty.stage_ai_ingestion_batch($1::uuid,$2::jsonb)",[crypto.randomUUID(),sql.json(batch)]);m.candidates_staged=staged[0]?.staged_items||0;m.batch_status=staged[0]?.batch_status||"unknown";}
+   if(!targets.length){
+    const seasons=await sql.unsafe("SELECT * FROM openfooty.get_worker_new_fixture_targets($1::integer)",[MAX_SEARCHES]);
+    m.new_fixture_seasons=seasons.length;
+    for(const season of seasons){
+     if(batch.length>=MAX_BATCH_ITEMS||m.search_queries>=MAX_SEARCHES)break;
+     const q='"'+season.competition_name+'" "'+season.display_name+'" upcoming fixtures football official';
+     m.search_queries++;
+     let urls=[];
+     try{const r=await fetchImpl("https://html.duckduckgo.com/html/?q="+encodeURIComponent(q),{headers:{accept:"text/html","user-agent":"OpenFootyDiscoveryWorker/2.0"},redirect:"manual",signal:AbortSignal.timeout(12000)});if(r.status===200)urls=searchLinks(await readLimited(r,MAX_PAGE_BYTES));}
+     catch(e){m.errors++;logger.warn("new_fixture_search_failed",{reason:e?.message||"search_failed"});continue;}
+     m.search_results+=urls.length;
+     const rankedUrls=urls.map(url=>({url,source:sourceFor(url)})).filter(x=>x.source).sort((a,b)=>a.source.trust_rank-b.source.trust_rank);
+     let foundForSeason=false;
+     for(const {url,source} of rankedUrls){
+      if(m.pages_fetched>=MAX_PAGES||batch.length>=MAX_BATCH_ITEMS)break;
+      try{
+       const r=await fetchImpl(url,{headers:{accept:"text/html,application/ld+json"},redirect:"manual",signal:AbortSignal.timeout(12000)});
+       if(r.status!==200||!(r.headers.get("content-type")||"").includes("text/html"))continue;
+       const body=await readLimited(r,MAX_PAGE_BYTES);m.pages_fetched++;
+       const events=extractNewFixtures(body,season);
+       for(const x of events){
+        if(batch.length>=MAX_BATCH_ITEMS)break;
+        const date=x.kickoff_utc.slice(0,10);
+        const seasonPart=String(season.season_key).split(":").pop();
+        const fixtureKey=[season.competition_key,seasonPart,date,slug(x.home_name),slug(x.away_name)].join("-");
+        batch.push({item_key:"worker-web:new-fixture:"+fixtureKey,perimeter:"fixture",
+         natural_key:{fixture_key:fixtureKey,season_key:season.season_key,home_team_key:x.home_team_key,away_team_key:x.away_team_key},
+         candidate_payload:{lifecycle_status:"scheduled",neutral_venue:false},
+         evidence:{source_id:source.source_id,source_url:url,source_native_id:null,observed_at:new Date().toISOString(),content:body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.65",
+          structured_claim:{quote:x.quote,competition:season.competition_name,season:season.display_name,home_team:x.home_name,away_team:x.away_name,kickoff_utc:x.kickoff_utc}}});
+        m.new_fixture_candidates++;
+        m.source_domains.push(new URL(url).hostname);
+        foundForSeason=true;
+       }
+       if(foundForSeason)break;
+      }catch(e){m.errors++;logger.warn("new_fixture_page_failed",{reason:e?.message||"fetch_failed"});}
+     }
+    }
+   }
+   if(batch.length){
+    const saved=await sql.unsafe("SELECT * FROM openfooty.save_worker_discovery_batch($1::uuid,$2::jsonb)",[crypto.randomUUID(),sql.json(batch)]);
+    for(const row of saved){
+     if(row.promotion_status==="promoted")m.records_saved++;
+     else if(row.promotion_status==="unchanged")m.records_unchanged++;
+     else if(row.promotion_status==="conflicted")m.records_conflicted++;
+     else m.records_pending++;
+    }
+   }
    m.source_domains=[...new Set(m.source_domains)];return m;
   }finally{await sql.end({timeout:1}).catch(()=>{});}
  }
