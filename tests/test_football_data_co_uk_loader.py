@@ -263,3 +263,6 @@ def test_first_workflow_attempt_is_allowed(monkeypatch):
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
     loader.ensure_first_attempt()
+
+def test_weekly_collection_session_limit_is_configured_as_two():
+    assert loader.read_config()["max_collection_sessions_per_rolling_7_days"] == 2
