@@ -311,7 +311,6 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
             "payload": dict(payload),
             "evidence": {
                 "source_key": source_key,
-                "source_key": source_key,
                 "source_url": source_url,
                 "source_native_id": evidence.get("source_native_id"),
                 "published_at": published_at,
