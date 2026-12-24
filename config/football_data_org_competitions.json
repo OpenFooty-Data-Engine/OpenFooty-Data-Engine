@@ -5,13 +5,61 @@
   "season_id": "2026-27",
   "season_name": "2026/27",
   "competitions": [
-    {"code": "PL", "competition_id": "eng-pl", "name": "Premier League", "country": "England"},
-    {"code": "ELC", "competition_id": "eng-championship", "name": "Championship", "country": "England"},
-    {"code": "PD", "competition_id": "es-laliga", "name": "La Liga", "country": "Spain"},
-    {"code": "BL1", "competition_id": "de-bundesliga", "name": "Bundesliga", "country": "Germany"},
-    {"code": "SA", "competition_id": "it-serie-a", "name": "Serie A", "country": "Italy"},
-    {"code": "FL1", "competition_id": "fr-ligue-1", "name": "Ligue 1", "country": "France"},
-    {"code": "DED", "competition_id": "nl-eredivisie", "name": "Eredivisie", "country": "Netherlands"},
-    {"code": "PPL", "competition_id": "pt-primeira-liga", "name": "Primeira Liga", "country": "Portugal"}
+    {
+      "code": "PL",
+      "competition_id": "eng-pl",
+      "name": "Premier League",
+      "country": "England",
+      "canonical_competition_key": "eng-premier-league"
+    },
+    {
+      "code": "ELC",
+      "competition_id": "eng-championship",
+      "name": "Championship",
+      "country": "England",
+      "canonical_competition_key": "eng-championship"
+    },
+    {
+      "code": "PD",
+      "competition_id": "es-laliga",
+      "name": "La Liga",
+      "country": "Spain",
+      "canonical_competition_key": "es-laliga"
+    },
+    {
+      "code": "BL1",
+      "competition_id": "de-bundesliga",
+      "name": "Bundesliga",
+      "country": "Germany",
+      "canonical_competition_key": "de-bundesliga"
+    },
+    {
+      "code": "SA",
+      "competition_id": "it-serie-a",
+      "name": "Serie A",
+      "country": "Italy",
+      "canonical_competition_key": "it-serie-a"
+    },
+    {
+      "code": "FL1",
+      "competition_id": "fr-ligue-1",
+      "name": "Ligue 1",
+      "country": "France",
+      "canonical_competition_key": "fr-ligue-1"
+    },
+    {
+      "code": "DED",
+      "competition_id": "nl-eredivisie",
+      "name": "Eredivisie",
+      "country": "Netherlands",
+      "canonical_competition_key": "nl-eredivisie"
+    },
+    {
+      "code": "PPL",
+      "competition_id": "pt-primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal",
+      "canonical_competition_key": "pt-primeira-liga"
+    }
   ]
 }
