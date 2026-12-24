@@ -458,16 +458,26 @@ class NeonIngestionService:
                     parsed_source_url = urlparse(evidence["source_url"])
                     host = parsed_source_url.hostname.lower()
                     base_url = f"{parsed_source_url.scheme}://{host}"
+                    # Reuse an existing source registry entry for this exact base URL
+                    # before creating a lightweight host-derived attribution row.
                     cursor.execute(
-                        """INSERT INTO openfooty.sources
-                           (source_key, display_name, publisher, source_type,
-                            source_family, base_url, active)
-                           VALUES (%s, %s, %s, 'other', 'ai_research', %s, TRUE)
-                           ON CONFLICT (source_key) DO NOTHING
-                           RETURNING source_id""",
-                        (evidence["source_key"], host, host, base_url),
+                        """SELECT source_id FROM openfooty.sources
+                           WHERE lower(rtrim(base_url, '/')) = lower(rtrim(%s, '/'))
+                           ORDER BY active DESC, created_at LIMIT 1""",
+                        (base_url,),
                     )
                     source_row = cursor.fetchone()
+                    if source_row is None:
+                        cursor.execute(
+                            """INSERT INTO openfooty.sources
+                               (source_key, display_name, publisher, source_type,
+                                source_family, base_url, active)
+                               VALUES (%s, %s, %s, 'other', 'ai_research', %s, TRUE)
+                               ON CONFLICT (source_key) DO NOTHING
+                               RETURNING source_id""",
+                            (evidence["source_key"], host, host, base_url),
+                        )
+                        source_row = cursor.fetchone()
                     if source_row is None:
                         cursor.execute(
                             "SELECT source_id FROM openfooty.sources WHERE source_key = %s",
