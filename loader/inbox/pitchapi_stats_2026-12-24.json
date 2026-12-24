@@ -1,0 +1,1098 @@
+{
+  "batch_id": "e12b45f7-ecc8-4e58-8d27-7d9d13a316d5",
+  "submitted_by": "openhands-agent",
+  "items": [
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-shots",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "shots",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Total shots",
+        "numeric_value": 19,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "total_shots"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:total_shots:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "total_shots",
+          "value": 19,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP total_shots=19 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-shots_on_target",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "shots_on_target",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Shots on target",
+        "numeric_value": 7,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "ShotsOnTarget"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:ShotsOnTarget:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "ShotsOnTarget",
+          "value": 7,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP ShotsOnTarget=7 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-possession_pct",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "possession_pct",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "percent",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "percentage",
+        "metric_name": "Possession",
+        "numeric_value": 70,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "BallPossesion"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:BallPossesion:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "BallPossesion",
+          "value": 70,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP BallPossesion=70 (percent)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-corners",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "corners",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Corners",
+        "numeric_value": 6,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "corners"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:corners:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "corners",
+          "value": 6,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP corners=6 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-fouls",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "fouls",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Fouls",
+        "numeric_value": 14,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "fouls"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:fouls:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "fouls",
+          "value": 14,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP fouls=14 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-offsides",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "offsides",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Offsides",
+        "numeric_value": 2,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "Offsides"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:Offsides:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "Offsides",
+          "value": 2,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP Offsides=2 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-saves",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "saves",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Saves",
+        "numeric_value": 3,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "keeper_saves"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:keeper_saves:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "keeper_saves",
+          "value": 3,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP keeper_saves=3 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-interceptions",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "interceptions",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Interceptions",
+        "numeric_value": 4,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "interceptions"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:interceptions:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "interceptions",
+          "value": 4,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP interceptions=4 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-expected_goals",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "expected_goals",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "goals",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "decimal",
+        "metric_name": "Expected goals (xG)",
+        "numeric_value": 2.19,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "expected_goals"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:expected_goals:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "expected_goals",
+          "value": 2.19,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP expected_goals=2.19 (goals)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-sporting-cp-yellow_cards",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "sporting-cp",
+        "metric_key": "yellow_cards",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Yellow cards",
+        "numeric_value": 2,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "yellow_cards"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:yellow_cards:home",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Sporting CP",
+          "metric": "yellow_cards",
+          "value": 2,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Sporting CP yellow_cards=2 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-shots",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "shots",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Total shots",
+        "numeric_value": 9,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "total_shots"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:total_shots:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "total_shots",
+          "value": 9,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril total_shots=9 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-shots_on_target",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "shots_on_target",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Shots on target",
+        "numeric_value": 4,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "ShotsOnTarget"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:ShotsOnTarget:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "ShotsOnTarget",
+          "value": 4,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril ShotsOnTarget=4 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-possession_pct",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "possession_pct",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "percent",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "percentage",
+        "metric_name": "Possession",
+        "numeric_value": 30,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "BallPossesion"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:BallPossesion:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "BallPossesion",
+          "value": 30,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril BallPossesion=30 (percent)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-corners",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "corners",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Corners",
+        "numeric_value": 5,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "corners"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:corners:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "corners",
+          "value": 5,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril corners=5 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-fouls",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "fouls",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Fouls",
+        "numeric_value": 4,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "fouls"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:fouls:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "fouls",
+          "value": 4,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril fouls=4 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-offsides",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "offsides",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Offsides",
+        "numeric_value": 1,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "Offsides"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:Offsides:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "Offsides",
+          "value": 1,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril Offsides=1 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-saves",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "saves",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Saves",
+        "numeric_value": 4,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "keeper_saves"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:keeper_saves:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "keeper_saves",
+          "value": 4,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril keeper_saves=4 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-interceptions",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "interceptions",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Interceptions",
+        "numeric_value": 4,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "interceptions"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:interceptions:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "interceptions",
+          "value": 4,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril interceptions=4 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-expected_goals",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "expected_goals",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "goals",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "decimal",
+        "metric_name": "Expected goals (xG)",
+        "numeric_value": 1.47,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "expected_goals"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:expected_goals:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "expected_goals",
+          "value": 1.47,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril expected_goals=1.47 (goals)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril-estoril-yellow_cards",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-sporting-cp-estoril",
+        "team_key": "estoril",
+        "metric_key": "yellow_cards",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Yellow cards",
+        "numeric_value": 5,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "yellow_cards"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_3DNHoi/stats",
+        "source_native_id": "m_3DNHoi:yellow_cards:away",
+        "retrieved_at": "2026-12-24T16:24:27.283103Z",
+        "observed_at": "2026-12-24T16:24:27.283103Z",
+        "claim": {
+          "match": "Sporting CP 3-1 Estoril",
+          "team": "Estoril",
+          "metric": "yellow_cards",
+          "value": 5,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Sporting CP 3-1 Estoril: Estoril yellow_cards=5 (count)",
+        "content_sha256": "83fbde107610dacd977e2aa37f1a056434c8cc9926188d57aa92812e24d8e2e4",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu-braga-interceptions",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu",
+        "team_key": "braga",
+        "metric_key": "interceptions",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Interceptions",
+        "numeric_value": 9,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "interceptions"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_4LWU5f/stats",
+        "source_native_id": "m_4LWU5f:interceptions:home",
+        "retrieved_at": "2026-12-24T16:24:27.662117Z",
+        "observed_at": "2026-12-24T16:24:27.662117Z",
+        "claim": {
+          "match": "Braga 3-2 Académico Viseu",
+          "team": "Braga",
+          "metric": "interceptions",
+          "value": 9,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Braga 3-2 Académico Viseu: Braga interceptions=9 (count)",
+        "content_sha256": "f8863eb426ec65818ddc9c9e5ed433cfdeedf09d89dfdf3edf0dea35a4214e8d",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu-braga-expected_goals",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu",
+        "team_key": "braga",
+        "metric_key": "expected_goals",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "goals",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "decimal",
+        "metric_name": "Expected goals (xG)",
+        "numeric_value": 3.05,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "expected_goals"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_4LWU5f/stats",
+        "source_native_id": "m_4LWU5f:expected_goals:home",
+        "retrieved_at": "2026-12-24T16:24:27.662117Z",
+        "observed_at": "2026-12-24T16:24:27.662117Z",
+        "claim": {
+          "match": "Braga 3-2 Académico Viseu",
+          "team": "Braga",
+          "metric": "expected_goals",
+          "value": 3.05,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Braga 3-2 Académico Viseu: Braga expected_goals=3.05 (goals)",
+        "content_sha256": "f8863eb426ec65818ddc9c9e5ed433cfdeedf09d89dfdf3edf0dea35a4214e8d",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu-braga-yellow_cards",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu",
+        "team_key": "braga",
+        "metric_key": "yellow_cards",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Yellow cards",
+        "numeric_value": 1,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "yellow_cards"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_4LWU5f/stats",
+        "source_native_id": "m_4LWU5f:yellow_cards:home",
+        "retrieved_at": "2026-12-24T16:24:27.662117Z",
+        "observed_at": "2026-12-24T16:24:27.662117Z",
+        "claim": {
+          "match": "Braga 3-2 Académico Viseu",
+          "team": "Braga",
+          "metric": "yellow_cards",
+          "value": 1,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Braga 3-2 Académico Viseu: Braga yellow_cards=1 (count)",
+        "content_sha256": "f8863eb426ec65818ddc9c9e5ed433cfdeedf09d89dfdf3edf0dea35a4214e8d",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu-acad-viseu-interceptions",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu",
+        "team_key": "acad-viseu",
+        "metric_key": "interceptions",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Interceptions",
+        "numeric_value": 4,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "interceptions"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_4LWU5f/stats",
+        "source_native_id": "m_4LWU5f:interceptions:away",
+        "retrieved_at": "2026-12-24T16:24:27.662117Z",
+        "observed_at": "2026-12-24T16:24:27.662117Z",
+        "claim": {
+          "match": "Braga 3-2 Académico Viseu",
+          "team": "Académico Viseu",
+          "metric": "interceptions",
+          "value": 4,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Braga 3-2 Académico Viseu: Académico Viseu interceptions=4 (count)",
+        "content_sha256": "f8863eb426ec65818ddc9c9e5ed433cfdeedf09d89dfdf3edf0dea35a4214e8d",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu-acad-viseu-expected_goals",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu",
+        "team_key": "acad-viseu",
+        "metric_key": "expected_goals",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "goals",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "decimal",
+        "metric_name": "Expected goals (xG)",
+        "numeric_value": 0.77,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "expected_goals"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_4LWU5f/stats",
+        "source_native_id": "m_4LWU5f:expected_goals:away",
+        "retrieved_at": "2026-12-24T16:24:27.662117Z",
+        "observed_at": "2026-12-24T16:24:27.662117Z",
+        "claim": {
+          "match": "Braga 3-2 Académico Viseu",
+          "team": "Académico Viseu",
+          "metric": "expected_goals",
+          "value": 0.77,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Braga 3-2 Académico Viseu: Académico Viseu expected_goals=0.77 (goals)",
+        "content_sha256": "f8863eb426ec65818ddc9c9e5ed433cfdeedf09d89dfdf3edf0dea35a4214e8d",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    },
+    {
+      "item_key": "pitchapi-team-stat-pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu-acad-viseu-yellow_cards",
+      "perimeter": "team_statistic",
+      "natural_key": {
+        "fixture_key": "pt-primeira-liga-2026-27-2026-12-22-braga-acad-viseu",
+        "team_key": "acad-viseu",
+        "metric_key": "yellow_cards",
+        "season_key": "pt-primeira-liga:2026-27",
+        "competition_key": "pt-primeira-liga"
+      },
+      "payload": {
+        "unit": "count",
+        "version": 1,
+        "semantics": "full_time_team_total",
+        "value_type": "integer",
+        "metric_name": "Yellow cards",
+        "numeric_value": 1,
+        "provider_model": "PitchAPI",
+        "provider_defined": true,
+        "provider_metric_key": "yellow_cards"
+      },
+      "evidence": {
+        "source_key": "pitchapi",
+        "source_url": "https://api.pitchapi.dev/v1/matches/m_4LWU5f/stats",
+        "source_native_id": "m_4LWU5f:yellow_cards:away",
+        "retrieved_at": "2026-12-24T16:24:27.662117Z",
+        "observed_at": "2026-12-24T16:24:27.662117Z",
+        "claim": {
+          "match": "Braga 3-2 Académico Viseu",
+          "team": "Académico Viseu",
+          "metric": "yellow_cards",
+          "value": 1,
+          "period": "All",
+          "hash_scope": "raw_response"
+        },
+        "excerpt": "PitchAPI Braga 3-2 Académico Viseu: Académico Viseu yellow_cards=1 (count)",
+        "content_sha256": "f8863eb426ec65818ddc9c9e5ed433cfdeedf09d89dfdf3edf0dea35a4214e8d",
+        "method_version": "pitchapi-statistics-export-v1",
+        "classification": "provisional",
+        "confidence": 0.85
+      }
+    }
+  ]
+}
