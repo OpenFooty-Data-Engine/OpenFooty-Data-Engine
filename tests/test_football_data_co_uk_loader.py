@@ -188,3 +188,41 @@ def test_github_cadence_guard_has_safe_local_fallback(monkeypatch):
         "mode": "local_execution",
         "recent_runs": None,
     }
+
+def test_exact_database_alias_suggestions_are_safe_and_never_overwrite_reviewed_map():
+    reviewed = {"home fc": {"team_id": "reviewed-id", "team_key": "reviewed-key"}}
+    suggestions = [
+        {
+            "source_name": "Home FC",
+            "country_code": "ES",
+            "existing_team_id": "other-id",
+            "existing_team_key": "other-key",
+            "status": "matched",
+        },
+        {
+            "source_name": "Away FC",
+            "country_code": "ES",
+            "existing_team_id": "away-id",
+            "existing_team_key": "away-key",
+            "status": "matched",
+        },
+        {
+            "source_name": "Unknown FC",
+            "country_code": "ES",
+            "existing_team_id": "",
+            "existing_team_key": "",
+            "status": "unmatched",
+        },
+        {
+            "source_name": "Needs Key FC",
+            "country_code": "ES",
+            "existing_team_id": "needs-id",
+            "existing_team_key": "",
+            "status": "needs_key",
+        },
+    ]
+    merged = loader.merge_exact_team_suggestions(reviewed, suggestions)
+    assert merged["home fc"] == {"team_id": "reviewed-id", "team_key": "reviewed-key"}
+    assert merged["away fc"] == {"team_id": "away-id", "team_key": "away-key"}
+    assert "unknown fc" not in merged
+    assert "needs key fc" not in merged
