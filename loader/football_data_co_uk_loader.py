@@ -137,7 +137,8 @@ def fetch_csv(url: str) -> tuple[bytes, list[dict[str, str]], str]:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         text = raw.decode("latin-1")
-    if not text.lstrip().startswith(("Div,", "Date,", "HomeTeam,", "Div;")):
+    first_line = text.lstrip().splitlines()[0] if text.strip() else ""
+    if not all(header in first_line for header in ("Date", "HomeTeam", "AwayTeam")):
         raise RuntimeError("Downloaded file does not look like a Football-Data.co.uk CSV")
     rows = list(csv.DictReader(io.StringIO(text)))
     if not rows:
@@ -338,6 +339,7 @@ def build_items(
     differences: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
     stats_blocked: list[dict[str, Any]] = []
+    seen_source_scores: dict[str, tuple[int, int]] = {}
 
     evidence = {
         "source_key": SOURCE_KEY,
@@ -404,6 +406,16 @@ def build_items(
         if home_score is None or away_score is None:
             skipped.append({"row_number": row_number, "fixture_key": fixture["fixture_key"], "reason": "match_has_no_final_score"})
             continue
+
+        incoming_score = (home_score, away_score)
+        prior_source_score = seen_source_scores.get(str(fixture["fixture_key"]))
+        if prior_source_score is not None:
+            if prior_source_score != incoming_score:
+                differences.append({"fixture_key": fixture["fixture_key"], "row_number": row_number, "field": "source_duplicate_result", "database_value": f"{prior_source_score[0]}-{prior_source_score[1]}", "source_value": f"{home_score}-{away_score}", "reason": "duplicate_source_fixture_rows_conflict"})
+            else:
+                skipped.append({"row_number": row_number, "fixture_key": fixture["fixture_key"], "reason": "duplicate_source_fixture_row"})
+            continue
+        seen_source_scores[str(fixture["fixture_key"])] = incoming_score
 
         accepted_count = int(fixture["accepted_result_count"])
         if accepted_count > 1:
