@@ -14,7 +14,7 @@ Each run follows the same five-stage population loop:
 
 The parser handles schema.org `SportsEvent` JSON-LD, ESPN scoreboard JSON and ordinary official match pages with visible full-time score text. It uses canonical, date-valid team aliases from DEV Neon and requires the match date to agree with the target kickoff before accepting a text-extracted result. It searches all successful search engines and combines trusted URLs instead of accepting only the first engine response. Result queries include both ISO and day-month-year kickoff dates, and the Worker logs candidate URLs for diagnosis. It permits up to 1.5 MB of direct source content. If a registered public page itself returns successfully but exceeds that limit, the Worker may use Jina Reader's direct-render mode to convert that already-accessible page to bounded text; it does not use Reader to bypass a source block or access control.
 
-The Worker currently auto-populates fixture schedules, full-time results, and newly discovered fixtures. It does not yet claim that team statistics, player statistics, availability or tactical profiles are collected. Those remain explicit uncompleted data perimeters and require schema-aware source adapters before they can count as complete.
+The Worker currently auto-populates fixture schedules, full-time results, and newly discovered fixtures. When search engines return no match-specific page, it also tries a bounded direct ESPN scoreboard lookup for the seven league scopes already qualified by the repository's ESPN adapter (Premier League, Ligue 1, Primeira Liga, Segunda División, Serie B, Bundesliga and UEFA Champions League). This is a fallback, not a replacement for a more authoritative official match page. It does not yet claim that team statistics, player statistics, availability or tactical profiles are collected. Those remain explicit uncompleted data perimeters and require schema-aware source adapters before they can count as complete.
 
 ## Search and evidence safeguards
 
@@ -23,7 +23,7 @@ The Worker currently auto-populates fixture schedules, full-time results, and ne
 - A page being found is not sufficient: the source page must be fetched and the correct home/away fixture identities must match.
 - A record is counted as saved only after a post-write read confirms it in its canonical table.
 - Conflicts, missing values, unsupported formats and unresolved identities remain unpopulated.
-- Eight target fixtures, eight search queries across three search engines, eight page fetches, ten staged items maximum per run; the bounded budget leaves room for oversized-page rendering and database verification within Cloudflare's free subrequest ceiling.
+- Eight target fixtures, eight search queries across three search engines, eight page fetches including at most four direct ESPN fallbacks, ten staged items maximum per run; the bounded budget leaves room for oversized-page rendering and database verification within Cloudflare's free subrequest ceiling.
 - When fixture/kickoff/result targets are exhausted, discovery of new fixtures may proceed even if separate statistics/tactics/player-data gaps remain. Those gaps are reported rather than used as a deadlock gate.
 
 `migrations/050_worker_canonical_write_verification.sql` adds the read-back verification function and must be applied to the DEV Neon branch before deploying this Worker version.
