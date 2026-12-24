@@ -168,7 +168,6 @@ def check_download_window(database_url: str) -> dict[str, Any]:
             )
             days, last_day = cursor.fetchone()
     retrieval_days = sorted(day.isoformat() for day in (days or []))
-    today = datetime.now(timezone.utc).date().isoformat()
     if last_day == datetime.now(timezone.utc).date():
         raise RuntimeError("This source already has a committed download today; respect the two-download weekly limit.")
     return {"source_id": source_id, "retrieval_days_used": len(retrieval_days), "retrieval_days": retrieval_days, "last_retrieval_day": str(last_day or "")}
