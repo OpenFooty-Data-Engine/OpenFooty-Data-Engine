@@ -154,6 +154,7 @@ def test_valid_submission_is_normalized_and_hashed():
     assert batch["contract_version"] == "neon-ai-ingestion-v1"
     assert len(batch["payload_sha256"]) == 64
     assert batch["items"][0]["evidence"]["classification"] == "provisional"
+    assert batch["items"][0]["evidence"]["source_key"] == "league-official"
 
 
 def test_submission_rejects_caller_claimed_verified_evidence():
@@ -370,3 +371,9 @@ def test_promoting_dry_run_rolls_back_the_full_transaction():
     assert connection.state["rolled_back"] is True
     assert any("openfooty.promote_ingestion_batch" in q
                for q in connection.state["queries"])
+
+def test_explicit_source_key_must_be_machine_safe():
+    batch = sample_batch()
+    batch["items"][0]["evidence"]["source_key"] = "not a safe key"
+    with pytest.raises(IngestionError, match="unsupported characters"):
+        validate_submission(batch, now=NOW)
