@@ -185,6 +185,7 @@ test("maps full-time, extra-time and penalty results to allowed canonical result
  assert.equal(resultBasis({}),"regulation");
  assert.equal(resultBasis({status:{type:{detail:"AET",description:"After Extra Time"}}}),"extra_time");
  assert.equal(resultBasis({status:{type:{detail:"FT-Pens",description:"After Penalties"}}}),"penalties");
+ assert.equal(resultBasis({status:{period:4}}),"extra_time");
 });
 
 test("preserves ESPN match completion status for result-basis mapping",()=>{
@@ -194,4 +195,11 @@ test("preserves ESPN match completion status for result-basis mapping",()=>{
  ]}]}]};
  const event=jsonLdEvents(JSON.stringify(payload))[0];
  assert.equal(resultBasis(event),"extra_time");
+});
+
+test("does not infer a regulation result from ambiguous extra-time or penalty page text",()=>{
+ const target={home_team:"Team A",away_team:"Team B",kickoff_utc:"2025-02-19T20:00:00Z",
+  need_result:true,need_kickoff:false,lifecycle_status:"completed"};
+ assert.equal(extractEvent("<p>Team A 2 - 1 Team B Full Time after extra time 19.02.2025</p>",target),null);
+ assert.equal(extractEvent("<p>Team A 4 - 3 Team B Full Time after penalties 19.02.2025</p>",target),null);
 });
