@@ -8,7 +8,7 @@ const MAX_BATCH_ITEMS = 10;
 const METHOD_VERSION = "openfooty-worker-web-discovery-v1";
 
 function normalize(value) {
-  return String(value || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"")
+  return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
     .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
 function safeHttps(value) {
@@ -17,7 +17,7 @@ function safeHttps(value) {
     if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return null;
     const host = url.hostname.toLowerCase();
     if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
-        host.startsWith("[") || /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(host)) return null;
+        host.startsWith("[") || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return null;
     return url;
   } catch { return null; }
 }
@@ -37,15 +37,15 @@ async function readLimited(response, maxBytes) {
   return new TextDecoder().decode(all);
 }
 function htmlText(html) {
-  return String(html).replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ")
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ")
+  return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
     .replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ")
     .replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
-    .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\\s+/g," ").trim();
+    .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim();
 }
 function searchLinks(html) {
   const links=[];
-  for(const match of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi)) {
+  for(const match of String(html).matchAll(/<a[^>]+class=["'][^"']*result__a[^"']*["'][^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     try {
       const raw=match[1].replace(/&amp;/g,"&");
       const parsed=new URL(raw,"https://duckduckgo.com");
@@ -59,7 +59,7 @@ function searchLinks(html) {
 }
 function jsonLdEvents(html) {
   const events=[];
-  for(const match of String(html).matchAll(/<script[^>]+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+  for(const match of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const parsed=JSON.parse(match[1].trim());
       const queue=Array.isArray(parsed)?[...parsed]:[parsed];
