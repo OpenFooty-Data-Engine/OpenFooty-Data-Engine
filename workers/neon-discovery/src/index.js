@@ -19,7 +19,7 @@ export function searchLinks(html,base="https://lite.duckduckgo.com"){
  const out=[],google=/google\./i.test(new URL(base).hostname);
  for(const m of String(html).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
   const attrs=m[1],href=attrs.match(/\bhref=["']([^"']+)["']/i)?.[1],klass=attrs.match(/\bclass=["']([^"']+)["']/i)?.[1]||"";
-  if(!href||(!google&&!/(?:result__a|result-link)/i.test(klass)))continue;
+  if(!href||(!broad&&!/(?:result__a|result-link)/i.test(klass)))continue;
   try{
    const p=new URL(href.replace(/&amp;/g,"&"),base);
    let raw=p.toString();
