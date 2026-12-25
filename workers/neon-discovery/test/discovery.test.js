@@ -38,13 +38,21 @@ test("extracts kickoff timestamps for scheduled fixture targets",()=>{
  assert.equal(result.kind,"fixture_schedule");assert.equal(result.kickoff_utc,"2026-12-24T18:00:00.000Z");
 });
 
+// The fixture has an absolute start date, so the test clock is explicit: the
+// default clock made this test pass only until a day after that date.
+const FIXTURE_CLOCK=Date.parse("2026-12-24T12:00:00Z");
 test("discovers new scheduled fixtures only when both teams are already canonical",()=>{
  const teams=[{team_key:"arsenal",team_name:"Arsenal"},{team_key:"chelsea",team_name:"Chelsea"}];
- const fixtures=extractNewFixtures(page(),{teams,season_key:"eng-premier-league:2026-27"});
+ const fixtures=extractNewFixtures(page(),{teams,season_key:"eng-premier-league:2026-27"},FIXTURE_CLOCK);
  assert.equal(fixtures.length,1);
  assert.equal(fixtures[0].home_team_key,"arsenal");
  assert.equal(fixtures[0].away_team_key,"chelsea");
  assert.equal(fixtures[0].kickoff_utc,"2026-12-24T18:00:00.000Z");
+});
+test("ignores a discovered fixture that started more than a day before the run",()=>{
+ const teams=[{team_key:"arsenal",team_name:"Arsenal"},{team_key:"chelsea",team_name:"Chelsea"}];
+ const fixtures=extractNewFixtures(page(),{teams,season_key:"eng-premier-league:2026-27"},FIXTURE_CLOCK+2*86400000);
+ assert.deepEqual(fixtures,[]);
 });
 
 test("extracts direct result links from DuckDuckGo Lite",()=>{
