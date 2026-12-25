@@ -202,13 +202,55 @@ export function jsonLdEvents(html){
  }
  return out;
 }
-function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.alternateName||"";return "";}
+function teamName(v){if(typeof v==="string")return v;if(v&&typeof v==="object")return v.name||v.displayName||v.shortDisplayName||v.alternateName||"";return "";}
 function teamVariants(target,side){
  const canonical=side==="home"?target.home_team:target.away_team;
  const aliases=side==="home"?(target.home_team_aliases||[]):(target.away_team_aliases||[]);
  return [...new Set([canonical,...aliases].map(normalize).filter(Boolean))].sort((a,b)=>b.length-a.length);
 }
 function teamNameMatches(value,target,side){return teamVariants(target,side).includes(normalize(value));}
+
+const ESPN_TEAM_STAT_METRICS={
+ foulsCommitted:{metric_key:"fouls",value_type:"integer",unit:"count"},
+ yellowCards:{metric_key:"yellow_cards",value_type:"integer",unit:"count"},
+ wonCorners:{metric_key:"corners",value_type:"integer",unit:"count"},
+ possessionPct:{metric_key:"possession_pct",value_type:"percentage",unit:"percent"},
+ saves:{metric_key:"saves",value_type:"integer",unit:"count"},
+ totalShots:{metric_key:"shots",value_type:"integer",unit:"count"},
+ shotsOnTarget:{metric_key:"shots_on_target",value_type:"integer",unit:"count"},
+ offsides:{metric_key:"offsides",value_type:"integer",unit:"count"},
+ interceptions:{metric_key:"interceptions",value_type:"integer",unit:"count"},
+ totalCrosses:{metric_key:"crosses",value_type:"integer",unit:"count"}
+};
+export function extractEspnTeamStatistics(body,target,teamIds){
+ let payload;
+ try{payload=JSON.parse(String(body));}catch{return [];}
+ const rows=payload?.boxscore?.teams||[];
+ const out=[];
+ for(const row of rows){
+  const side=String(row.homeAway||"").toLowerCase()==="home"?"home":String(row.homeAway||"").toLowerCase()==="away"?"away":null;
+  if(!side)continue;
+  const teamNameValue=teamName(row.team);
+  if(!teamNameMatches(teamNameValue,target,side))continue;
+  const teamId=side==="home"?teamIds?.home_team_id:teamIds?.away_team_id;
+  if(!teamId)continue;
+  for(const stat of row.statistics||[]){
+   const mapping=ESPN_TEAM_STAT_METRICS[stat.name];
+   if(!mapping)continue;
+   const raw=String(stat.displayValue??"").replace(/[%,$]/g,"").trim();
+   if(!raw||!/^\d+(?:\.\d+)?$/.test(raw))continue;
+   const value=Number(raw);
+   if(!Number.isFinite(value)||value<0)continue;
+   if(mapping.value_type==="integer"&&!Number.isInteger(value))continue;
+   if(mapping.value_type==="percentage"&&value>100)continue;
+   out.push({team_id:teamId,team_name:teamNameValue,side,metric_key:mapping.metric_key,
+    metric_name:stat.label||mapping.metric_key,numeric_value:value,value_type:mapping.value_type,unit:mapping.unit,
+    quote:JSON.stringify({team:row.team,statistic:stat}).slice(0,4000)});
+  }
+ }
+ return out;
+}
+
 function eventMatches(e,t){
  const home=teamVariants(t,"home"),away=teamVariants(t,"away");
  const eh=normalize(teamName(e.homeTeam)),ea=normalize(teamName(e.awayTeam));
@@ -316,12 +358,17 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
     const contexts=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_match_context($1::uuid[])",[targets.map(t=>t.fixture_id)]);
     const byFixture=new Map(contexts.map(row=>[row.fixture_id,row]));
     for(const target of targets){const context=byFixture.get(target.fixture_id);if(context)Object.assign(target,{kickoff_utc:context.kickoff_utc,home_team_aliases:context.home_aliases||[],away_team_aliases:context.away_aliases||[]});}
+     const teamIds=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_team_ids($1::uuid[])",[targets.map(t=>t.fixture_id)]);
+     const teamIdsByFixture=new Map(teamIds.map(row=>[row.fixture_id,row]));
+     for(const target of targets){const ids=teamIdsByFixture.get(target.fixture_id);if(ids)Object.assign(target,{home_team_id:ids.home_team_id,away_team_id:ids.away_team_id});}
    }
    const sources=await sql.unsafe("SELECT * FROM openfooty.get_worker_discovery_sources() ORDER BY trust_rank,source_key");
    m.targets=targets.length;
    const sourceFor=url=>findTrustedSource(url,sources);
    const batch=[];
+   const teamStatisticBatch=[];
    const espnScoreboardCache=new Map();
+   let teamStatisticFixturesProcessed=0;
    for(const t of targets){
     if(batch.length>=MAX_BATCH_ITEMS)break;
     let matched=false;
@@ -396,6 +443,25 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
             evidence:{source_id:summaryPage.source.source_id,source_url:summaryPage.url,source_native_id:summaryEvent.event?.sourceEventId||null,observed_at:new Date().toISOString(),content:summaryPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.7",
              structured_claim:{quote:summaryEvent.quote,fixture_id:t.fixture_id,home_team:t.home_team,away_team:t.away_team,home_score:summaryEvent.home_score,away_score:summaryEvent.away_score,scoreboard_source_url:directPage.url}}};
            batch.push(item);m.events_matched++;m.result_candidates++;m.direct_source_matches++;
+           if(teamStatisticFixturesProcessed<1){
+            const teamStats=extractEspnTeamStatistics(summaryPage.body,t,{home_team_id:t.home_team_id,away_team_id:t.away_team_id});
+            if(teamStats.length){
+             teamStatisticFixturesProcessed++;
+             m.team_statistic_candidates=(m.team_statistic_candidates||0)+teamStats.length;
+             for(const stat of teamStats){
+              teamStatisticBatch.push({
+               item_key:"worker-espn-team-stat:"+t.fixture_id+":"+stat.team_id+":"+stat.metric_key,
+               perimeter:"team_statistic",
+               natural_key:{fixture_key:t.fixture_key,team_id:stat.team_id,metric_key:stat.metric_key,version:1},
+               candidate_payload:{numeric_value:stat.numeric_value,valid_at:t.kickoff_utc},
+               evidence:{source_id:summaryPage.source.source_id,source_url:summaryPage.url,source_native_id:summaryEvent.event?.sourceEventId||null,
+                observed_at:new Date().toISOString(),content:summaryPage.body.slice(0,20000),method_version:METHOD_VERSION,confidence:"0.7",
+                structured_claim:{quote:stat.quote,fixture_id:t.fixture_id,team_id:stat.team_id,team_name:stat.team_name,
+                 metric_key:stat.metric_key,numeric_value:stat.numeric_value,home_team:t.home_team,away_team:t.away_team}}
+              });
+             }
+            }
+           }
            m.source_domains.push(new URL(summaryPage.url).hostname);matched=true;
           }else{
            logger.info("espn_summary_no_target_match",{fixture_id:t.fixture_id,source_url:summaryPage.url,structured_events:jsonLdEvents(summaryPage.body).length,scoreboard_source_url:directPage.url});
@@ -456,20 +522,23 @@ export function createDiscoveryWorker({connect=cs=>postgres(cs,{max:1,idle_timeo
      }
     }
    }
-   if(batch.length){
+   const allItems=[...batch,...teamStatisticBatch];
+   for(let offset=0;offset<allItems.length;offset+=MAX_BATCH_ITEMS){
+    const items=allItems.slice(offset,offset+MAX_BATCH_ITEMS);
     const batchId=crypto.randomUUID();
-    const saved=await sql.unsafe("SELECT * FROM openfooty.save_worker_discovery_batch($1::uuid,$2::jsonb)",[batchId,sql.json(batch)]);
+    const saved=await sql.unsafe("SELECT * FROM openfooty.save_worker_discovery_batch($1::uuid,$2::jsonb)",[batchId,sql.json(items)]);
     const verified=await sql.unsafe("SELECT * FROM openfooty.verify_worker_discovery_batch($1::uuid)",[batchId]);
     const verifiedByKey=new Map(verified.map(row=>[row.item_key,row.canonical_verified===true]));
     for(const row of saved){
      const canonicalVerified=verifiedByKey.get(row.item_key)===true;
-     if(row.promotion_status==="promoted"&&canonicalVerified)m.records_saved++;
+     if(row.promotion_status==="promoted"&&canonicalVerified){m.records_saved++;if(row.perimeter==="team_statistic")m.team_statistics_saved=(m.team_statistics_saved||0)+1;}
      else if(row.promotion_status==="unchanged"&&canonicalVerified)m.records_unchanged++;
      else if(row.promotion_status==="conflicted")m.records_conflicted++;
      else {m.records_pending++;if(row.promotion_status==="promoted"||row.promotion_status==="unchanged")m.errors++;}
     }
-    m.records_verified=[...verifiedByKey.values()].filter(Boolean).length;
-    m.records_unverified=saved.length-m.records_verified;
+    const verifiedCount=[...verifiedByKey.values()].filter(Boolean).length;
+    m.records_verified=(m.records_verified||0)+verifiedCount;
+    m.records_unverified=(m.records_unverified||0)+saved.length-verifiedCount;
    }
    m.source_domains=[...new Set(m.source_domains)];return m;
   }finally{await sql.end({timeout:1}).catch(()=>{});}

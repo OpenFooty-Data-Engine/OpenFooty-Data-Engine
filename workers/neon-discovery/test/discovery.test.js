@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl, buildEspnSummaryUrl, resultBasis } from "../src/index.js";
+import { normalize, safeHttps, searchLinks, extractEvent, extractNewFixtures, sourceTrustRank, searchRssLinks, searchWeb, findTrustedSource, jsonLdEvents, isMatchSpecificUrl, buildFixtureSearchQuery, buildEspnScoreboardUrl, buildEspnSummaryUrl, resultBasis, extractEspnTeamStatistics } from "../src/index.js";
 
 test("normalizes accented team names",()=>assert.equal(normalize("Atlético-Madrid"),"atletico madrid"));
 test("prefers official competition sources over generic and derived sources",()=>{
@@ -240,4 +240,43 @@ test("parses event-specific ESPN summary header as a match result",()=>{
  assert.equal(result.home_score,2);
  assert.equal(result.away_score,1);
  assert.equal(result.event.sourceEventId,"720362");
+});
+
+test("extracts only exact home-away ESPN team statistics and maps canonical metrics",()=>{
+ const payload={boxscore:{teams:[
+  {homeAway:"home",team:{displayName:"Huesca"},statistics:[
+   {name:"totalShots",displayValue:"21",label:"SHOTS"},
+   {name:"possessionPct",displayValue:"56.9",label:"Possession"},
+   {name:"foulsCommitted",displayValue:"9",label:"Fouls"},
+   {name:"yellowCards",displayValue:"4",label:"Yellow Cards"},
+   {name:"redCards",displayValue:"0",label:"Red Cards"}
+  ]},
+  {homeAway:"away",team:{displayName:"Mirandés"},statistics:[
+   {name:"totalShots",displayValue:"8",label:"SHOTS"},
+   {name:"wonCorners",displayValue:"4",label:"Corner Kicks"}
+  ]}
+ ]}};
+ const target={home_team:"SD Huesca",away_team:"CD Mirandés",home_team_aliases:["Huesca"],away_team_aliases:["Mirandes"]};
+ const stats=extractEspnTeamStatistics(JSON.stringify(payload),target,{
+  home_team_id:"ef9e22d3-b271-4786-9947-dd6a5b4b5b22",
+  away_team_id:"17aa7c1e-e017-422f-baa1-697e2cb0e37d"
+ });
+ assert.deepEqual(stats.map(x=>[x.side,x.metric_key,x.numeric_value]),[
+  ["home","shots",21],["home","possession_pct",56.9],["home","fouls",9],["home","yellow_cards",4],
+  ["away","shots",8],["away","corners",4]
+ ]);
+ assert.ok(stats.every(x=>x.team_id));
+});
+
+test("rejects malformed, negative, fractional-count and out-of-range ESPN statistics",()=>{
+ const payload={boxscore:{teams:[{homeAway:"home",team:{displayName:"Huesca"},statistics:[
+  {name:"totalShots",displayValue:"-1"},
+  {name:"foulsCommitted",displayValue:"2.5"},
+  {name:"possessionPct",displayValue:"105"},
+  {name:"yellowCards",displayValue:"N/A"}
+ ]}]}};
+ const stats=extractEspnTeamStatistics(JSON.stringify(payload),{
+  home_team:"SD Huesca",away_team:"CD Mirandés",home_team_aliases:["Huesca"],away_team_aliases:["Mirandes"]
+ },{home_team_id:"ef9e22d3-b271-4786-9947-dd6a5b4b5b22",away_team_id:"17aa7c1e-e017-422f-baa1-697e2cb0e37d"});
+ assert.deepEqual(stats,[]);
 });

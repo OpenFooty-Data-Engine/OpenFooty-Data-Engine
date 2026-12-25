@@ -45,7 +45,6 @@ def test_daily_collection_schedule_is_paused_but_manual_trigger_remains() -> Non
 
 def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times() -> None:
     daily_at_0140 = (
-        "collect-football-data.yml",
         "collect-sportsevents24-saudi-quarantine.yml",
         "layer4-spl-fantasy-mirror-quarantine.yml",
     )
@@ -54,6 +53,9 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times()
     assert "  workflow_dispatch:" in paused
     for filename in daily_at_0140[1:]:
         assert 'cron: "40 22 * * *"' in _workflow(filename), filename
+    paused_collection = _workflow("collect-football-data.yml")
+    assert "TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition." in paused_collection
+    assert "schedule:" not in paused_collection
 
     espn = _workflow("layer4-espn-fixture-quarantine.yml")
     assert 'cron: "30 20 * * 0"' in espn
