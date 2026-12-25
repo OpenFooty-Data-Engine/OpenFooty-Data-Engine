@@ -36,10 +36,11 @@ def test_openfootapi_probe_is_manual_only_per_run_gated_and_does_not_retain_raw_
     assert "Publish aggregate-only run summary" in text
 
 
-def test_daily_collection_is_paused_during_universal_loader_transition() -> None:
+def test_daily_collection_schedule_is_paused_but_manual_trigger_remains() -> None:
     text = _workflow("collect-football-data.yml")
-    assert "TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition." in text
+    assert "TEMPORARILY PAUSED" in text
     assert "schedule:" not in text
+    assert "  workflow_dispatch:" in text
 
 
 def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times() -> None:
@@ -47,7 +48,10 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times()
         "collect-sportsevents24-saudi-quarantine.yml",
         "layer4-spl-fantasy-mirror-quarantine.yml",
     )
-    for filename in daily_at_0140:
+    paused = _workflow("collect-football-data.yml")
+    assert "TEMPORARILY PAUSED" in paused
+    assert "  workflow_dispatch:" in paused
+    for filename in daily_at_0140[1:]:
         assert 'cron: "40 22 * * *"' in _workflow(filename), filename
     paused_collection = _workflow("collect-football-data.yml")
     assert "TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition." in paused_collection

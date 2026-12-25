@@ -2,6 +2,12 @@ name: API Ninjas daily fixture snapshot (quarantine)
 
 on:
   # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
+  workflow_dispatch:
+    inputs:
+      match_date:
+        description: Provider-local match date to inspect (YYYY-MM-DD; defaults to current UTC date)
+        required: false
+        type: string
 
 permissions:
   contents: read

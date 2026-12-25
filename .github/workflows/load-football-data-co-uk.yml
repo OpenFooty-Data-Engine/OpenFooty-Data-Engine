@@ -1,0 +1,83 @@
+name: OpenFooty Bounded Football-Data.co.uk Loader
+
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "Owner-approved league code"
+        required: true
+        type: choice
+        options:
+          - SP2
+          - F2
+          - SC0
+          - T1
+          - E0
+        default: SP2
+      season:
+        description: "Season code (approved scope currently 2526)"
+        required: true
+        type: string
+        default: "2526"
+      perimeters:
+        description: "Comma-separated perimeters"
+        required: true
+        type: string
+        default: "result,fixture_schedule,team_statistic"
+      promote:
+        description: "Run the database-owned promotion function"
+        required: true
+        type: boolean
+        default: true
+      dry_run:
+        description: "Roll back the complete transaction after promotion"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: openfooty-fdcouk-loader
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install loader dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "psycopg[binary]>=3.2"
+      - name: Run bounded CSV loader
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          CONFIRM_BRANCH: ${{ vars.CONFIRM_BRANCH }}
+          LEAGUE: ${{ inputs.league }}
+          SEASON: ${{ inputs.season }}
+          PERIMETERS: ${{ inputs.perimeters }}
+          PROMOTE: ${{ inputs.promote }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=(--league "$LEAGUE" --season "$SEASON" --perimeters "$PERIMETERS")
+          if [ "$PROMOTE" = "true" ]; then ARGS+=(--promote); fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); else ARGS+=(--commit); fi
+          PYTHONPATH=.:src python loader/football_data_co_uk_loader.py "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openfooty-fdcouk-${{ inputs.league }}-${{ inputs.season }}-${{ github.run_id }}
+          path: loader/out/*
+          if-no-files-found: warn
+          retention-days: 30

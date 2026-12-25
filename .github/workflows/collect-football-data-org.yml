@@ -2,6 +2,13 @@ name: Collect football-data.org fixtures, results and standings
 
 on:
   # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Hard request cap"
+        required: false
+        default: "18"
+        type: string
 
 permissions:
   contents: write

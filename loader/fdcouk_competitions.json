@@ -1,0 +1,171 @@
+{
+  "source_key": "football-data-co-uk",
+  "base_url": "https://www.football-data.co.uk",
+  "collection_mode": "manual_periodic_only",
+  "competitions": [
+    {
+      "code": "SP2",
+      "canonical_competition_key": "es-segunda-division",
+      "country_code": "ES",
+      "timezone_name": "Europe/Madrid",
+      "seasons": [
+        "2526"
+      ]
+    },
+    {
+      "code": "F2",
+      "canonical_competition_key": "fr-ligue-2",
+      "country_code": "FR",
+      "timezone_name": "Europe/Paris",
+      "seasons": [
+        "2526"
+      ]
+    },
+    {
+      "code": "SC0",
+      "canonical_competition_key": "sco-premiership",
+      "country_code": "GB",
+      "timezone_name": "Europe/London",
+      "seasons": [
+        "2526"
+      ]
+    },
+    {
+      "code": "T1",
+      "canonical_competition_key": "tr-super-lig",
+      "country_code": "TR",
+      "timezone_name": "Europe/Istanbul",
+      "seasons": [
+        "2526"
+      ]
+    },
+    {
+      "code": "E0",
+      "canonical_competition_key": "eng-premier-league",
+      "country_code": "GB",
+      "timezone_name": "Europe/London",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "E1",
+      "canonical_competition_key": "eng-championship",
+      "country_code": "GB",
+      "timezone_name": "Europe/London",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "D1",
+      "canonical_competition_key": "de-bundesliga",
+      "country_code": "DE",
+      "timezone_name": "Europe/Berlin",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "D2",
+      "canonical_competition_key": "de-2-bundesliga",
+      "country_code": "DE",
+      "timezone_name": "Europe/Berlin",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "I1",
+      "canonical_competition_key": "it-serie-a",
+      "country_code": "IT",
+      "timezone_name": "Europe/Rome",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "I2",
+      "canonical_competition_key": "it-serie-b",
+      "country_code": "IT",
+      "timezone_name": "Europe/Rome",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "SP1",
+      "canonical_competition_key": "es-laliga",
+      "country_code": "ES",
+      "timezone_name": "Europe/Madrid",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "F1",
+      "canonical_competition_key": "fr-ligue-1",
+      "country_code": "FR",
+      "timezone_name": "Europe/Paris",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "N1",
+      "canonical_competition_key": "nl-eredivisie",
+      "country_code": "NL",
+      "timezone_name": "Europe/Amsterdam",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    },
+    {
+      "code": "P1",
+      "canonical_competition_key": "pt-primeira-liga",
+      "country_code": "PT",
+      "timezone_name": "Europe/Lisbon",
+      "seasons": [
+        "2526",
+        "2627"
+      ]
+    }
+  ],
+  "approved_scopes": [
+    {
+      "league": "SP2",
+      "season": "2526",
+      "competition_key": "es-segunda-division"
+    },
+    {
+      "league": "F2",
+      "season": "2526",
+      "competition_key": "fr-ligue-2"
+    },
+    {
+      "league": "SC0",
+      "season": "2526",
+      "competition_key": "sco-premiership"
+    },
+    {
+      "league": "T1",
+      "season": "2526",
+      "competition_key": "tr-super-lig"
+    },
+    {
+      "league": "E0",
+      "season": "2526",
+      "competition_key": "eng-premier-league"
+    }
+  ],
+  "max_collection_sessions_per_rolling_7_days": 2
+}

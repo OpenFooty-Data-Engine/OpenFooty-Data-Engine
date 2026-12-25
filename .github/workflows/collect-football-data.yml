@@ -2,6 +2,7 @@ name: Collect Football Data
 
 on:
   # TEMPORARILY PAUSED: scheduled population is suspended for the universal loader transition.
+  workflow_dispatch:
 
 permissions:
   contents: write
