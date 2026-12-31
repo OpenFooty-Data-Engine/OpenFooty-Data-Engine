@@ -4,6 +4,14 @@
 
 This is the clean-slate AI submission path. The legacy CSV `chatgpt-data` interface and CSV exchange package have been removed. The universal bulk loader accepts normalized evidence-bound observations from any HTTPS source and can optionally invoke the database-owned `openfooty.promote_ingestion_batch()` function. Promotion is opt-in, development-branch-only, and transactionally rolled back on any unresolved or conflicted item.
 
+## Primary database
+
+The canonical operational database is the PostgreSQL `openfooty` database,
+hosted on **Layerbase** in the standard deployment
+(`*.pooler.cedar.cloud.layerbase.dev`). The ingestion service connects to that
+Layerbase database through `OPENFOOTY_CANONICAL_DATABASE_URL`, supplied from
+the environment only (never committed).
+
 ## Transport and trust boundary
 
 - The Python service runs server-side and reads `OPENFOOTY_CANONICAL_DATABASE_URL` from its environment.

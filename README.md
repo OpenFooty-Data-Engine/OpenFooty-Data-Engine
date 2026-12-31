@@ -43,6 +43,14 @@ AI research -> evidence-bound JSON packet -> Neon staging -> future independent 
 
 The AI supplies exact HTTPS evidence URLs, retrieval/observation times, a structured claim, a short excerpt and a method version. Neon records the URL host for attribution and stages the observation as provisional. Canonical promotion is currently disabled; missing values are never zero-filled or invented.
 
+### Primary database
+
+The canonical operational database is the PostgreSQL `openfooty` database,
+hosted on **Layerbase** in the standard deployment
+(`*.pooler.cedar.cloud.layerbase.dev`). `OPENFOOTY_CANONICAL_DATABASE_URL`
+(and the loader's `NEON_DATABASE_URL`) must reference that Layerbase
+connection; credentials are supplied from the environment and never committed.
+
 ```bash
 export OPENFOOTY_CANONICAL_DATABASE_URL='postgresql://...'
 openfooty neon-submit --file packet.json
