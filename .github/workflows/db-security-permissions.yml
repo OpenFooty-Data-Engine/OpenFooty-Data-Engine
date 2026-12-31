@@ -1,0 +1,70 @@
+name: DB security — least-privilege role (positive + negative)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/security/**"
+      - "migrations/**"
+      - "tests/test_permissions_spec.py"
+      - ".github/workflows/db-security-permissions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  permissions:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: openfooty
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d openfooty"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      ADMIN_URL: postgresql://postgres:postgres@localhost:5432/openfooty
+      RUNTIME_URL: postgresql://openfooty_app_runtime:ci-role-password@localhost:5432/openfooty
+      OPENFOOTY_RUNTIME_ROLE_PASSWORD: ci-role-password
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --quiet psycopg[binary] ruff pytest
+
+      # NOTE: migrations 021-030 are applied-and-recorded but their .sql files
+      # are absent from origin/main, so the repo cannot self-assemble the full
+      # canonical schema (see docs/remediation/phase1/MIGRATION_RECONCILIATION.md).
+      # This fixture builds the exact read-model surface (13 invoker views over
+      # 19 base tables + SECURITY DEFINER functions + unrelated/legacy tables)
+      # so the real role semantics are exercised in CI.
+      - name: Build the read-model permission fixture
+        run: python scripts/security/build_permission_fixture.py --admin-url "$ADMIN_URL"
+
+      - name: Apply least-privilege roles
+        run: |
+          python scripts/security/apply_runtime_role.py --admin-url "$ADMIN_URL"
+
+      - name: Drift guard unit test
+        run: |
+          python -m pytest -q tests/test_permissions_spec.py
+
+      - name: Positive + negative permission verification
+        run: |
+          python scripts/security/verify_least_privilege.py --runtime-url "$RUNTIME_URL"
+
+      - name: Lint
+        run: |
+          ruff check scripts/security/ tests/test_permissions_spec.py
