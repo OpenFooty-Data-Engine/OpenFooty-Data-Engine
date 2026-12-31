@@ -1,6 +1,6 @@
 # OpenFooty Data Engine
 
-> **Clean-slate rebuild notice:** The new system is AI research and evidence preparation → Neon canonical database → read-only Football Prediction App. This is the only approved target architecture for the rebuild. Older CSV commands, provider workflows, coverage reports, and scope statements below describe the legacy system; they are not active instructions for the new dataset. See [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md).
+> **Clean-slate rebuild notice:** The new system is AI research and evidence preparation → **Layerbase** canonical database → read-only Football Prediction App. This is the only approved target architecture (Neon-era names such as `NEON_DATABASE_URL`, `neon-submit` and `neon-verify` are retained as historical aliases — see **Primary database** below). Older CSV commands, provider workflows, coverage reports, and scope statements below describe the legacy system; they are not active instructions for the new dataset. See [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md).
 
 An independent football data collection system. It gathers publicly accessible football information from public websites and free-tier APIs, normalizes it, and stores auditable datasets for downstream analysis and prediction.
 
@@ -33,15 +33,15 @@ openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir dat
 
 The three completion commands are offline; they make no provider requests and do not write canonical datasets. `bootstrap-official-fixtures` is dry-run unless `--apply` is set; the nightly workflow reports candidates and only writes when `BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true`. It only bootstraps competitions that are explicitly enabled and have no canonical fixtures. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
 
-## Neon AI data ingestion (clean-slate path)
+## AI data ingestion (clean-slate path; Neon-era naming retained historical)
 
 The clean-slate path is:
 
 ```text
-AI research -> evidence-bound JSON packet -> Neon staging -> future independent verification/promotion -> read-only prediction views -> Football Prediction App
+AI research -> evidence-bound JSON packet -> canonical PostgreSQL staging (Layerbase) -> future independent verification/promotion -> read-only prediction views -> Football Prediction App
 ```
 
-The AI supplies exact HTTPS evidence URLs, retrieval/observation times, a structured claim, a short excerpt and a method version. Neon records the URL host for attribution and stages the observation as provisional. Canonical promotion is currently disabled; missing values are never zero-filled or invented.
+The AI supplies exact HTTPS evidence URLs, retrieval/observation times, a structured claim, a short excerpt and a method version. The canonical PostgreSQL (Layerbase) records the URL host for attribution and stages the observation as provisional. Canonical promotion is currently disabled; missing values are never zero-filled or invented.
 
 ### Primary database
 
@@ -70,11 +70,11 @@ The prediction application reads only `openfooty.v_prediction_*` views through a
 - Missing values remain empty; never silently impute.
 - Respect technical access boundaries, rate limits and proportionate request budgets. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or other access restrictions.
 - Public accessibility is the project-owner's blanket authorization for discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, redistribution and commercial use. The owner explicitly authorized redistribution and commercial use on 30 November 2026. This does not bypass technical access controls or waive attribution, provenance and record-level data-quality gates.
-- Neon PostgreSQL as the canonical data layer; CSV is an optional export/import/backup format with stable schemas and ISO-8601 timestamps.
+- PostgreSQL (Layerbase) as the canonical data layer (Neon-era naming retained historically); CSV is an optional export/import/backup format with stable schemas and ISO-8601 timestamps.
 
 ## Architecture
 
-AI research → evidence-bound JSON packets → Neon staging → future independent verification/promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
+AI research → evidence-bound JSON packets → Layerbase staging → future independent verification/promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
 
 Core datasets: competitions, seasons, teams, team aliases, players, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 
