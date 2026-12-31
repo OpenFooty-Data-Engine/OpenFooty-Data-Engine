@@ -94,6 +94,43 @@ the missing files), not a live-schema problem.
 - **Deployment state:** not an incomplete deployment of 055; 055 was
   deliberately deferred.
 
+
+
+## 6. Final review confirmation (2026-12-31, read-only, second pass)
+
+Live ledger on Layerbase `openfooty` (window ≥ 020): **020–033, 047, 050–052,
+056–059**; **055 absent** (index `fixture_results_one_accepted_idx` still absent,
+8,964 predicate rows). Reconfirmed applied-without-ledger families remain
+035–046, 048, 049, 053, 054 (objects exist in schema). No blind re-creation is
+proposed anywhere.
+
+### Duplicate version 052 — resolved
+
+Two files share version **052** on `origin/main`:
+
+| File | Creates (live object confirmed) |
+| --- | --- |
+| `052_idempotent_evidence_staging.sql` | `openfooty.stage_ai_ingestion_batch(uuid, jsonb)` — ledger describes this one |
+| `052_worker_result_basis_verification.sql` | `openfooty.verify_worker_discovery_batch(uuid)` |
+
+Both functions exist live, so **both 05× scripts were applied**, but the ledger's
+single `052` row (description "Reuse existing evidence records for idempotent
+repeated ingestion") only records the first. The second script's effect is an
+**applied-but-unledgered** entry under a collided version.
+
+Recommended owner-approved action (no re-run, no live change now):
+1. Rename the second file to `052b_worker_result_basis_verification.sql` so the
+   file→version mapping is unique (operational DB is untouched; the file is only
+   a repository label).
+2. In the existing ledger-normalisation window, insert a `052b` row recording
+   that `verify_worker_discovery_batch` was applied (evidence: the function's
+   existence and the build timestamp), **without re-running the SQL**.
+3. Do **not** renumber or re-apply 021–030 or 053/054; their files/evidence are
+   preserved as documented in §4.
+
+Migration 055 remains verified-unapplied and pending operator approval (apply in
+maintenance window or `CONCURRENTLY`; rollback = `DROP INDEX`).
+
 ## 5. Recommendation
 
 1. Restore migration SQL 021–030 and 056–059 from git history into `migrations/`

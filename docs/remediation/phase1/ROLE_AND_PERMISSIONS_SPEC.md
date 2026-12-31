@@ -145,6 +145,54 @@ Test the application (after the role is live) by running
 `python scripts/check_neon_readonly.py` and the deployment smoke check **as the
 runtime login**, and confirm the pages render rows from `v_prediction_*`.
 
+
+
+## 5. Final security review (live, 2026-12-31 — read-only)
+
+**Live facts verified against the Layerbase canonical `openfooty` database
+(PostgreSQL 19.0):**
+
+- Only roles present: platform roles + `postgres` superuser. **No `openfooty*`
+  role exists on Layerbase** (the engine migration 007's role block lives only on
+  the source Neon model); the role grant below remains an operator step.
+- The **13 prediction views are owned by `postgres` and carry no
+  `security_invoker` reloption**, so PostgreSQL 18+ **security-invoker is the
+  effective default** (migration 007 uses plain `CREATE OR REPLACE VIEW`, no
+  `WITH (security_invoker = …)`). **Consequence: the runtime role needs SELECT on
+  the underlying base tables — granting the views alone is NOT sufficient.** The
+  19-table grant set in §2 is required, not optional. Migration 007's header
+  comment ("The app receives SELECT on views only") is misleading and should be
+  corrected in an owner-approved docs change.
+- **Function-execution exposure (new finding):** functions in schema `openfooty`
+  default to `EXECUTE` granted to `PUBLIC`. Because the runtime role must have
+  `USAGE` on `openfooty` to read the views, it would otherwise be able to
+  `EXECUTE` man‑SECURITY-DEFINER writers such as `stage_ai_ingestion_batch`,
+  `promote_ingestion_batch`, `promote_verified_ingestion_batch`,
+  `save_worker_discovery_batch`, `verify_worker_discovery_batch`,
+  `record_source_fetch_failure`, `register_existing_fixture_key`,
+  `resolve_fixture_result_conflict`, `set_fixture_lifecycle_from_evidence`,
+  `supersede_fixture_result`, `register_team_statistic_candidate` — **a real
+  write path masked as "read-only".** The role creation MUST therefore also do:
+
+```sql
+-- After creating the roles and before verification:
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA openfooty FROM PUBLIC;
+GRANT USAGE ON SCHEMA openfooty TO openfooty_app_readonly; -- already listed above
+-- Runtime role then cannot EXECUTE any openfooty function:
+-- SELECT has_function_privilege(current_user,'openfooty.promote_ingestion_batch(uuid)','EXECUTE') -> false
+```
+
+  Verify in the negative test plan (run as `openfooty_app_readonly`):
+  `SELECT has_function_privilege(current_user,'openfooty.promote_ingestion_batch(uuid)','EXECUTE');`
+  must return **false** before the role is considered read-only.
+- **Unrelated-object isolation:** with SELECT only on the 19 table set + the 13
+  views and no other grants, the role cannot read the other canonical tables
+  (`ingestion_batches`, staging/evidence tables, worker artifacts, …), cannot
+  write (no DML/sequence/DDL grants), cannot `EXECUTE` functions (after the
+  REVOKE above), and is not superuser/createrole/createdb.
+- The predicate-row check for migration 055 stands: index absent (still
+  unapplied); `fixture_results` accepted-and-not-superseded rows = **8,964**.
+
 ## 4. Rules observed in this remediation
 
 1. The app's normal runtime identity is `openfooty_app_runtime`; the `postgres`

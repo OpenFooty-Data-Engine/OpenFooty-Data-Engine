@@ -52,6 +52,26 @@ performed during this investigation. Items are ordered by dependency.
 | 18 | Remove/invalidate Neon-as-canonical instructions in the app README/docs; label historical Neon docs | None | revert PR |
 | 19 | Align env-var and module names only after compatibility check (no renames in this phase) | None | — |
 
+
+
+## G. Final security review additions (read-only findings, 2026-12-31)
+
+| # | Change | Risk | Rollback |
+| --- | --- | --- | --- |
+| 20 | `REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA openfooty FROM PUBLIC` as part of role creation (prevents the read-only role from calling SECURITY DEFINER writers) | Low | `GRANT EXECUTE` back |
+| 21 | Confirm views are SECURITY INVOKER → the 19 base-table SELECT grants are required (do NOT downgrade to views-only) | Low | — |
+| 22 | Rename `052_worker_result_basis_verification.sql` → `052b_…` and record ledger `052b` in the normalisation window (no re-run) | None | revert commit / delete row |
+| 23 | Update engine migration 007 header comment ("SELECT on views only") to match invoker semantics | None | revert commit |
+
+## H. Read-path legacy fallback note
+
+The Prediction Lab **page-read** path (`ui_shared.lab_database` /
+`prediction_lab_data`) still allows a Secrets-only `DATABASE_URL` legacy
+fallback for display. It never reads the environment `DATABASE_URL` and it never
+writes. The write/migration path no longer falls back at all (app PR #1078).
+Removing the read-path legacy fallback is a low-risk follow-up, separate from
+this phase. (Information only — no action required.)
+
 ## Explicit non-actions observed in this phase
 
 - Migration **055 not applied**; **no roles/grants changed on live DB**; **no
