@@ -13,6 +13,8 @@ hash. Data is never fabricated.
 - Requires `CONFIRM_BRANCH=br-polished-block-biwg82yd`.
 - Reads the database URL from `NEON_DATABASE_URL` (or the existing
   `OPENFOOTY_CANONICAL_DATABASE_URL`); never put credentials in files.
+- The canonical database is the PostgreSQL `openfooty` database on **Layerbase**
+  in the standard deployment (`*.pooler.cedar.cloud.layerbase.dev`).
 - Canonical writes are made only by
   `openfooty.promote_ingestion_batch()`.
 - Promotion is opt-in with `--promote`; real commits additionally require

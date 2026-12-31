@@ -51,6 +51,41 @@ Frozen numbers reproduced exactly after the runner weight-forwarding fix
 (n=1128, skill −0.1442), confirming the change is behavior-preserving for the
 frozen config.
 
+## Calibration follow-on (ordered-logistic mapping, decision-register D8/D9)
+
+The proposed gate (a) in the decision below was exercised and produced **further
+material improvement** (reproducible: `src/openfooty/phase_b_mapping_calibration.py`,
+report `diagnostics/phase_b_mapping_calibration_v1b_2026-12-31.md`).
+
+Fit discipline, identical to the app's ordered mapping
+(`probability_mapping_ordered.py`): ordered logistic on the V1-B
+home-minus-away composite difference, fitted only on **pre-cut** rows (n=1116,
+train n=892, features use pre-kickoff information only — no leakage, D10 rule).
+The fitted coefficients (`beta 2.941355951, c1 −0.825036319, c2 0.352812261`)
+reproduce the app's fitter exactly.
+
+Evaluation on the same **post-cut** 2025-26 holdout (n=1128; class-frequency
+baseline: Brier 0.6453, accuracy 0.4539, skill 0):
+
+| metric | V1-B (uncalibrated) | V1-B ordered-logistic |
+|---|---|---|
+| brier | 0.6331 | **0.6167** |
+| log_loss | 1.0541 | **1.0279** |
+| ECE | 0.0726 | **0.0294** |
+| skill | +0.0188 | **+0.0442** |
+| accuracy | 0.4672 | 0.4885 |
+
+Calibration improves Brier skill from +0.0188 to +0.0442 and reduces ECE by
+~60%, confirming the fitted mapping addresses the V1 logistic-placeholder
+calibration defect (audit finding F2).
+
+Caveats recorded honestly: this is a **single-season, single-holdout** fit; the
+mapping's internal acceptance gate (`brier_interval_below_zero`) did not pass on
+its own 20% validation slice, so this specific fit is **diagnostic, not a frozen
+mapping** and nothing is registered in `data/` or activated. Multi-season
+revalidation and a fresh freeze under the app's fitter are required before any
+promotion review.
+
 ## Decision being proposed
 
 1. **V1 stays frozen and unactivated** (unchanged; negative skill).
@@ -68,6 +103,7 @@ frozen config.
 
 No frozen file, policy flag, database table, or production inference was
 changed to produce this proposal. The new `src/openfooty/phase_b_weight_variants.py`
-module and this proposal are evidence plus a reproducible diagnostic; the only
-source change is the runner fix that makes `score_prediction` honour the weight
-config `_build_predictions` already loaded.
+module, the `src/openfooty/phase_b_mapping_calibration.py` module and this
+proposal are evidence plus reproducible diagnostics; the only source change is
+the runner fix that makes `score_prediction` honour the weight config
+`_build_predictions` already loaded.
