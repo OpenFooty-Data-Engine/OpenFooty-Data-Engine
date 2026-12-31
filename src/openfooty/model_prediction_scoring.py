@@ -147,14 +147,20 @@ def score_prediction(
     feature_record: Mapping[str, Any],
     *,
     weights_path: str | Path = DEFAULT_WEIGHTS_PATH,
+    weights: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Score one completed feature record with the frozen V1 weights.
+
+    ``weights`` overrides loading from ``weights_path`` when supplied, so
+    callers (e.g. the backtest runner) can score with the exact weight config
+    they already loaded instead of silently using the module default.
 
     Returns an envelope with per-component scores, the composite margin,
     a baseline probability mapping and the strict missing-component list. The
     caller decides whether the output may be emitted as a production forecast.
     """
-    weights = load_model_weights(weights_path)
+    if weights is None:
+        weights = load_model_weights(weights_path)
     model_weights = weights["model_weights"]
 
     margins = component_margins(feature_record)

@@ -437,7 +437,7 @@ def _build_predictions(
                     },
                 }
                 try:
-                    scoring = score_prediction({"components": components})
+                    scoring = score_prediction({"components": components}, weights=weights)
                 except Exception as exc:
                     excluded[f"scoring_error:{type(exc).__name__}"] += 1
                     continue

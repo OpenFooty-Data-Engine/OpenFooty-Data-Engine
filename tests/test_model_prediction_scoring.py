@@ -145,3 +145,21 @@ class TestWeightedScoring:
             probs = probabilities_from_margin(margin)
             assert all(0.0 <= value <= 100.0 for value in probs.values())
             assert abs(sum(probs.values()) - 100.0) < 0.02
+
+    def test_score_prediction_honours_a_supplied_weight_config(self):
+        import pytest
+        from openfooty.model_feature_record import (
+            DEFAULT_WEIGHTS_PATH,
+            load_model_weights,
+        )
+
+        record = _complete_record()
+        frozen = score_prediction(record)
+        variant = load_model_weights(DEFAULT_WEIGHTS_PATH)
+        variant["model_weights"] = dict(variant["model_weights"], tactical_analysis=0)
+        scored = score_prediction(record, weights=variant)
+        tactical_norm = frozen["component_scores"]["tactical_analysis"]["normalised_margin"]
+        expected = frozen["composite_margin"] - 0.30 * tactical_norm
+        assert scored["composite_margin"] == pytest.approx(expected, abs=1e-3)
+        assert scored["component_scores"]["tactical_analysis"]["weight_percent"] == 0
+        assert scored["component_scores"]["recent_form"]["weight_percent"] == 20
