@@ -253,8 +253,14 @@ def build_unified_pre_match_feature_record(
     *,
     weights_path: str | Path = DEFAULT_WEIGHTS_PATH,
     now: datetime | None = None,
+    apply_scoring: bool = False,
 ) -> dict[str, Any]:
-    """Join feature outputs for one exact target fixture; never calculate a score."""
+    """Join feature outputs for one exact target fixture.
+
+``apply_scoring`` additionally runs the frozen-weight V1 scoring on the joined
+components. A fixture with an incomplete component is never scored (no
+imputation); the aggregation is only applied when the caller opts in.
+"""
     weights = load_model_weights(weights_path)
     target = temporal_feature.get("target_fixture")
     if not isinstance(target, Mapping):
@@ -524,6 +530,23 @@ def build_unified_pre_match_feature_record(
     }
     record_hash = _canonical_sha256(deterministic_payload)
     generated = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+
+    scoring = None
+    if apply_scoring:
+        from openfooty.model_prediction_scoring import score_prediction
+
+        scoring = score_prediction(
+            {
+                "components": components,
+                "component_source_hashes": component_hashes,
+                "feature_record_sha256": record_hash,
+            }
+        )
+    scoring_complete = bool(scoring and scoring["complete"])
+    if apply_scoring:
+        blockers = [
+            blocker for blocker in blockers if blocker != "WEIGHTED_SCORING_NOT_IMPLEMENTED"
+        ]
     return {
         "schema_version": FEATURE_RECORD_VERSION,
         "feature_record_id": f"{fixture_id}:{record_hash[:16]}",
@@ -536,11 +559,13 @@ def build_unified_pre_match_feature_record(
         "feature_record_complete": all(
             component["status"]["complete"] for component in components.values()
         ),
-        "prediction_ready": False,
-        "prediction_score": None,
-        "prediction_probabilities": None,
-        "weights_applied": False,
-        "normalization_applied": False,
+        "prediction_ready": scoring_complete,
+        "prediction_score": scoring["prediction_score"] if scoring_complete else None,
+        "prediction_probabilities": (
+            scoring["prediction_probabilities"] if scoring_complete else None
+        ),
+        "weights_applied": scoring_complete,
+        "normalization_applied": scoring_complete,
         "missing_component_renormalization_applied": False,
         "training_use": False,
         "blockers": sorted(set(blockers)),
