@@ -5,7 +5,7 @@ Connects to the canonical database with a read-only connection and verifies the
 preconditions for deploying 055_prevent_duplicate_accepted_results.sql:
 
   PASS index absent            -- one_accepted_idx does not exist yet
-  PASS ledger ready            -- latest recorded version < 055
+  PASS ledger ready            -- 055 is not already recorded (later gaps are fine)
   PASS no duplicate accepted   -- no fixture has >1 accepted non-superseded row
   PASS columns present         -- fixture_id/status/superseded_at exist
   PASS DDL matches             -- committed index definition equals the file
@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import pathlib
 import re
+from collections.abc import Iterable
 
 import psycopg
 
@@ -26,6 +27,22 @@ SKELETON = (
     "ON openfooty.fixture_results (fixture_id) "
     "WHERE status = 'accepted' AND superseded_at IS NULL;"
 )
+
+
+def ledger_ready(versions: Iterable[str]) -> tuple[bool, str]:
+    """Ledger readiness: 055 absent (it is a recorded gap, not applied yet).
+
+    Later versions (056-059) may legitimately be recorded even though 055 is
+    missing, so "latest < 055" is the wrong gate. Only 055's own presence
+    blocks deployment.
+    """
+    recorded = {
+        str(version).zfill(3) if str(version).isdigit() else str(version)
+        for version in versions
+    }
+    if "055" in recorded:
+        return False, "055 is already recorded in the ledger"
+    return True, "055 is not yet recorded"
 
 
 def _normalise(sql: str) -> str:
@@ -68,12 +85,12 @@ def main() -> int:
         "the partial unique index already exists",
     )
 
-    latest = scalar("SELECT max(version) FROM openfooty.schema_migrations")
-    check(
-        "ledger ready",
-        latest.isdigit() and int(latest) < 55,
-        f"latest ledger version is {latest!r}, must be < 055",
+    versions = scalar(
+        "SELECT COALESCE(array_agg(DISTINCT version), ARRAY[]::varchar[]) "
+        "FROM openfooty.schema_migrations"
     )
+    ready, detail = ledger_ready(versions)
+    check("ledger ready", ready, detail)
 
     dup = scalar(
         """SELECT coalesce((
