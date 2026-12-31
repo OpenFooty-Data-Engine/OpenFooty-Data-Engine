@@ -15,7 +15,6 @@ import argparse
 import datetime
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -107,7 +106,6 @@ def build_metadata(db_name: str, url: str, artifact: Path) -> dict:
 
 
 def prune(output_dir: Path, db_name: str, keep: int) -> None:
-    pattern = f"{db_name}.backup.dump"
     backups = sorted(
         (p for p in output_dir.glob(f"{db_name}.*.dump") if p.name.startswith(db_name + ".")),
         key=lambda p: p.stat().st_mtime,

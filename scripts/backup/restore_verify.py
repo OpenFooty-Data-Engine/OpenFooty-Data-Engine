@@ -82,10 +82,16 @@ def main(argv=None) -> int:
     # instead of a silent restore failure.
     try:
         with psycopg.connect(args.target_url) as conn:
-            server = conn.execute("SELECT current_setting('server_version_num')").fetchone()[0]
+            server = int(conn.execute("SELECT current_setting('server_version_num')").fetchone()[0])
+        if server < 170000:
+            print(
+                "note: target server is < 17. A pg_restore client >= 17 may emit "
+                "SET transaction_timeout, which this server rejects. Prefer a "
+                "client <= server version (see runbook).",
+                file=sys.stderr,
+            )
     except Exception as exc:  # noqa: BLE001
         print(f"warning: cannot read target server version ({exc})", file=sys.stderr)
-        server = None
 
     manifest = json.loads(args.manifest.read_text())
     databases = manifest.get("databases", dict(manifest))  # tolerate per-db metadata too
