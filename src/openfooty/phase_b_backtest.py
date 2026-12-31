@@ -38,8 +38,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
-import psycopg
-
 from openfooty.evaluation import (
     build_evaluation_report,
     write_evaluation_report,
@@ -600,6 +598,8 @@ def run_backtest(
             cache.unlink()
 
     if not predictions:
+        import psycopg  # lazy: the module must import without a DB driver installed
+
         conn = psycopg.connect(database_url)
         try:
             rows, source_key_map = _load_rows(conn, season_keys)
