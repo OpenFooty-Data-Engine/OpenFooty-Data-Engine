@@ -8,11 +8,12 @@ This schedule drives `scripts/backup/backup_databases.py` (see
 | Cadence | Scope | Retention |
 | --- | --- | --- |
 | Daily 02:00 UTC | `openfooty` (operational) + `openfooty_historical` | 90-day GitHub Actions artifacts, `keep 7` in the pipeline |
-| Daily 02:00 UTC (when provisioned) | `openfooty_prediction` (Prediction Lab store) — target activates once the `OPENFOOTY_PREDICTION_DATABASE_URL` secret is set | 90-day GitHub Actions artifacts, `keep 7` |
+| Daily 02:00 UTC | `openfooty_prediction` (Prediction Lab store) | 90-day GitHub Actions artifacts, `keep 7` |
 
-The prediction target is a no-op until the separate Prediction Lab store exists
-and `OPENFOOTY_PREDICTION_DATABASE_URL` is configured; the backup step then
-dumps all three databases into one manifest.
+All three databases are dumped into one manifest per run. The prediction target
+was provisioned 2027-01-01 (separate Layerbase project; `OPENFOOTY_PREDICTION_DATABASE_URL`
+secret set; verified run dumps operational + historical + prediction with a
+restore-verify PASS on the prediction artifact).
 
 The trigger is `.github/workflows/database-backup.yml` (cron + manual
 `workflow_dispatch`). Each completed run downloads a `database-backup`
