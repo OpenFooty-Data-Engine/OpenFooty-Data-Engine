@@ -31,22 +31,23 @@ CURATED_TABLES = (
 )
 
 
-def relation_count(url: str) -> int:
+def relation_count(url: str, schema: str = "openfooty") -> int:
     with psycopg.connect(url) as conn:
         return conn.execute(
             """SELECT count(*) FROM pg_class c
                  JOIN pg_namespace n ON n.oid = c.relnamespace
-                WHERE n.nspname = 'openfooty' AND c.relkind = 'r'"""
+                WHERE n.nspname = %s AND c.relkind = 'r'""",
+            (schema,),
         ).fetchone()[0]
 
 
-def curated_counts(url: str) -> dict[str, int]:
+def curated_counts(url: str, schema: str = "openfooty", curated: tuple = CURATED_TABLES) -> dict[str, int]:
     counts: dict[str, int] = {}
     with psycopg.connect(url) as conn:
-        for table in CURATED_TABLES:
+        for table in curated:
             try:
                 counts[table] = conn.execute(
-                    f'SELECT count(*) FROM "openfooty"."{table}"'
+                    f'SELECT count(*) FROM "{schema}"."{table}"'
                 ).fetchone()[0]
             except psycopg.Error:
                 counts[table] = -1
@@ -111,10 +112,11 @@ def main(argv=None) -> int:
         print("pg_restore not found; install postgresql-client (see runbook).", file=sys.stderr)
         return 2
 
+    schema = entry.get("schema", "openfooty")
     if args.drop_scratch:
         with psycopg.connect(args.target_url) as conn:
             conn.autocommit = True
-            conn.execute("DROP SCHEMA IF EXISTS openfooty CASCADE")
+            conn.execute(f'DROP SCHEMA IF EXISTS "{schema}" CASCADE')
 
     cmd = [args.pg_restore, "--no-owner", "--no-privileges"]
     if args.schema:
@@ -127,8 +129,9 @@ def main(argv=None) -> int:
 
     expected_rel = entry.get("relation_count")
     expected_counts = entry.get("curated_table_counts", {})
-    actual_rel = relation_count(args.target_url)
-    actual_counts = curated_counts(args.target_url)
+    curated = tuple(expected_counts) or CURATED_TABLES
+    actual_rel = relation_count(args.target_url, schema)
+    actual_counts = curated_counts(args.target_url, schema, curated)
 
     failures = []
     if expected_rel is not None and actual_rel != expected_rel:

@@ -46,11 +46,14 @@ prints a friendly warning in that case.
 # one-time
 sudo apt-get install -y postgresql-client   # provides pg_dump / pg_restore
 
-# export BOTH databases (operator supplies the URLs from their secret store)
+# export ALL databases (operator supplies the URLs from their secret store).
+# --prediction-database-url is optional: omit it until the Prediction Lab
+# store exists (the target is skipped entirely when absent).
 python3 scripts/backup/backup_databases.py \
   --output-dir /secure/backups/openfooty \
   --operational-database-url "$OPENFOOTY_CANONICAL_DATABASE_URL" \
-  --historical-database-url "...openfooty_historical..."
+  --historical-database-url "...openfooty_historical..." \
+  --prediction-database-url "...openfooty_prediction..."
 
 # verify the manifest checksums anytime (e.g. in a monthly retention job)
 python3 scripts/backup/manifest_verify.py --manifest .../manifest.json --backup-dir /secure/backups/openfooty
