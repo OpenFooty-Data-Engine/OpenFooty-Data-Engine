@@ -1,13 +1,9 @@
-import math
-
 import pytest
 
 from openfooty.evaluation_breakdowns import (
     bootstrap_confidence_intervals,
     build_extended_evaluation_report,
-    confidence_reliability,
     extend_evaluation_report,
-    horizon_breakdown,
     outcome_subset_metrics,
     wilson_confidence_interval,
 )
@@ -47,7 +43,6 @@ def _prediction(
 ):
     from datetime import datetime, timedelta, timezone
 
-    actual = "home" if home_goals > away_goals else ("away" if home_goals < away_goals else "draw")
     probs = dict(probabilities or {"home": 0.6, "draw": 0.25, "away": 0.15})
     feature_created = (
         (datetime.fromisoformat(created.replace("Z", "+00:00")) - timedelta(minutes=5))
