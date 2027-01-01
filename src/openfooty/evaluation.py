@@ -486,6 +486,13 @@ def build_evaluation_report(
     }
 
 
+def _json_default(value: object) -> str:
+    """Serialize datetime objects in the report (e.g. prediction row timestamps)."""
+    if isinstance(value, datetime):
+        return value.isoformat()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def write_evaluation_report(report: Mapping[str, Any], output_dir: str | Path) -> tuple[Path, Path]:
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -501,7 +508,14 @@ def write_evaluation_report(report: Mapping[str, Any], output_dir: str | Path) -
     if json_path.exists() or md_path.exists():
         raise FileExistsError(f"Refusing to overwrite evaluation report: {stamp}")
     json_path.write_text(
-        json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        json.dumps(
+            report,
+            indent=2,
+            sort_keys=True,
+            ensure_ascii=False,
+            default=_json_default,
+        )
+        + "\n",
         encoding="utf-8",
     )
     metrics = report["metrics"]
