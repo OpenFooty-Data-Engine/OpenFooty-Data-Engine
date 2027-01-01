@@ -482,6 +482,7 @@ def build_evaluation_report(
             "training_rows_emitted": False,
             "missing_values_imputed": False,
         },
+        "prediction_rows": evaluated,
     }
 
 
