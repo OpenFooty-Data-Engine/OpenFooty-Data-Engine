@@ -146,10 +146,38 @@ def test_confidence_reliability_deciles():
         assert 0.0 <= row["mean_predicted_max_probability"] <= 1.0
 
 
+def _many_predictions(count=32):
+    """Build ``count`` valid distinct in-window predictions with varied outcomes."""
+    outcomes = [(2, 0), (1, 1), (0, 1)]
+    return [
+        _prediction(
+            index,
+            home_goals=outcomes[index % len(outcomes)][0],
+            away_goals=outcomes[index % len(outcomes)][1],
+            created="2026-11-09T10:00:00Z",
+        )
+        for index in range(1, count + 1)
+    ]
+
+
+def _evaluated_rows(count=32):
+    """Feed predictions through the extended evaluator to get evaluated rows."""
+    return build_extended_evaluation_report(
+        _many_predictions(count),
+        _baseline_results(),
+        evaluation_start_utc=EVALUATION_START,
+        evaluation_end_utc=EVALUATION_END,
+        evaluation_as_of_utc=EVALUATION_AS_OF,
+    )["prediction_rows"]
+
+
 def test_bootstrap_intervals_reproducible_and_bounded():
-    a = bootstrap_confidence_intervals(_rows()["prediction_rows"], n_bootstrap=300, seed=20260325)
-    b = bootstrap_confidence_intervals(_rows()["prediction_rows"], n_bootstrap=300, seed=20260325)
+    rows = _evaluated_rows(32)
+    a = bootstrap_confidence_intervals(rows, n_bootstrap=300, seed=20260325)
+    b = bootstrap_confidence_intervals(rows, n_bootstrap=300, seed=20260325)
     assert a == b
+    assert a["available"] is True
+    assert a["insufficient_sample"] is False
     assert a["brier_score"]["point_estimate"] > 0
     assert a["accuracy"]["lower"] <= a["accuracy"]["upper"]
 
@@ -157,6 +185,58 @@ def test_bootstrap_intervals_reproducible_and_bounded():
 def test_bootstrap_validation_of_arguments():
     with pytest.raises(ValueError, match="n_bootstrap"):
         bootstrap_confidence_intervals([], n_bootstrap=10)
+
+
+def test_bootstrap_empty_input_returns_unavailable_without_exception():
+    result = bootstrap_confidence_intervals([], n_bootstrap=300)
+    assert result["available"] is False
+    assert result["unavailable_reason"] == "empty_input"
+    assert result["sample_size"] == 0
+    assert result["insufficient_sample"] is True
+    assert result["brier_score"] is None
+    assert result["log_loss"] is None
+    assert result["accuracy"] is None
+
+
+def test_bootstrap_single_row_returns_unavailable_without_exception():
+    result = bootstrap_confidence_intervals(_evaluated_rows(1), n_bootstrap=300)
+    assert result["available"] is False
+    assert result["unavailable_reason"] == "insufficient_sample"
+    assert result["sample_size"] == 1
+    assert result["insufficient_sample"] is True
+    assert result["brier_score"] is None
+    assert result["accuracy"] is None
+
+
+def test_bootstrap_below_minimum_sample_returns_unavailable():
+    result = bootstrap_confidence_intervals(_evaluated_rows(29), n_bootstrap=300)
+    assert result["available"] is False
+    assert result["unavailable_reason"] == "insufficient_sample"
+    assert result["sample_size"] == 29
+    assert result["insufficient_sample"] is True
+
+
+def test_bootstrap_at_minimum_sample_is_available():
+    result = bootstrap_confidence_intervals(_evaluated_rows(30), n_bootstrap=300)
+    assert result["available"] is True
+    assert result["insufficient_sample"] is False
+    assert result["brier_score"] is not None
+
+
+def test_bootstrap_rejects_bad_minimum_sample_size():
+    with pytest.raises(ValueError, match="minimum_sample_size"):
+        bootstrap_confidence_intervals(_evaluated_rows(10), minimum_sample_size=0)
+
+
+def test_extend_evaluation_report_empty_rows_is_safe():
+    report = extend_evaluation_report(
+        {"prediction_rows": [], "competition_season_breakdowns": []}
+    )
+    assert report["breakdowns"]["prediction_count"] == 0
+    bootstrap = report["breakdowns"]["bootstrap_confidence_intervals"]
+    assert bootstrap["available"] is False
+    assert bootstrap["unavailable_reason"] == "empty_input"
+    assert report["breakdowns"]["home_draw_away_breakdowns"][0]["brier_score"] is None
 
 
 def test_wilson_interval():

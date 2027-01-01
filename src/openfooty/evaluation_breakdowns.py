@@ -208,18 +208,63 @@ def bootstrap_confidence_intervals(
     n_bootstrap: int = 2000,
     seed: int = DEFAULT_TEST_SEED,
     alpha: float = 0.05,
+    minimum_sample_size: int = MIN_GROUP_SAMPLE,
 ) -> dict[str, Any]:
     """Bootstrap 95 % CIs over fixtures for Brier, log loss and accuracy.
 
     Fixtures are resampled (not results), as required by the validation
     protocol. The draw is seeded and therefore reproducible.
+
+    Confidence intervals are only reported when the input is neither empty nor
+    below ``minimum_sample_size``; otherwise the metric fields are set to
+    ``None`` and an ``available=False`` / ``unavailable_reason`` marker is
+    returned so a small group is never presented with a misleading (or
+    degenerate) interval.
     """
     if n_bootstrap < 100:
         raise ValueError("n_bootstrap must be >= 100")
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError("seed must be an integer")
-    rng = __import__("random").Random(seed)
+    if (
+        isinstance(minimum_sample_size, bool)
+        or not isinstance(minimum_sample_size, int)
+        or minimum_sample_size < 1
+    ):
+        raise ValueError("minimum_sample_size must be an integer >= 1")
+
     count = len(rows)
+    if count == 0:
+        return {
+            "method": "bootstrap_resample_fixtures",
+            "available": False,
+            "unavailable_reason": "empty_input",
+            "sample_size": 0,
+            "insufficient_sample": True,
+            "minimum_sample_size": minimum_sample_size,
+            "n_bootstrap": n_bootstrap,
+            "seed": seed,
+            "confidence_level": 1.0 - alpha,
+            "brier_score": None,
+            "log_loss": None,
+            "accuracy": None,
+        }
+    if count < minimum_sample_size:
+        return {
+            "method": "bootstrap_resample_fixtures",
+            "available": False,
+            "unavailable_reason": "insufficient_sample",
+            "sample_size": count,
+            "insufficient_sample": True,
+            "minimum_sample_size": minimum_sample_size,
+            "n_bootstrap": n_bootstrap,
+            "seed": seed,
+            "confidence_level": 1.0 - alpha,
+            "brier_score": None,
+            "log_loss": None,
+            "accuracy": None,
+        }
+
+    rng = __import__("random").Random(seed)
     brier_boot: list[float] = []
     log_boot: list[float] = []
     accuracy_boot: list[float] = []
@@ -248,6 +293,11 @@ def bootstrap_confidence_intervals(
 
     return {
         "method": "bootstrap_resample_fixtures",
+        "available": True,
+        "unavailable_reason": None,
+        "sample_size": count,
+        "insufficient_sample": False,
+        "minimum_sample_size": minimum_sample_size,
         "n_bootstrap": n_bootstrap,
         "seed": seed,
         "confidence_level": 1.0 - alpha,
