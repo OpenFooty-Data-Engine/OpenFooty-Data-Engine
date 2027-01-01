@@ -41,11 +41,12 @@ jobs:
           /usr/lib/postgresql/19/bin/pg_dump --format=custom --no-owner --no-privileges \
             --file /tmp/_probe_hist.dump "$OPENFOOTY_HISTORICAL_DATABASE_URL"; echo "probe historical rc=$?"
 
-      - name: Run database backup (operational + historical)
+      - name: Run database backup (operational + historical + prediction)
         id: backup
         env:
           OPENFOOTY_OPERATIONAL_DATABASE_URL: ${{ secrets.OPENFOOTY_OPERATIONAL_DATABASE_URL }}
           OPENFOOTY_HISTORICAL_DATABASE_URL: ${{ secrets.OPENFOOTY_HISTORICAL_DATABASE_URL }}
+          OPENFOOTY_PREDICTION_DATABASE_URL: ${{ secrets.OPENFOOTY_PREDICTION_DATABASE_URL }}
         run: |
           set -euxo pipefail
           mkdir -p _backup
@@ -53,7 +54,8 @@ jobs:
             --output-dir _backup \
             --pg-dump /usr/lib/postgresql/19/bin/pg_dump \
             --operational-database-url "$OPENFOOTY_OPERATIONAL_DATABASE_URL" \
-            --historical-database-url "$OPENFOOTY_HISTORICAL_DATABASE_URL" 2>&1 | tee _backup/run.log
+            --historical-database-url "$OPENFOOTY_HISTORICAL_DATABASE_URL" \
+            --prediction-database-url "$OPENFOOTY_PREDICTION_DATABASE_URL" 2>&1 | tee _backup/run.log
           # verify every artifact checksum recorded in the manifest
           python3 scripts/backup/manifest_verify.py \
             --manifest _backup/manifest.json --backup-dir _backup | tee -a _backup/run.log

@@ -37,6 +37,15 @@ CURATED_TABLES = (
     "evidence_records",
 )
 
+# Per-database schema + curated-tables profile. The Prediction Lab store lives
+# in the default `public` schema (app schema_migrations), unlike the engine's
+# openfooty schemas.
+DB_SPECS = {
+    "openfooty_operational": {"schema": "openfooty", "curated": CURATED_TABLES},
+    "openfooty_historical": {"schema": "openfooty", "curated": CURATED_TABLES},
+    "openfooty_prediction": {"schema": "public", "curated": ("prediction_ledger", "prediction_stages")},
+}
+
 
 def sha256_hex(path: Path) -> str:
     digest = hashlib.sha256()
@@ -51,23 +60,23 @@ def pg_version(url: str) -> str:
         return conn.execute("SHOW server_version").fetchone()[0]
 
 
-def relation_count(url: str) -> int:
+def relation_count(url: str, schema: str = SCHEMA) -> int:
     with psycopg.connect(url) as conn:
         return conn.execute(
             """SELECT count(*) FROM pg_class c
                  JOIN pg_namespace n ON n.oid = c.relnamespace
                 WHERE n.nspname = %s AND c.relkind = 'r'""",
-            (SCHEMA,),
+            (schema,),
         ).fetchone()[0]
 
 
-def curated_counts(url: str) -> dict[str, int]:
+def curated_counts(url: str, schema: str = SCHEMA, curated: tuple = CURATED_TABLES) -> dict[str, int]:
     counts: dict[str, int] = {}
     with psycopg.connect(url) as conn:
-        for table in CURATED_TABLES:
+        for table in curated:
             try:
                 counts[table] = conn.execute(
-                    f'SELECT count(*) FROM "{SCHEMA}"."{table}"'
+                    f'SELECT count(*) FROM "{schema}"."{table}"'
                 ).fetchone()[0]
             except psycopg.Error:
                 counts[table] = -1  # table absent on this database
@@ -88,15 +97,17 @@ def dump_database(url: str, dest: Path, pg_dump: str) -> None:
 
 
 def build_metadata(db_name: str, url: str, artifact: Path) -> dict:
+    spec = DB_SPECS[db_name]
+    schema = spec["schema"]
     return {
         "database": db_name,
-        "schema": SCHEMA,
+        "schema": schema,
         "format": "custom",
         "produced_by": "openfooty_backup_databases",
         "exported_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "pg_server_version": pg_version(url),
-        "relation_count": relation_count(url),
-        "curated_table_counts": curated_counts(url),
+        "relation_count": relation_count(url, schema),
+        "curated_table_counts": curated_counts(url, schema, spec["curated"]),
         "artifact": {
             "filename": artifact.name,
             "size_bytes": artifact.stat().st_size,
@@ -121,6 +132,7 @@ def main(argv=None) -> int:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--operational-database-url", help="operational openfooty URL")
     parser.add_argument("--historical-database-url", help="historical openfooty_historical URL")
+    parser.add_argument("--prediction-database-url", help="Prediction Lab store URL (openfooty_prediction)")
     parser.add_argument(
         "--pg-dump",
         default=shutil.which("pg_dump") or "/usr/bin/pg_dump",
@@ -136,10 +148,11 @@ def main(argv=None) -> int:
     urls = {
         "openfooty_operational": args.operational_database_url,
         "openfooty_historical": args.historical_database_url,
+        "openfooty_prediction": args.prediction_database_url,
     }
     urls = {name: url for name, url in urls.items() if url}
     if not urls:
-        print("At least one of --operational-database-url / --historical-database-url is required.", file=sys.stderr)
+        print("At least one of --operational-database-url / --historical-database-url / --prediction-database-url is required.", file=sys.stderr)
         return 2
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
