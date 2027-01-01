@@ -17,9 +17,10 @@ from __future__ import annotations
 import argparse
 import pathlib
 import re
-from collections.abc import Iterable
 
 import psycopg
+
+from migration_readiness import ledger_ready  # scripts/deploy is on sys.path[0]
 
 INDEX_NAME = "fixture_results_one_accepted_idx"
 SKELETON = (
@@ -27,22 +28,6 @@ SKELETON = (
     "ON openfooty.fixture_results (fixture_id) "
     "WHERE status = 'accepted' AND superseded_at IS NULL;"
 )
-
-
-def ledger_ready(versions: Iterable[str]) -> tuple[bool, str]:
-    """Ledger readiness: 055 absent (it is a recorded gap, not applied yet).
-
-    Later versions (056-059) may legitimately be recorded even though 055 is
-    missing, so "latest < 055" is the wrong gate. Only 055's own presence
-    blocks deployment.
-    """
-    recorded = {
-        str(version).zfill(3) if str(version).isdigit() else str(version)
-        for version in versions
-    }
-    if "055" in recorded:
-        return False, "055 is already recorded in the ledger"
-    return True, "055 is not yet recorded"
 
 
 def _normalise(sql: str) -> str:

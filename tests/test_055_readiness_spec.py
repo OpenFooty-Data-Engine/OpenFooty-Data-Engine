@@ -19,11 +19,13 @@ SKELETON = (
     "ON openfooty.fixture_results (fixture_id) "
     "WHERE status = 'accepted' AND superseded_at IS NULL"
 )
-CHECKER = ROOT / "scripts" / "deploy" / "check_migration_055_readiness.py"
+# Stdlib-only load of the readiness predicates, so this drift-guard runs even
+# on runners (Buildkite) that do not install the psycopg runtime.
+READINESS = ROOT / "scripts" / "deploy" / "migration_readiness.py"
 
 
-def _load_checker_module():
-    spec = importlib.util.spec_from_file_location("_checker", CHECKER)
+def _load_readiness_module():
+    spec = importlib.util.spec_from_file_location("_readiness", READINESS)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -32,24 +34,24 @@ def _load_checker_module():
 class Migration055SpecTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.checker = _load_checker_module()
+        cls.readiness = _load_readiness_module()
 
 
 class LedgerReadinessTests(Migration055SpecTests):
     def test_absent_055_is_ready_even_when_later_versions_recorded(self):
         # Live ledger top is 059 while 055 is a recorded gap: still ready.
-        self.assertEqual(self.checker.ledger_ready(["057", "058", "059"]), (True, "055 is not yet recorded"))
+        self.assertEqual(self.readiness.ledger_ready(["057", "058", "059"]), (True, "055 is not yet recorded"))
 
     def test_empty_ledger_is_ready(self):
-        self.assertEqual(self.checker.ledger_ready([]), (True, "055 is not yet recorded"))
+        self.assertEqual(self.readiness.ledger_ready([]), (True, "055 is not yet recorded"))
 
     def test_recorded_055_blocks_deployment(self):
-        ready, detail = self.checker.ledger_ready(["055", "059"])
+        ready, detail = self.readiness.ledger_ready(["055", "059"])
         self.assertFalse(ready)
         self.assertIn("already recorded", detail)
 
     def test_unpadded_version_is_normalised(self):
-        self.assertFalse(self.checker.ledger_ready(["55"])[0])
+        self.assertFalse(self.readiness.ledger_ready(["55"])[0])
 
     def test_index_ddl_is_the_single_source_of_truth(self):
         sql = MIGRATION.read_text()
