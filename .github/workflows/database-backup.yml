@@ -1,0 +1,54 @@
+name: Database backup
+
+on:
+  schedule:
+    # Daily 02:00 UTC — matches the documented cadence (WORKSTREAM_C).
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PostgreSQL 19 client tools + psycopg
+        run: |
+          set -euxo pipefail
+          sudo install -d -m755 /usr/share/postgresql-common/pgdg
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+            | sudo tee /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc >/dev/null
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-19
+          pip install -q "psycopg[binary]"
+
+      - name: Run database backup (operational + historical)
+        id: backup
+        env:
+          OPENFOOTY_OPERATIONAL_DATABASE_URL: ${{ secrets.OPENFOOTY_OPERATIONAL_DATABASE_URL }}
+          OPENFOOTY_HISTORICAL_DATABASE_URL: ${{ secrets.OPENFOOTY_HISTORICAL_DATABASE_URL }}
+        run: |
+          set -euxo pipefail
+          mkdir -p _backup
+          python3 scripts/backup/backup_databases.py \
+            --output-dir _backup \
+            --operational-database-url "$OPENFOOTY_OPERATIONAL_DATABASE_URL" \
+            --historical-database-url "$OPENFOOTY_HISTORICAL_DATABASE_URL" 2>&1 | tee _backup/run.log
+          # verify every artifact checksum recorded in the manifest
+          python3 scripts/backup/manifest_verify.py \
+            --manifest _backup/manifest.json --backup-dir _backup | tee -a _backup/run.log
+          STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
+
+      - name: Upload backup artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-backup
+          path: _backup/
+          retention-days: 90
+          if-no-files-found: error
