@@ -89,3 +89,36 @@ continue to run as their own elevated roles (`openfooty_owner`,
 them. Migration 007's original header comment ("SELECT on views only") is
 superseded by this package: the 19 base-table grants are present and the comment
 is corrected in the WS4 Neon-cleanup/reconciliation change.
+## 8. Connection endpoints — Layerbase pooler vs direct (2027-01-01 finding)
+
+Layerbase Free exposes two connection families for each database:
+
+| Endpoint | Host shape | Auth behaviour |
+| --- | --- | --- |
+| **Pooler** (`*-pooler.…layerbase.dev:5432`) | `openfooty-hex-pass-pooler…`, `openfooty-prediction-soft-cross-pooler…` | Accepts **only the database owner** (`postgres`). Any other role, even with a correct SCRAM password, is rejected (`FATAL: password authentication failed`). Verified on both projects. |
+| **Direct** (`…layerbase.dev:<port>`, `directConnectionString` from the Layerbase API) | e.g. `openfooty-hex-pass.cedar.cloud.layerbase.dev:23471`, `openfooty-prediction-soft-cross.cedar.cloud.layerbase.dev:23532` | Standard PostgreSQL auth — **accepts custom roles** over TLS (`sslmode=require`). |
+
+**Consequence:** to use `openfooty_app_runtime` / `openfooty_app_backup` (least privilege),
+connect through the **direct** endpoint, not the pooler. The pooler allowlist is a
+console-only property and cannot be changed via SQL.
+
+## 9. Backup role + direct-endpoint rotation (2027-01-01, applied)
+
+Backups run on GitHub Actions using full-database read-only login **`openfooty_app_backup`**
+instead of `postgres`:
+
+```sql
+-- per database, for the backup role
+GRANT USAGE ON SCHEMA openfooty TO openfooty_app_backup;   -- and public where present
+GRANT SELECT ON ALL TABLES  IN SCHEMA openfooty TO openfooty_app_backup;
+GRANT SELECT ON ALL SEQUENCES IN SCHEMA openfooty TO openfooty_app_backup;
+GRANT SELECT ON ALL TABLES  IN SCHEMA public TO openfooty_app_backup;
+GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO openfooty_app_backup;
+```
+
+The Actions secrets `OPENFOOTY_{OPERATIONAL,HISTORICAL,PREDICTION}_DATABASE_URL` now hold
+**direct-endpoint** URLs using the backup role (TLS required). Verified: 3/3 artifacts
+dumped through `openfooty_app_backup` on GitHub runners, checksums 0 failures, and the
+prediction artifact restore-verifies PASS.
+
+`verify_least_privilege.py --runtime-url <direct runtime URL>` passes externally: **72 passed, 0 failed**.
