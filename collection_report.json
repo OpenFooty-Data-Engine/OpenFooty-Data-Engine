@@ -24,26 +24,31 @@
       "competition_id": "it-serie-a",
       "events": 15,
       "league_id": "4332"
+    },
+    {
+      "competition_id": "fr-ligue-1",
+      "events": 15,
+      "league_id": "4334"
     }
   ],
   "errors": [
     {
-      "competition": "4334",
-      "error": "TheSportsDB returned HTTP 429 for events_4334"
+      "competition": "4337",
+      "error": "TheSportsDB returned HTTP 429 for events_4337"
     }
   ],
   "export": "diagnostics/thesportsdb_fixture_export.json",
-  "export_sha256": "55f6586d342962bfd4e8a3636067a535d3df4c5093293efe295f434cd3661c1a",
-  "fixture_observations": 75,
+  "export_sha256": "91824545640e3d9e090dacd4ff75ffe553dd499d2eda7f3e64fb9a2b654e92b9",
+  "fixture_observations": 90,
   "request_cap": 20,
-  "requests_attempted": 11,
+  "requests_attempted": 13,
   "responses": [
     {
       "body_bytes": 18440,
       "http_status": 200,
       "name": "events_4328",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/events_4328.json",
-      "retrieved_at_utc": "2026-12-31T13:28:19.922759Z",
+      "retrieved_at_utc": "2027-01-01T13:56:42.251053Z",
       "sha256": "24a4adc00fbe58858442b29a0294a52e387d945c5ee985747641cf802a306e68",
       "url": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4328&s=2026-2027"
     },
@@ -52,8 +57,8 @@
       "http_status": 200,
       "name": "table_4328",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/table_4328.json",
-      "retrieved_at_utc": "2026-12-31T13:28:23.038584Z",
-      "sha256": "0278bed3ee47b53ae0517ddead8f934dca9933077807ee57fcc560945dd5a0f3",
+      "retrieved_at_utc": "2027-01-01T13:56:45.226013Z",
+      "sha256": "66251c49887d966163e0cb83683c8704ffce567398f4a27e4484c325c03d0e66",
       "url": "https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4328&s=2026-2027"
     },
     {
@@ -61,7 +66,7 @@
       "http_status": 200,
       "name": "events_4329",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/events_4329.json",
-      "retrieved_at_utc": "2026-12-31T13:28:25.936745Z",
+      "retrieved_at_utc": "2027-01-01T13:56:48.242290Z",
       "sha256": "93198e50c82752c370069197c9693108592a51dc6f481362b6e5338dd4bfd71e",
       "url": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4329&s=2026-2027"
     },
@@ -70,8 +75,8 @@
       "http_status": 200,
       "name": "table_4329",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/table_4329.json",
-      "retrieved_at_utc": "2026-12-31T13:28:28.931451Z",
-      "sha256": "4df87739b0c0093d09384e5c0d9c07a0f3326d2345fbb520789a10d1e7742db6",
+      "retrieved_at_utc": "2027-01-01T13:56:51.236943Z",
+      "sha256": "2c43fe5b128592d0499017cae63349f1d8f3f2b7b0b254159b19241e900432ac",
       "url": "https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4329&s=2026-2027"
     },
     {
@@ -79,7 +84,7 @@
       "http_status": 200,
       "name": "events_4335",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/events_4335.json",
-      "retrieved_at_utc": "2026-12-31T13:28:31.911192Z",
+      "retrieved_at_utc": "2027-01-01T13:56:54.212292Z",
       "sha256": "bf049fa19ab22045db4af5f48858358e64f8cf57a04d52e5d090a6d6b340f801",
       "url": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4335&s=2026-2027"
     },
@@ -88,7 +93,7 @@
       "http_status": 200,
       "name": "table_4335",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/table_4335.json",
-      "retrieved_at_utc": "2026-12-31T13:28:35.048041Z",
+      "retrieved_at_utc": "2027-01-01T13:56:57.292339Z",
       "sha256": "037be1aeb74718be77704e0891ec4d66642c17a192d35310f6ad138e1c2f9279",
       "url": "https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4335&s=2026-2027"
     },
@@ -97,7 +102,7 @@
       "http_status": 200,
       "name": "events_4331",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/events_4331.json",
-      "retrieved_at_utc": "2026-12-31T13:28:37.892136Z",
+      "retrieved_at_utc": "2027-01-01T13:57:00.209986Z",
       "sha256": "39e54b4c62a62fb340ef5e0061f92962dcdeb471b4f4336d36588f614bd4c353",
       "url": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4331&s=2026-2027"
     },
@@ -106,7 +111,7 @@
       "http_status": 200,
       "name": "table_4331",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/table_4331.json",
-      "retrieved_at_utc": "2026-12-31T13:28:41.070943Z",
+      "retrieved_at_utc": "2027-01-01T13:57:03.293061Z",
       "sha256": "fd5eae5fc2a03bd71ecd806c808041cc2ec4b699dcbd9bb96875f63c1fc5cfd0",
       "url": "https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4331&s=2026-2027"
     },
@@ -115,7 +120,7 @@
       "http_status": 200,
       "name": "events_4332",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/events_4332.json",
-      "retrieved_at_utc": "2026-12-31T13:28:43.909011Z",
+      "retrieved_at_utc": "2027-01-01T13:57:06.208007Z",
       "sha256": "86aa592328b76dc674d33fed4a0ac9a3a41880789f200dfa53018344fd1c8fe2",
       "url": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4332&s=2026-2027"
     },
@@ -124,9 +129,27 @@
       "http_status": 200,
       "name": "table_4332",
       "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/table_4332.json",
-      "retrieved_at_utc": "2026-12-31T13:28:47.073150Z",
+      "retrieved_at_utc": "2027-01-01T13:57:09.228911Z",
       "sha256": "d4b033acb9efbe7370ad9ca08894d79c442580f0e6170b12e59ab271277e039f",
       "url": "https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4332&s=2026-2027"
+    },
+    {
+      "body_bytes": 17595,
+      "http_status": 200,
+      "name": "events_4334",
+      "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/events_4334.json",
+      "retrieved_at_utc": "2027-01-01T13:57:12.206807Z",
+      "sha256": "90fe2b1c452adbff8d026744953252fe29a16120cbaa93b5c41d1914db467889",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4334&s=2026-2027"
+    },
+    {
+      "body_bytes": 2564,
+      "http_status": 200,
+      "name": "table_4334",
+      "raw_file": "/home/runner/work/_temp/thesportsdb-archive/raw/table_4334.json",
+      "retrieved_at_utc": "2027-01-01T13:57:15.308995Z",
+      "sha256": "9dcf419e5279895e2847b9199507bb991a4e36115a349a0bc2df29530d411a62",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4334&s=2026-2027"
     }
   ],
   "source_id": "thesportsdb",
@@ -166,7 +189,7 @@
     "source_id": "thesportsdb",
     "status": "DOWNSTREAM_USE_APPROVED"
   },
-  "standing_observations": 25,
+  "standing_observations": 30,
   "status": "PARTIAL",
   "stop_reason": "STOPPED_HTTP_429"
 }
