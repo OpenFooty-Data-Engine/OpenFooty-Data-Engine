@@ -25,8 +25,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-import psycopg
-
 READY = "READY"
 READY_WITH_APPROVED_LIMITATIONS = "READY_WITH_APPROVED_LIMITATIONS"
 BLOCKED = "BLOCKED"
@@ -152,6 +150,10 @@ def load_rows(url: str, start: datetime, end: datetime, conn) -> list[dict[str, 
 
 
 def main(argv: list[str] | None = None) -> int:
+    # psycopg is an optional `database` extra; importing it inside main keeps
+    # the module importable in CI environments that only run the unit tests.
+    import psycopg  # noqa: PLC0415
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database-url", required=True)
     parser.add_argument("--days", type=int, default=7)
