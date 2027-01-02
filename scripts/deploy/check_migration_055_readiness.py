@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Read-only readiness check for migration 055 (duplicate accepted results).
 
+Pre-deployment gate. 055 was applied to the canonical database on 2027-01-01, so
+on that database the gate now refuses by design ("index already exists", "055 is
+already recorded") while the invariant, column and DDL checks keep passing.
+
 Connects to the canonical database with a read-only connection and verifies the
 preconditions for deploying 055_prevent_duplicate_accepted_results.sql:
 
