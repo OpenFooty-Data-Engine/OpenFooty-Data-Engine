@@ -11,6 +11,11 @@ Ledger (`openfooty.schema_migrations`, ordered):
 002..020, 021, 022, ..., 033, 047, 050, 051, 052, 056, 057, 058, 059
 ```
 
+**Update 2027-01-01:** `055` is now recorded as well (applied_at
+2027-01-01 19:49:20Z), so the ledger holds 42 rows and the only remaining gaps in
+the 001-060 range are the ones never ledgered (`035-046`, `048`, `049`, `053`,
+`054`). See `MIGRATION_055_DEPLOYMENT_PLAN.md` §9.
+
 Files present in `origin/main/migrations/`:
 
 ```
@@ -35,7 +40,7 @@ live; the ledger's single `052` row describes `052_idempotent_evidence_staging`
 | 047, 050-052 | recorded | present | applied | Normal. |
 | 053 | **not recorded** | present | valid_at backfill applied (structural effect present; file self-records with an embedded ledger INSERT, which the build path did not honour) | **Apply-then-record gap** with a file-level drafting oddity (see §3). |
 | 054 | **not recorded** | present | `get_worker_discovery_team_ids` exists live | **Apply-then-record gap**. |
-| 055 | not recorded | present | **index ABSENT — genuinely unapplied** | Future operator deployment (see `MIGRATION_055_DEPLOYMENT_PLAN.md`). Must stay unapplied. |
+| 055 | not recorded *(2026-12-31)* → **recorded 2027-01-01** | present | **index ABSENT** at the time of this audit → **index live and valid** after the operator-approved apply | Deployed by the operator 2027-01-01; verification in `MIGRATION_055_DEPLOYMENT_PLAN.md` §9. |
 | 056-059 | recorded | **absent** | applied+recorded | **Backport gap** (same as 021-030). |
 
 ### Conclusion
@@ -46,8 +51,9 @@ The missing numbers are **not intentional skips** (except 034):
   backport of deployment history**, not a live error.
 - `035-046`, `048`, `049`, `053`, `054`: applied live (objects/effects exist)
   but the **ledger rows are missing** — an apply-then-record gap.
-- `055`: the only version that is genuinely **pending**, with the required
-  readiness state (0 duplicate accepted rows; index absent).
+- `055`: the only version that was genuinely **pending** (0 duplicate accepted
+  rows; index absent). Applied 2027-01-01 in the operator-approved window; the
+  ledger and the schema now agree on it.
 
 Because several `.sql` files are absent and a handful (e.g. 013) carry a
 drafting defect (missing `;` after dollar-quoted `$function$` bodies), the repo
@@ -66,7 +72,7 @@ than replaying the migrations.
    (or record their authoritative SQL in the ledger comments) so future
    recreations become possible.
 3. Leave `034` empty (documented numbering gap).
-4. Keep `055` unapplied until the operator approves the window (055 plan).
+4. ~~Keep `055` unapplied until the operator approves the window (055 plan).~~ Approved and applied 2027-01-01; see the 055 plan §9 for the deployment record.
 5. `052` normalisation (rename second file to `052b` + ledger row) remains a
    Phase 1 owner-approved item; unchanged by WS4.
 

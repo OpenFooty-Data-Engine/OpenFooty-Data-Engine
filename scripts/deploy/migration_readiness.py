@@ -9,7 +9,10 @@ from collections.abc import Iterable
 
 
 def ledger_ready(versions: Iterable[str]) -> tuple[bool, str]:
-    """Ledger readiness: migration 055 absent (it is a recorded gap, not applied).
+    """Ledger readiness: migration 055 not yet recorded (gate for applying it).
+
+    Written before 055 was deployed; on a database where 055 is already recorded
+    it returns False, which is the gate refusing a second application.
 
     Later versions (056-059) may legitimately be recorded even though 055 is
     missing, so "latest < 055" is the wrong gate. Only 055's own presence

@@ -1,9 +1,10 @@
 # OpenFooty infrastructure architecture (Phase 2 target)
 
 This is the **planned/implemented-in-code** architecture. It is NOT the current
-live state for every boundary: role creation, the separate Prediction Lab
-database and migration 055 remain operator-approved (approval boundaries are
-called out inline). No live infrastructure change was made by Phase 2 PRs.
+live state for every boundary: role creation and the separate Prediction Lab
+database remain operator-approved (approval boundaries are called out inline).
+Migration 055 has since been applied with operator approval (2027-01-01). No
+live infrastructure change was made by the Phase 2 PRs themselves.
 
 ## 1. Diagram
 
@@ -53,7 +54,7 @@ flowchart LR
 | Empty vs unavailable | A reachable DB with 0 rows reads as empty; an unreachable DB raises a distinct state (`unavailable`) — never conflated | Implemented + tested |
 | Ingestion/promotion | unchanged elevated roles; app path cannot reach them (PUBLIC EXECUTE revoked) | Preserved by design |
 | Backups | engine backup/export package (pg_dump custom + checksum + manifest + restore-verify); client major version <= server (canonical = PG19) | Implemented; exports are operator-scheduled (WS1-package/WS4) |
-| Migration 055 | explicitly unapplied; deployment+rollback package ready (DROP INDEX rollback) | Pending operator approval |
+| Migration 055 | **applied 2027-01-01** (partial unique index `fixture_results_one_accepted_idx`); deployment+rollback package and post-deploy results in `MIGRATION_055_DEPLOYMENT_PLAN.md` §9 | Applied — operator approved the maintenance window |
 
 ## 3. Connection matrix (app)
 

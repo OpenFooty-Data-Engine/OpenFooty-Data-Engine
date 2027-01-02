@@ -17,8 +17,8 @@ performed during this investigation. Items are ordered by dependency.
 
 | # | Change | Risk | Rollback |
 | --- | --- | --- | --- |
-| 6 | **Apply migration 055** (partial unique index) in a maintenance window (or `CONCURRENTLY` out of transaction) | Medium | `DROP INDEX fixture_results_one_accepted_idx` |
-| 7 | Post-deploy verification of 055 (index valid; duplicate insert fails; supersession still works) | — | `DROP INDEX` |
+| 6 | **Apply migration 055** (partial unique index) in a maintenance window (or `CONCURRENTLY` out of transaction) — **DONE 2027-01-01 19:49:20Z** (`MIGRATION_055_DEPLOYMENT_PLAN.md` §9) | Medium | `DROP INDEX fixture_results_one_accepted_idx` |
+| 7 | Post-deploy verification of 055 (index valid; duplicate insert fails; supersession still works) — **DONE 2027-01-02**, all five checks pass | — | `DROP INDEX` |
 | 8 | Normalise `openfooty.schema_migrations` for 035–049/053/054 (record actually-applied versions) | Low (ledger only) | delete inserted rows |
 | 9 | Restore missing migration SQL 021–030, 056–059 from git history into `migrations/` (repo only) | None (doc) | revert commit |
 
@@ -74,6 +74,10 @@ this phase. (Information only — no action required.)
 
 ## Explicit non-actions observed in this phase
 
-- Migration **055 not applied**; **no roles/grants changed on live DB**; **no
-  tables moved/deleted**; **no model weights changed / V1-B not activated**;
-  collection process **untouched and running**; **no credentials exposed**.
+Status at the time of the Phase 1 review (2026-12-31): migration **055 not
+applied**; **no roles/grants changed on live DB**; **no tables moved/deleted**;
+**no model weights changed / V1-B not activated**; collection process
+**untouched and running**; **no credentials exposed**.
+
+Since then, item 6/7 above were approved and executed: 055 was applied
+2027-01-01 19:49:20Z and verified 2027-01-02. The other non-actions still hold.

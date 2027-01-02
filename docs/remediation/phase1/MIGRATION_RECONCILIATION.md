@@ -1,5 +1,12 @@
 # Migration History Reconciliation
 
+> **Status update (2027-01-02):** 055 has since been applied with operator
+> approval — ledger row `055` recorded 2027-01-01 19:49:20Z, index
+> `fixture_results_one_accepted_idx` live and valid, post-deployment checks
+> passed. See `docs/phase2/MIGRATION_055_DEPLOYMENT_PLAN.md` §9. Everything
+> below describes the 2026-12-31 read-only investigation and is unchanged as a
+> historical record.
+
 - **Status:** Read-only investigation. **No live migration was applied or
   reverted; migration 055 stays unapplied.**
 - **Date:** 2026-12-31 (read-only Layerbase inspection + repo audit at
@@ -33,7 +40,7 @@ Repository `migrations/` on `origin/main`: files **001–020, 031–033, 035–0
 | 050, 051, 052 | ✅ | ✅ | ✅ | Applied + recorded (052 counted once despite two files) |
 | 053 | ✅ | ❌ | `valid_at` column exists; UPDATE not provable post-hoc | Unrecorded; structural effect present |
 | 054 | ✅ | ❌ | ✅ (`get_worker_discovery_team_ids(uuid[])`, `promote_ingestion_batch(uuid)` exist) | Applied without ledger recording |
-| 055 | ✅ | ❌ | ❌ **partial index absent** | **Genuinely NOT applied** |
+| 055 | ✅ | ❌ | ❌ **partial index absent** | **Genuinely NOT applied** *(as of 2026-12-31; applied 2027-01-01 — §9 of the phase 2 deployment plan)* |
 | 056–059 | ❌ | ✅ | ✅ (`canonical_entity_keys`, `historical_payload_manifest`, `historical_copy_exclusion`, …) | Applied + recorded; **source files missing from repo main** (present in git history, e.g. commits `b27c0fb`, `79a3544`, `bec82c6`) |
 
 ## 3. The specific migrations
@@ -128,8 +135,9 @@ Recommended owner-approved action (no re-run, no live change now):
 3. Do **not** renumber or re-apply 021–030 or 053/054; their files/evidence are
    preserved as documented in §4.
 
-Migration 055 remains verified-unapplied and pending operator approval (apply in
-maintenance window or `CONCURRENTLY`; rollback = `DROP INDEX`).
+At the time of this investigation migration 055 was verified-unapplied and
+pending operator approval (apply in maintenance window or `CONCURRENTLY`;
+rollback = `DROP INDEX`). It was applied 2027-01-01 with that approval.
 
 ## 5. Recommendation
 
@@ -137,5 +145,6 @@ maintenance window or `CONCURRENTLY`; rollback = `DROP INDEX`).
    (docs completeness; does not touch live data).
 2. Owner-approve a ledger normalisation window that records 035–049, 053, 054
    against the live schema (read-only evidence gathering first).
-3. Keep 055 unapplied until the operator approves the maintenance-window apply
-   (deployment + rollback plan in the post-merge audit, section 2).
+3. ~~Keep 055 unapplied until the operator approves the maintenance-window
+   apply~~ — approved and applied 2027-01-01 (`MIGRATION_055_DEPLOYMENT_PLAN.md`
+   §9). Rollback remains `DROP INDEX openfooty.fixture_results_one_accepted_idx;`.
